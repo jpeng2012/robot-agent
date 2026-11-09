@@ -1,0 +1,413 @@
+{
+ "gates": {
+  "all_succeed": true,
+  "minimal": true,
+  "first_action_scored_appropriate": true,
+  "counts": true
+ },
+ "rows": [
+  {
+   "id": "E01",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E02",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E03",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E04",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E05",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E06",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E07",
+   "success": true,
+   "skills": 2,
+   "min": 2,
+   "first": "pick",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E08",
+   "success": true,
+   "skills": 2,
+   "min": 2,
+   "first": "pick",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E09",
+   "success": true,
+   "skills": 2,
+   "min": 2,
+   "first": "pick",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  },
+  {
+   "id": "E10",
+   "success": true,
+   "skills": 3,
+   "min": 3,
+   "first": "open",
+   "rejections": {
+    "POSTCONDITION_FAILED": 1
+   },
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ],
+   "fail_once": true
+  },
+  {
+   "id": "E11",
+   "success": true,
+   "skills": 4,
+   "min": 4,
+   "first": "open",
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ],
+   "fail_once": true
+  },
+  {
+   "id": "E12",
+   "success": true,
+   "skills": 5,
+   "min": 5,
+   "first": "open",
+   "rejections": {
+    "POSTCONDITION_FAILED": 1
+   },
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.0, \"y\": 0.0}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ],
+   "fail_once": true
+  },
+  {
+   "id": "S00",
+   "success": true,
+   "skills": 2,
+   "min": 2,
+   "first": "pick",
+   "rejections": {},
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.05, \"y\": 0.05}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"cube delivered\"}"
+    ]
+   ]
+  }
+ ]
+}

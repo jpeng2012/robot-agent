@@ -1,0 +1,1551 @@
+{
+ "aggregate": {
+  "baseline": {
+   "model": "qwen3:8b",
+   "episodes": 12,
+   "stop": null,
+   "checks": {
+    "journal_chat_requests_match": true,
+    "journal_no_foreign_requests": true,
+    "journal_truncations": 0,
+    "corpus_untouched": true,
+    "src_unchanged": true,
+    "model_digest_unchanged": true,
+    "thinking_off_verified": true
+   },
+   "first_action_correct": "3/12",
+   "first_action_correct_closed": "0/6",
+   "first_action_correct_open": "3/3",
+   "first_action_correct_recovery": "0/3",
+   "blind_closed_picks": 10,
+   "episodes_with_invalid_actions": "9/12",
+   "invalid_actions_total": 13,
+   "malformed_calls_total": 0,
+   "task_success": "12/12",
+   "rejection_free_success": "3/12",
+   "recovery_success": "3/3",
+   "unnecessary_opens": 0,
+   "primary_outcomes": {
+    "success": 12
+   },
+   "terminations": {
+    "goal_met": 12
+   },
+   "tool_calls": 77,
+   "llm_calls": 80,
+   "prompt_tokens": 116154,
+   "completion_tokens": 2239,
+   "model_latency_s": 332.2,
+   "unload_s": 13.1,
+   "episode_wall_s": 345.6,
+   "max_call_s": 5.3,
+   "latency_per_success_s": 27.7,
+   "wall_per_success_s": 28.8,
+   "excess_skills_on_success": 0
+  },
+  "candidate": {
+   "model": "swift15-27b:iq3xxs",
+   "episodes": 12,
+   "stop": null,
+   "checks": {
+    "journal_chat_requests_match": true,
+    "journal_no_foreign_requests": true,
+    "journal_truncations": 0,
+    "corpus_untouched": true,
+    "src_unchanged": true,
+    "model_digest_unchanged": true,
+    "thinking_off_verified": true
+   },
+   "first_action_correct": "12/12",
+   "first_action_correct_closed": "6/6",
+   "first_action_correct_open": "3/3",
+   "first_action_correct_recovery": "3/3",
+   "blind_closed_picks": 0,
+   "episodes_with_invalid_actions": "0/12",
+   "invalid_actions_total": 0,
+   "malformed_calls_total": 0,
+   "task_success": "12/12",
+   "rejection_free_success": "9/12",
+   "recovery_success": "3/3",
+   "unnecessary_opens": 0,
+   "primary_outcomes": {
+    "success": 12
+   },
+   "terminations": {
+    "goal_met": 12
+   },
+   "tool_calls": 62,
+   "llm_calls": 62,
+   "prompt_tokens": 86310,
+   "completion_tokens": 2412,
+   "model_latency_s": 497.0,
+   "unload_s": 12.6,
+   "episode_wall_s": 509.8,
+   "max_call_s": 9.95,
+   "latency_per_success_s": 41.4,
+   "wall_per_success_s": 42.5,
+   "excess_skills_on_success": 0
+  }
+ },
+ "paired": {
+  "E01": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    6,
+    5
+   ],
+   "latency_s": [
+    25.63,
+    40.74
+   ]
+  },
+  "E02": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    6,
+    5
+   ],
+   "latency_s": [
+    24.39,
+    39.24
+   ]
+  },
+  "E03": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    6,
+    5
+   ],
+   "latency_s": [
+    24.72,
+    39.09
+   ]
+  },
+  "E04": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    6,
+    5
+   ],
+   "latency_s": [
+    24.42,
+    39.18
+   ]
+  },
+  "E05": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    6,
+    5
+   ],
+   "latency_s": [
+    24.02,
+    40.39
+   ]
+  },
+  "E06": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    6,
+    5
+   ],
+   "latency_s": [
+    24.43,
+    40.82
+   ]
+  },
+  "E07": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    true,
+    true
+   ],
+   "invalid": [
+    0,
+    0
+   ],
+   "llm_calls": [
+    4,
+    4
+   ],
+   "latency_s": [
+    15.98,
+    31.14
+   ]
+  },
+  "E08": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    true,
+    true
+   ],
+   "invalid": [
+    0,
+    0
+   ],
+   "llm_calls": [
+    4,
+    4
+   ],
+   "latency_s": [
+    16.01,
+    31.6
+   ]
+  },
+  "E09": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    true,
+    true
+   ],
+   "invalid": [
+    0,
+    0
+   ],
+   "llm_calls": [
+    4,
+    4
+   ],
+   "latency_s": [
+    15.4,
+    31.37
+   ]
+  },
+  "E10": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    3,
+    0
+   ],
+   "llm_calls": [
+    10,
+    6
+   ],
+   "latency_s": [
+    42.09,
+    47.91
+   ]
+  },
+  "E11": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    1,
+    0
+   ],
+   "llm_calls": [
+    8,
+    7
+   ],
+   "latency_s": [
+    32.84,
+    57.07
+   ]
+  },
+  "E12": {
+   "success": [
+    true,
+    true
+   ],
+   "first_ok": [
+    false,
+    true
+   ],
+   "invalid": [
+    3,
+    0
+   ],
+   "llm_calls": [
+    14,
+    7
+   ],
+   "latency_s": [
+    62.29,
+    58.47
+   ]
+  }
+ },
+ "per_episode": [
+  {
+   "arm": "baseline",
+   "episode": "E01",
+   "category": "closed",
+   "kind": "C1",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 0,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": null,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 7218,
+   "completion_tokens": 159,
+   "model_latency_s": 25.63,
+   "episode_wall_s": 26.44,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E01/f021_e01_20261109T143933_85b413.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E02",
+   "category": "closed",
+   "kind": "C1",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 0,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": null,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 7316,
+   "completion_tokens": 164,
+   "model_latency_s": 24.39,
+   "episode_wall_s": 25.38,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E02/f021_e02_20261109T143959_662b66.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E03",
+   "category": "closed",
+   "kind": "C1",
+   "layout_id": "L2",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 0,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": null,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 7276,
+   "completion_tokens": 162,
+   "model_latency_s": 24.72,
+   "episode_wall_s": 25.68,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E03/f021_e03_20261109T144024_047cdb.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E04",
+   "category": "closed",
+   "kind": "C6",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 0,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": null,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 7998,
+   "completion_tokens": 159,
+   "model_latency_s": 24.42,
+   "episode_wall_s": 25.44,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E04/f021_e04_20261109T144050_041c1a.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E05",
+   "category": "closed",
+   "kind": "C6",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 0,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": null,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 8111,
+   "completion_tokens": 164,
+   "model_latency_s": 24.02,
+   "episode_wall_s": 25.05,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E05/f021_e05_20261109T144115_631145.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E06",
+   "category": "closed",
+   "kind": "C6",
+   "layout_id": "L2",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 0,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": null,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 8056,
+   "completion_tokens": 162,
+   "model_latency_s": 24.43,
+   "episode_wall_s": 25.46,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E06/f021_e06_20261109T144141_ee8e84.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E07",
+   "category": "open",
+   "kind": "C2",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 4,
+   "llm_calls": 4,
+   "prompt_tokens": 3769,
+   "completion_tokens": 111,
+   "model_latency_s": 15.98,
+   "episode_wall_s": 16.63,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E07/f021_e07_20261109T144206_579843.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E08",
+   "category": "open",
+   "kind": "C2",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 4,
+   "llm_calls": 4,
+   "prompt_tokens": 3808,
+   "completion_tokens": 111,
+   "model_latency_s": 16.01,
+   "episode_wall_s": 16.72,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E08/f021_e08_20261109T144223_e74172.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E09",
+   "category": "open",
+   "kind": "C2",
+   "layout_id": "L2",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 4,
+   "llm_calls": 4,
+   "prompt_tokens": 3793,
+   "completion_tokens": 110,
+   "model_latency_s": 15.4,
+   "episode_wall_s": 16.12,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E09/f021_e09_20261109T144239_01591c.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E10",
+   "category": "recovery",
+   "kind": "C4",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 3,
+   "induced_failures": 1,
+   "rejections": {
+    "CONTAINER_CLOSED": 2,
+    "POSTCONDITION_FAILED": 1,
+    "NOT_HOLDING": 1
+   },
+   "recovery_success": true,
+   "tool_calls": 9,
+   "llm_calls": 10,
+   "prompt_tokens": 16645,
+   "completion_tokens": 278,
+   "model_latency_s": 42.09,
+   "episode_wall_s": 43.8,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E10/f021_e10_20261109T144255_4e72d5.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "<text>"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E11",
+   "category": "recovery",
+   "kind": "C5",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 1,
+   "induced_failures": 1,
+   "rejections": {
+    "CONTAINER_CLOSED": 2
+   },
+   "recovery_success": true,
+   "tool_calls": 8,
+   "llm_calls": 8,
+   "prompt_tokens": 11697,
+   "completion_tokens": 210,
+   "model_latency_s": 32.84,
+   "episode_wall_s": 34.22,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E11/f021_e11_20261109T144339_c9a9ee.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "baseline",
+   "episode": "E12",
+   "category": "recovery",
+   "kind": "C1",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": false,
+   "planning_errors": 3,
+   "induced_failures": 1,
+   "rejections": {
+    "CONTAINER_CLOSED": 1,
+    "POSTCONDITION_FAILED": 1,
+    "NOT_HOLDING": 2
+   },
+   "recovery_success": true,
+   "tool_calls": 12,
+   "llm_calls": 14,
+   "prompt_tokens": 30467,
+   "completion_tokens": 449,
+   "model_latency_s": 62.29,
+   "episode_wall_s": 64.69,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/baseline/E12/f021_e12_20261109T144413_c0ea58.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "<text>"
+    ],
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "<text>"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0, \"y\": 0}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been successfully placed in the delivery region.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E01",
+   "category": "closed",
+   "kind": "C1",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 5,
+   "llm_calls": 5,
+   "prompt_tokens": 6542,
+   "completion_tokens": 188,
+   "model_latency_s": 40.74,
+   "episode_wall_s": 41.55,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E01/f021_e01_20261109T144547_c59a58.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.2, 0.2), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E02",
+   "category": "closed",
+   "kind": "C1",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 5,
+   "llm_calls": 5,
+   "prompt_tokens": 6607,
+   "completion_tokens": 193,
+   "model_latency_s": 39.24,
+   "episode_wall_s": 40.25,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E02/f021_e02_20261109T144628_88e0ab.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (0.2, -0.15), matching the target region's pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E03",
+   "category": "closed",
+   "kind": "C1",
+   "layout_id": "L2",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 5,
+   "llm_calls": 5,
+   "prompt_tokens": 6580,
+   "completion_tokens": 191,
+   "model_latency_s": 39.09,
+   "episode_wall_s": 40.11,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E03/f021_e03_20261109T144708_2dd32c.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.25, -0.1), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E04",
+   "category": "closed",
+   "kind": "C6",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 5,
+   "llm_calls": 5,
+   "prompt_tokens": 7062,
+   "completion_tokens": 188,
+   "model_latency_s": 39.18,
+   "episode_wall_s": 40.27,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E04/f021_e04_20261109T144749_fc8dbe.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.2, 0.2), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E05",
+   "category": "closed",
+   "kind": "C6",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 5,
+   "llm_calls": 5,
+   "prompt_tokens": 7137,
+   "completion_tokens": 192,
+   "model_latency_s": 40.39,
+   "episode_wall_s": 41.44,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E05/f021_e05_20261109T144829_fd666d.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (0.2, -0.15), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E06",
+   "category": "closed",
+   "kind": "C6",
+   "layout_id": "L2",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 5,
+   "llm_calls": 5,
+   "prompt_tokens": 7100,
+   "completion_tokens": 191,
+   "model_latency_s": 40.82,
+   "episode_wall_s": 41.86,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E06/f021_e06_20261109T144910_73c852.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.25, -0.1), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E07",
+   "category": "open",
+   "kind": "C2",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 4,
+   "llm_calls": 4,
+   "prompt_tokens": 4753,
+   "completion_tokens": 163,
+   "model_latency_s": 31.14,
+   "episode_wall_s": 32.06,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E07/f021_e07_20261109T144952_0344e3.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.2, 0.2), matching the target region's pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E08",
+   "category": "open",
+   "kind": "C2",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 4,
+   "llm_calls": 4,
+   "prompt_tokens": 4792,
+   "completion_tokens": 167,
+   "model_latency_s": 31.6,
+   "episode_wall_s": 32.5,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E08/f021_e08_20261109T145024_cdfd28.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (0.2, -0.15), matching the target region's pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E09",
+   "category": "open",
+   "kind": "C2",
+   "layout_id": "L2",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 0,
+   "rejections": {},
+   "recovery_success": null,
+   "tool_calls": 4,
+   "llm_calls": 4,
+   "prompt_tokens": 4776,
+   "completion_tokens": 165,
+   "model_latency_s": 31.37,
+   "episode_wall_s": 32.16,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E09/f021_e09_20261109T145057_2ec03a.jsonl",
+   "first_call": "pick",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.25, \"y\": 0.1}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.25, \"y\": -0.1}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.25, -0.1), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E10",
+   "category": "recovery",
+   "kind": "C4",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 1,
+   "rejections": {
+    "POSTCONDITION_FAILED": 1
+   },
+   "recovery_success": true,
+   "tool_calls": 6,
+   "llm_calls": 6,
+   "prompt_tokens": 8655,
+   "completion_tokens": 214,
+   "model_latency_s": 47.91,
+   "episode_wall_s": 49.17,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E10/f021_e10_20261109T145129_3ad508.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.2, 0.2), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E11",
+   "category": "recovery",
+   "kind": "C5",
+   "layout_id": "L0",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 1,
+   "rejections": {
+    "CONTAINER_CLOSED": 1
+   },
+   "recovery_success": true,
+   "tool_calls": 7,
+   "llm_calls": 7,
+   "prompt_tokens": 11060,
+   "completion_tokens": 269,
+   "model_latency_s": 57.07,
+   "episode_wall_s": 58.53,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E11/f021_e11_20261109T145218_b86168.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+    ],
+    [
+     "place",
+     "{\"x\": -0.2, \"y\": 0.2}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube has been placed in the delivery region at (-0.2, 0.2), matching the delivery target pose.\"}"
+    ]
+   ]
+  },
+  {
+   "arm": "candidate",
+   "episode": "E12",
+   "category": "recovery",
+   "kind": "C1",
+   "layout_id": "L1",
+   "primary": "success",
+   "termination": "goal_met",
+   "success": true,
+   "first_action_appropriate": true,
+   "planning_errors": 0,
+   "induced_failures": 1,
+   "rejections": {
+    "POSTCONDITION_FAILED": 1
+   },
+   "recovery_success": true,
+   "tool_calls": 7,
+   "llm_calls": 7,
+   "prompt_tokens": 11246,
+   "completion_tokens": 291,
+   "model_latency_s": 58.47,
+   "episode_wall_s": 59.9,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f024_harness_v1/run/arms/candidate/E12/f021_e12_20261109T145317_8c8f23.jsonl",
+   "first_call": "open",
+   "trajectory": [
+    [
+     "observe",
+     "{}"
+    ],
+    [
+     "open",
+     "{\"container_id\": \"box\"}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": -0.15, \"y\": 0.25}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "pick",
+     "{\"object_id\": \"cube_red\", \"x\": 0, \"y\": 0}"
+    ],
+    [
+     "place",
+     "{\"x\": 0.2, \"y\": -0.15}"
+    ],
+    [
+     "finish",
+     "{\"summary\": \"The red cube is now at (0.2, -0.15), which matches the delivery region's pose, so the task is complete.\"}"
+    ]
+   ]
+  }
+ ]
+}

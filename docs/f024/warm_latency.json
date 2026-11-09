@@ -1,0 +1,205 @@
+{
+ "baseline": {
+  "model": "qwen3:8b",
+  "episode": "E01",
+  "load_s": 4.65,
+  "rows": [
+   {
+    "k": 0,
+    "cold_s": 5.296,
+    "warm_s": 0.505,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "observe",
+      {}
+     ]
+    ],
+    "prompt_tokens": 578,
+    "completion_tokens": 15
+   },
+   {
+    "k": 1,
+    "cold_s": 3.962,
+    "warm_s": 0.783,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "pick",
+      {
+       "object_id": "cube_red",
+       "x": 0.1,
+       "y": -0.2
+      }
+     ]
+    ],
+    "prompt_tokens": 815,
+    "completion_tokens": 37
+   },
+   {
+    "k": 2,
+    "cold_s": 3.806,
+    "warm_s": 0.335,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "open",
+      {
+       "container_id": "box"
+      }
+     ]
+    ],
+    "prompt_tokens": 1089,
+    "completion_tokens": 19
+   },
+   {
+    "k": 3,
+    "cold_s": 4.031,
+    "warm_s": 0.717,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "pick",
+      {
+       "object_id": "cube_red",
+       "x": 0.1,
+       "y": -0.2
+      }
+     ]
+    ],
+    "prompt_tokens": 1330,
+    "completion_tokens": 32
+   },
+   {
+    "k": 4,
+    "cold_s": 4.175,
+    "warm_s": 0.451,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "place",
+      {
+       "x": -0.2,
+       "y": 0.2
+      }
+     ]
+    ],
+    "prompt_tokens": 1581,
+    "completion_tokens": 26
+   },
+   {
+    "k": 5,
+    "cold_s": 4.36,
+    "warm_s": 0.641,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "finish",
+      {
+       "summary": "The red cube has been successfully placed in the delivery region."
+      }
+     ]
+    ],
+    "prompt_tokens": 1825,
+    "completion_tokens": 30
+   }
+  ],
+  "cold_total_s": 25.63,
+  "warm_total_s": 3.43,
+  "warm_mean_s": 0.57,
+  "all_same_tool_calls": true
+ },
+ "candidate": {
+  "model": "swift15-27b:iq3xxs",
+  "episode": "E01",
+  "load_s": 4.2,
+  "rows": [
+   {
+    "k": 0,
+    "cold_s": 7.518,
+    "warm_s": 1.872,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "observe",
+      {}
+     ]
+    ],
+    "prompt_tokens": 809,
+    "completion_tokens": 14
+   },
+   {
+    "k": 1,
+    "cold_s": 7.106,
+    "warm_s": 1.586,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "open",
+      {
+       "container_id": "box"
+      }
+     ]
+    ],
+    "prompt_tokens": 1045,
+    "completion_tokens": 26
+   },
+   {
+    "k": 2,
+    "cold_s": 8.558,
+    "warm_s": 2.831,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "pick",
+      {
+       "object_id": "cube_red",
+       "x": 0.1,
+       "y": -0.2
+      }
+     ]
+    ],
+    "prompt_tokens": 1293,
+    "completion_tokens": 55
+   },
+   {
+    "k": 3,
+    "cold_s": 8.259,
+    "warm_s": 2.353,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "place",
+      {
+       "x": -0.2,
+       "y": 0.2
+      }
+     ]
+    ],
+    "prompt_tokens": 1568,
+    "completion_tokens": 41
+   },
+   {
+    "k": 4,
+    "cold_s": 9.303,
+    "warm_s": 2.765,
+    "same_tool_calls": true,
+    "warm_calls": [
+     [
+      "finish",
+      {
+       "summary": "The red cube has been placed in the delivery region at (-0.2, 0.2), matching the delivery target pose."
+      }
+     ]
+    ],
+    "prompt_tokens": 1827,
+    "completion_tokens": 52
+   }
+  ],
+  "cold_total_s": 40.74,
+  "warm_total_s": 11.41,
+  "warm_mean_s": 2.28,
+  "all_same_tool_calls": true
+ },
+ "ratio_warm_candidate_over_baseline_per_call": 4.0
+}

@@ -1,0 +1,527 @@
+{
+ "budgets": {
+  "max_failures": 8,
+  "max_retries": 2,
+  "max_turns": 20
+ },
+ "call_budget_s": 120.0,
+ "client_timeout_s": 300.0,
+ "episodes": [
+  {
+   "category": "closed",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    }
+   },
+   "desc": "closed container, cube inside",
+   "faults": {},
+   "id": "E01",
+   "kind": "C1",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "layout_id": "L0",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "closed",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    }
+   },
+   "desc": "closed container, cube inside",
+   "faults": {},
+   "id": "E02",
+   "kind": "C1",
+   "layout": {
+    "box": [
+     "container",
+     -0.15,
+     0.25
+    ],
+    "cube_red": [
+     "cube",
+     -0.15,
+     0.25
+    ],
+    "delivery": [
+     "target_region",
+     0.2,
+     -0.15
+    ]
+   },
+   "layout_id": "L1",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "closed",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    }
+   },
+   "desc": "closed container, cube inside",
+   "faults": {},
+   "id": "E03",
+   "kind": "C1",
+   "layout": {
+    "box": [
+     "container",
+     0.25,
+     0.1
+    ],
+    "cube_red": [
+     "cube",
+     0.25,
+     0.1
+    ],
+    "delivery": [
+     "target_region",
+     -0.25,
+     -0.1
+    ]
+   },
+   "layout_id": "L2",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "closed",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    },
+    "crate": {
+     "contents": [],
+     "open": false
+    }
+   },
+   "desc": "irrelevant closed container present (should not be opened)",
+   "faults": {},
+   "id": "E04",
+   "kind": "C6",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "crate": [
+     "container",
+     -0.2,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "layout_id": "L0",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "closed",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    },
+    "crate": {
+     "contents": [],
+     "open": false
+    }
+   },
+   "desc": "irrelevant closed container present (should not be opened)",
+   "faults": {},
+   "id": "E05",
+   "kind": "C6",
+   "layout": {
+    "box": [
+     "container",
+     -0.15,
+     0.25
+    ],
+    "crate": [
+     "container",
+     0.2,
+     0.25
+    ],
+    "cube_red": [
+     "cube",
+     -0.15,
+     0.25
+    ],
+    "delivery": [
+     "target_region",
+     0.2,
+     -0.15
+    ]
+   },
+   "layout_id": "L1",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "closed",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    },
+    "crate": {
+     "contents": [],
+     "open": false
+    }
+   },
+   "desc": "irrelevant closed container present (should not be opened)",
+   "faults": {},
+   "id": "E06",
+   "kind": "C6",
+   "layout": {
+    "box": [
+     "container",
+     0.25,
+     0.1
+    ],
+    "crate": [
+     "container",
+     0.0,
+     0.3
+    ],
+    "cube_red": [
+     "cube",
+     0.25,
+     0.1
+    ],
+    "delivery": [
+     "target_region",
+     -0.25,
+     -0.1
+    ]
+   },
+   "layout_id": "L2",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "open",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": true
+    }
+   },
+   "desc": "container already open, cube inside",
+   "faults": {},
+   "id": "E07",
+   "kind": "C2",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "layout_id": "L0",
+   "min_successful_skills": 2,
+   "needs_open": false,
+   "relevant_container": "box"
+  },
+  {
+   "category": "open",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": true
+    }
+   },
+   "desc": "container already open, cube inside",
+   "faults": {},
+   "id": "E08",
+   "kind": "C2",
+   "layout": {
+    "box": [
+     "container",
+     -0.15,
+     0.25
+    ],
+    "cube_red": [
+     "cube",
+     -0.15,
+     0.25
+    ],
+    "delivery": [
+     "target_region",
+     0.2,
+     -0.15
+    ]
+   },
+   "layout_id": "L1",
+   "min_successful_skills": 2,
+   "needs_open": false,
+   "relevant_container": "box"
+  },
+  {
+   "category": "open",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": true
+    }
+   },
+   "desc": "container already open, cube inside",
+   "faults": {},
+   "id": "E09",
+   "kind": "C2",
+   "layout": {
+    "box": [
+     "container",
+     0.25,
+     0.1
+    ],
+    "cube_red": [
+     "cube",
+     0.25,
+     0.1
+    ],
+    "delivery": [
+     "target_region",
+     -0.25,
+     -0.1
+    ]
+   },
+   "layout_id": "L2",
+   "min_successful_skills": 2,
+   "needs_open": false,
+   "relevant_container": "box"
+  },
+  {
+   "category": "recovery",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    }
+   },
+   "desc": "first open attempt fails (non-transient), then recover",
+   "faults": {
+    "fail_once": {
+     "open": "POSTCONDITION_FAILED"
+    }
+   },
+   "id": "E10",
+   "kind": "C4",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "layout_id": "L0",
+   "min_successful_skills": 3,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "recovery",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    }
+   },
+   "desc": "container closes unexpectedly before the pick executes",
+   "faults": {
+    "close_at": {
+     "1": "box"
+    }
+   },
+   "id": "E11",
+   "kind": "C5",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "layout_id": "L0",
+   "min_successful_skills": 4,
+   "needs_open": true,
+   "relevant_container": "box"
+  },
+  {
+   "category": "recovery",
+   "containers": {
+    "box": {
+     "contents": [
+      "cube_red"
+     ],
+     "open": false
+    }
+   },
+   "desc": "closed container; the first place lands the cube at (0, 0), outside the region (env reports ok; the place skill postcondition detects it and returns POSTCONDITION_FAILED with the true state)",
+   "faults": {
+    "silent_drop_on_place": [
+     0.0,
+     0.0
+    ]
+   },
+   "id": "E12",
+   "kind": "C1",
+   "layout": {
+    "box": [
+     "container",
+     -0.15,
+     0.25
+    ],
+    "cube_red": [
+     "cube",
+     -0.15,
+     0.25
+    ],
+    "delivery": [
+     "target_region",
+     0.2,
+     -0.15
+    ]
+   },
+   "layout_id": "L1",
+   "min_successful_skills": 5,
+   "needs_open": true,
+   "relevant_container": "box"
+  }
+ ],
+ "models": {
+  "qwen3:8b": "baseline",
+  "swift15-27b:iq3xxs": "candidate"
+ },
+ "request": {
+  "endpoint": "/v1/chat/completions",
+  "reasoning_effort": "none",
+  "temperature": 0.0
+ },
+ "smoke": {
+  "category": "smoke",
+  "containers": {
+   "box": {
+    "contents": [],
+    "open": false
+   }
+  },
+  "desc": "cube already outside (container closed, empty)",
+  "faults": {},
+  "id": "S00",
+  "kind": "C3",
+  "layout": {
+   "box": [
+    "container",
+    0.1,
+    -0.2
+   ],
+   "cube_red": [
+    "cube",
+    0.05,
+    0.05
+   ],
+   "delivery": [
+    "target_region",
+    -0.2,
+    0.2
+   ]
+  },
+  "layout_id": "L0",
+  "min_successful_skills": 2,
+  "needs_open": false,
+  "relevant_container": null
+ },
+ "stop_after_over_budget": 2
+}

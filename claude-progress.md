@@ -1,5 +1,17 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F024 — Qwen3-8B vs Swift 1.5 27B on the symbolic harness (complete)
+
+- Paired, deterministic: 12 frozen episodes (6 closed, 3 open, 3 recovery; matrix sha 2a2d2222), identical production
+  harness and requests, thinking off verified for both, P-call isolation, one model per process.
+- First action correct: Swift 12/12 vs Qwen3-8B 3/12 (closed 6/6 vs 0/6). Invalid actions 0 vs 13. Task success 12/12
+  both; recovery 3/3 both (Swift fewer calls). LLM calls 62 vs 80.
+- Time: 1.48x wall per success for Swift under isolation (reload per call); warm E01 replay 4.0x per call (2.28 vs 0.57 s),
+  identical tool calls to the run.
+- Limitations: one run per model, mock only, three layouts, chat templates differ by necessity.
+- Committed: f024 scripts + unchanged helper deps, docs/robot_agent_f024_findings.md, docs/f024/ (matrix, results, warm
+  check, raw-trace sha256 manifest). Raw traces stay in traces/f024_harness_v1 (gitignored).
+
 ## Session 2026-11-09: F023 — AMP-style motion programming prototype and local Swift evaluation
 
 - AMP1 (apple-aiml-research/ml-amp @ ba7035c2) inspected; design + implemented spec in f023_amp_design.md (uncommitted).
