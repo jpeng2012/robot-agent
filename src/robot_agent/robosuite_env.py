@@ -77,6 +77,16 @@ class RobosuiteEnv:
     def execute(self, name: str, args: BaseModel) -> SkillOutcome:
         return SkillOutcome.model_validate(self._rpc("execute", name=name, args=args.model_dump()))
 
+    def motion(self, name: str, **args) -> dict:
+        """F023 motion API (two_cube scene): observe_scene, get_robot_state, move_ee, set_gripper.
+
+        Safety checks run in the worker; refusals and aborts come back as results ({"ok": False, "category": ...})."""
+        return self._rpc("motion", name=name, args=args)
+
+    def motion_test_fault(self, fault: dict) -> None:
+        """Test-only: fault for the next executed motion command (see robosuite_motion.Motion.schedule_fault)."""
+        self._rpc("motion_test_fault", fault=fault)
+
     def close(self) -> None:
         if self._proc.poll() is None:
             try:

@@ -692,12 +692,35 @@ class TwoCubeBackend(Backend):
                                f"{err:.3f} m from ({x:.3f}, {y:.3f}) at z={z:.3f}", extra)
 
 
+MOTION_COMMANDS = {"observe_scene": (), "get_robot_state": (), "move_ee": ("position", "yaw", "duration", "seq"),
+                   "set_gripper": ("command", "seq")}
+
+
+def _load_motion():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("robosuite_motion", Path(__file__).with_name("robosuite_motion.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _motion_call(motion, name, args):
+    if name not in MOTION_COMMANDS:
+        raise ValueError(f"unknown motion command {name!r}")
+    extra = set(args) - set(MOTION_COMMANDS[name])
+    if extra:
+        raise ValueError(f"{name} got unexpected arguments {sorted(extra)}")
+    return getattr(motion, name)(**args)
+
+
 def main():
     # Keep the protocol channel clean: anything robosuite/MuJoCo prints goes to stderr.
     proto = os.fdopen(os.dup(1), "w", buffering=1)
     os.dup2(2, 1)
     sys.stdout = sys.stderr
     backend = None
+    motion = None
     for line in sys.stdin:
         req = json.loads(line)
         op = req["op"]
@@ -707,6 +730,7 @@ def main():
                 if scene not in ("constrained", "two_cube"):
                     raise ValueError(f"unknown scene {scene!r}")
                 backend = (TwoCubeBackend if scene == "two_cube" else Backend)(render=req.get("render", False))
+                motion = None
                 result = None
             elif op == "schedule_perturb":  # test-only (two_cube scene)
                 if not isinstance(backend, TwoCubeBackend):
@@ -718,10 +742,27 @@ def main():
                 result = backend.configure_test(**req["config"])
             elif op == "reset":
                 result = backend.reset(req["layout"], req.get("seed"))
+                if motion is not None:
+                    motion.on_reset()
             elif op == "observe":
                 result = backend.observe()
             elif op == "execute":
-                result = backend.execute(req["name"], req["args"])
+                if motion is not None and motion.commands > 0:  # skills assume their own grasp bookkeeping and pose
+                    raise ValueError("fixed skills cannot follow motion commands in the same episode; reset first")
+                try:
+                    result = backend.execute(req["name"], req["args"])
+                finally:
+                    if motion is not None:
+                        motion.on_skill_execute()
+            elif op in ("motion", "motion_test_fault"):  # F023 motion API (two_cube scene only)
+                if not isinstance(backend, TwoCubeBackend) or backend.n_resets == 0:
+                    raise ValueError("the motion API needs the two_cube scene after a reset")
+                if motion is None:
+                    motion = _load_motion().Motion(backend)
+                if op == "motion_test_fault":  # test-only
+                    result = motion.schedule_fault(req["fault"])
+                else:
+                    result = _motion_call(motion, req["name"], req.get("args") or {})
             elif op == "info":
                 result = backend.info()
             elif op == "close":

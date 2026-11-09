@@ -1,5 +1,16 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F023 — AMP-style motion programming prototype and local Swift evaluation
+
+- AMP1 (apple-aiml-research/ml-amp @ ba7035c2) inspected; design + implemented spec in f023_amp_design.md (uncommitted).
+- Prototype (committed): robosuite motion API with worker-side swept-clearance checks and runtime
+  monitors (6 mm margin = 6 mm off-path abort), bwrap+seccomp sandbox, host RPC validation, independent verify().
+  Tests 478 passed, 1 skipped (128 new). Scripted expert 17/17 on frozen layouts; unsafe hand-written programs refused.
+- Swift 1.5 27B IQ3_XXS (Ollama built-in template, thinking on, 6144 cap) on dev0: 0/1. Valid first program refused
+  safely at grasp descent; both revision calls ran out of tokens in thinking without code. NO-GO in this configuration;
+  native template / reduced reasoning / larger cap untested.
+- Claude Opus arm frozen (traces/f023_opus_v1/frozen), not run. Experimental scripts and traces remain uncommitted.
+
 ## Session 2026-11-09: F022 — state-grounded skill selection with Qwen3 (evaluation only, INCOMPLETE)
 
 - Frozen matrix traces/f022_eval_v1/matrix.json (sha 06ad0aad…4647): F021 C1–C6 × A baseline / B thinking /
