@@ -1,5 +1,17 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F022 — state-grounded skill selection with Qwen3 (evaluation only, INCOMPLETE)
+
+- Frozen matrix traces/f022_eval_v1/matrix.json (sha 06ad0aad…4647): F021 C1–C6 × A baseline / B thinking /
+  C generic feedback / D first-error stop × 3 repeats. qwen3:8b digest 500a1f06…, Ollama 0.40.2, temperature 0.
+- Closed at 18/72 episodes: the harness aborted on llm_error (B/C5/rep0 timed out at the 300 s client timeout).
+  Journal 92 vs 91 recorded rows, 1 truncation; otherwise isolation clean. Not resumed by decision.
+- Observed (k/n, one repeat, not rates): closed-container first action opened first B 3/3 vs A 0/3, C 0/2, D 0/2,
+  F021 0/12. Recovery after injected disturbance B 0/2 (gave up with repeated finish; timeout) vs A 2/2, C 1/1.
+  B cost ~14× tokens (2376 vs 174) and ~4.5× wall time (121 vs 27 s) per episode.
+- Not established: rates, repeat consistency, C6, whether thinking helps beyond the first action.
+- No production changes. f022_state_grounding.py and traces remain uncommitted experimental artifacts.
+
 ## Session 2026-11-09: F021 — containers and the `open` skill (mock), controlled Qwen3 evaluation
 
 - Production: optional container fields (serialized only when set), open skill + CONTAINER_CLOSED pick precondition,

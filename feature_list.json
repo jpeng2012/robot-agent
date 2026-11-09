@@ -327,6 +327,18 @@
       ],
       "verification": "uv run python -m pytest -q -m 'not requires_server' (313 passed); robosuite files 56 passed; planner parity 756/756",
       "notes": "Observed: in every closed-container scenario both Qwen3 arms first tried to pick (CONTAINER_CLOSED) and opened only after the rejection (rejection-driven, not state-driven); 0 unnecessary opens; the plan-first directive produced no text plan; plan-first placed at hallucinated (2, 1) once per episode (OUT_OF_WORKSPACE) and in C6 at (0.5, 0.5) -> GOAL_NOT_MET -> recovered. Limitations: mock only; containment is declared, not geometric; placing back into a container is unsupported; robosuite worker rejects container tasks at reset."
+    },
+    {
+      "id": "F022",
+      "title": "State-grounded skill selection with Qwen3 (evaluation only)",
+      "status": "INCOMPLETE (closed at 18/72 planned episodes; not resumed by decision)",
+      "acceptance": [
+        "Frozen matrix traces/f022_eval_v1/matrix.json (sha256 06ad0aad...4647): F021 scenarios C1-C6 x conditions A baseline / B thinking / C generic feedback / D first-error stop x 3 repeats; scoring rules in f022_state_grounding.py (uncommitted, script sha 965714d4)",
+        "Model qwen3:8b digest 500a1f06...8b41 (Q4_K_M), Ollama 0.40.2, temperature 0, B think=True (no reasoning_effort sent), others think off; P-call isolation; F021 reactive/plan-first traces re-scored as historical comparators",
+        "Completed: repeat 0 of C1-C5 for A and B, C1-C4 for C and D. Not run: C6, repeats 1-2"
+      ],
+      "verification": "No production code changed; no tests run beyond the dry-run gates (30/30). Run aborted by the harness rule on llm_error: B/C5/rep0 TimeoutError after the 300 s client timeout. Journal 92 requests vs 91 recorded rows (the timed-out request), 1 truncation; no foreign requests; source tree and model digest unchanged",
+      "notes": "Observed k/n, one repeat, not rates. (1) First action in closed-container cases: B 3/3 opened first vs A 0/3, C 0/2, D 0/2, F021 0/12 both arms. (2) Recovery after injected failure (C4 failed open, C5 closure): B 0/2 (C4: six rejected finish calls asserting the box cannot be opened, never retried open; C5: timeout) vs A 2/2, C 1/1; eventual success B 3/5, A 5/5, C 4/4, D 2/4. (3) B mean 2376 completion tokens and 121 s per episode vs A 174 and 27 s. (4) Limitations: timeout, incomplete journal, n=1, C6 absent. (5) Not established: rates, repeat consistency, whether thinking improves recovery or only first actions, effect of feedback detail."
     }
   ],
   "backlog": [
