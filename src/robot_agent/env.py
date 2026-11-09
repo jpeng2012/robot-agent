@@ -44,13 +44,15 @@ class Faults:
     never perturbed. Otherwise execute() raises InvalidFault instead of creating the state.
     """
 
-    # skill name (pick or place) -> failure returned on the first call of that skill (consumed once);
+    # skill name (pick, place or open) -> failure returned on the first call of that skill (consumed once);
     # the scene is left as it was (a failed place keeps the cube held)
     fail_once: dict[str, FailureCode] = field(default_factory=dict)
     # execute-call index -> (cube id, x, y): the resting cube is moved just before that call runs
     perturb_at: dict[int, tuple[str, float, float]] = field(default_factory=dict)
     # first place reports ok, but the object actually lands at this xy (consumed once)
     silent_drop_on_place: tuple[float, float] | None = None
+    # F021: execute-call index -> container id: that container closes just before the call runs
+    close_at: dict[int, str] = field(default_factory=dict)
 
 
 class MockTabletopEnv:
@@ -69,7 +71,28 @@ class MockTabletopEnv:
         self.kinds = {oid: kind for oid, (kind, _, _) in task.layout.items()}
         self.gripper = Pose(x=0.0, y=0.0, z=0.3)
         self.holding: str | None = None
+        self._check_containers(task)  # F021
+        self.open = {c: spec.get("open", False) for c, spec in task.containers.items()}
+        self.inside = {o: c for c, spec in task.containers.items() for o in spec.get("contents", [])}
         return self.observe()
+
+    def _check_containers(self, task: TaskSpec) -> None:
+        """Every layout container has an entry; entries are containers with a bool `open` and cube contents,
+        each cube in at most one container."""
+        layout_containers = {k for k, v in self.kinds.items() if v == "container"}
+        if set(task.containers) != layout_containers:
+            raise ValueError(f"task.containers {sorted(task.containers)} must list exactly the layout containers "
+                             f"{sorted(layout_containers)} (each needs an open/closed state)")
+        seen = set()
+        for c, spec in task.containers.items():
+            if set(spec) - {"open", "contents"} or not isinstance(spec.get("open", False), bool):
+                raise ValueError(f"container {c}: spec must be {{'open': bool, 'contents': [...]}}, got {spec}")
+            for o in spec.get("contents", []):
+                if self.kinds.get(o) != "cube":
+                    raise ValueError(f"container {c}: content {o!r} is not a cube in the layout")
+                if o in seen:
+                    raise ValueError(f"{o} listed in more than one container")
+                seen.add(o)
 
     def observe(self) -> WorldState:
         # Perfect perception in the mock; a real backend fills visibility/confidence from sensing.
@@ -81,6 +104,8 @@ class MockTabletopEnv:
                 visible=True,
                 confidence=1.0,
                 observed_at=self.t,
+                open=self.open.get(oid) if self.kinds[oid] == "container" else None,
+                inside=self.inside.get(oid),
             )
             for oid, pose in self.poses.items()
         }
@@ -97,9 +122,15 @@ class MockTabletopEnv:
             if (why := self._perturb_conflict(oid, x, y)) is not None:
                 raise InvalidFault(f"perturb_at[{self.execute_calls}] {oid} -> ({x}, {y}): {why}")
             self.poses[oid] = Pose(x=x, y=y)
+        if (c := self.faults.close_at.get(self.execute_calls)) is not None:
+            if c not in self.open:
+                raise InvalidFault(f"close_at[{self.execute_calls}]: {c!r} is not a container")
+            self.open[c] = False
         self.execute_calls += 1
         self.step += 1
         self.t += SKILL_DURATION
+        if name == "open":
+            return self._open(args.container_id)
         if name == "pick":
             return self._pick(args.object_id, args.x, args.y)
         if name == "place":
@@ -113,6 +144,8 @@ class MockTabletopEnv:
             return _fail(FailureCode.UNKNOWN_OBJECT, f"no object {oid!r}")
         if self.kinds[oid] != "cube":  # same rule and wording as the robosuite worker
             return _fail(FailureCode.UNKNOWN_OBJECT, f"{oid!r} is not graspable")
+        if (c := self.inside.get(oid)) is not None and not self.open.get(c, True):
+            return _fail(FailureCode.CONTAINER_CLOSED, f"{oid} is inside {c}, which is closed")
         self.gripper = Pose(x=x, y=y, z=0.0)
         err = self.poses[oid].dist_xy(x, y)
         if err > GRASP_TOL:
@@ -125,8 +158,23 @@ class MockTabletopEnv:
             self.gripper.z = CARRY_Z
             return _fail(FailureCode.GRASP_SLIP, f"{oid} slipped out of the gripper")
         self.holding = oid
+        self.inside.pop(oid, None)  # taken out of its container
         self.gripper.z = CARRY_Z
         self.poses[oid] = Pose(x=x, y=y, z=CARRY_Z)
+        return SkillOutcome(ok=True)
+
+    def _open(self, cid: str) -> SkillOutcome:
+        if self.kinds.get(cid) != "container":
+            return _fail(FailureCode.UNKNOWN_OBJECT, f"{cid!r} is not a container")
+        if self.holding is not None:
+            return _fail(FailureCode.ALREADY_HOLDING, f"opening needs an empty gripper; holding {self.holding}")
+        if self.open.get(cid):
+            return _fail(FailureCode.ALREADY_OPEN, f"{cid} is already open")
+        p = self.poses[cid]
+        self.gripper = Pose(x=p.x, y=p.y, z=CARRY_Z)
+        if (code := self._fail_once.pop("open", None)) is not None:
+            return _fail(code, f"{cid} did not open (injected)")  # stays closed
+        self.open[cid] = True
         return SkillOutcome(ok=True)
 
     def _place(self, x: float, y: float) -> SkillOutcome:

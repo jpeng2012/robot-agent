@@ -97,7 +97,7 @@ class AgentLoop:
         if self._memory_config is not None:
             self._inject_memory(task.name, messages)
 
-        tools = tool_schemas()
+        tools = tool_schemas(task)
         idle = False
         try:
             for turn_idx in range(self.max_turns):

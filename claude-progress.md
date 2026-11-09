@@ -1,5 +1,27 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F021 — containers and the `open` skill (mock), controlled Qwen3 evaluation
+
+- Production: optional container fields (serialized only when set), open skill + CONTAINER_CLOSED pick precondition,
+  container skills offered only for container tasks (tool_schemas(task), validate_call), env containers/faults,
+  1-line loop change. Rearrangement requests verified byte-identical to frozen F011c. tests/test_containers.py (20).
+- Review (no blocking): fixed validate_call gating, reset validation of container specs, layout/containers consistency.
+- Eval (f021_eval.py, traces/f021_eval_v2): reference 6/6; Qwen3 reactive 18/18, plan-first 18/18; repeats identical.
+  Qwen3 never used container state proactively: first physical action was a blind pick in every closed-container case.
+- Suite 313 passed; robosuite 56 passed; parity 756/756. Commit pending approval.
+
+## Session 2026-11-09: F019–F020 — learned tool-level planning (evaluation only, closed)
+
+- F019 (f019_*.py, traces/f019_*): MLP imitating the symbolic planner. Offline agreement 99.4% test / 92.4% shifted;
+  closed loop learned 122/126 and 48/60 vs teacher 126/126 and 60/60 (naive 36/126, 15/60); Robosuite pilot 4/4.
+  Failures: cycling on satisfied/goal-less cubes, repeated unsafe goal places stopped only by the clearance check.
+- F020 (f020_dagger.py, traces/f020_v1, plan frozen first): NEGATIVE RESULT. On train scenes BC never deviated
+  (420/420, 0 novel states of 2160), so the DAgger round added no information; the pre-registered retrain (51/60
+  shifted) differs from BC only by reweighting/noise and added 4 unsafe-place failures. The no-progress guard alone
+  reached 58/60 shifted (10 interventions) - deterministic enforcement, not learning.
+- Decision: planner imitation is no longer a primary research objective; the symbolic planner stays the baseline.
+  Next direction undecided. Scripts and traces remain uncommitted experimental artifacts.
+
 ## Session 2026-11-08: F018 — clearance-aware goal planning and held-object recovery
 
 - policies/planner/executor: `_crowding` physical blockers at goal centres; held cube with a crowded goal is staged;

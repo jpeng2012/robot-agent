@@ -37,6 +37,10 @@ class PlaceArgs(_Args):
     y: float = Field(description="Target y (m) for the held object.")
 
 
+class OpenArgs(_Args):
+    container_id: str = Field(description="ID of the container to open, from the latest world state.")
+
+
 class FinishArgs(_Args):
     summary: str = Field(description="Why you believe the task is complete.")
 
@@ -57,6 +61,9 @@ class Skill:
 def _pick_pre(s: WorldState, a: PickArgs) -> Failure | None:
     if s.gripper.holding is not None:
         return Failure(code=FailureCode.ALREADY_HOLDING, detail=f"already holding {s.gripper.holding}")
+    c = s.objects[a.object_id].inside
+    if c is not None and c in s.objects and s.objects[c].open is False:
+        return Failure(code=FailureCode.CONTAINER_CLOSED, detail=f"{a.object_id} is inside {c}, which is closed")
     err = s.objects[a.object_id].pose.dist_xy(a.x, a.y)
     if err > GRASP_TOL:
         return Failure(
@@ -118,6 +125,23 @@ def _place_post(before: WorldState, after: WorldState, a: PlaceArgs) -> Failure 
     return None
 
 
+def _open_pre(s: WorldState, a: OpenArgs) -> Failure | None:
+    o = s.objects.get(a.container_id)
+    if o is None or o.kind != "container":
+        return Failure(code=FailureCode.UNKNOWN_OBJECT, detail=f"{a.container_id!r} is not a container")
+    if s.gripper.holding is not None:
+        return Failure(code=FailureCode.ALREADY_HOLDING, detail=f"opening needs an empty gripper; holding {s.gripper.holding}")
+    if o.open:
+        return Failure(code=FailureCode.ALREADY_OPEN, detail=f"{a.container_id} is already open")
+    return None
+
+
+def _open_post(before: WorldState, after: WorldState, a: OpenArgs) -> Failure | None:
+    if after.objects[a.container_id].open is not True:
+        return Failure(code=FailureCode.POSTCONDITION_FAILED, detail=f"{a.container_id} is still closed")
+    return None
+
+
 SKILLS: dict[str, Skill] = {
     s.name: s
     for s in [
@@ -125,23 +149,32 @@ SKILLS: dict[str, Skill] = {
         Skill("pick", "Move to (x, y) and grasp the object.", PickArgs, _pick_pre, _pick_post),
         Skill("place", "Move the held object to (x, y) and release it.", PlaceArgs, _place_pre, _place_post),
         Skill("finish", "Declare the task complete. The goal is verified independently.", FinishArgs),
+        Skill("open", "Open a closed container so the objects inside it can be picked.", OpenArgs, _open_pre, _open_post),
     ]
 }
 
 
-def tool_schemas() -> list[dict]:
-    """Provider-neutral tool definitions (name, description, JSON Schema input)."""
+CONTAINER_SKILLS = ("open",)  # offered only for tasks that have containers (F021)
+
+
+def tool_schemas(task=None) -> list[dict]:
+    """Provider-neutral tool definitions (name, description, JSON Schema input).
+
+    Without a container task the list is exactly the original four tools, so rearrangement requests are unchanged."""
+    with_containers = task is not None and any(k == "container" for k, _, _ in task.layout.values())
     return [
         {"name": s.name, "description": s.description, "input_schema": s.args.model_json_schema()}
-        for s in SKILLS.values()
+        for s in SKILLS.values() if with_containers or s.name not in CONTAINER_SKILLS
     ]
 
 
 def validate_call(name: str, raw_args: Any, state: WorldState) -> _Args | Failure:
     """Parse and check a tool call against the fresh world state before it can reach the env."""
-    skill = SKILLS.get(name)
+    # Container skills exist only where containers do (as in tool_schemas), so rearrangement errors are unchanged.
+    offered = [k for k in SKILLS if k not in CONTAINER_SKILLS or any(o.kind == "container" for o in state.objects.values())]
+    skill = SKILLS.get(name) if name in offered else None
     if skill is None:
-        return Failure(code=FailureCode.UNKNOWN_TOOL, detail=f"unknown tool {name!r}; valid: {sorted(SKILLS)}")
+        return Failure(code=FailureCode.UNKNOWN_TOOL, detail=f"unknown tool {name!r}; valid: {sorted(offered)}")
     try:
         args = skill.args.model_validate(raw_args)
     except ValidationError as e:

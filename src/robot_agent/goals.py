@@ -1,6 +1,6 @@
 """Task specs and task-level goal verification (independent of skill postconditions)."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_serializer
 
 from robot_agent.world import REGION_HALF, WorldState
 
@@ -54,6 +54,16 @@ class TaskSpec(BaseModel):
     instruction: str
     layout: dict[str, tuple[str, float, float]]  # object id -> (kind, x, y)
     goal: list[On | InRegion]
+    # F021: container id -> {"open": bool, "contents": [object ids]}; containers have kind "container" in layout.
+    # Omitted from serialized output when empty, so rearrangement tasks serialize exactly as before.
+    containers: dict[str, dict] = {}
+
+    @model_serializer(mode="wrap")
+    def _drop_empty_containers(self, handler):
+        d = handler(self)
+        if not d.get("containers"):
+            d.pop("containers", None)
+        return d
 
 
 def check_goal(task: TaskSpec, state: WorldState) -> list[str]:

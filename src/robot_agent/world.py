@@ -4,7 +4,7 @@ from enum import StrEnum
 import math
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_serializer
 
 # Reachable tabletop region (x_min, x_max, y_min, y_max), metres.
 WORKSPACE = (-0.5, 0.5, -0.5, 0.5)
@@ -30,6 +30,17 @@ class ObjectObs(BaseModel):
     visible: bool = True
     confidence: float = 1.0
     observed_at: float = 0.0  # env time of the observation that produced this estimate
+    # F021 containers (optional; omitted from serialized output when unset, so other tasks are unchanged):
+    open: bool | None = None   # containers only: True open, False closed
+    inside: str | None = None  # objects only: id of the container holding this object
+
+    @model_serializer(mode="wrap")
+    def _drop_unset_container_fields(self, handler):
+        d = handler(self)
+        for k in ("open", "inside"):
+            if d.get(k) is None:
+                d.pop(k, None)
+        return d
 
 
 class GripperObs(BaseModel):
@@ -58,6 +69,8 @@ class FailureCode(StrEnum):
     SKIPPED = "SKIPPED"  # not executed: an earlier call in the same turn failed
     UNGROUNDED_ACTION = "UNGROUNDED_ACTION"  # pose-dependent call not grounded in a delivered current state
     DESTINATION_OCCUPIED = "DESTINATION_OCCUPIED"  # place would overlap a cube or fill an occupied region
+    CONTAINER_CLOSED = "CONTAINER_CLOSED"  # F021: pick of an object inside a closed container
+    ALREADY_OPEN = "ALREADY_OPEN"          # F021: open of a container that is already open
 
 
 # Failures that are safe to retry with identical arguments (if preconditions still hold).

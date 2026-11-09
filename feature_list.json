@@ -291,6 +291,42 @@
       ],
       "verification": "ROBOT_AGENT_ROBOSUITE_PYTHON=... uv run python -m pytest -q -m 'not requires_server'",
       "notes": "Review: no blocking. Known limitations: a satisfied cube off-centre in its region toward another goal is reported CONFLICTING_GOALS although re-centring it would solve the task; decide/_staging keep margin default 0.0 (plan/PlanExecutor default 0.02); exact 0.11-spacing boundary and several crowding edge cases (exactly-at-clearance, held cube without goal, crowder with a free own goal, held goal crowded by a satisfied cube) untested; one trial per simulated scenario. tests/test_planner.py monkeypatch lambda now accepts the clearance argument."
+    },
+    {
+      "id": "F019",
+      "title": "Learned tool-level planning policy by imitation of the symbolic planner (mock + Robosuite pilot)",
+      "status": "closed (evaluation only)",
+      "acceptance": [
+        "f019_common.py, f019_data.py, f019_train.py, f019_eval.py (uncommitted); traces/f019_data_v1 (splits frozen sha 3e64a3f1 before trajectories; 420/84/126 scenes + 60 shifted-geometry), f019_model_v1 (MLP 31-64-64, 3 heads, fixed CFG, val-loss selection; torch vs pure-Python parity 0 mismatches), f019_eval_v1/v2",
+        "Offline exact next-action agreement: test 99.4%, shifted 92.4% (majority baseline ~16%)",
+        "Closed loop (unchanged AgentLoop, mock + eval-only 0.09 m finger-clearance refusal): teacher 126/126 and 60/60; learned 122/126 and 48/60; naive 36/126 and 15/60; disturbance 54/54 learned; Robosuite pilot 4/4 learned and teacher"
+      ],
+      "notes": "Failure modes: re-picking a goal-satisfied or goal-less cube (cycling; all 12 shifted failures), repeated unsafe goal place in crowding scenes (stopped only by the downstream clearance check). Goal-order invariance holds by construction of the features. No claim of learned reasoning or generalisation beyond tested distributions."
+    },
+    {
+      "id": "F020",
+      "title": "One DAgger-style aggregation round + no-progress guard control for the F019 policy",
+      "status": "closed (evaluation only; negative result)",
+      "acceptance": [
+        "f020_dagger.py (uncommitted); plan frozen before collection (traces/f020_v1/plan.json, sha 3066b38b); collection on the 420 F019 train scenes only",
+        "NEGATIVE: BC succeeded 420/420 on train scenes with 0 deviations; 2160 learner-visited states, 0 novel vs the expert data, 0 after refusals: a train-scene DAgger round adds no information",
+        "Pre-registered retrain on the duplicated data (same CFG/seed): test 123/126, shifted 51/60 (vs BC 122/126, 48/60) - attributable to reweighting/training noise, not DAgger; it introduced 4 shifted crowding failures (32 refused unsafe places)",
+        "Guard control (mask a pick of a goal-satisfied non-blocker, take the model's next-best choice): shifted 58/60 with 10 interventions, satisfied re-picks 88 -> 0; test unchanged (0 interventions) - improvement is deterministic enforcement, not learning"
+      ],
+      "notes": "Metric correction after the run: 'cycling episodes' first counted the finish result as a revisit; corrected to post-pick/place states from saved traces. Decision (2026-11-09): planner imitation is no longer a primary research objective; the symbolic planner remains the baseline. Revisit only if the planner is unavailable/too slow, with a DAgger design that reaches new states (fresh training-distribution scenes or perturbed rollouts), pre-registered separately."
+    },
+    {
+      "id": "F021",
+      "title": "Containers and a heterogeneous `open` skill (mock) + controlled Qwen3 retrieval evaluation",
+      "status": "complete (pending commit approval)",
+      "acceptance": [
+        "world.ObjectObs optional open/inside and goals.TaskSpec optional containers, dropped from serialization when unset (rearrangement observations, task traces and tool lists byte-identical to frozen F011c requests); FailureCode CONTAINER_CLOSED, ALREADY_OPEN",
+        "skills: open(container_id) pre (container, empty gripper, not open) / post (open); pick pre rejects CONTAINER_CLOSED; tool_schemas(task) and validate_call offer `open` only where containers exist; loop passes the task to tool_schemas (1 line)",
+        "env: container state/containment from task.containers (validated at reset), _open, env-level CONTAINER_CLOSED, Faults.fail_once['open'], Faults.close_at; tests/test_containers.py (20)",
+        "f021_eval.py (uncommitted), matrix frozen (traces/f021_eval_v2, sha b8bc8f91; v1 superseded before any model call: C5 minimum corrected 3->4): reference 6/6 minimal; Qwen3 reactive 18/18 and plan-first 18/18 goal_met, repeats identical 3/3, P-call isolation clean (255 calls)"
+      ],
+      "verification": "uv run python -m pytest -q -m 'not requires_server' (313 passed); robosuite files 56 passed; planner parity 756/756",
+      "notes": "Observed: in every closed-container scenario both Qwen3 arms first tried to pick (CONTAINER_CLOSED) and opened only after the rejection (rejection-driven, not state-driven); 0 unnecessary opens; the plan-first directive produced no text plan; plan-first placed at hallucinated (2, 1) once per episode (OUT_OF_WORKSPACE) and in C6 at (0.5, 0.5) -> GOAL_NOT_MET -> recovered. Limitations: mock only; containment is declared, not geometric; placing back into a container is unsupported; robosuite worker rejects container tasks at reset."
     }
   ],
   "backlog": [
@@ -376,10 +412,10 @@
     }
   ],
   "meta": {
-    "last_updated": "2026-11-08",
+    "last_updated": "2026-11-09",
     "baseline_commit": "45cd36b",
     "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 330 passed, 1 skipped, 3 deselected, 3 warnings (F018); full suite with local Ollama 131 passed, 5 skipped (F010)",
     "findings_doc": "docs/robot_agent_f011_f014_findings.md",
-    "next_research_direction": "undecided: (1) language grounding with independent confirmation, (2) model learning for planning/grounding, (3) embodied multi-object execution"
+    "next_research_direction": "undecided; planner imitation (F019/F020) deprioritised after a negative DAgger result. Open options: language grounding with independent confirmation, embodied multi-object execution / sim-to-real."
   }
 }
