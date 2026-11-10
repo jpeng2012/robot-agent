@@ -1,5 +1,17 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F026 — structured world state for dependency planning (complete)
+
+- Opt-in structured observations (region occupancy/capacity, container contents, gripper capacity) derived from the
+  state alone; default serialization unchanged. tests/test_structured_obs.py 14 passed, 2 skipped; suite 497 passed.
+- Swift 27B on the frozen F025 nominal layout, no staging guidance: structured state and structured state + schema
+  descriptions both succeeded with 3 invalid actions, 1 dependency-order violation, 10 physical actions, 12 LLM calls,
+  and no anticipatory obstruction handling.
+- Finding: correct occupancy information, with or without field descriptions, did not improve anticipatory planning;
+  only procedural guidance (F025) did. Limitations: n=1 per condition, one mock layout, no rule-only intervention,
+  possible observation-length confound.
+- Committed implementation, tests, scripts, docs/f026 artifacts and the raw-trace sha256 manifest.
+
 ## Session 2026-11-09: F025 — dependency planning, dynamic replanning and environment semantics (complete)
 
 - Scenario: red cube in a closed box, delivery region occupied by blue (existing capacity rule). Only code change:

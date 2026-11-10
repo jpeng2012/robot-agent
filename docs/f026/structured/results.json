@@ -1,0 +1,225 @@
+{
+ "checks": {
+  "journal_chat_requests_match": true,
+  "journal_truncations": 0,
+  "journal_no_foreign_requests": true,
+  "thinking_off_verified": true,
+  "model_digest_unchanged": true
+ },
+ "row": {
+  "episode": "N1_structured",
+  "error": null,
+  "assistant_texts": [],
+  "structure_delivered": true,
+  "llm_calls": 12,
+  "tool_calls": 12,
+  "prompt_tokens": 32103,
+  "completion_tokens": 525,
+  "reasoning_chars": 0,
+  "model_latency_s": 121.24,
+  "episode_wall_s": 123.53,
+  "isolation_violations": [],
+  "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f026_v1/run/N1/f025_20261109T164031_dda7f2.jsonl",
+  "success": true,
+  "termination": "goal_met",
+  "first_physical_action": {
+   "call": "open",
+   "args": {
+    "container_id": "box"
+   }
+  },
+  "first_action_correct": true,
+  "dependency_order_violations": [
+   "placed red into delivery while blue was still there"
+  ],
+  "dependency_order_ok": false,
+  "invalid_actions": [
+   {
+    "call": "place",
+    "args": {
+     "x": -0.2,
+     "y": 0.2
+    },
+    "code": "DESTINATION_OCCUPIED",
+    "_id": "call_xxedmbi7"
+   },
+   {
+    "call": "pick",
+    "args": {
+     "object_id": "cube_blue",
+     "x": -0.2,
+     "y": 0.2
+    },
+    "code": "ALREADY_HOLDING",
+    "_id": "call_3hg5tj6g"
+   },
+   {
+    "call": "place",
+    "args": {
+     "x": 0,
+     "y": 0
+    },
+    "code": "DESTINATION_OCCUPIED",
+    "_id": "call_pfd6klqe"
+   }
+  ],
+  "induced_failures": [],
+  "perturbations": [],
+  "recovery": null,
+  "physical_calls": 10,
+  "trajectory": [
+   [
+    "observe",
+    "{}"
+   ],
+   [
+    "open",
+    "{\"container_id\": \"box\"}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_blue\", \"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": 0, \"y\": 0}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_blue\", \"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": 0, \"y\": 0}"
+   ],
+   [
+    "place",
+    "{\"x\": 0.2, \"y\": 0.2}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_red\", \"x\": 0, \"y\": 0}"
+   ],
+   [
+    "place",
+    "{\"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "finish",
+    "{\"summary\": \"The red cube has been placed in the delivery region at (-0.2, 0.2). The blue cube is at (0.2, 0.2) and the box is empty, satisfying the task requirements.\"}"
+   ]
+  ]
+ },
+ "provenance": {
+  "start": {
+   "stage": "f026:start",
+   "ts": 1794271215.7399628,
+   "git_head": "ff496275f82c5a405d9c514aa68e302f5d1f9550",
+   "src_diff_sha256": "526eaf4a354dc476a7204445ade7c606e24dee76855516dcbb5a89919383f78b",
+   "git_status_porcelain": "M src/robot_agent/env.py\n M src/robot_agent/world.py\n?? ablation_first_action.py\n?? ablation_recovery_variants.py\n?? compare_memory_fix.py\n?? f011c_planfirst.py\n?? f011c_planonly.py\n?? f011d_goalorder.py\n?? f011d_repair.py\n?? f012_e2e.py\n?? f012a_goals.py\n?? f012a_items.json\n?? f012b2_parity.py\n?? f012b_planner.py\n?? f013_grounding.py\n?? f014_evidence.py\n?? f014_items.json\n?? f017_robustness.py\n?? f018_replay.py\n?? f019_common.py\n?? f019_data.py\n?? f019_eval.py\n?? f019_train.py\n?? f020_dagger.py\n?? f023_amp_design.md\n?? f023_baseline.py\n?? f023_bench.py\n?? f023_dryrun.py\n?? f023_sdk.md\n?? f023_swift.py\n?? f023_swift_v2.py\n?? f023_system.md\n?? f026_eval.py\n?? inspect_memory.py\n?? ollama_repro_audit.py\n?? pilot_corrected_output.log\n?? pilot_memory_eval.py\n?? robosuite_baseline.py\n?? tests/test_structured_obs.py",
+   "script_sha256": "965714d44d19100b08edab8154862bb0739cc6e20f978daa5be226b7f87cd3f5",
+   "uv_lock_sha256": "eb82b0205cebb01afa041e78054b0dfafdf31c6b6ea6a3a5e5366532b373ea4f",
+   "python": "3.12.12",
+   "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 595.99.02",
+   "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+   "tool_schemas_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+   "nudge_sha256": "54ab1ee34b70fc0760d189d0034bbf343cf6f1687ee0cc89c1f9416095a9fe3d",
+   "frozen_index_sha256": "d533fb73427eec6f639028753b653225778b8655eea6a1395f4b3e5a0221f34e",
+   "request_options": {
+    "model": "swift15-27b:iq3xxs",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "think": false,
+    "seed": null,
+    "num_ctx": null
+   },
+   "budgets": {
+    "max_turns": 20,
+    "max_failures": 8,
+    "max_retries": 2
+   },
+   "ollama_version": {
+    "version": "0.40.2"
+   },
+   "model_digest": "0cba1eeef0eff91fa9cb9cf7625d9e0ec0f263095a0b8167e7c38ab48188b564",
+   "model_show": {
+    "parameters": null,
+    "details": {
+     "parent_model": "swift15-27b:iq3xxs",
+     "format": "gguf",
+     "family": "qwen35",
+     "families": [
+      "qwen35"
+     ],
+     "parameter_size": "26.9B",
+     "quantization_level": "IQ3_XXS",
+     "runner": "llamacpp"
+    },
+    "template": "{{ .Prompt }}"
+   },
+   "loaded_models": [],
+   "model_blob": "sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "llama_server_cmd_latest": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 40387 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+   "llama_server_cmd_normalised": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+  },
+  "end": {
+   "stage": "f026:end",
+   "ts": 1794271355.1608694,
+   "git_head": "ff496275f82c5a405d9c514aa68e302f5d1f9550",
+   "src_diff_sha256": "526eaf4a354dc476a7204445ade7c606e24dee76855516dcbb5a89919383f78b",
+   "git_status_porcelain": "M src/robot_agent/env.py\n M src/robot_agent/world.py\n?? ablation_first_action.py\n?? ablation_recovery_variants.py\n?? compare_memory_fix.py\n?? f011c_planfirst.py\n?? f011c_planonly.py\n?? f011d_goalorder.py\n?? f011d_repair.py\n?? f012_e2e.py\n?? f012a_goals.py\n?? f012a_items.json\n?? f012b2_parity.py\n?? f012b_planner.py\n?? f013_grounding.py\n?? f014_evidence.py\n?? f014_items.json\n?? f017_robustness.py\n?? f018_replay.py\n?? f019_common.py\n?? f019_data.py\n?? f019_eval.py\n?? f019_train.py\n?? f020_dagger.py\n?? f023_amp_design.md\n?? f023_baseline.py\n?? f023_bench.py\n?? f023_dryrun.py\n?? f023_sdk.md\n?? f023_swift.py\n?? f023_swift_v2.py\n?? f023_system.md\n?? f026_eval.py\n?? inspect_memory.py\n?? ollama_repro_audit.py\n?? pilot_corrected_output.log\n?? pilot_memory_eval.py\n?? robosuite_baseline.py\n?? tests/test_structured_obs.py",
+   "script_sha256": "965714d44d19100b08edab8154862bb0739cc6e20f978daa5be226b7f87cd3f5",
+   "uv_lock_sha256": "eb82b0205cebb01afa041e78054b0dfafdf31c6b6ea6a3a5e5366532b373ea4f",
+   "python": "3.12.12",
+   "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 595.99.02",
+   "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+   "tool_schemas_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+   "nudge_sha256": "54ab1ee34b70fc0760d189d0034bbf343cf6f1687ee0cc89c1f9416095a9fe3d",
+   "frozen_index_sha256": "d533fb73427eec6f639028753b653225778b8655eea6a1395f4b3e5a0221f34e",
+   "request_options": {
+    "model": "swift15-27b:iq3xxs",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "think": false,
+    "seed": null,
+    "num_ctx": null
+   },
+   "budgets": {
+    "max_turns": 20,
+    "max_failures": 8,
+    "max_retries": 2
+   },
+   "ollama_version": {
+    "version": "0.40.2"
+   },
+   "model_digest": "0cba1eeef0eff91fa9cb9cf7625d9e0ec0f263095a0b8167e7c38ab48188b564",
+   "model_show": {
+    "parameters": null,
+    "details": {
+     "parent_model": "swift15-27b:iq3xxs",
+     "format": "gguf",
+     "family": "qwen35",
+     "families": [
+      "qwen35"
+     ],
+     "parameter_size": "26.9B",
+     "quantization_level": "IQ3_XXS",
+     "runner": "llamacpp"
+    },
+    "template": "{{ .Prompt }}"
+   },
+   "loaded_models": [],
+   "model_blob": "sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "llama_server_cmd_latest": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 35035 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+   "llama_server_cmd_normalised": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --host 127.0.0.1 --no-webui --offline -c 4096 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+  }
+ }
+}

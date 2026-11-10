@@ -46,6 +46,28 @@ class ObjectObs(BaseModel):
 class GripperObs(BaseModel):
     pose: Pose
     holding: str | None = None
+    capacity: int | None = None  # F026 structured observations (opt-in); omitted when unset
+
+    @model_serializer(mode="wrap")
+    def _drop_unset_capacity(self, handler):
+        d = handler(self)
+        if d.get("capacity") is None:
+            d.pop("capacity", None)
+        return d
+
+
+class RegionObs(BaseModel):
+    """F026: target_region occupancy, derived from the same rule placement_conflict enforces (R2)."""
+    center: list[float]
+    half: list[float]
+    capacity: int
+    occupants: list[str]
+
+
+class ContainerObs(BaseModel):
+    """F026: container state and contents (the per-object `open` / `inside` fields, collected)."""
+    open: bool
+    contents: list[str]
 
 
 class WorldState(BaseModel):
@@ -53,6 +75,17 @@ class WorldState(BaseModel):
     step: int  # number of skills executed so far
     objects: dict[str, ObjectObs]
     gripper: GripperObs
+    # F026 structured observations (opt-in, see with_structure); omitted from serialized output when unset
+    regions: dict[str, RegionObs] | None = None
+    containers: dict[str, ContainerObs] | None = None
+
+    @model_serializer(mode="wrap")
+    def _drop_unset_structure(self, handler):
+        d = handler(self)
+        for k in ("regions", "containers"):
+            if d.get(k) is None:
+                d.pop(k, None)
+        return d
 
 
 class FailureCode(StrEnum):
@@ -81,6 +114,30 @@ TRANSIENT = frozenset({FailureCode.GRASP_SLIP})
 # goals.InRegion.
 CUBE_HALF = 0.02    # cube half-size (m)
 REGION_HALF = 0.045  # target_region half-size (m)
+
+
+REGION_CAPACITY = 1  # cubes per target_region: rule R2 of placement_conflict
+GRIPPER_CAPACITY = 1  # objects the gripper can hold (pick refuses ALREADY_HOLDING)
+
+
+def in_region(region: "ObjectObs", x: float, y: float) -> bool:
+    """The strict box test placement_conflict (R2) and goals.InRegion use for a cube centre."""
+    return abs(x - region.pose.x) < REGION_HALF and abs(y - region.pose.y) < REGION_HALF
+
+
+def with_structure(state: "WorldState") -> "WorldState":
+    """F026: the same state plus derived region occupancy, container contents and gripper capacity.
+
+    Derived only from `state` itself (backend-independent, nothing layout-specific). Occupants are resting cubes whose
+    centre is in the region (the held cube is excluded, as in placement_conflict); contents come from `inside`."""
+    cubes = {oid: o for oid, o in state.objects.items() if o.kind == "cube" and oid != state.gripper.holding}
+    regions = {rid: RegionObs(center=[r.pose.x, r.pose.y], half=[REGION_HALF, REGION_HALF], capacity=REGION_CAPACITY,
+                              occupants=sorted(oid for oid, c in cubes.items() if in_region(r, c.pose.x, c.pose.y)))
+               for rid, r in state.objects.items() if r.kind == "target_region"}
+    containers = {cid: ContainerObs(open=bool(c.open), contents=sorted(o.id for o in state.objects.values() if o.inside == cid))
+                  for cid, c in state.objects.items() if c.kind == "container"}
+    return state.model_copy(update={"regions": regions, "containers": containers or None,
+                                    "gripper": state.gripper.model_copy(update={"capacity": GRIPPER_CAPACITY})})
 
 
 def placement_conflict(state: "WorldState", held: str, x: float, y: float) -> str | None:

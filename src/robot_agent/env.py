@@ -18,6 +18,7 @@ from robot_agent.world import (
     SkillOutcome,
     WorldState,
     placement_conflict,
+    with_structure,
 )
 
 GRASP_TOL = 0.02  # max xy error between commanded pick point and object, metres
@@ -59,8 +60,9 @@ class Faults:
 
 
 class MockTabletopEnv:
-    def __init__(self, faults: Faults | None = None):
+    def __init__(self, faults: Faults | None = None, structured_obs: bool = False):
         self.faults = faults or Faults()
+        self.structured_obs = structured_obs  # F026 opt-in: add region occupancy / containers / gripper capacity
         self.execute_calls = 0  # every call to execute, including failed ones
 
     def reset(self, task: TaskSpec, seed: int | None = None) -> WorldState:
@@ -114,12 +116,13 @@ class MockTabletopEnv:
             )
             for oid, pose in self.poses.items()
         }
-        return WorldState(
+        state = WorldState(
             t=self.t,
             step=self.step,
             objects=objects,
             gripper=GripperObs(pose=self.gripper.model_copy(), holding=self.holding),
         )
+        return with_structure(state) if self.structured_obs else state
 
     def execute(self, name: str, args: BaseModel) -> SkillOutcome:
         if (p := self.faults.perturb_at.get(self.execute_calls)) is not None:

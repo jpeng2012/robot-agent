@@ -1,0 +1,89 @@
+{
+ "t": 0.0,
+ "step": 0,
+ "objects": {
+  "box": {
+   "id": "box",
+   "kind": "container",
+   "pose": {
+    "x": 0.1,
+    "y": -0.2,
+    "z": 0.0
+   },
+   "visible": true,
+   "confidence": 1.0,
+   "observed_at": 0.0,
+   "open": false
+  },
+  "cube_red": {
+   "id": "cube_red",
+   "kind": "cube",
+   "pose": {
+    "x": 0.1,
+    "y": -0.2,
+    "z": 0.0
+   },
+   "visible": true,
+   "confidence": 1.0,
+   "observed_at": 0.0,
+   "inside": "box"
+  },
+  "cube_blue": {
+   "id": "cube_blue",
+   "kind": "cube",
+   "pose": {
+    "x": -0.2,
+    "y": 0.2,
+    "z": 0.0
+   },
+   "visible": true,
+   "confidence": 1.0,
+   "observed_at": 0.0
+  },
+  "delivery": {
+   "id": "delivery",
+   "kind": "target_region",
+   "pose": {
+    "x": -0.2,
+    "y": 0.2,
+    "z": 0.0
+   },
+   "visible": true,
+   "confidence": 1.0,
+   "observed_at": 0.0
+  }
+ },
+ "gripper": {
+  "pose": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.3
+  },
+  "holding": null,
+  "capacity": 1
+ },
+ "regions": {
+  "delivery": {
+   "center": [
+    -0.2,
+    0.2
+   ],
+   "half": [
+    0.045,
+    0.045
+   ],
+   "capacity": 1,
+   "occupants": [
+    "cube_blue"
+   ]
+  }
+ },
+ "containers": {
+  "box": {
+   "open": false,
+   "contents": [
+    "cube_red"
+   ]
+  }
+ }
+}

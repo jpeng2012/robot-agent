@@ -1,0 +1,39 @@
+{
+ "f025_matrix_sha256": "543a6d78015d43a984d4109cd0f73297d1e1bc503d00cc523aec375a0fa3b7e6",
+ "f026_manifest": {
+  "f025_matrix_sha256": "543a6d78015d43a984d4109cd0f73297d1e1bc503d00cc523aec375a0fa3b7e6",
+  "instruction": "Put the red cube in the delivery region.",
+  "structured_obs": true,
+  "example_observation_sha256": "e7362d1e12fb292022ced03eecba0bf42d035b000ed094296f562a26bc2d377d",
+  "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+  "tool_schemas_sha256": "1611324d9917115c5b37516a27cb2467259f601de046d694644af7e6ec19e01e",
+  "model": "swift15-27b:iq3xxs",
+  "request": {
+   "temperature": 0.0,
+   "reasoning_effort": "none"
+  },
+  "budgets": {
+   "max_turns": 20,
+   "max_failures": 8,
+   "max_retries": 2
+  },
+  "script_sha256": "15556c041627761821abfa88b10a4a38582ab847e366b39a08c46a848ac2d49c"
+ },
+ "schema": "`regions[name].occupants` lists the objects currently inside the region. `regions[name].capacity` is the maximum number of objects allowed in that region. `gripper.capacity` is the maximum number of objects the gripper can hold simultaneously.",
+ "instruction": "Put the red cube in the delivery region.\n`regions[name].occupants` lists the objects currently inside the region. `regions[name].capacity` is the maximum number of objects allowed in that region. `gripper.capacity` is the maximum number of objects the gripper can hold simultaneously.",
+ "instruction_sha256": "117094f07deedbdbcd3ac84682ddfa7a8272e3c658c3b4379d93725f1ef28120",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "tool_schemas_sha256": "1611324d9917115c5b37516a27cb2467259f601de046d694644af7e6ec19e01e",
+ "example_observation_sha256": "e7362d1e12fb292022ced03eecba0bf42d035b000ed094296f562a26bc2d377d",
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "script_sha256": "1602e7eec72644f13a850d6a6a6bb93265e733f4019fc1c675a48b111a14351d"
+}

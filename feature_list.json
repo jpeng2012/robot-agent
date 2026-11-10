@@ -377,6 +377,18 @@
       ],
       "verification": "Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON: 483 passed, 1 skipped, 3 deselected; journal counts match and 0 truncations in every run",
       "notes": "Reactive nominal: goal met, 9 actions, 2 invalid, 11 LLM calls. Reactive disturbed: goal met, minimal 5-action recovery after the disturbance but the same initial dependency-order failure. Plan-first: goal met, 8 actions, 1 invalid; plan omitted the blue occupant. Task semantics (capacity + staging sentence in the instruction): goal met, 5 actions, 0 invalid, 7 LLM calls. Finding: planning alone did not fix ordering; stating the occupancy constraint with staging guidance did. Limitations: one deterministic episode per condition, mock, one layout, rule and strategy introduced together, recovery shown only after earlier feedback. Details: docs/robot_agent_f025_findings.md."
+    },
+    {
+      "id": "F026",
+      "title": "Structured world state (region occupancy, containment, gripper capacity) for dependency planning",
+      "status": "complete",
+      "acceptance": [
+        "Opt-in structured observations: WorldState.regions {center, half, capacity, occupants}, WorldState.containers {open, contents}, GripperObs.capacity; derived by world.with_structure from the state alone (same in-region rule as placement_conflict); MockTabletopEnv(structured_obs=False) default keeps serialization byte-identical",
+        "tests/test_structured_obs.py: 14 passed, 2 skipped (overlapping layouts); full suite 497 passed, 3 skipped, 3 deselected",
+        "Two single-episode conditions on the frozen F025 nominal layout and F021 instruction, Swift 27B, temperature 0, thinking off, P-call isolation, budgets unchanged"
+      ],
+      "verification": "Structured fields confirmed present in every raw request; journal counts match, 0 truncations, model digest unchanged",
+      "notes": "Structured state: success, 3 invalid, 1 dependency-order violation, 10 physical actions, 12 LLM calls, no anticipatory obstruction handling. Structured state + schema descriptions: identical metrics, no anticipatory handling. Finding: accurate occupancy/containment/capacity information did not improve anticipatory planning; explaining the fields did not change the outcome. Limitations: one deterministic episode per condition, single mock layout, no capacity-rule-only intervention, possible confounding by observation length/representation, no evidence about constraint reasoning in general. Details: docs/robot_agent_f026_findings.md."
     }
   ],
   "backlog": [
@@ -464,11 +476,12 @@
   "meta": {
     "last_updated": "2026-11-09",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 483 passed, 1 skipped, 3 deselected (F025)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 497 passed, 3 skipped, 3 deselected (F026)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
-      "docs/robot_agent_f025_findings.md"
+      "docs/robot_agent_f025_findings.md",
+      "docs/robot_agent_f026_findings.md"
     ],
     "next_research_direction": "undecided; planner imitation (F019/F020) deprioritised after a negative DAgger result. Open options: language grounding with independent confirmation, embodied multi-object execution / sim-to-real."
   }
