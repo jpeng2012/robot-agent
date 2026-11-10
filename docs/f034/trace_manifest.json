@@ -1,0 +1,39 @@
+{
+ "note": "raw traces are gitignored; this manifest pins every file by sha256",
+ "roots": {
+  "traces/f034_preflight_v1": {
+   "count": 3,
+   "total_bytes": 43489,
+   "files": {
+    "episode/f015_two_cube_clear_20261110T005039_5451d4.jsonl": "46c63713b15b5f153947f113bf1725d3c63d2a536e58e8a42a665bf7c6b1e0b1",
+    "manifest.json": "1a27279526dfa77826c593fc5fd4ffa3f2ed2748b944f4df3c57477ac2f93cb4",
+    "results.json": "1b2a9497dfdd3cc50ff26f805b2be6bf7be6feb68a6994c168aab14af208f97c"
+   }
+  },
+  "traces/f034_swift_v1": {
+   "count": 13,
+   "total_bytes": 248674,
+   "files": {
+    "calls.jsonl": "7119e85bd21213897d00f9bc536044b9d1dd3f1ba6c06e95679433c23235e0b5",
+    "episode/cycle0/requests/t00.json": "56a83f20932f84cd23ed3df01711f8fb4b9d9d106319200aea73917233bf867e",
+    "episode/cycle0/requests/t01.json": "cfcac60c632498c7ba456780a05221aedc383adb3976fd584349f11fe50bdcaf",
+    "episode/cycle0/responses/t00.json": "411c1c82dd5f90fd4f26093136d6d61c1397fb94782c4983e6eb5a0dc7d33778",
+    "episode/cycle0/responses/t01.json": "5addf8980971cc82b4cd09410db5d164d1bebd0c88a5fe10f960ce6f400fddad",
+    "episode/cycle1/requests/t00.json": "a182459b076c8c086b4553a6a553934cdc8f1a9624a09f0fa39a73299f40454b",
+    "episode/cycle1/responses/t00.json": "304092613e0c2a192631c7424ce2c94bdc2ca327dbe40d21dc9fe6599f67a7bd",
+    "episode/f015_two_cube_clear_20261110T005123_487a2e.jsonl": "3de3f96b5745e30583b265eb4048fa5f78d54f5dfa6a6ad164fd54acdad08159",
+    "f034_analysis.json": "07d5643f8c148ceaedd1aab33988b9c3662609f8441dc51f4f6cfbda53890689",
+    "manifest.json": "d5740eb6dd11e1efc98d4f5368d0b57b5e1e0f373a708ce2fc4e56d506e19dc3",
+    "ollama_journal_window.log": "1db5026c7d22899d66e14904bcf2e91f43a1835104ae30d92f06cdce5f42ea6c",
+    "preload_journal.log": "1da799ba7b09e64e065aa84e2ca17774f5b8889d838b576924cc07d7db8beeb7",
+    "results.json": "22c1febaeb2e15d1ff624d6c3acc2906bdd7939152c4608434343ec36d1f8c7a"
+   }
+  },
+  "traces": {
+   "count": 1,
+   "files": {
+    "f034_swift_v1_wrapper.json": "c6a44e1fc21c4b768cb49eb4d917a8c3d889f80de19a110c80f7e9435e71ba7d"
+   }
+  }
+ }
+}

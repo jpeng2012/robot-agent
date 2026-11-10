@@ -1,0 +1,265 @@
+{
+ "task": {
+  "name": "f015_two_cube_clear",
+  "instruction": "",
+  "layout": {
+   "target": [
+    "target_region",
+    0.07,
+    0.2
+   ],
+   "cube_blue": [
+    "cube",
+    0.07,
+    0.2
+   ],
+   "parking": [
+    "target_region",
+    -0.08,
+    0.2
+   ],
+   "cube_red": [
+    "cube",
+    0.05,
+    -0.05
+   ]
+  },
+  "goal": [
+   {
+    "obj": "cube_red",
+    "region": "target",
+    "half_x": 0.045,
+    "half_y": 0.045,
+    "z_tol": 0.025
+   },
+   {
+    "obj": "cube_blue",
+    "region": "parking",
+    "half_x": 0.045,
+    "half_y": 0.045,
+    "z_tol": 0.025
+   }
+  ]
+ },
+ "seed": 0,
+ "disturbance": {
+  "2": [
+   "cube_red",
+   -0.05,
+   -0.08
+  ]
+ },
+ "initial_plan": [
+  {
+   "op": "pick",
+   "object_id": "cube_blue"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_blue",
+   "destination": {
+    "region": "parking"
+   }
+  },
+  {
+   "op": "pick",
+   "object_id": "cube_red"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_red",
+   "destination": {
+    "region": "target"
+   }
+  },
+  {
+   "op": "finish"
+  }
+ ],
+ "recovery_plan": [
+  {
+   "op": "pick",
+   "object_id": "cube_red"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_red",
+   "destination": {
+    "region": "target"
+   }
+  },
+  {
+   "op": "finish"
+  }
+ ],
+ "bounds": [
+  -0.15,
+  0.15,
+  -0.12,
+  0.36
+ ],
+ "clearance": 0.11,
+ "tolerances": {
+  "xy": 0.02,
+  "z": 0.025,
+  "held_pose": false
+ },
+ "max_replans": 1,
+ "backend_info": {
+  "z_ref": 0.8214446851772997,
+  "table_top_z": 0.8,
+  "cube_half_size": [
+   0.021885875105765756,
+   0.020632674304770997,
+   0.02144468517729965
+  ],
+  "target_half_size": [
+   0.045,
+   0.045
+  ],
+  "barrier_pos": [
+   0.0,
+   0.9,
+   0.92
+  ],
+  "barrier_half_size": [
+   0.1,
+   0.015,
+   0.12
+  ],
+  "control_freq": 10,
+  "controller": "CompositeController",
+  "init": {
+   "seed": 0,
+   "seeded": true,
+   "rng": {
+    "source": "seed",
+    "env_seed_seq": {
+     "entropy": "0",
+     "spawn_key": [
+      0
+     ]
+    },
+    "sampler_seed_seq": {
+     "entropy": "0",
+     "spawn_key": [
+      1
+     ]
+    },
+    "installed_at_reset": 1
+   },
+   "robot_init_qpos": [
+    0.00011754080810188622,
+    0.21341717664388593,
+    0.003218960653885108,
+    -2.6016075841903517,
+    0.016113113651810226,
+    2.9459439999510706,
+    0.8047997382617835
+   ],
+   "cube_ids": [
+    "cube_red",
+    "cube_blue"
+   ],
+   "cube_half_size": {
+    "cube_red": 0.02144468517729965,
+    "cube_blue": 0.021
+   },
+   "z_ref": {
+    "cube_red": 0.8214446851772997,
+    "cube_blue": 0.8210000000000001
+   },
+   "cube_pose_world": {
+    "cube_red": [
+     0.05,
+     -0.05,
+     0.8212291751235161
+    ],
+    "cube_blue": [
+     0.07,
+     0.2,
+     0.8207844899462168
+    ]
+   },
+   "regions": {
+    "target": [
+     0.07,
+     0.2
+    ],
+    "parking": [
+     -0.08,
+     0.2
+    ]
+   },
+   "eef_pose_world": [
+    -0.09731096042337199,
+    0.0009175618234941187,
+    1.0088452269888581
+   ],
+   "barrier_pos": [
+    0.0,
+    0.9,
+    0.92
+   ]
+  },
+  "versions": {
+   "python": "3.10.20",
+   "robosuite": "1.5.2",
+   "mujoco": "3.3.5",
+   "numpy": "1.26.4",
+   "files": {
+    "worker": {
+     "path": "/home/jonathan/workspace/robot_policy/robot-agent/src/robot_agent/robosuite_worker.py",
+     "sha256": "61f09413fd1541e26216a4fdf7b44949a3fad3901d04b237705136377e0daadd"
+    },
+    "env": {
+     "path": "/home/jonathan/workspace/robot_policy/robot-policy-learning/envs/constrained_pick_place.py",
+     "sha256": "2d5b8838a069077c7407fb5b8334639aa352afb4d59634d89a3d6dcf7a00ac7e"
+    },
+    "expert": {
+     "path": "/home/jonathan/workspace/robot_policy/robot-policy-learning/experts/constrained_pick_place_expert.py",
+     "sha256": "c6c41fa0c511f3fff4f54a58319e80a342f60703bebda90322dfc98f15b92c2c"
+    }
+   }
+  },
+  "scene": "two_cube",
+  "reach": [
+   -0.15,
+   0.15,
+   -0.12,
+   0.36
+  ],
+  "place_clearance": 0.09,
+  "cubes": {
+   "cube_red": {
+    "half_size": 0.02144468517729965,
+    "z_ref": 0.8214446851772997
+   },
+   "cube_blue": {
+    "half_size": 0.021,
+    "z_ref": 0.8210000000000001
+   }
+  },
+  "regions": {
+   "target": [
+    0.07,
+    0.2
+   ],
+   "parking": [
+    -0.08,
+    0.2
+   ]
+  }
+ },
+ "script_sha256": "38c1d467ba562cf03bd3b711e70903da5d5a3ad5cfaf1648fcb86169e1aae0ff",
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "f895f762faf4b7744061d5bacb4e3c59197212a68adc7704debf2317e15dc195",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/robosuite_env.py": "2f2ec14bb5dda00276e412f867b135659d5718588c4dbc8ea18dd7c5b75a4caa",
+  "src/robot_agent/robosuite_worker.py": "61f09413fd1541e26216a4fdf7b44949a3fad3901d04b237705136377e0daadd",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "tests/test_robosuite_multi.py": "042b7c44c5ebbe5e457277a71e953acf63e754a5c9b0fbf1b5a9bba452b961a6"
+ }
+}

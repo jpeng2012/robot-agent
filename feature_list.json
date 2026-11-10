@@ -475,6 +475,18 @@
       ],
       "verification": "Every executed plan passed symbolic/geometric checks before motion; 0 model-caused physical rejections; no divergence under PHYSICAL_TOLERANCES (or mock tolerances); goal check passed in all four episodes; 16K context verified (load-only + all model starts), 0 truncations; digest a0f244d4 unchanged",
       "notes": "Phase 1 scripted CLEAR: 4/4 actions, goal met, no divergence. Phase 2 Swift CLEAR: v0 GOAL_NOT_MET (wrong region binding), v1 valid after 1 revision, 4/4, goal met, 2 calls, 19.4 s inference. Phase 3 scripted SWAP preflight: 6/6, tightest clearance 0.119 m; Swift SWAP: v0 GOAL_NOT_MET, v1 DESTINATION_OCCUPIED, v2 valid (stages red at (0, 0)) after 2 revisions, 6/6, goal met, 3 calls, 34.6 s inference. Limitations: deterministic simulator episodes only; no disturbance recovery tested on Robosuite; no robust staging generalisation; no reactive Robosuite baseline; shadow verification does not predict physical control success; 0.11 m clearance conservative; failed-place grasp-context limit untested. Details: docs/robot_agent_f033_findings.md."
+    },
+    {
+      "id": "F034",
+      "title": "Robosuite disturbance recovery with verified planning and closed-loop replanning",
+      "status": "complete",
+      "acceptance": [
+        "F015 CLEAR seed 0 with the registered F017 C1 test-only disturbance (red moved to (-0.05, -0.08) at execute call 2, after validation and grounding); shadow checker fault-free",
+        "Scripted preflight (no model): disturbance observable, detected on the affected pick, applied exactly once; replan from the fresh observation; hand-written recovery verified and executed; goal met",
+        "One Swift episode reusing F033 unchanged (contracts, 0.11 m physical checker, PHYSICAL_TOLERANCES, 2 revisions per cycle, 1 replan); no worker/controller/skill/planner/AgentLoop changes"
+      ],
+      "verification": "Journal matches 3 calls; 16K context verified (load-only + 3 model starts, peak 1,799, 0 truncations); thinking off; digest a0f244d4 unchanged; source unchanged; attribution of the failed pick recomputed from the trace (docs/f034/swift/attribution_correction.json)",
+      "notes": "Initial plan valid after one revision (v0 bound red to parking). Disturbance detected during the affected pick (OBJECT_NOT_AT_POSE, 0 actions latency). Replanning from the actual observed Robosuite state (blue already parked, red at (-0.05, -0.08)). Recovery plan (pick red, place in target) valid on its first attempt; two successful recovery actions; final goal met. 0 model-caused physical rejections (the one failed pick is disturbance-induced; the raw f033_swift summary field mislabels it and is corrected in attribution_correction.json). 3 LLM calls, 4,365/187 tokens, 36.7 s episode wall time. Limits: one deterministic layout, one pre-pick disturbance, no carried-object disturbance, no reactive comparison. Details: docs/robot_agent_f034_findings.md."
     }
   ],
   "backlog": [
@@ -572,7 +584,8 @@
       "docs/robot_agent_f030_findings.md",
       "docs/robot_agent_f031_findings.md",
       "docs/robot_agent_f032_findings.md",
-      "docs/robot_agent_f033_findings.md"
+      "docs/robot_agent_f033_findings.md",
+      "docs/robot_agent_f034_findings.md"
     ],
     "next_research_direction": "undecided; verified planning (F028-F030) avoids model-caused invalid actions, but initial plans stay 0/4 valid with or without action contracts. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }

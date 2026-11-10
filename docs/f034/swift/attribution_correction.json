@@ -1,0 +1,58 @@
+{
+ "note": "Correction to traces/f034_swift_v1/results.json summary.model_caused_physical_rejections (computed by f033_swift.py, which has no notion of injected disturbances). Raw results are preserved unchanged. A failed physical result is disturbance-induced when the worker applied the registered test_perturbation to that same execute call (env_outcome.info.test_perturbation).",
+ "raw_summary_field": [
+  {
+   "call": "pick",
+   "args": {
+    "object_id": "cube_red",
+    "x": 0.05,
+    "y": -0.05
+   },
+   "code": "OBJECT_NOT_AT_POSE"
+  }
+ ],
+ "failed_physical_results": [
+  {
+   "call": "pick",
+   "args": {
+    "object_id": "cube_red",
+    "x": 0.05,
+    "y": -0.05
+   },
+   "code": "OBJECT_NOT_AT_POSE",
+   "test_perturbation": {
+    "execute_index": 2,
+    "object_id": "cube_red",
+    "to": [
+     -0.05,
+     -0.08
+    ]
+   },
+   "attribution": "disturbance_induced"
+  }
+ ],
+ "model_caused_physical_rejections": [],
+ "disturbance_induced_failures": [
+  {
+   "call": "pick",
+   "args": {
+    "object_id": "cube_red",
+    "x": 0.05,
+    "y": -0.05
+   },
+   "code": "OBJECT_NOT_AT_POSE",
+   "test_perturbation": {
+    "execute_index": 2,
+    "object_id": "cube_red",
+    "to": [
+     -0.05,
+     -0.08
+    ]
+   },
+   "attribution": "disturbance_induced"
+  }
+ ],
+ "source_results_sha256": "22c1febaeb2e15d1ff624d6c3acc2906bdd7939152c4608434343ec36d1f8c7a",
+ "source_trace": "traces/f034_swift_v1/episode/f015_two_cube_clear_20261110T005123_487a2e.jsonl",
+ "source_trace_sha256": "3de3f96b5745e30583b265eb4048fa5f78d54f5dfa6a6ad164fd54acdad08159"
+}

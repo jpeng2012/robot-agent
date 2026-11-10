@@ -1,5 +1,31 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F034 — Robosuite disturbance recovery with verified planning (complete)
+
+- **Scenario:** F015 CLEAR, seed 0, with the registered F017 C1 test-only disturbance (red moved to (−0.05, −0.08) at
+  execute call 2, after validation and grounding). The shadow checker stays fault-free. F033 was reused with no code
+  changes: the frozen `f033_swift.py`, with the disturbance attached in memory and recorded in a wrapper manifest.
+- **Preflight (scripted, no model):** passed. The disturbance was observable, detected on the affected pick and
+  applied exactly once. The replan started from the fresh observation, and the hand-written recovery verified and met
+  the goal.
+- **Swift episode:**
+  - initial plan valid after one revision (v0 bound red to parking);
+  - disturbance detected during the affected pick (`OBJECT_NOT_AT_POSE`, 0 actions latency);
+  - replanning from the actual observed Robosuite state;
+  - recovery plan valid on its first attempt, with two successful recovery actions;
+  - final goal met;
+  - 0 model-caused physical rejections;
+  - 3 LLM calls, 36.7 s episode wall time.
+- **Attribution correction:** the raw `f033_swift` summary labels the injected pick failure as model-caused. The
+  corrected, trace-derived classification (disturbance-induced) is in `docs/f034/swift/attribution_correction.json`;
+  the raw results are unchanged.
+- **Limits:** one deterministic layout, one pre-pick disturbance, no carried-object disturbance, no reactive
+  comparison.
+- **Verification:** no source changes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 622 passed, 3 skipped,
+  3 deselected.
+- **Committed:** `f034_eval.py`, the findings doc, `docs/f034` artifacts and the raw-trace sha256 manifest. Raw traces
+  stay gitignored.
+
 ## Session 2026-11-10: F033 — Robosuite verified-planning integration (complete)
 
 - **Implementation (opt-in, mock defaults unchanged):**

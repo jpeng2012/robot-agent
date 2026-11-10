@@ -1,0 +1,119 @@
+{
+ "disturbance": {
+  "applied_count": 1,
+  "execute_calls_total": 5,
+  "trigger": {
+   "execute_index": 2,
+   "object_id": "cube_red",
+   "to": [
+    -0.05,
+    -0.08
+   ]
+  },
+  "call": {
+   "name": "pick",
+   "args": {
+    "object_id": "cube_red",
+    "x": 0.05,
+    "y": -0.05
+   }
+  },
+  "grounding_passed_before_move": true,
+  "result_ok": false,
+  "error": {
+   "code": "OBJECT_NOT_AT_POSE",
+   "detail": "closed gripper at (0.050, -0.050) but cube_red is 0.104 m away"
+  },
+  "termination": "no_grasp_contact",
+  "control_steps": 84,
+  "observed_pose_after": {
+   "x": -0.05,
+   "y": -0.08,
+   "z": -0.00021551084043058832
+  },
+  "observed_error_vs_target_m": 0.0,
+  "detection_latency_actions": 0,
+  "detection_latency_s": 0.987,
+  "later_execute_calls_without_perturbation": true,
+  "results_after_detection": 4
+ },
+ "replan_cycles": [
+  {
+   "cycle": 0,
+   "reason": null,
+   "from_step": 0,
+   "red_pose": {
+    "x": 0.05,
+    "y": -0.05,
+    "z": -0.00021551005378361854
+   },
+   "holding": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "valid": false,
+     "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+     "failure": {
+      "failed_step": 2,
+      "operation": {
+       "op": "finish"
+      },
+      "code": "GOAL_NOT_MET",
+      "detail": "unmet: ['in_region(cube_red, target)', 'in_region(cube_blue, parking)']",
+      "reasons": [],
+      "blockers": []
+     },
+     "tokens": [
+      1278,
+      50
+     ],
+     "request_s": 8.572
+    },
+    {
+     "attempt": 1,
+     "valid": true,
+     "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+     "failure": null,
+     "tokens": [
+      1711,
+      88
+     ],
+     "request_s": 10.979
+    }
+   ]
+  },
+  {
+   "cycle": 1,
+   "reason": {
+    "trigger": "EXECUTION_FAILURE",
+    "step": 2,
+    "operation": {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    "code": "OBJECT_NOT_AT_POSE",
+    "detail": "closed gripper at (0.050, -0.050) but cube_red is 0.104 m away"
+   },
+   "from_step": 3,
+   "red_pose": {
+    "x": -0.05,
+    "y": -0.08,
+    "z": -0.00021551084043058832
+   },
+   "holding": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "valid": true,
+     "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+     "failure": null,
+     "tokens": [
+      1376,
+      49
+     ],
+     "request_s": 8.799
+    }
+   ]
+  }
+ ]
+}
