@@ -53,6 +53,9 @@ class Faults:
     silent_drop_on_place: tuple[float, float] | None = None
     # F021: execute-call index -> container id: that container closes just before the call runs
     close_at: dict[int, str] = field(default_factory=dict)
+    # F025: (held id, cube id, x, y): at the start of the first execute call during which `held id` is held, the
+    # resting `cube id` is away from (x, y) and the move is physically valid, it is moved there (consumed once)
+    perturb_while_holding: tuple[str, str, float, float] | None = None
 
 
 class MockTabletopEnv:
@@ -67,6 +70,8 @@ class MockTabletopEnv:
         self.execute_calls = 0
         self._fail_once = dict(self.faults.fail_once)
         self._silent_drop = self.faults.silent_drop_on_place
+        self._while_holding = self.faults.perturb_while_holding
+        self.perturbations: list[dict] = []  # applied state-triggered perturbations (F025)
         self.poses = {oid: Pose(x=x, y=y) for oid, (_, x, y) in task.layout.items()}
         self.kinds = {oid: kind for oid, (kind, _, _) in task.layout.items()}
         self.gripper = Pose(x=0.0, y=0.0, z=0.3)
@@ -122,6 +127,14 @@ class MockTabletopEnv:
             if (why := self._perturb_conflict(oid, x, y)) is not None:
                 raise InvalidFault(f"perturb_at[{self.execute_calls}] {oid} -> ({x}, {y}): {why}")
             self.poses[oid] = Pose(x=x, y=y)
+        if self._while_holding is not None and self.holding == self._while_holding[0]:
+            _, oid, x, y = self._while_holding
+            # fires only when it changes the scene, the cube is not inside a container, and the move is physically valid
+            if oid not in self.inside and self.poses[oid].dist_xy(x, y) > GRASP_TOL \
+                    and self._perturb_conflict(oid, x, y) is None:
+                self._while_holding = None
+                self.poses[oid] = Pose(x=x, y=y)
+                self.perturbations.append({"execute_index": self.execute_calls, "object_id": oid, "to": [x, y]})
         if (c := self.faults.close_at.get(self.execute_calls)) is not None:
             if c not in self.open:
                 raise InvalidFault(f"close_at[{self.execute_calls}]: {c!r} is not a container")

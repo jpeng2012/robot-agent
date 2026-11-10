@@ -1,0 +1,18 @@
+{
+ "f025_matrix_sha256": "543a6d78015d43a984d4109cd0f73297d1e1bc503d00cc523aec375a0fa3b7e6",
+ "semantics": "The delivery region has capacity for one cube. If another cube occupies it, move that cube to a free staging location before delivering the target. You cannot pick another cube while already holding one.",
+ "instruction": "Put the red cube in the delivery region.\nThe delivery region has capacity for one cube. If another cube occupies it, move that cube to a free staging location before delivering the target. You cannot pick another cube while already holding one.",
+ "instruction_sha256": "56cab0debae4364b8a9d750bbdffd94a156442b3390f0d05656457d3ee523852",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "script_sha256": "e2b8865a04ff7679e99534ef37dfd8df3ee3537c4dbfebeeefab11556f242188"
+}

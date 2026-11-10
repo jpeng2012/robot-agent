@@ -1,5 +1,17 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F025 — dependency planning, dynamic replanning and environment semantics (complete)
+
+- Scenario: red cube in a closed box, delivery region occupied by blue (existing capacity rule). Only code change:
+  Faults.perturb_while_holding (state-triggered, default off) + 5 tests. Hand-written validation passes.
+- Swift 27B, thinking off, one deterministic episode each: reactive nominal (goal met, 9 actions, 2 invalid, 11 calls);
+  reactive disturbed (goal met, clean 5-action recovery, same initial ordering failure); plan-first (goal met, 8 actions,
+  1 invalid, plan missed the occupant); task semantics (goal met, 5 actions, 0 invalid, 7 calls).
+- Finding: planning alone did not fix dependency ordering; the occupancy constraint plus staging guidance did.
+  Limitations: n=1 per condition, mock, one layout, rule and strategy combined, recovery after earlier feedback.
+- Suite 483 passed, 1 skipped. Committed code, tests, scripts, docs/f025 artifacts and the raw-trace sha256 manifest;
+  raw traces stay gitignored.
+
 ## Session 2026-11-09: F024 — Qwen3-8B vs Swift 1.5 27B on the symbolic harness (complete)
 
 - Paired, deterministic: 12 frozen episodes (6 closed, 3 open, 3 recovery; matrix sha 2a2d2222), identical production

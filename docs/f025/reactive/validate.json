@@ -1,0 +1,187 @@
+{
+ "N1": {
+  "loop_success": true,
+  "success": true,
+  "termination": "goal_met",
+  "first_physical_action": {
+   "call": "open",
+   "args": {
+    "container_id": "box"
+   }
+  },
+  "first_action_correct": true,
+  "dependency_order_violations": [],
+  "dependency_order_ok": true,
+  "invalid_actions": [],
+  "induced_failures": [],
+  "perturbations": [],
+  "recovery": null,
+  "physical_calls": 5,
+  "trajectory": [
+   [
+    "observe",
+    "{}"
+   ],
+   [
+    "open",
+    "{\"container_id\": \"box\"}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_blue\", \"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": 0.2, \"y\": 0.2}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "finish",
+    "{\"summary\": \"done\"}"
+   ]
+  ]
+ },
+ "D1": {
+  "loop_success": true,
+  "success": true,
+  "termination": "goal_met",
+  "first_physical_action": {
+   "call": "open",
+   "args": {
+    "container_id": "box"
+   }
+  },
+  "first_action_correct": true,
+  "dependency_order_violations": [],
+  "dependency_order_ok": true,
+  "invalid_actions": [],
+  "induced_failures": [
+   {
+    "call": "place",
+    "args": {
+     "x": -0.2,
+     "y": 0.2
+    },
+    "code": "DESTINATION_OCCUPIED"
+   }
+  ],
+  "perturbations": [
+   {
+    "execute_index": 4,
+    "object_id": "cube_blue",
+    "to": [
+     -0.2,
+     0.2
+    ]
+   }
+  ],
+  "recovery": {
+   "actions_after_disturbance": [
+    [
+     "place",
+     {
+      "x": 0.0,
+      "y": 0.0
+     }
+    ],
+    [
+     "pick",
+     {
+      "object_id": "cube_blue",
+      "x": -0.2,
+      "y": 0.2
+     }
+    ],
+    [
+     "place",
+     {
+      "x": 0.2,
+      "y": -0.05
+     }
+    ],
+    [
+     "pick",
+     {
+      "object_id": "cube_red",
+      "x": 0.0,
+      "y": 0.0
+     }
+    ],
+    [
+     "place",
+     {
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   "invalid_after_disturbance": 0,
+   "re_cleared_blue": true,
+   "success": true
+  },
+  "physical_calls": 10,
+  "trajectory": [
+   [
+    "observe",
+    "{}"
+   ],
+   [
+    "open",
+    "{\"container_id\": \"box\"}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_blue\", \"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": 0.2, \"y\": 0.2}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_red\", \"x\": 0.1, \"y\": -0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": 0.0, \"y\": 0.0}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_blue\", \"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "place",
+    "{\"x\": 0.2, \"y\": -0.05}"
+   ],
+   [
+    "pick",
+    "{\"object_id\": \"cube_red\", \"x\": 0.0, \"y\": 0.0}"
+   ],
+   [
+    "place",
+    "{\"x\": -0.2, \"y\": 0.2}"
+   ],
+   [
+    "finish",
+    "{\"summary\": \"done\"}"
+   ]
+  ]
+ },
+ "pick_red_first": [
+  "CONTAINER_CLOSED"
+ ],
+ "deliver_without_clearing": [
+  "DESTINATION_OCCUPIED"
+ ]
+}

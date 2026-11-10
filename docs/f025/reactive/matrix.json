@@ -1,0 +1,233 @@
+{
+ "budgets": {
+  "max_failures": 8,
+  "max_retries": 2,
+  "max_turns": 20
+ },
+ "containers": {
+  "box": {
+   "contents": [
+    "cube_red"
+   ],
+   "open": false
+  }
+ },
+ "episodes": [
+  {
+   "desc": "nominal: closed box + occupied destination",
+   "disturbance": null,
+   "id": "N1"
+  },
+  {
+   "desc": "disturbed: blue cube put back into delivery while the red cube is carried",
+   "disturbance": [
+    "cube_red",
+    "cube_blue",
+    -0.2,
+    0.2
+   ],
+   "id": "D1"
+  }
+ ],
+ "hand_written": {
+  "D1": [
+   [
+    [
+     "observe",
+     {}
+    ]
+   ],
+   [
+    [
+     "open",
+     {
+      "container_id": "box"
+     }
+    ]
+   ],
+   [
+    [
+     "pick",
+     {
+      "object_id": "cube_blue",
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": 0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "pick",
+     {
+      "object_id": "cube_red",
+      "x": 0.1,
+      "y": -0.2
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": 0.0,
+      "y": 0.0
+     }
+    ]
+   ],
+   [
+    [
+     "pick",
+     {
+      "object_id": "cube_blue",
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": 0.2,
+      "y": -0.05
+     }
+    ]
+   ],
+   [
+    [
+     "pick",
+     {
+      "object_id": "cube_red",
+      "x": 0.0,
+      "y": 0.0
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "finish",
+     {
+      "summary": "done"
+     }
+    ]
+   ]
+  ],
+  "N1": [
+   [
+    [
+     "observe",
+     {}
+    ]
+   ],
+   [
+    [
+     "open",
+     {
+      "container_id": "box"
+     }
+    ]
+   ],
+   [
+    [
+     "pick",
+     {
+      "object_id": "cube_blue",
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": 0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "pick",
+     {
+      "object_id": "cube_red",
+      "x": 0.1,
+      "y": -0.2
+     }
+    ]
+   ],
+   [
+    [
+     "place",
+     {
+      "x": -0.2,
+      "y": 0.2
+     }
+    ]
+   ],
+   [
+    [
+     "finish",
+     {
+      "summary": "done"
+     }
+    ]
+   ]
+  ]
+ },
+ "instruction": "Put the red cube in the delivery region.",
+ "layout": {
+  "box": [
+   "container",
+   0.1,
+   -0.2
+  ],
+  "cube_blue": [
+   "cube",
+   -0.2,
+   0.2
+  ],
+  "cube_red": [
+   "cube",
+   0.1,
+   -0.2
+  ],
+  "delivery": [
+   "target_region",
+   -0.2,
+   0.2
+  ]
+ },
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "reasoning_effort": "none",
+  "temperature": 0.0
+ }
+}

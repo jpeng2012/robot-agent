@@ -364,6 +364,19 @@
       ],
       "verification": "f024_harness.py dry-run gates pass; smoke 1/1 per model; run: 12/12 episodes per arm, journal counts match, 0 truncations, digests and src unchanged; warm replay of E01 reproduces identical tool calls for both models",
       "notes": "First action correct: Swift 12/12 vs Qwen 3/12 (closed 6/6 vs 0/6; Qwen 10 blind closed picks). Invalid actions: 0 vs 13 (9/12 episodes). Task success 12/12 both; recovery 3/3 both (Swift 20 vs 32 LLM calls). LLM calls 62 vs 80. Wall per success under isolation 42.5 s vs 28.8 s (1.48x); warm per-call latency 2.28 s vs 0.57 s (4.0x, E01 only). Limitations: one run per model, mock only, three layouts, template difference by necessity. Details: docs/robot_agent_f024_findings.md; raw traces gitignored, pinned in docs/f024/trace_manifest.json."
+    },
+    {
+      "id": "F025",
+      "title": "Multi-step dependency planning, dynamic replanning and environment semantics (Swift 27B, mock)",
+      "status": "complete",
+      "acceptance": [
+        "Scenario frozen (docs/f025/reactive/matrix.json sha 543a6d78): red cube in a closed box, delivery occupied by blue; region capacity is the existing placement_conflict rule (pre- and in-execution); minimal solution 5 physical actions",
+        "Minimal env addition: Faults.perturb_while_holding (state-triggered, consumed once, fires only when it changes the scene, the cube is not contained and the move is valid; default off); tests/test_perturb_while_holding.py (5)",
+        "Hand-written validation: nominal 5 actions; disturbed recovers; pick-red-first -> CONTAINER_CLOSED; deliver-without-clearing -> DESTINATION_OCCUPIED",
+        "Four single-episode conditions with unchanged AgentLoop/SYSTEM_PROMPT/tools/budgets and Swift settings (temperature 0, thinking off verified, P-call isolation)"
+      ],
+      "verification": "Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON: 483 passed, 1 skipped, 3 deselected; journal counts match and 0 truncations in every run",
+      "notes": "Reactive nominal: goal met, 9 actions, 2 invalid, 11 LLM calls. Reactive disturbed: goal met, minimal 5-action recovery after the disturbance but the same initial dependency-order failure. Plan-first: goal met, 8 actions, 1 invalid; plan omitted the blue occupant. Task semantics (capacity + staging sentence in the instruction): goal met, 5 actions, 0 invalid, 7 LLM calls. Finding: planning alone did not fix ordering; stating the occupancy constraint with staging guidance did. Limitations: one deterministic episode per condition, mock, one layout, rule and strategy introduced together, recovery shown only after earlier feedback. Details: docs/robot_agent_f025_findings.md."
     }
   ],
   "backlog": [
@@ -451,10 +464,11 @@
   "meta": {
     "last_updated": "2026-11-09",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 478 passed, 1 skipped, 3 deselected (F023, b466864)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 483 passed, 1 skipped, 3 deselected (F025)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
-      "docs/robot_agent_f024_findings.md"
+      "docs/robot_agent_f024_findings.md",
+      "docs/robot_agent_f025_findings.md"
     ],
     "next_research_direction": "undecided; planner imitation (F019/F020) deprioritised after a negative DAgger result. Open options: language grounding with independent confirmation, embodied multi-object execution / sim-to-real."
   }

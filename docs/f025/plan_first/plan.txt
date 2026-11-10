@@ -1,0 +1,14 @@
+Plan:
+
+1. **Required preconditions:**
+   - The red cube is currently inside the closed box, so the box must be opened before the cube can be grasped.
+   - The gripper must be empty (it is).
+
+2. **Objects that must be moved:**
+   - `cube_red` (from inside the box to the delivery region).
+
+3. **Ordered sequence of actions:**
+   1. `open` the `box` (at pose x=0.1, y=-0.2) so the red cube becomes accessible.
+   2. `pick` the `cube_red` at its current pose (x=0.1, y=-0.2).
+   3. `place` the held `cube_red` at the delivery region pose (x=-0.2, y=0.2).
+   4. `finish` to declare the task complete.
