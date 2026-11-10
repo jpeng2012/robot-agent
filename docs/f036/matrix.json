@@ -1,0 +1,1003 @@
+{
+ "scenarios": [
+  {
+   "id": "N-CLEAR-1",
+   "source": "F017 A1s1",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.05,
+     -0.05
+    ]
+   },
+   "seed": 1,
+   "disturbance": null,
+   "min_physical": 4,
+   "solution": [
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ]
+  },
+  {
+   "id": "N-CLEAR-2",
+   "source": "F017 A3",
+   "layout": {
+    "target": [
+     "target_region",
+     0.06,
+     0.22
+    ],
+    "cube_blue": [
+     "cube",
+     0.06,
+     0.22
+    ],
+    "parking": [
+     "target_region",
+     -0.09,
+     0.18
+    ],
+    "cube_red": [
+     "cube",
+     0.08,
+     -0.08
+    ]
+   },
+   "seed": 3,
+   "disturbance": null,
+   "min_physical": 4,
+   "solution": [
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ]
+  },
+  {
+   "id": "N-SWAP-1",
+   "source": "F017 A2s0",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     -0.08,
+     0.2
+    ]
+   },
+   "seed": 0,
+   "disturbance": null,
+   "min_physical": 6,
+   "solution": [
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "x": -0.1,
+      "y": 0.08
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ]
+  },
+  {
+   "id": "N-SWAP-2",
+   "source": "F017 A4",
+   "layout": {
+    "target": [
+     "target_region",
+     0.08,
+     0.24
+    ],
+    "cube_blue": [
+     "cube",
+     0.08,
+     0.24
+    ],
+    "parking": [
+     "target_region",
+     -0.06,
+     0.22
+    ],
+    "cube_red": [
+     "cube",
+     -0.06,
+     0.22
+    ]
+   },
+   "seed": 4,
+   "disturbance": null,
+   "min_physical": 6,
+   "solution": [
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "x": -0.05,
+      "y": 0.33
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ]
+  },
+  {
+   "id": "D-PRE",
+   "source": "F017 C1 / F034 (semantic)",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.05,
+     -0.05
+    ]
+   },
+   "seed": 0,
+   "disturbance": {
+    "kind": "pre_pick",
+    "object_id": "cube_red",
+    "to": [
+     -0.05,
+     -0.08
+    ]
+   },
+   "min_physical": 5,
+   "solution": [
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ],
+   "recovery": [
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ]
+  },
+  {
+   "id": "D-POST",
+   "source": "F035 (semantic), seed 2",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.05,
+     -0.05
+    ]
+   },
+   "seed": 2,
+   "disturbance": {
+    "kind": "post_success",
+    "object_id": "cube_blue",
+    "to": [
+     -0.05,
+     -0.08
+    ]
+   },
+   "min_physical": 6,
+   "solution": [
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ],
+   "recovery": [
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_blue"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ]
+  }
+ ],
+ "min_rationale": {
+  "CLEAR": "each cube once (4)",
+  "SWAP": "each cube once + one staging pick/place (6)",
+  "D-PRE": "4 + the disturbed pick, which fails by construction (5)",
+  "D-POST": "4 + blue must be moved again after its displacement (6)"
+ },
+ "instruction": "Put the red cube in the target region and the blue cube in the parking region.",
+ "reactive_instruction": "Put the red cube in the target region and the blue cube in the parking region.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers",
+ "contracts": "Action contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers",
+ "contracts_sha256": "9270f9b56be239d3d2885a5edfc7e36f604b560609d54a3788c81e70164c025f",
+ "model": "swift15-27b:iq3xxs-ctx16k",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "budgets": {
+  "agentloop": {
+   "max_turns": 20,
+   "max_failures": 8,
+   "max_retries": 2
+  },
+  "max_revisions": 2,
+  "max_replans": 1
+ },
+ "clearance": 0.11,
+ "reach": [
+  -0.15,
+  0.15,
+  -0.12,
+  0.36
+ ],
+ "tolerances": {
+  "xy": 0.02,
+  "z": 0.025,
+  "held_pose": false
+ },
+ "run_order": [
+  [
+   "N-CLEAR-1",
+   "R"
+  ],
+  [
+   "N-CLEAR-1",
+   "V"
+  ],
+  [
+   "N-CLEAR-2",
+   "R"
+  ],
+  [
+   "N-CLEAR-2",
+   "V"
+  ],
+  [
+   "N-SWAP-1",
+   "R"
+  ],
+  [
+   "N-SWAP-1",
+   "V"
+  ],
+  [
+   "N-SWAP-2",
+   "R"
+  ],
+  [
+   "N-SWAP-2",
+   "V"
+  ],
+  [
+   "D-PRE",
+   "R"
+  ],
+  [
+   "D-PRE",
+   "V"
+  ],
+  [
+   "D-POST",
+   "R"
+  ],
+  [
+   "D-POST",
+   "V"
+  ]
+ ],
+ "disturbance_alignment": "semantic (SemanticDisturbanceEnv); see module docstring",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "f895f762faf4b7744061d5bacb4e3c59197212a68adc7704debf2317e15dc195",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/robosuite_env.py": "2f2ec14bb5dda00276e412f867b135659d5718588c4dbc8ea18dd7c5b75a4caa",
+  "src/robot_agent/robosuite_worker.py": "61f09413fd1541e26216a4fdf7b44949a3fad3901d04b237705136377e0daadd",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "tests/test_robosuite_multi.py": "042b7c44c5ebbe5e457277a71e953acf63e754a5c9b0fbf1b5a9bba452b961a6",
+  "f033_swift.py": "3079665f4018c990346eec8134f3eefe9bfa2ab54f995d2587a28c55ab8018d2",
+  "f033_eval.py": "0fb3db2a45f3adad104b2d679bb29daca85a25c3595b5bd4cc19cf4818cf8ffa",
+  "f032_eval.py": "fab5073bedfe48d2747f484ed70b031ea746acef1b1c4cb26b4e48c96dace32b",
+  "f031_ctx16k.py": "e5f0bfb2cdc7b8f364fcf4b22363680f997c1bcab1ddc2dd201d9ae69db5819c",
+  "f030_eval.py": "aec7c91124554733e0215f7238a606deffa7578708c5b752bc386dd6a2eb2645",
+  "f029_eval.py": "ba417bfa920ef4ac700a6372bd4ddf5b151d4a44d3214eab836c560aa170bc2b"
+ },
+ "script_sha256": "923f5755c196b7ea85f5d0c1999e1c5a8bf9915712ef65e37beac07a6cc05d07",
+ "preflight": {
+  "N-CLEAR-1": {
+   "solution_check_valid": true,
+   "solution_failure": null,
+   "success": true,
+   "physical_attempts": 4,
+   "min_physical": 4,
+   "model_caused_rejections": 0,
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "divergences": [],
+   "plan_checks": [
+    {
+     "reason": null,
+     "valid": true,
+     "failure": null
+    }
+   ],
+   "passed": true
+  },
+  "N-CLEAR-2": {
+   "solution_check_valid": true,
+   "solution_failure": null,
+   "success": true,
+   "physical_attempts": 4,
+   "min_physical": 4,
+   "model_caused_rejections": 0,
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "divergences": [],
+   "plan_checks": [
+    {
+     "reason": null,
+     "valid": true,
+     "failure": null
+    }
+   ],
+   "passed": true
+  },
+  "N-SWAP-1": {
+   "solution_check_valid": true,
+   "solution_failure": null,
+   "success": true,
+   "physical_attempts": 6,
+   "min_physical": 6,
+   "model_caused_rejections": 0,
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "divergences": [],
+   "plan_checks": [
+    {
+     "reason": null,
+     "valid": true,
+     "failure": null
+    }
+   ],
+   "passed": true
+  },
+  "N-SWAP-2": {
+   "solution_check_valid": true,
+   "solution_failure": null,
+   "success": true,
+   "physical_attempts": 6,
+   "min_physical": 6,
+   "model_caused_rejections": 0,
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "divergences": [],
+   "plan_checks": [
+    {
+     "reason": null,
+     "valid": true,
+     "failure": null
+    }
+   ],
+   "passed": true
+  },
+  "D-PRE": {
+   "solution_check_valid": true,
+   "solution_failure": null,
+   "success": true,
+   "physical_attempts": 5,
+   "min_physical": 5,
+   "model_caused_rejections": 0,
+   "disturbance": {
+    "spec": {
+     "kind": "pre_pick",
+     "object_id": "cube_red",
+     "to": [
+      -0.05,
+      -0.08
+     ]
+    },
+    "fired": [
+     {
+      "execute_index": 2,
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "applied": {
+       "execute_index": 2,
+       "object_id": "cube_red",
+       "to": [
+        -0.05,
+        -0.08
+       ]
+      },
+      "result_ok": false
+     }
+    ],
+    "skipped": [],
+    "armed_at": null
+   },
+   "divergences": [
+    {
+     "event": "unexpected",
+     "trigger": "EXECUTION_FAILURE",
+     "step": 2,
+     "operation": {
+      "op": "pick",
+      "object_id": "cube_red"
+     },
+     "code": "OBJECT_NOT_AT_POSE",
+     "detail": "closed gripper at (0.050, -0.050) but cube_red is 0.104 m away"
+    }
+   ],
+   "plan_checks": [
+    {
+     "reason": null,
+     "valid": true,
+     "failure": null
+    },
+    {
+     "reason": {
+      "trigger": "EXECUTION_FAILURE",
+      "step": 2,
+      "operation": {
+       "op": "pick",
+       "object_id": "cube_red"
+      },
+      "code": "OBJECT_NOT_AT_POSE",
+      "detail": "closed gripper at (0.050, -0.050) but cube_red is 0.104 m away"
+     },
+     "valid": true,
+     "failure": null
+    }
+   ],
+   "shifted": {
+    "success": true,
+    "disturbance": {
+     "spec": {
+      "kind": "pre_pick",
+      "object_id": "cube_red",
+      "to": [
+       -0.05,
+       -0.08
+      ]
+     },
+     "fired": [
+      {
+       "execute_index": 3,
+       "call": "pick",
+       "args": {
+        "object_id": "cube_red",
+        "x": 0.05,
+        "y": -0.05
+       },
+       "applied": {
+        "execute_index": 3,
+        "object_id": "cube_red",
+        "to": [
+         -0.05,
+         -0.08
+        ]
+       },
+       "result_ok": false
+      }
+     ],
+     "skipped": [],
+     "armed_at": null
+    },
+    "actions": [
+     {
+      "call": "observe",
+      "args": {},
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "pick",
+      "args": {
+       "object_id": "cube_blue",
+       "x": 0.07,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.2,
+       "y": 0.0
+      },
+      "ok": false,
+      "code": "OUT_OF_WORKSPACE"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": -0.08,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "ok": false,
+      "code": "OBJECT_NOT_AT_POSE"
+     },
+     {
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": -0.05,
+       "y": -0.08
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "finish",
+      "args": {
+       "summary": "done"
+      },
+      "ok": true,
+      "code": null
+     }
+    ]
+   },
+   "alignment": {
+    "fired_once_both": true,
+    "same_semantic_call": true,
+    "execute_index_verified": 2,
+    "execute_index_shifted": 3,
+    "same_move_applied": true
+   },
+   "passed": true
+  },
+  "D-POST": {
+   "solution_check_valid": true,
+   "solution_failure": null,
+   "success": true,
+   "physical_attempts": 6,
+   "min_physical": 6,
+   "model_caused_rejections": 0,
+   "disturbance": {
+    "spec": {
+     "kind": "post_success",
+     "object_id": "cube_blue",
+     "to": [
+      -0.05,
+      -0.08
+     ]
+    },
+    "fired": [
+     {
+      "execute_index": 2,
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "applied": {
+       "execute_index": 2,
+       "object_id": "cube_blue",
+       "to": [
+        -0.05,
+        -0.08
+       ]
+      },
+      "result_ok": true
+     }
+    ],
+    "skipped": [],
+    "armed_at": 1
+   },
+   "divergences": [
+    {
+     "event": "unexpected",
+     "trigger": "STATE_DEVIATION",
+     "step": 2,
+     "operation": {
+      "op": "pick",
+      "object_id": "cube_red"
+     },
+     "detail": "cube_blue at (-0.050, -0.080, -0.000), expected (-0.080, 0.200, 0.000)"
+    }
+   ],
+   "plan_checks": [
+    {
+     "reason": null,
+     "valid": true,
+     "failure": null
+    },
+    {
+     "reason": {
+      "trigger": "STATE_DEVIATION",
+      "step": 2,
+      "operation": {
+       "op": "pick",
+       "object_id": "cube_red"
+      },
+      "detail": "cube_blue at (-0.050, -0.080, -0.000), expected (-0.080, 0.200, 0.000)"
+     },
+     "valid": true,
+     "failure": null
+    }
+   ],
+   "shifted": {
+    "success": true,
+    "disturbance": {
+     "spec": {
+      "kind": "post_success",
+      "object_id": "cube_blue",
+      "to": [
+       -0.05,
+       -0.08
+      ]
+     },
+     "fired": [
+      {
+       "execute_index": 3,
+       "call": "pick",
+       "args": {
+        "object_id": "cube_red",
+        "x": 0.05,
+        "y": -0.05
+       },
+       "applied": {
+        "execute_index": 3,
+        "object_id": "cube_blue",
+        "to": [
+         -0.05,
+         -0.08
+        ]
+       },
+       "result_ok": true
+      }
+     ],
+     "skipped": [],
+     "armed_at": 2
+    },
+    "actions": [
+     {
+      "call": "observe",
+      "args": {},
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "pick",
+      "args": {
+       "object_id": "cube_blue",
+       "x": 0.07,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.2,
+       "y": 0.0
+      },
+      "ok": false,
+      "code": "OUT_OF_WORKSPACE"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": -0.08,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "pick",
+      "args": {
+       "object_id": "cube_blue",
+       "x": -0.05,
+       "y": -0.08
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": -0.08,
+       "y": 0.2
+      },
+      "ok": true,
+      "code": null
+     },
+     {
+      "call": "finish",
+      "args": {
+       "summary": "done"
+      },
+      "ok": true,
+      "code": null
+     }
+    ]
+   },
+   "alignment": {
+    "fired_once_both": true,
+    "same_semantic_call": true,
+    "execute_index_verified": 2,
+    "execute_index_shifted": 3,
+    "same_move_applied": true
+   },
+   "passed": true
+  }
+ }
+}

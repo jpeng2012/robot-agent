@@ -1,5 +1,35 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F036 — reactive vs verified-plan Swift on six paired Robosuite scenarios (complete), F033–F035 corrected
+
+- **Matrix:** frozen (sha256 3f67d73c): 2 nominal CLEAR, 2 nominal SWAP, D-PRE (pre-pick displacement), D-POST
+  (post-success divergence).
+  - All six were validated by a scripted preflight.
+  - Disturbances were aligned by semantic event through an evaluation-side `RobosuiteEnv` subclass using the existing
+    test-only hook, demonstrated with shifted execute indices.
+  - No production changes.
+- **Setup, both arms:** `swift15-27b:iq3xxs-ctx16k`, with 16K verified (82 starts, peak 10,074 tokens, 0 truncations);
+  the F011c instruction; identical contracts and execution checks; one episode each.
+- **Results, verified vs reactive:**
+  - task completion 6/6 vs 5/6;
+  - physical attempts 33 vs 53 (minimum 31);
+  - model-caused physical rejections 0 vs 9;
+  - LLM calls 16 vs 66.
+  - Reactive D-PRE failed; reviewed category planning.
+- **Verified arm with stated goals:**
+  - 0/6 initially valid plans, all dependency-order failures;
+  - bounded repairs succeeded (CLEAR 1, SWAP 2, both replans valid first attempt);
+  - the D-PRE recovery had 2 unnecessary actions.
+- **Attribution:** the arms also differ in planning granularity, prompt presentation and scripted vs model-selected
+  execution, so the improvement is not attributed to verification alone.
+- **Correction:** F033–F035 Swift episodes received an empty task instruction (F015/F017 TaskSpecs), so their goal-binding
+  errors and repair counts are confounded. Marked correction blocks were added to the three findings docs and a
+  `correction` field to their tracker entries. The original text, results and artifacts are unchanged.
+- **Verification:** no source changes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 622 passed, 3 skipped,
+  3 deselected.
+- **Committed:** `f036_eval.py`, the findings, `docs/f036` artifacts (matrix, results, reviewed aggregate, pre-run
+  journal) and the raw-trace sha256 manifest. Raw traces stay gitignored.
+
 ## Session 2026-11-10: F035 — Robosuite post-success state divergence (complete)
 
 - **Disturbance:** the existing test-only hook, no code change: `{2: (cube_blue, −0.05, −0.08)}`. It moved blue during

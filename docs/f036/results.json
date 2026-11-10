@@ -1,0 +1,3434 @@
+{
+ "checks": {
+  "journal_chat_requests_match": true,
+  "journal_truncations": 0,
+  "journal_no_foreign_requests": true,
+  "thinking_off_verified": true,
+  "model_digest_unchanged": true,
+  "isolation_violations": [],
+  "every_model_start_ctx_16384": true,
+  "server_starts": 82,
+  "no_length_finish": true,
+  "max_context": 10074,
+  "source_unchanged": true,
+  "abort": null
+ },
+ "episodes": [
+  {
+   "arm": "R",
+   "scenario": "N-CLEAR-1",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 8,
+   "physical_executed": 6,
+   "physical_successful": 6,
+   "min_physical": 4,
+   "excess_physical_attempts": 4,
+   "model_caused_rejections": {
+    "client_rejected": [
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     }
+    ],
+    "physical_failed": [],
+    "count": 2
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0,
+      "y": 0
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.0025,
+      "y": -0.0004
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is now in the target region (centre at 0.07, 0.2) and the blue cube is in the parking region (centre at -0.08, 0.2). Both cubes are within 0.045 m of their respective region centres."
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 70.1,
+    "step": 6,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06794505362378837,
+       "y": 0.201553723605731,
+       "z": -0.00021551084182191982
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 70.1
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08727189566317078,
+       "y": 0.20319654805185636,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 70.1
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 70.1
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 70.1
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.062395389531786735,
+      "y": 0.19924980606731643,
+      "z": 0.1322061532626918
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 10,
+   "prompt_tokens": 30933,
+   "completion_tokens": 645,
+   "model_latency_s": 115.5,
+   "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 5362,
+   "episode_wall_s": 128.32,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-CLEAR-1/R/f036_n_clear_1_20261110T011909_a7e305.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "V",
+   "scenario": "N-CLEAR-1",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 4,
+   "physical_executed": 4,
+   "physical_successful": 4,
+   "min_physical": 4,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "plan complete"
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 50.4,
+    "step": 4,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06778704854687795,
+       "y": 0.20145387032265044,
+       "z": -0.00021551084179327606
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 50.4
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08829201554965288,
+       "y": 0.20368508358721155,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 50.4
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 50.4
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 50.4
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.06222337644485031,
+      "y": 0.19938935470720387,
+      "z": 0.1322112169105335
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 2,
+   "prompt_tokens": 3070,
+   "completion_tokens": 176,
+   "model_latency_s": 20.96,
+   "finish_reasons": [
+    "stop",
+    "stop"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 1863,
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    1
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "divergences": [],
+   "follower_stopped": null,
+   "source_stop": null,
+   "initial_planning_message_sha256": "eac2b120b520ed8dcd3c2093b7204b60a291da3a8bfc2ede06db59df7e815b1d",
+   "cycles": [
+    {
+     "cycle": 0,
+     "reason": null,
+     "from_step": 0,
+     "planning_user_sha256": "eac2b120b520ed8dcd3c2093b7204b60a291da3a8bfc2ede06db59df7e815b1d",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_red",
+         "destination": {
+          "region": "target"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: target already contains cube_blue",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_blue"
+        ]
+       },
+       "prompt_tokens": 1295,
+       "completion_tokens": 88,
+       "request_s": 10.241
+      },
+      {
+       "attempt": 1,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 4,
+       "failure": null,
+       "prompt_tokens": 1775,
+       "completion_tokens": 88,
+       "request_s": 10.722
+      }
+     ]
+    }
+   ],
+   "episode_wall_s": 30.33,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-CLEAR-1/V/f036_n_clear_1_20261110T012117_bd0277.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "R",
+   "scenario": "N-CLEAR-2",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 4,
+   "physical_executed": 4,
+   "physical_successful": 4,
+   "min_physical": 4,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.09,
+      "y": 0.18
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.08,
+      "y": -0.08
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is now in the target region (at 0.058, 0.221, within 0.045m of target centre 0.06, 0.22) and the blue cube is in the parking region (at -0.096, 0.182, within 0.045m of parking centre -0.09, 0.18). Both cubes are correctly placed."
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 52.0,
+    "step": 4,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.0577267791528812,
+       "y": 0.2211850127069342,
+       "z": -0.00021551084199733506
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.09588694070672447,
+       "y": 0.1817789744236383,
+       "z": -0.00021551084043425206
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.06,
+       "y": 0.22,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.09,
+       "y": 0.18,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.05193470412419557,
+      "y": 0.22082738170147653,
+      "z": 0.13207393418460278
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 6,
+   "prompt_tokens": 13587,
+   "completion_tokens": 606,
+   "model_latency_s": 72.33,
+   "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 3647,
+   "episode_wall_s": 82.46,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-CLEAR-2/R/f036_n_clear_2_20261110T012147_127aab.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "V",
+   "scenario": "N-CLEAR-2",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 4,
+   "physical_executed": 4,
+   "physical_successful": 4,
+   "min_physical": 4,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.09,
+      "y": 0.18
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.08,
+      "y": -0.08
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "plan complete"
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 52.0,
+    "step": 4,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.0577267791528812,
+       "y": 0.2211850127069342,
+       "z": -0.00021551084199733506
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.09588694070672447,
+       "y": 0.1817789744236383,
+       "z": -0.00021551084043425206
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.06,
+       "y": 0.22,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.09,
+       "y": 0.18,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 52.0
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.05193470412419557,
+      "y": 0.22082738170147653,
+      "z": 0.13207393418460278
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 2,
+   "prompt_tokens": 3077,
+   "completion_tokens": 176,
+   "model_latency_s": 21.18,
+   "finish_reasons": [
+    "stop",
+    "stop"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 1868,
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    1
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "divergences": [],
+   "follower_stopped": null,
+   "source_stop": null,
+   "initial_planning_message_sha256": "fc6f0957777b983b0f006f15518d02f11fcff2bed4ee913254565fd8482c872c",
+   "cycles": [
+    {
+     "cycle": 0,
+     "reason": null,
+     "from_step": 0,
+     "planning_user_sha256": "fc6f0957777b983b0f006f15518d02f11fcff2bed4ee913254565fd8482c872c",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_red",
+         "destination": {
+          "region": "target"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: target already contains cube_blue",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_blue"
+        ]
+       },
+       "prompt_tokens": 1297,
+       "completion_tokens": 88,
+       "request_s": 10.233
+      },
+      {
+       "attempt": 1,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 4,
+       "failure": null,
+       "prompt_tokens": 1780,
+       "completion_tokens": 88,
+       "request_s": 10.944
+      }
+     ]
+    }
+   ],
+   "episode_wall_s": 30.78,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-CLEAR-2/V/f036_n_clear_2_20261110T012310_514077.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "R",
+   "scenario": "N-SWAP-1",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 9,
+   "physical_executed": 8,
+   "physical_successful": 8,
+   "min_physical": 6,
+   "excess_physical_attempts": 3,
+   "model_caused_rejections": {
+    "client_rejected": [
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     }
+    ],
+    "physical_failed": [],
+    "count": 1
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0,
+      "y": 0
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.003,
+      "y": 0.002
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is now in the target region (centre at 0.07, 0.2) and the blue cube is in the parking region (centre at -0.08, 0.2). Both cubes are within 0.045 m of their respective region centres."
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 89.1,
+    "step": 8,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06851946069094046,
+       "y": 0.20142130792776525,
+       "z": -0.00021551084043425206
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 89.1
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08413426308510956,
+       "y": 0.20513223206872733,
+       "z": -0.00021551084073523352
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 89.1
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 89.1
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 89.1
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": -0.09269991554314565,
+      "y": 0.19436149289062785,
+      "z": 0.13602498826598874
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 11,
+   "prompt_tokens": 37563,
+   "completion_tokens": 915,
+   "model_latency_s": 138.49,
+   "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 6061,
+   "episode_wall_s": 154.2,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-SWAP-1/R/f036_n_swap_1_20261110T012341_bd0425.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "V",
+   "scenario": "N-SWAP-1",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 6,
+   "physical_executed": 6,
+   "physical_successful": 6,
+   "min_physical": 6,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.0017382848947810569,
+      "y": 0.00045215036633560314
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "plan complete"
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 82.3,
+    "step": 6,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06751467368696622,
+       "y": 0.2017905262636188,
+       "z": -0.00021551084173943025
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 82.3
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08738653230959705,
+       "y": 0.2023418666035516,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 82.3
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 82.3
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 82.3
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.061991150378705874,
+      "y": 0.20001644620575013,
+      "z": 0.1318946809709839
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 3,
+   "prompt_tokens": 5317,
+   "completion_tokens": 311,
+   "model_latency_s": 33.98,
+   "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 2386,
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    2
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "divergences": [],
+   "follower_stopped": null,
+   "source_stop": null,
+   "initial_planning_message_sha256": "efdec08d43d3b3100c4d7ce72a30d0e6a083923203f096863b1b1cf672a16792",
+   "cycles": [
+    {
+     "cycle": 0,
+     "reason": null,
+     "from_step": 0,
+     "planning_user_sha256": "efdec08d43d3b3100c4d7ce72a30d0e6a083923203f096863b1b1cf672a16792",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_red",
+         "destination": {
+          "region": "target"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: target already contains cube_blue",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_blue"
+        ]
+       },
+       "prompt_tokens": 1294,
+       "completion_tokens": 88,
+       "request_s": 9.954
+      },
+      {
+       "attempt": 1,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_blue",
+         "destination": {
+          "region": "parking"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: parking already contains cube_red",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_red"
+        ]
+       },
+       "prompt_tokens": 1772,
+       "completion_tokens": 88,
+       "request_s": 10.526
+      },
+      {
+       "attempt": 2,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"x\": 0.0, \"y\": 0.0}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 6,
+       "failure": null,
+       "prompt_tokens": 2251,
+       "completion_tokens": 135,
+       "request_s": 13.502
+      }
+     ]
+    }
+   ],
+   "episode_wall_s": 47.44,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-SWAP-1/V/f036_n_swap_1_20261110T012615_fcdda1.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "R",
+   "scenario": "N-SWAP-2",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 6,
+   "physical_executed": 6,
+   "physical_successful": 6,
+   "min_physical": 6,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0,
+      "y": 0.1
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.08,
+      "y": 0.24
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.0027,
+      "y": 0.1016
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.08,
+      "y": 0.24
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is now in the target region (at ~0.077, 0.241, within 0.045m of target center 0.08, 0.24) and the blue cube is in the parking region (at ~-0.068, 0.222, within 0.045m of parking center -0.06, 0.22). Both cubes are correctly placed."
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 81.3,
+    "step": 6,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.07697398435850536,
+       "y": 0.24070297828309298,
+       "z": -0.00021551084214177507
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 81.3
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.06774996758006852,
+       "y": 0.22237157835314075,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 81.3
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.08,
+       "y": 0.24,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 81.3
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.06,
+       "y": 0.22,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 81.3
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.07123775290404732,
+      "y": 0.24062691451552812,
+      "z": 0.1312874456822961
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 8,
+   "prompt_tokens": 22562,
+   "completion_tokens": 875,
+   "model_latency_s": 104.61,
+   "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 4775,
+   "episode_wall_s": 118.66,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-SWAP-2/R/f036_n_swap_2_20261110T012702_78aa0d.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "V",
+   "scenario": "N-SWAP-2",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 6,
+   "physical_executed": 6,
+   "physical_successful": 6,
+   "min_physical": 6,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": null,
+    "fired": [],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.0,
+      "y": 0.0
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.08,
+      "y": 0.24
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.06,
+      "y": 0.22
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.002076861171125649,
+      "y": 0.0003519994648392412
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.08,
+      "y": 0.24
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "plan complete"
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 83.2,
+    "step": 6,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.07699719908149552,
+       "y": 0.24088515201734795,
+       "z": -0.0002155108419065188
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 83.2
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.06888307808997432,
+       "y": 0.22271709019950559,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 83.2
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.08,
+       "y": 0.24,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 83.2
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.06,
+       "y": 0.22,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 83.2
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.0714059591805016,
+      "y": 0.24015406386721552,
+      "z": 0.13144131576460438
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 3,
+   "prompt_tokens": 5344,
+   "completion_tokens": 311,
+   "model_latency_s": 33.93,
+   "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 2400,
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    2
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "divergences": [],
+   "follower_stopped": null,
+   "source_stop": null,
+   "initial_planning_message_sha256": "ee194b9c0ccf56d44bbdbbdc885a5a913fb82c27116827f9fda69cd85a0ecf5f",
+   "cycles": [
+    {
+     "cycle": 0,
+     "reason": null,
+     "from_step": 0,
+     "planning_user_sha256": "ee194b9c0ccf56d44bbdbbdc885a5a913fb82c27116827f9fda69cd85a0ecf5f",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_red",
+         "destination": {
+          "region": "target"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: target already contains cube_blue",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_blue"
+        ]
+       },
+       "prompt_tokens": 1298,
+       "completion_tokens": 88,
+       "request_s": 10.149
+      },
+      {
+       "attempt": 1,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_blue",
+         "destination": {
+          "region": "parking"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: parking already contains cube_red",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_red"
+        ]
+       },
+       "prompt_tokens": 1781,
+       "completion_tokens": 88,
+       "request_s": 10.53
+      },
+      {
+       "attempt": 2,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"x\": 0.0, \"y\": 0.0}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 6,
+       "failure": null,
+       "prompt_tokens": 2265,
+       "completion_tokens": 135,
+       "request_s": 13.249
+      }
+     ]
+    }
+   ],
+   "episode_wall_s": 47.7,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/N-SWAP-2/V/f036_n_swap_2_20261110T012901_1d7675.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "R",
+   "scenario": "D-PRE",
+   "error": null,
+   "success": false,
+   "termination": "failure_budget",
+   "unmet_at_end": [
+    "in_region(cube_red, target)",
+    "in_region(cube_blue, parking)"
+   ],
+   "physical_attempts": 17,
+   "physical_executed": 12,
+   "physical_successful": 11,
+   "min_physical": 5,
+   "excess_physical_attempts": null,
+   "model_caused_rejections": {
+    "client_rejected": [
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": -0.08,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     },
+     {
+      "call": "place",
+      "args": {
+       "x": -0.08,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     }
+    ],
+    "physical_failed": [],
+    "count": 5
+   },
+   "disturbance_induced_failures": [
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "code": "OBJECT_NOT_AT_POSE"
+    }
+   ],
+   "other_failed_results": [
+    {
+     "call": "finish",
+     "code": "GOAL_NOT_MET"
+    },
+    {
+     "call": "finish",
+     "code": "GOAL_NOT_MET"
+    }
+   ],
+   "disturbance": {
+    "spec": {
+     "kind": "pre_pick",
+     "object_id": "cube_red",
+     "to": [
+      -0.05,
+      -0.08
+     ]
+    },
+    "fired": [
+     {
+      "execute_index": 0,
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "applied": {
+       "execute_index": 0,
+       "object_id": "cube_red",
+       "to": [
+        -0.05,
+        -0.08
+       ]
+      },
+      "result_ok": false
+     }
+    ],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": false
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": false
+    }
+   ],
+   "goal_check": [
+    {
+     "passed": false,
+     "unmet": [
+      "in_region(cube_red, target)",
+      "in_region(cube_blue, parking)"
+     ]
+    },
+    {
+     "passed": false,
+     "unmet": [
+      "in_region(cube_red, target)",
+      "in_region(cube_blue, parking)"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "ok": false,
+     "code": "OBJECT_NOT_AT_POSE"
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is in the parking region (centre within 0.045 m of (-0.08, 0.2)) and the blue cube is in the target region (centre within 0.045 m of (0.07, 0.2)). Both cubes are placed as required."
+     },
+     "ok": false,
+     "code": "GOAL_NOT_MET"
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is in the parking region (centre within 0.045 m of (-0.08, 0.2)) and the blue cube is in the target region (centre within 0.045 m of (0.07, 0.2)). Both cubes are placed as required."
+     },
+     "ok": false,
+     "code": "GOAL_NOT_MET"
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    }
+   ],
+   "final_state": {
+    "t": 97.6,
+    "step": 12,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08503694098402824,
+       "y": 0.20279978993304257,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 97.6
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06378509945173037,
+       "y": 0.20040340444240973,
+       "z": 0.10187645728253802
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 97.6
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 97.6
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 97.6
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.06563782763679503,
+      "y": 0.20023900757609323,
+      "z": 0.1207168347730938
+     },
+     "holding": "cube_blue"
+    }
+   },
+   "llm_calls": 20,
+   "prompt_tokens": 109226,
+   "completion_tokens": 1033,
+   "model_latency_s": 277.36,
+   "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 10074,
+   "episode_wall_s": 296.16,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/D-PRE/R/f036_d_pre_20261110T012949_181cd0.jsonl",
+   "failure_category": "recovery"
+  },
+  {
+   "arm": "V",
+   "scenario": "D-PRE",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 7,
+   "physical_executed": 7,
+   "physical_successful": 6,
+   "min_physical": 5,
+   "excess_physical_attempts": 2,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "code": "OBJECT_NOT_AT_POSE"
+    }
+   ],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": {
+     "kind": "pre_pick",
+     "object_id": "cube_red",
+     "to": [
+      -0.05,
+      -0.08
+     ]
+    },
+    "fired": [
+     {
+      "execute_index": 2,
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "applied": {
+       "execute_index": 2,
+       "object_id": "cube_red",
+       "to": [
+        -0.05,
+        -0.08
+       ]
+      },
+      "result_ok": false
+     }
+    ],
+    "skipped": [],
+    "armed_at": null
+   },
+   "actions_after_disturbance": [
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.08563335859889964,
+      "y": 0.20110422690288068
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    }
+   ],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "ok": false,
+     "code": "OBJECT_NOT_AT_POSE"
+    },
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.08563335859889964,
+      "y": 0.20110422690288068
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "plan complete"
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 76.2,
+    "step": 7,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06805005909876483,
+       "y": 0.20139792190572225,
+       "z": -0.00021551084043425206
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 76.2
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08643352197079045,
+       "y": 0.203225035334715,
+       "z": -0.00021551084239601614
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 76.2
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 76.2
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 76.2
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": -0.09251807908898076,
+      "y": 0.20026342412522338,
+      "z": 0.13072450158892512
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 3,
+   "prompt_tokens": 4463,
+   "completion_tokens": 264,
+   "model_latency_s": 32.11,
+   "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 1863,
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    1,
+    0
+   ],
+   "verified_per_cycle": [
+    true,
+    true
+   ],
+   "replans": 1,
+   "divergences": [
+    {
+     "event": "unexpected",
+     "trigger": "EXECUTION_FAILURE",
+     "step": 2,
+     "operation": {
+      "op": "pick",
+      "object_id": "cube_red"
+     },
+     "code": "OBJECT_NOT_AT_POSE",
+     "detail": "closed gripper at (0.050, -0.050) but cube_red is 0.104 m away"
+    }
+   ],
+   "follower_stopped": null,
+   "source_stop": null,
+   "initial_planning_message_sha256": "f527796146746867c3bdb20618a5de10e2e77dae506eb7d4b85c52c60d0ab9f6",
+   "cycles": [
+    {
+     "cycle": 0,
+     "reason": null,
+     "from_step": 0,
+     "planning_user_sha256": "f527796146746867c3bdb20618a5de10e2e77dae506eb7d4b85c52c60d0ab9f6",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_red",
+         "destination": {
+          "region": "target"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: target already contains cube_blue",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_blue"
+        ]
+       },
+       "prompt_tokens": 1295,
+       "completion_tokens": 88,
+       "request_s": 11.393
+      },
+      {
+       "attempt": 1,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 4,
+       "failure": null,
+       "prompt_tokens": 1775,
+       "completion_tokens": 88,
+       "request_s": 10.607
+      }
+     ]
+    },
+    {
+     "cycle": 1,
+     "reason": {
+      "trigger": "EXECUTION_FAILURE",
+      "step": 2,
+      "operation": {
+       "op": "pick",
+       "object_id": "cube_red"
+      },
+      "code": "OBJECT_NOT_AT_POSE",
+      "detail": "closed gripper at (0.050, -0.050) but cube_red is 0.104 m away"
+     },
+     "from_step": 3,
+     "planning_user_sha256": "8639fdbf68a1f2b71cf47a6d3458437be52b05f3abc47a49617a25960b4fefd3",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 4,
+       "failure": null,
+       "prompt_tokens": 1393,
+       "completion_tokens": 88,
+       "request_s": 10.11
+      }
+     ]
+    }
+   ],
+   "episode_wall_s": 44.92,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/D-PRE/V/f036_d_pre_20261110T013445_619535.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "R",
+   "scenario": "D-POST",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 9,
+   "physical_executed": 8,
+   "physical_successful": 8,
+   "min_physical": 6,
+   "excess_physical_attempts": 3,
+   "model_caused_rejections": {
+    "client_rejected": [
+     {
+      "call": "place",
+      "args": {
+       "x": 0.07,
+       "y": 0.2
+      },
+      "code": "DESTINATION_OCCUPIED"
+     }
+    ],
+    "physical_failed": [],
+    "count": 1
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": {
+     "kind": "post_success",
+     "object_id": "cube_blue",
+     "to": [
+      -0.05,
+      -0.08
+     ]
+    },
+    "fired": [
+     {
+      "execute_index": 4,
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": -0.002,
+       "y": -0.002
+      },
+      "applied": {
+       "execute_index": 4,
+       "object_id": "cube_blue",
+       "to": [
+        -0.05,
+        -0.08
+       ]
+      },
+      "result_ok": true
+     }
+    ],
+    "skipped": [],
+    "armed_at": 3
+   },
+   "actions_after_disturbance": [
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    }
+   ],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": false,
+     "code": "DESTINATION_OCCUPIED"
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0,
+      "y": 0
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": -0.002,
+      "y": -0.002
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "The red cube is in the target region (centre 0.07, 0.2) and the blue cube is in the parking region (centre -0.08, 0.2). Both cubes are within 0.045 m of their respective region centres."
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 96.9,
+    "step": 8,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06817957362690302,
+       "y": 0.20079925224941383,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 96.9
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08258445806896382,
+       "y": 0.20297209289312623,
+       "z": -0.0002155108420049956
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 96.9
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 96.9
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 96.9
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": -0.08888774484985745,
+      "y": 0.19676185999232992,
+      "z": 0.13084319575444547
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 11,
+   "prompt_tokens": 37361,
+   "completion_tokens": 962,
+   "model_latency_s": 139.57,
+   "finish_reasons": [
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls",
+    "tool_calls"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 6041,
+   "episode_wall_s": 156.32,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/D-POST/R/f036_d_post_20261110T013530_d77559.jsonl",
+   "failure_category": null
+  },
+  {
+   "arm": "V",
+   "scenario": "D-POST",
+   "error": null,
+   "success": true,
+   "termination": "goal_met",
+   "unmet_at_end": [],
+   "physical_attempts": 6,
+   "physical_executed": 6,
+   "physical_successful": 6,
+   "min_physical": 6,
+   "excess_physical_attempts": 0,
+   "model_caused_rejections": {
+    "client_rejected": [],
+    "physical_failed": [],
+    "count": 0
+   },
+   "disturbance_induced_failures": [],
+   "other_failed_results": [],
+   "disturbance": {
+    "spec": {
+     "kind": "post_success",
+     "object_id": "cube_blue",
+     "to": [
+      -0.05,
+      -0.08
+     ]
+    },
+    "fired": [
+     {
+      "execute_index": 2,
+      "call": "pick",
+      "args": {
+       "object_id": "cube_red",
+       "x": 0.05,
+       "y": -0.05
+      },
+      "applied": {
+       "execute_index": 2,
+       "object_id": "cube_blue",
+       "to": [
+        -0.05,
+        -0.08
+       ]
+      },
+      "result_ok": true
+     }
+    ],
+    "skipped": [],
+    "armed_at": 1
+   },
+   "actions_after_disturbance": [
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true
+    }
+   ],
+   "goal_check": [
+    {
+     "passed": true,
+     "unmet": []
+    }
+   ],
+   "actions": [
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_red",
+      "x": 0.05,
+      "y": -0.05
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "observe",
+     "args": {},
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": 0.07,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "pick",
+     "args": {
+      "object_id": "cube_blue",
+      "x": -0.05,
+      "y": -0.08
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "place",
+     "args": {
+      "x": -0.08,
+      "y": 0.2
+     },
+     "ok": true,
+     "code": null
+    },
+    {
+     "call": "finish",
+     "args": {
+      "summary": "plan complete"
+     },
+     "ok": true,
+     "code": null
+    }
+   ],
+   "final_state": {
+    "t": 77.2,
+    "step": 6,
+    "objects": {
+     "cube_red": {
+      "id": "cube_red",
+      "kind": "cube",
+      "pose": {
+       "x": 0.06785184394174985,
+       "y": 0.2004541082981662,
+       "z": -0.00021551084043414104
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 77.2
+     },
+     "cube_blue": {
+      "id": "cube_blue",
+      "kind": "cube",
+      "pose": {
+       "x": -0.08323880149606983,
+       "y": 0.20349292579673128,
+       "z": -0.0002155108421947327
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 77.2
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 77.2
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 77.2
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": -0.08988891307474876,
+      "y": 0.1973208044615849,
+      "z": 0.1313070184675157
+     },
+     "holding": null
+    }
+   },
+   "llm_calls": 3,
+   "prompt_tokens": 4477,
+   "completion_tokens": 250,
+   "model_latency_s": 30.12,
+   "finish_reasons": [
+    "stop",
+    "stop",
+    "stop"
+   ],
+   "reasoning_chars": 0,
+   "max_context": 1861,
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    1,
+    0
+   ],
+   "verified_per_cycle": [
+    true,
+    true
+   ],
+   "replans": 1,
+   "divergences": [
+    {
+     "event": "unexpected",
+     "trigger": "STATE_DEVIATION",
+     "step": 2,
+     "operation": {
+      "op": "pick",
+      "object_id": "cube_red"
+     },
+     "detail": "cube_blue at (-0.050, -0.080, -0.000), expected (-0.080, 0.200, 0.000)"
+    }
+   ],
+   "follower_stopped": null,
+   "source_stop": null,
+   "initial_planning_message_sha256": "4467da19119b3ebebf5078eff21170418fd1569483306dd7305bcac935cc974a",
+   "cycles": [
+    {
+     "cycle": 0,
+     "reason": null,
+     "from_step": 0,
+     "planning_user_sha256": "4467da19119b3ebebf5078eff21170418fd1569483306dd7305bcac935cc974a",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": false,
+       "physical_actions": 4,
+       "failure": {
+        "failed_step": 1,
+        "operation": {
+         "op": "place",
+         "object_id": "cube_red",
+         "destination": {
+          "region": "target"
+         }
+        },
+        "code": "DESTINATION_OCCUPIED",
+        "detail": "region occupied: target already contains cube_blue",
+        "reasons": [
+         "destination_occupied"
+        ],
+        "blockers": [
+         "cube_blue"
+        ]
+       },
+       "prompt_tokens": 1293,
+       "completion_tokens": 88,
+       "request_s": 10.012
+      },
+      {
+       "attempt": 1,
+       "content": "{\"plan\": [{\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"pick\", \"object_id\": \"cube_red\"}, {\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 4,
+       "failure": null,
+       "prompt_tokens": 1773,
+       "completion_tokens": 88,
+       "request_s": 10.585
+      }
+     ]
+    },
+    {
+     "cycle": 1,
+     "reason": {
+      "trigger": "STATE_DEVIATION",
+      "step": 2,
+      "operation": {
+       "op": "pick",
+       "object_id": "cube_red"
+      },
+      "detail": "cube_blue at (-0.050, -0.080, -0.000), expected (-0.080, 0.200, 0.000)"
+     },
+     "from_step": 3,
+     "planning_user_sha256": "cfcae42993b0799b53cfb58801be4f04a61d9e067b2f4cf923a1e280e25469cb",
+     "attempts": [
+      {
+       "attempt": 0,
+       "content": "{\"plan\": [{\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"target\"}}, {\"op\": \"pick\", \"object_id\": \"cube_blue\"}, {\"op\": \"place\", \"object_id\": \"cube_blue\", \"destination\": {\"region\": \"parking\"}}, {\"op\": \"finish\"}]}",
+       "valid": true,
+       "physical_actions": 3,
+       "failure": null,
+       "prompt_tokens": 1411,
+       "completion_tokens": 74,
+       "request_s": 9.519
+      }
+     ]
+    }
+   ],
+   "episode_wall_s": 43.11,
+   "trace": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f036_v1/run/D-POST/V/f036_d_post_20261110T013806_793757.jsonl",
+   "failure_category": null
+  }
+ ],
+ "provenance": {
+  "start": {
+   "stage": "f036:start",
+   "ts": 1794302330.0768387,
+   "git_head": "8e99cefcd0277a1640d4b0232f0bb13354d2a21e",
+   "src_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "git_status_porcelain": "?? ablation_first_action.py\n?? ablation_recovery_variants.py\n?? compare_memory_fix.py\n?? f011c_planfirst.py\n?? f011c_planonly.py\n?? f011d_goalorder.py\n?? f011d_repair.py\n?? f012_e2e.py\n?? f012a_goals.py\n?? f012a_items.json\n?? f012b2_parity.py\n?? f012b_planner.py\n?? f013_grounding.py\n?? f014_evidence.py\n?? f014_items.json\n?? f017_robustness.py\n?? f018_replay.py\n?? f019_common.py\n?? f019_data.py\n?? f019_eval.py\n?? f019_train.py\n?? f020_dagger.py\n?? f023_amp_design.md\n?? f023_baseline.py\n?? f023_bench.py\n?? f023_dryrun.py\n?? f023_sdk.md\n?? f023_swift.py\n?? f023_swift_v2.py\n?? f023_system.md\n?? f036_eval.py\n?? inspect_memory.py\n?? ollama_repro_audit.py\n?? pilot_corrected_output.log\n?? pilot_memory_eval.py\n?? robosuite_baseline.py",
+   "script_sha256": "965714d44d19100b08edab8154862bb0739cc6e20f978daa5be226b7f87cd3f5",
+   "uv_lock_sha256": "eb82b0205cebb01afa041e78054b0dfafdf31c6b6ea6a3a5e5366532b373ea4f",
+   "python": "3.12.12",
+   "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 595.99.02",
+   "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+   "tool_schemas_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+   "nudge_sha256": "54ab1ee34b70fc0760d189d0034bbf343cf6f1687ee0cc89c1f9416095a9fe3d",
+   "frozen_index_sha256": "d533fb73427eec6f639028753b653225778b8655eea6a1395f4b3e5a0221f34e",
+   "request_options": {
+    "model": "swift15-27b:iq3xxs-ctx16k",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "think": false,
+    "seed": null,
+    "num_ctx": null
+   },
+   "budgets": {
+    "max_turns": 20,
+    "max_failures": 8,
+    "max_retries": 2
+   },
+   "ollama_version": {
+    "version": "0.40.2"
+   },
+   "model_digest": "a0f244d468230d4f41af99f26f2f3c35cd49e01f43489cc1f8daec429578b87b",
+   "model_show": {
+    "parameters": "num_ctx                        16384",
+    "details": {
+     "parent_model": "swift15-27b:iq3xxs",
+     "format": "gguf",
+     "family": "qwen35",
+     "families": [
+      "qwen35"
+     ],
+     "parameter_size": "26.9B",
+     "quantization_level": "IQ3_XXS",
+     "runner": "llamacpp"
+    },
+    "template": "{{ .Prompt }}"
+   },
+   "loaded_models": [],
+   "model_blob": "sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "llama_server_cmd_latest": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 35589 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+   "llama_server_cmd_normalised": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+  },
+  "end": {
+   "stage": "f036:end",
+   "ts": 1794303527.9955168,
+   "git_head": "8e99cefcd0277a1640d4b0232f0bb13354d2a21e",
+   "src_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "git_status_porcelain": "?? ablation_first_action.py\n?? ablation_recovery_variants.py\n?? compare_memory_fix.py\n?? f011c_planfirst.py\n?? f011c_planonly.py\n?? f011d_goalorder.py\n?? f011d_repair.py\n?? f012_e2e.py\n?? f012a_goals.py\n?? f012a_items.json\n?? f012b2_parity.py\n?? f012b_planner.py\n?? f013_grounding.py\n?? f014_evidence.py\n?? f014_items.json\n?? f017_robustness.py\n?? f018_replay.py\n?? f019_common.py\n?? f019_data.py\n?? f019_eval.py\n?? f019_train.py\n?? f020_dagger.py\n?? f023_amp_design.md\n?? f023_baseline.py\n?? f023_bench.py\n?? f023_dryrun.py\n?? f023_sdk.md\n?? f023_swift.py\n?? f023_swift_v2.py\n?? f023_system.md\n?? f036_eval.py\n?? inspect_memory.py\n?? ollama_repro_audit.py\n?? pilot_corrected_output.log\n?? pilot_memory_eval.py\n?? robosuite_baseline.py",
+   "script_sha256": "965714d44d19100b08edab8154862bb0739cc6e20f978daa5be226b7f87cd3f5",
+   "uv_lock_sha256": "eb82b0205cebb01afa041e78054b0dfafdf31c6b6ea6a3a5e5366532b373ea4f",
+   "python": "3.12.12",
+   "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 595.99.02",
+   "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+   "tool_schemas_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+   "nudge_sha256": "54ab1ee34b70fc0760d189d0034bbf343cf6f1687ee0cc89c1f9416095a9fe3d",
+   "frozen_index_sha256": "d533fb73427eec6f639028753b653225778b8655eea6a1395f4b3e5a0221f34e",
+   "request_options": {
+    "model": "swift15-27b:iq3xxs-ctx16k",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "think": false,
+    "seed": null,
+    "num_ctx": null
+   },
+   "budgets": {
+    "max_turns": 20,
+    "max_failures": 8,
+    "max_retries": 2
+   },
+   "ollama_version": {
+    "version": "0.40.2"
+   },
+   "model_digest": "a0f244d468230d4f41af99f26f2f3c35cd49e01f43489cc1f8daec429578b87b",
+   "model_show": {
+    "parameters": "num_ctx                        16384",
+    "details": {
+     "parent_model": "swift15-27b:iq3xxs",
+     "format": "gguf",
+     "family": "qwen35",
+     "families": [
+      "qwen35"
+     ],
+     "parameter_size": "26.9B",
+     "quantization_level": "IQ3_XXS",
+     "runner": "llamacpp"
+    },
+    "template": "{{ .Prompt }}"
+   },
+   "loaded_models": [],
+   "model_blob": "sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "llama_server_cmd_latest": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 34171 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+   "llama_server_cmd_normalised": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+  }
+ }
+}

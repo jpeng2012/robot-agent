@@ -3,6 +3,22 @@
 Status: **complete**. Three phases of deterministic simulator episodes on the Robosuite `two_cube` scene (Panda, OSC
 controller at 10 Hz).
 
+> **Methodological correction (added 2026-11-10, after F036; original text below is unchanged).**
+> The Swift episodes recorded here received an **empty task instruction**: the F015/F017 `TaskSpec`s used for the
+> Robosuite tasks have `instruction=""`, so every planning message began `Task: \n\n` (see the recorded
+> `initial_planning_message` in this feature's manifests). Swift was never told the goals and learned them only from the
+> checker's `GOAL_NOT_MET` feedback. Consequences:
+> - The reported initial goal-binding errors (red bound to parking, swapped bindings) are **artifacts of the missing
+>   instruction**, not model errors.
+> - The initial-plan validity and plan-revision counts are **confounded** and should not be compared with tasks that
+>   state the goals.
+> - Unaffected: integration and safety results (every executed plan passed the checks before motion; no model-caused
+>   physical rejections; monitoring, detection and replanning from actual states; goal verification), the physical
+>   measurements and all scripted (no-model) episodes.
+> - With the instruction present (F036, `docs/robot_agent_f036_findings.md`), the first plans failed on dependency order
+>   (0/6 valid), not on goal binding.
+> - Affected here: Phase 2 (v0 `GOAL_NOT_MET`, 1 revision) and Phase 3b (v0 `GOAL_NOT_MET`, 2 revisions).
+
 ## Implementation (opt-in; mock defaults unchanged)
 - **`src/robot_agent/plan_check.py`:**
   - **`physical_precheck()` and `check_plan(..., bounds=None, clearance=0.0)`:** backend geometry the mock doesn't

@@ -1,0 +1,120 @@
+{
+ "all_six": {
+  "R": {
+   "success": "5/6",
+   "physical_attempts": 53,
+   "min_physical": 31,
+   "model_caused_rejections": 9,
+   "disturbance_induced_failures": 1,
+   "other_failed_results": 2,
+   "llm_calls": 66,
+   "prompt_tokens": 251232,
+   "completion_tokens": 5036,
+   "model_latency_s": 847.86,
+   "episode_wall_s": 936.12
+  },
+  "V": {
+   "success": "6/6",
+   "physical_attempts": 33,
+   "min_physical": 31,
+   "model_caused_rejections": 0,
+   "disturbance_induced_failures": 1,
+   "other_failed_results": 0,
+   "llm_calls": 16,
+   "prompt_tokens": 25748,
+   "completion_tokens": 1488,
+   "model_latency_s": 172.28,
+   "episode_wall_s": 244.28
+  }
+ },
+ "both_succeeded": {
+  "ids": [
+   "N-CLEAR-1",
+   "N-CLEAR-2",
+   "N-SWAP-1",
+   "N-SWAP-2",
+   "D-POST"
+  ],
+  "R": {
+   "success": "5/5",
+   "physical_attempts": 36,
+   "min_physical": 26,
+   "model_caused_rejections": 4,
+   "disturbance_induced_failures": 0,
+   "other_failed_results": 0,
+   "llm_calls": 46,
+   "prompt_tokens": 142006,
+   "completion_tokens": 4003,
+   "model_latency_s": 570.5,
+   "episode_wall_s": 639.96
+  },
+  "V": {
+   "success": "5/5",
+   "physical_attempts": 26,
+   "min_physical": 26,
+   "model_caused_rejections": 0,
+   "disturbance_induced_failures": 0,
+   "other_failed_results": 0,
+   "llm_calls": 13,
+   "prompt_tokens": 21285,
+   "completion_tokens": 1224,
+   "model_latency_s": 140.17,
+   "episode_wall_s": 199.36
+  }
+ },
+ "verified": {
+  "initial_plan_valid": 0,
+  "revisions_per_cycle": {
+   "N-CLEAR-1": [
+    1
+   ],
+   "N-CLEAR-2": [
+    1
+   ],
+   "N-SWAP-1": [
+    2
+   ],
+   "N-SWAP-2": [
+    2
+   ],
+   "D-PRE": [
+    1,
+    0
+   ],
+   "D-POST": [
+    1,
+    0
+   ]
+  },
+  "replans": {
+   "N-CLEAR-1": 0,
+   "N-CLEAR-2": 0,
+   "N-SWAP-1": 0,
+   "N-SWAP-2": 0,
+   "D-PRE": 1,
+   "D-POST": 1
+  }
+ },
+ "taxonomy_automatic": {
+  "N-CLEAR-1/R": null,
+  "N-CLEAR-1/V": null,
+  "N-CLEAR-2/R": null,
+  "N-CLEAR-2/V": null,
+  "N-SWAP-1/R": null,
+  "N-SWAP-1/V": null,
+  "N-SWAP-2/R": null,
+  "N-SWAP-2/V": null,
+  "D-PRE/R": "recovery",
+  "D-PRE/V": null,
+  "D-POST/R": null,
+  "D-POST/V": null
+ },
+ "taxonomy_reviewed": {
+  "D-PRE/R": {
+   "category": "planning",
+   "automatic": "recovery",
+   "reason": "disturbance fired at the first action (red-first); the next action re-picked red at its observed new pose successfully, so the disturbance was handled; the episode then cycled cubes between target and parking (5 DESTINATION_OCCUPIED places, 2 GOAL_NOT_MET finishes) until the failure budget (8) was exhausted"
+  }
+ },
+ "results_sha256": "728b4188cdf6d57fe7d89669bd10b683d5bcdecd64f14588ed382f5e709133db"
+}
