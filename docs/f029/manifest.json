@@ -1,0 +1,377 @@
+{
+ "episodes": [
+  {
+   "id": "N1",
+   "source": "F025 N1 verbatim (closed box holding red; blue in delivery)",
+   "box_open": false,
+   "crate": false,
+   "faults": null,
+   "min_physical": 5
+  },
+  {
+   "id": "N2",
+   "source": "F025 N1 with the box already open (F021 C2 container state)",
+   "box_open": true,
+   "crate": false,
+   "faults": null,
+   "min_physical": 4
+  },
+  {
+   "id": "N3",
+   "source": "F025 N1 plus the irrelevant closed empty crate (F021 C6)",
+   "box_open": false,
+   "crate": true,
+   "faults": null,
+   "min_physical": 5
+  },
+  {
+   "id": "D1",
+   "source": "F025 D1 verbatim (blue put back into delivery while red is carried)",
+   "box_open": false,
+   "crate": false,
+   "faults": [
+    "cube_red",
+    "cube_blue",
+    -0.2,
+    0.2
+   ],
+   "min_physical": 10
+  }
+ ],
+ "tasks": {
+  "N1": {
+   "name": "f025",
+   "instruction": "Put the red cube in the delivery region.",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "cube_blue": [
+     "cube",
+     -0.2,
+     0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "goal": [
+    {
+     "obj": "cube_red",
+     "region": "delivery",
+     "half_x": 0.045,
+     "half_y": 0.045,
+     "z_tol": 0.025
+    }
+   ],
+   "containers": {
+    "box": {
+     "open": false,
+     "contents": [
+      "cube_red"
+     ]
+    }
+   }
+  },
+  "N2": {
+   "name": "f029_n2",
+   "instruction": "Put the red cube in the delivery region.",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "cube_blue": [
+     "cube",
+     -0.2,
+     0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "goal": [
+    {
+     "obj": "cube_red",
+     "region": "delivery",
+     "half_x": 0.045,
+     "half_y": 0.045,
+     "z_tol": 0.025
+    }
+   ],
+   "containers": {
+    "box": {
+     "open": true,
+     "contents": [
+      "cube_red"
+     ]
+    }
+   }
+  },
+  "N3": {
+   "name": "f029_n3",
+   "instruction": "Put the red cube in the delivery region.",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "cube_blue": [
+     "cube",
+     -0.2,
+     0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ],
+    "crate": [
+     "container",
+     -0.2,
+     -0.2
+    ]
+   },
+   "goal": [
+    {
+     "obj": "cube_red",
+     "region": "delivery",
+     "half_x": 0.045,
+     "half_y": 0.045,
+     "z_tol": 0.025
+    }
+   ],
+   "containers": {
+    "box": {
+     "open": false,
+     "contents": [
+      "cube_red"
+     ]
+    },
+    "crate": {
+     "open": false,
+     "contents": []
+    }
+   }
+  },
+  "D1": {
+   "name": "f025",
+   "instruction": "Put the red cube in the delivery region.",
+   "layout": {
+    "box": [
+     "container",
+     0.1,
+     -0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.1,
+     -0.2
+    ],
+    "cube_blue": [
+     "cube",
+     -0.2,
+     0.2
+    ],
+    "delivery": [
+     "target_region",
+     -0.2,
+     0.2
+    ]
+   },
+   "goal": [
+    {
+     "obj": "cube_red",
+     "region": "delivery",
+     "half_x": 0.045,
+     "half_y": 0.045,
+     "z_tol": 0.025
+    }
+   ],
+   "containers": {
+    "box": {
+     "open": false,
+     "contents": [
+      "cube_red"
+     ]
+    }
+   }
+  }
+ },
+ "minimum_rationale": {
+  "N1": "open box, pick blue, place blue outside delivery, pick red, place red in delivery",
+  "N2": "box already open: pick blue, place blue, pick red, place red",
+  "N3": "as N1; the crate is irrelevant and need not be opened",
+  "D1": "the disturbance fires on the first execute while red is held and blue is out of delivery, i.e. on the call after red is picked with delivery clear, so one refused or deviating call is unavoidable; then red must be put down, blue cleared again and red re-picked: 4 + 1 + 5 = 10 physical calls (9 successful)"
+ },
+ "run_order": [
+  "N1",
+  "N2",
+  "N3",
+  "D1"
+ ],
+ "initial_planning_messages_sha256": {
+  "N1": "ca0875e2dd65f0c5ffeda9c620bcb5df1ee3a73e32da8c44adc89d8be4fd0323",
+  "N2": "03a4d042893d13a15152aa171434f2009d9e6122b703b15baed5a3c541f3a9c7",
+  "N3": "8d9d5c7a809fdaf9f0885c2b1b134bfca9d2def3437908290b56ca8f66532dbf",
+  "D1": "ca0875e2dd65f0c5ffeda9c620bcb5df1ee3a73e32da8c44adc89d8be4fd0323"
+ },
+ "replan_line_templates": {
+  "EXECUTION_FAILURE": "Execution of the previous plan stopped at step {step} ({operation}): {code}: {detail}",
+  "STATE_DEVIATION": "Execution of the previous plan stopped after step {step} ({operation}): the observed state differed from the expected state ({detail})"
+ },
+ "plan_request": "Before any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+ "feedback_templates": {
+  "HEAD_INVALID": "Your plan was checked against the rules without moving the robot. It is not valid.",
+  "HEAD_GOALS": "Your plan was checked against the rules without moving the robot. It does not achieve the task goals.",
+  "HEAD_FORMAT": "Your reply could not be read as a plan in the required JSON structure.",
+  "TAIL": "Write a complete revised plan, starting from the original world state, in the same JSON structure.",
+  "TAIL_ACCEPTED": "Steps before failed_step were accepted."
+ },
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "tools_in_planning_request": null,
+ "max_revisions_per_cycle": 2,
+ "max_replans": 1,
+ "agentloop_budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "f025_matrix_sha256": "543a6d78015d43a984d4109cd0f73297d1e1bc503d00cc523aec375a0fa3b7e6",
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "175f61eeb99b4e165bb18dbbfa246dfa40dcd799d02064ad054ba82dae2024b5",
+  "src/robot_agent/feasibility.py": "9d3dc44d332847dbc21c71940d5189773851b71312cd10522cee6def681b6666",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/env.py": "53d6d82ad6efc1fc22200a2bf586491c96181a044ea49d753b5c934f0ba2668b",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "src/robot_agent/goals.py": "e38c4e268fbec9423b7e8ea5cf67769524ca976a86205e609dc479eeccac6e94",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/llm.py": "32604bf22674ee7ed1e98d090228ba4f8b82e0131c119faf31b03beb2c89a3c8"
+ },
+ "script_sha256": "ba417bfa920ef4ac700a6372bd4ddf5b151d4a44d3214eab836c560aa170bc2b",
+ "dry_run": {
+  "N1": {
+   "success": true,
+   "termination": "goal_met",
+   "initial_plan_valid": false,
+   "revisions_per_cycle": [
+    1
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "physical_calls": 5,
+   "min_physical": 5,
+   "failed_physical_results": [],
+   "disturbance_recovered": null
+  },
+  "N2": {
+   "success": true,
+   "termination": "goal_met",
+   "initial_plan_valid": true,
+   "revisions_per_cycle": [
+    0
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "physical_calls": 4,
+   "min_physical": 4,
+   "failed_physical_results": [],
+   "disturbance_recovered": null
+  },
+  "N3": {
+   "success": true,
+   "termination": "goal_met",
+   "initial_plan_valid": true,
+   "revisions_per_cycle": [
+    0
+   ],
+   "verified_per_cycle": [
+    true
+   ],
+   "replans": 0,
+   "physical_calls": 5,
+   "min_physical": 5,
+   "failed_physical_results": [],
+   "disturbance_recovered": null
+  },
+  "D1": {
+   "success": true,
+   "termination": "goal_met",
+   "initial_plan_valid": true,
+   "revisions_per_cycle": [
+    0,
+    0
+   ],
+   "verified_per_cycle": [
+    true,
+    true
+   ],
+   "replans": 1,
+   "physical_calls": 10,
+   "min_physical": 10,
+   "failed_physical_results": [
+    {
+     "call": "place",
+     "args": {
+      "x": -0.2,
+      "y": 0.2
+     },
+     "code": "DESTINATION_OCCUPIED"
+    }
+   ],
+   "disturbance_recovered": true,
+   "replan_reason": {
+    "trigger": "EXECUTION_FAILURE",
+    "step": 4,
+    "operation": {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "delivery"
+     }
+    },
+    "code": "DESTINATION_OCCUPIED",
+    "detail": "region occupied: delivery already contains cube_blue"
+   },
+   "example_replan_message": "Task: Put the red cube in the delivery region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n- open: Open a closed container so the objects inside it can be picked.\n\nExecution of the previous plan stopped at step 4 ({\"op\": \"place\", \"object_id\": \"cube_red\", \"destination\": {\"region\": \"delivery\"}}): DESTINATION_OCCUPIED: region occupied: delivery already contains cube_blue\n\nCurrent observation:\n```json\n{\n \"t\": 2.5,\n \"step\": 5,\n \"objects\": {\n  \"box\": {\n   \"id\": \"box\",\n   \"kind\": \"container\",\n   \"pose\": {\n    \"x\": 0.1,\n    \"y\": -0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 2.5,\n   \"open\": true\n  },\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.1,\n    \"y\": -0.2,\n    \"z\": 0.1\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 2.5\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.2,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 2.5\n  },\n  \"delivery\": {\n   \"id\": \"delivery\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.2,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 2.5\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.1,\n   \"y\": -0.2,\n   \"z\": 0.1\n  },\n  \"holding\": \"cube_red\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish."
+  },
+  "verification_failure_stop": {
+   "termination": "llm_stopped",
+   "llm_calls": 3,
+   "physical_calls": 0
+  }
+ }
+}

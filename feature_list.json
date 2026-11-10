@@ -389,6 +389,43 @@
       ],
       "verification": "Structured fields confirmed present in every raw request; journal counts match, 0 truncations, model digest unchanged",
       "notes": "Structured state: success, 3 invalid, 1 dependency-order violation, 10 physical actions, 12 LLM calls, no anticipatory obstruction handling. Structured state + schema descriptions: identical metrics, no anticipatory handling. Finding: accurate occupancy/containment/capacity information did not improve anticipatory planning; explaining the fields did not change the outcome. Limitations: one deterministic episode per condition, single mock layout, no capacity-rule-only intervention, possible confounding by observation length/representation, no evidence about constraint reasoning in general. Details: docs/robot_agent_f026_findings.md."
+    },
+    {
+      "id": "F027",
+      "title": "Read-only action feasibility query (check_feasibility) and blocker grounding",
+      "status": "complete",
+      "acceptance": [
+        "feasibility.check reuses skill preconditions and world.placement_conflict; reports feasible, executable_now, reasons, blockers; never mutates state or suggests actions",
+        "Opt-in AgentLoop(feasibility_tool=False) default; disabled -> UNKNOWN_TOOL as before",
+        "tests/test_feasibility.py 17 passed",
+        "One Swift 27B nominal episode on the frozen F025 task, tool purpose in its description only"
+      ],
+      "verification": "Tool offered in all 11 raw requests; journal counts match, 0 truncations, thinking off, digest unchanged, env executions match",
+      "notes": "Swift made 0 feasibility queries; trajectory identical to F025 reactive (success, 2 invalid, 1 order violation, 9 physical, 11 LLM calls, 112 s). Finding: optional lookup not used. Details: docs/robot_agent_f027_f029_findings.md."
+    },
+    {
+      "id": "F028",
+      "title": "LLM plan verification in an isolated shadow environment with feedback revision",
+      "status": "complete",
+      "acceptance": [
+        "plan_check: strict JSON plan; simulation in a fresh fault-free MockTabletopEnv via validate_call, env transitions, verify, check_goal; first failure with feasibility reasons/blockers and state; facts-only feedback",
+        "tests/test_plan_check.py 29 passed (hand-written F025 plans, AgentLoop parity, shadow isolation)",
+        "Frozen run: one plan + at most one revision, no execution"
+      ],
+      "verification": "Frozen manifest and hashes; journal matches, thinking off, digest unchanged; v0/v1 files unchanged by the continuation (sha256 checked)",
+      "notes": "FROZEN ONE-REVISION RESULT: FAILED. v0 DESTINATION_OCCUPIED (blocker cube_blue); v1 ALREADY_HOLDING (gripper_full); 2 calls, 20.4 s. SEPARATE APPROVED CONTINUATION (second revision, beyond the frozen budget): v2 valid, 7 physical actions (minimum 5); 3 planning calls total, 34.4 s. Scripted replay of v2 through AgentLoop: success, 0 rejected actions, final state equals checker prediction (replay, not autonomous tool selection). Checker snapshot preserved in docs/f028/frozen_src (sha 928697f2…)."
+    },
+    {
+      "id": "F029",
+      "title": "Verified planning with closed-loop replanning from the actual state",
+      "status": "complete",
+      "acceptance": [
+        "plan_check.shadow_env reproduces any actual state (holding, containment, poses, gripper, clock) or refuses; check_plan returns predicted_states; PlanFollower closed-loop mode (opt-in) replans after unexpected failure or state deviation, no fallback",
+        "tests/test_replan.py 21 passed; tests/test_plan_check_regression.py 18 passed (current checker == frozen F028 checker); full suite 582 passed, 3 skipped, 3 deselected",
+        "Four episodes (N1, N2, N3, D1) pre-registered and frozen with a scripted dry run; max 2 revisions per cycle, max 1 replan; run once each"
+      ],
+      "verification": "Journal matches 14 calls, 0 truncations, thinking off, digest unchanged, no isolation violations, no tool calls, source unchanged during run",
+      "notes": "Task success 3/4; initially valid plans 0/4; verified plans 3/4 initial cycles + 1/1 replan; 0 model-caused invalid physical actions. N1/N3: 7 physical (minimum 5). N2: verification budget exhausted (v2 overlap on red's put-down spot) -> stopped with 0 physical actions, no fallback execution. D1: disturbance refused the final delivery; replanned from the actual state (red held, blue back in delivery); recovered, 12 physical (minimum 10), 5 LLM calls. Totals 14 LLM calls, 19,030/1,522 tokens, 159 s. Details: docs/robot_agent_f027_f029_findings.md."
     }
   ],
   "backlog": [
@@ -476,13 +513,14 @@
   "meta": {
     "last_updated": "2026-11-09",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 497 passed, 3 skipped, 3 deselected (F026)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 582 passed, 3 skipped, 3 deselected (F029)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
       "docs/robot_agent_f025_findings.md",
-      "docs/robot_agent_f026_findings.md"
+      "docs/robot_agent_f026_findings.md",
+      "docs/robot_agent_f027_f029_findings.md"
     ],
-    "next_research_direction": "undecided; planner imitation (F019/F020) deprioritised after a negative DAgger result. Open options: language grounding with independent confirmation, embodied multi-object execution / sim-to-real."
+    "next_research_direction": "undecided; verified planning (F028/F029) is the most promising harness direction (0 model-caused invalid actions) but limited by plan quality (0/4 initially valid) and n=1 evidence. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }
 }

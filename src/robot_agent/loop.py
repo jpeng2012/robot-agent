@@ -4,8 +4,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
+from robot_agent import feasibility
 from robot_agent.env import RobotEnv
 from robot_agent.goals import TaskSpec, check_goal
 from robot_agent.llm import AssistantTurn, LLMClient, ToolCall
@@ -57,13 +58,14 @@ class Grounding:
 class AgentLoop:
     def __init__(self, env: RobotEnv, llm: LLMClient, trace_dir: Path | str = "traces",
                  max_turns: int = 20, max_retries: int = 2, max_failures: int = 8,
-                 enable_memory: bool = False,
+                 enable_memory: bool = False, feasibility_tool: bool = False,
                  memory_trace_dirs: list[Path | str] | None = None,
                  memory_index_path: str = ".memory_index.json"):
         self.env, self.llm = env, llm
         self.trace_dir = Path(trace_dir)
         self.max_turns, self.max_retries, self.max_failures = max_turns, max_retries, max_failures
         self.enable_memory = enable_memory
+        self.feasibility_tool = feasibility_tool  # F027 opt-in read-only check_feasibility query
         self._memory_store = None
 
         # Configure memory if enabled
@@ -97,7 +99,7 @@ class AgentLoop:
         if self._memory_config is not None:
             self._inject_memory(task.name, messages)
 
-        tools = tool_schemas(task)
+        tools = tool_schemas(task) + ([feasibility.TOOL_SCHEMA] if self.feasibility_tool else [])
         idle = False
         try:
             for turn_idx in range(self.max_turns):
@@ -161,6 +163,17 @@ class AgentLoop:
         """Run one tool call. Returns (tool_result content, episode_done)."""
         self.tracer.log("tool_call", call_id=tc.id, name=tc.name, args=tc.args)
         before = self.env.observe()
+        if self.feasibility_tool and tc.name == feasibility.NAME:  # F027: read-only, never reaches the env
+            try:
+                q = feasibility.FeasibilityArgs.model_validate(tc.args)
+            except ValidationError as e:
+                errs = "; ".join(f"{'.'.join(map(str, err['loc'])) or 'args'}: {err['msg']}" for err in e.errors())
+                failure = Failure(code=FailureCode.INVALID_ARGS, detail=errs)
+                self.tracer.log("validation_error", call_id=tc.id, failure=failure)
+                return _error(failure, before), False
+            result = feasibility.check(before, q)
+            self.tracer.log("feasibility_query", call_id=tc.id, query=q.model_dump(), result=result)
+            return {"ok": True, "feasibility": result, "world_state": before.model_dump(mode="json")}, False
         args = validate_call(tc.name, tc.args, before)
         if isinstance(args, Failure):
             self.tracer.log("validation_error", call_id=tc.id, failure=args)

@@ -1,0 +1,52 @@
+{
+ "f025_matrix_sha256": "543a6d78015d43a984d4109cd0f73297d1e1bc503d00cc523aec375a0fa3b7e6",
+ "instruction": "Put the red cube in the delivery region.",
+ "plan_request": "Before any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+ "planning_user_message": "Task: Put the red cube in the delivery region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n- open: Open a closed container so the objects inside it can be picked.\n\nInitial observation:\n```json\n{\n \"t\": 0.0,\n \"step\": 0,\n \"objects\": {\n  \"box\": {\n   \"id\": \"box\",\n   \"kind\": \"container\",\n   \"pose\": {\n    \"x\": 0.1,\n    \"y\": -0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0,\n   \"open\": false\n  },\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.1,\n    \"y\": -0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0,\n   \"inside\": \"box\"\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.2,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"delivery\": {\n   \"id\": \"delivery\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.2,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.0,\n   \"y\": 0.0,\n   \"z\": 0.3\n  },\n  \"holding\": null\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+ "planning_user_sha256": "ca0875e2dd65f0c5ffeda9c620bcb5df1ee3a73e32da8c44adc89d8be4fd0323",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "tools": null,
+ "max_revisions": 1,
+ "feedback_templates": {
+  "HEAD_INVALID": "Your plan was checked against the rules without moving the robot. It is not valid.",
+  "HEAD_GOALS": "Your plan was checked against the rules without moving the robot. It does not achieve the task goals.",
+  "HEAD_FORMAT": "Your reply could not be read as a plan in the required JSON structure.",
+  "TAIL": "Write a complete revised plan, starting from the original world state, in the same JSON structure.",
+  "TAIL_ACCEPTED": "Steps before failed_step were accepted."
+ },
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "928697f2d1baa0ab070fc4b0639d6b8b9ab59d43d9b539bf7298559952e93d19",
+  "src/robot_agent/feasibility.py": "9d3dc44d332847dbc21c71940d5189773851b71312cd10522cee6def681b6666",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/env.py": "53d6d82ad6efc1fc22200a2bf586491c96181a044ea49d753b5c934f0ba2668b",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "src/robot_agent/goals.py": "e38c4e268fbec9423b7e8ea5cf67769524ca976a86205e609dc479eeccac6e94"
+ },
+ "script_sha256": "1bd3a332d34974cf8a759d79b8c087dfacb61d0f6377ff31971e894cdd53268b",
+ "checker_validation": {
+  "naive": {
+   "valid": false,
+   "failure": {
+    "failed_step": 2,
+    "code": "DESTINATION_OCCUPIED",
+    "reasons": [
+     "destination_occupied"
+    ],
+    "blockers": [
+     "cube_blue"
+    ]
+   }
+  },
+  "staged": {
+   "valid": true,
+   "failure": null
+  },
+  "example_feedback_naive": "Your plan was checked against the rules without moving the robot. It is not valid.\n{\"result\":\"constraint_violation\",\"failed_step\":2,\"operation\":{\"op\":\"place\",\"object_id\":\"cube_red\",\"destination\":{\"region\":\"delivery\"}},\"error\":{\"code\":\"DESTINATION_OCCUPIED\",\"detail\":\"region occupied: delivery already contains cube_blue\"},\"reasons\":[\"destination_occupied\"],\"blockers\":[\"cube_blue\"],\"state_before_step\":{\"t\":1.0,\"step\":2,\"objects\":{\"box\":{\"id\":\"box\",\"kind\":\"container\",\"pose\":{\"x\":0.1,\"y\":-0.2,\"z\":0.0},\"visible\":true,\"confidence\":1.0,\"observed_at\":1.0,\"open\":true},\"cube_red\":{\"id\":\"cube_red\",\"kind\":\"cube\",\"pose\":{\"x\":0.1,\"y\":-0.2,\"z\":0.1},\"visible\":true,\"confidence\":1.0,\"observed_at\":1.0},\"cube_blue\":{\"id\":\"cube_blue\",\"kind\":\"cube\",\"pose\":{\"x\":-0.2,\"y\":0.2,\"z\":0.0},\"visible\":true,\"confidence\":1.0,\"observed_at\":1.0},\"delivery\":{\"id\":\"delivery\",\"kind\":\"target_region\",\"pose\":{\"x\":-0.2,\"y\":0.2,\"z\":0.0},\"visible\":true,\"confidence\":1.0,\"observed_at\":1.0}},\"gripper\":{\"pose\":{\"x\":0.1,\"y\":-0.2,\"z\":0.1},\"holding\":\"cube_red\"}}}\nSteps before failed_step were accepted. Write a complete revised plan, starting from the original world state, in the same JSON structure."
+ },
+ "live_execution": false
+}

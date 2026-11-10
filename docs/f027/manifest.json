@@ -1,0 +1,88 @@
+{
+ "f025_matrix_sha256": "543a6d78015d43a984d4109cd0f73297d1e1bc503d00cc523aec375a0fa3b7e6",
+ "instruction": "Put the red cube in the delivery region.",
+ "structured_obs": false,
+ "feasibility_tool": {
+  "name": "check_feasibility",
+  "description": "Read-only check of whether a proposed action is possible in the current world state, using the same rules the robot enforces. Returns whether it is feasible, whether it is executable right now, the reasons, and the blocking objects. Does not move anything.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "description": "The action to check.",
+     "enum": [
+      "pick",
+      "place",
+      "open"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "object_id": {
+     "description": "Object to pick or place, or container to open.",
+     "title": "Object Id",
+     "type": "string"
+    },
+    "target": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For place: a target_region id (its centre is used).",
+     "title": "Target"
+    },
+    "x": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For place without a target: destination x (m).",
+     "title": "X"
+    },
+    "y": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "For place without a target: destination y (m).",
+     "title": "Y"
+    }
+   },
+   "required": [
+    "action",
+    "object_id"
+   ],
+   "title": "FeasibilityArgs",
+   "type": "object"
+  }
+ },
+ "tools_sha256": "13cef90c19236368015e5bca045bbb2f35648ee04a6bea2a5ee050e7c9f9b774",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "feasibility_module_sha256": "9d3dc44d332847dbc21c71940d5189773851b71312cd10522cee6def681b6666",
+ "script_sha256": "5659f457bcae4ecd1bdfb15ba953cfc76093ec4d9337433a1458a1cf69f97b91"
+}

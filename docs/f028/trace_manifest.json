@@ -1,0 +1,28 @@
+{
+ "note": "raw traces are gitignored; this manifest pins every file by sha256",
+ "roots": {
+  "traces/f028_v1": {
+   "count": 17,
+   "total_bytes": 222616,
+   "files": {
+    "calls/calls.jsonl": "47fbf09814a36f52feac0ac7d11ece5c21fe9e6aa19cbb970193c192bfa24dd7",
+    "calls/requests/t00.json": "b604c35c5dca58c410f9212afbfb72cc32577df1d505b6ce8c3f3ae81c5eb507",
+    "calls/requests/t01.json": "5a7da72ae9dd4f00c4787592c7346749aea0bc496d876d72ea902e87095d04ff",
+    "calls/responses/t00.json": "d597c63e1405ea5daf07a579c6c936531caf5b2debb128305c57e5028bd536f6",
+    "calls/responses/t01.json": "a2833bfc296ee8ba3ef48055c9240ad618bdd9f4e76d4ed7faa625f4ca61d54e",
+    "execute/f025_20261109T211133_64d43e.jsonl": "2d836ccdd5ce24ea6bf7a1c23392eb0bbf1069e93e54554f62e199fccc68e621",
+    "execute/results.json": "029e508293096e5169dc18e9f77ad27d8bfeefbf0e894f3ead90a097239c9a98",
+    "frozen_src/plan_check.py": "928697f2d1baa0ab070fc4b0639d6b8b9ab59d43d9b539bf7298559952e93d19",
+    "frozen_src/test_plan_check.py": "041fd492c1349893c19805bd90d1e780564110b45728ace247655caad53f72fb",
+    "manifest.json": "5b8ff63c8e3e513c01efa0568aa67ad6de2d681ddc96a893fcee8d207eb18d60",
+    "ollama_journal_window.log": "cb209b0fef1a95b7cbe35d6d958d31dae8e88fe0aa42bb0d4d139aaf0bfa2ed4",
+    "repair2/calls.jsonl": "52b4d3d985f67abc5d040979cb15b9a9ae945af910b6e37264f2b38adb7f8b26",
+    "repair2/ollama_journal_window.log": "2e77618af5d1c46bea6a7ce4bf7192c5f13b2d680d6c14bca5877969db78b991",
+    "repair2/requests/t00.json": "2f7999df59535831044f888d0c6efefa5df636d9d5626c58e4e446444101facc",
+    "repair2/responses/t00.json": "774268529e7cc413d801f5c1f5f0794d45ad10e8e82624289674618236cb3995",
+    "repair2/results.json": "d3f1b8dfaf0cfc613646c1bf828d0607ac37a7d71177b6057148095c95afa8af",
+    "results.json": "17eae0485b7008fc9b44fabb74e670346d86c640d592bb973d46e8c75a28b0be"
+   }
+  }
+ }
+}

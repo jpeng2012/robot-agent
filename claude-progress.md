@@ -1,5 +1,34 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F027–F029 — feasibility query, verified planning, closed-loop replanning (complete)
+
+- **F027:**
+  - Opt-in read-only `check_feasibility` tool (`feasibility.py`, `AgentLoop(feasibility_tool=False)` default),
+    17 tests.
+  - Swift 27B made 0 queries in the nominal episode. The trajectory equalled F025 reactive: 2 invalid, 9 physical,
+    11 calls.
+- **F028:**
+  - `plan_check.py` checks a JSON plan in a fresh fault-free shadow mock through `validate_call`, env transitions,
+    `verify` and `check_goal`. The first failure is reported with feasibility reasons and blockers.
+  - 29 tests, including `AgentLoop` parity and isolation.
+  - **Frozen one-revision run: FAILED.** v0 `DESTINATION_OCCUPIED` (blocker blue); v1 `ALREADY_HOLDING`.
+  - **Separate approved continuation (second revision, beyond the frozen budget):** v2 valid, 7 physical
+    (minimum 5), 3 planning calls, 34.4 s.
+  - Scripted replay of v2 through `AgentLoop`: success, 0 rejections, final state matched the checker's prediction.
+- **F029:**
+  - `shadow_env` from any actual state, `predicted_states`, and an opt-in closed-loop `PlanFollower` (replan after
+    an unexpected failure or deviation, no fallback). 21 tests plus 18 regression tests against the frozen F028
+    checker.
+  - Four pre-registered episodes: success **3/4**, initially valid plans **0/4**, 0 model-caused invalid physical
+    actions.
+  - N2 used up the 2-revision budget and stopped with 0 physical actions, with no fallback.
+  - D1 recovered from the disturbance through one replan from the actual state (12 physical, minimum 10).
+- **Limitations:** n=1 per condition, mock only, hand-derived minimums, revision budgets chosen after F028, and plan
+  replay is not autonomous tool selection.
+- **Verification:** full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 582 passed, 3 skipped, 3 deselected.
+- **Committed:** code, tests, scripts, `docs/f027–f029` artifacts (including `docs/f028/frozen_src`) and the raw-trace
+  sha256 manifests. Raw traces stay gitignored.
+
 ## Session 2026-11-09: F026 — structured world state for dependency planning (complete)
 
 - Opt-in structured observations (region occupancy/capacity, container contents, gripper capacity) derived from the
