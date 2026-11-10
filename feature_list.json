@@ -450,6 +450,18 @@
       ],
       "verification": "Journal counts match; thinking off; digests recorded (base 0cba1eee, 16K tag a0f244d4); original R: 3 truncations at the 4,096-token context; 16K rerun: n_ctx 16384 on all 17 server starts, peak 6,075 tokens, 0 truncations, no length finishes; original traces unchanged",
       "notes": "Original reactive: INCOMPLETE, ended by 4,096-token context truncation after cycling without staging (10 attempts, 4 rejections, 14 calls, 146.9 s). Reactive 16K rerun: success, 14 physical action attempts, 4 rejections plus a rejected finish, 17 LLM calls, 194.6 s; staging found only after a rejected finish. Verified plan: success, 6 actions (minimum), 0 rejections, 3 planning calls (2 revisions), 35.4 s. The verified workflow combines action contracts, full-plan generation, verification and scripted execution; improvements are not attributable to verification alone. n=1 per arm, one layout, mock. Details: docs/robot_agent_f031_findings.md."
+    },
+    {
+      "id": "F032",
+      "title": "Planning vs plan-verification ablation on a three-cube dependency chain",
+      "status": "complete",
+      "acceptance": [
+        "New registered task with a depth-2 transitive dependency chain (blue in target, green in parking, storage free; goals red->target, blue->parking, green->storage); no source changes; only green->blue->red of six direct orderings valid; hand-written 6-action solution validated in the checker and through AgentLoop",
+        "Three arms, one episode each: A reactive (contracts in task message), B plan-only (scripted replay, stop at first failure, no fallback), C verified-plan reusing B's byte-identical initial plan with at most 2 revisions",
+        "swift15-27b:iq3xxs-ctx16k with 16,384-token context verified before and during the run; temperature 0; thinking off; budgets 20/8/2"
+      ],
+      "verification": "Journal matches 14 calls; 0 truncations; no length finishes; peak context 6,044; all 14 server starts n_ctx 16384; thinking off; digest a0f244d4 unchanged; B/C initial plan identical; source unchanged",
+      "notes": "A reactive: success, 9 attempts (min 6), 1 rejection, 11 calls, 160.3 s. B plan-only: failed at the second action (mention-order plan; DESTINATION_OCCUPIED), 1 call. C verified: success, 6 actions, 0 rejections; repair v0 blocked by blue -> v1 blocked by green -> v2 valid; 2 new calls (3 incl. B's plan), ~39.4 s incl. B's call. B vs C isolates verification plus repair combined, not verification alone; B/C use scripted replay, A autonomous selection; deterministic single counts, not rates. Potential scaling limit: one dependency resolved per revision vs a 2-revision budget. Details: docs/robot_agent_f032_findings.md."
     }
   ],
   "backlog": [
@@ -545,7 +557,8 @@
       "docs/robot_agent_f026_findings.md",
       "docs/robot_agent_f027_f029_findings.md",
       "docs/robot_agent_f030_findings.md",
-      "docs/robot_agent_f031_findings.md"
+      "docs/robot_agent_f031_findings.md",
+      "docs/robot_agent_f032_findings.md"
     ],
     "next_research_direction": "undecided; verified planning (F028-F030) avoids model-caused invalid actions, but initial plans stay 0/4 valid with or without action contracts. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }

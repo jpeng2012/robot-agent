@@ -1,5 +1,26 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F032 — planning vs plan-verification ablation, three-cube dependency chain (complete)
+
+- **Task:** a depth-2 transitive chain (blue in target, green in parking, storage free; goals red→target,
+  blue→parking, green→storage). Instruction in mention order, no hint. No source changes. Only green→blue→red of the
+  six orderings is valid (6 actions, no staging); the hand-written solution was validated in the checker and through
+  `AgentLoop`.
+- **Setup:** `swift15-27b:iq3xxs-ctx16k`, with 16,384 tokens verified before and during the run (14 starts, peak
+  6,044, 0 truncations). F030 contracts in every arm. One episode each.
+- **Results:**
+  - **A reactive:** success, 9 attempts (minimum 6), 1 rejection, 11 calls, 160.3 s.
+  - **B plan-only:** failed at its second action; the mention-order plan put red into the occupied target.
+  - **C verified**, from B's identical plan: v0 blocked by blue → v1 blocked by green → v2 valid. Success, 6 actions,
+    0 rejections, 2 new calls (about 39.4 s including B's planning call).
+- **Attribution:** B vs C isolates verification plus repair combined, not verification alone. B and C use scripted
+  replay; A uses autonomous selection. These are deterministic single counts, not rates.
+- **Potential scaling limit:** repair resolved one dependency per revision, against a budget of 2 revisions.
+- **Verification:** no source changes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 582 passed, 3 skipped,
+  3 deselected.
+- **Committed:** `f032_eval.py`, the findings doc, `docs/f032` artifacts and the raw-trace sha256 manifest. Raw traces
+  stay gitignored.
+
 ## Session 2026-11-09: F031 — cyclic dependency (two-cube swap), reactive vs verified-plan Swift (complete)
 
 - **Scenario:** the committed SWAP layout (each cube in the other's goal region) with the frozen F011c instruction.

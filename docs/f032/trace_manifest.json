@@ -1,0 +1,51 @@
+{
+ "note": "raw traces are gitignored; this manifest pins every file by sha256",
+ "roots": {
+  "traces/f032_v1": {
+   "count": 40,
+   "total_bytes": 957534,
+   "files": {
+    "calls.jsonl": "ffd63cc48a46034173757df55eef38c8bc5e57955cce80b6c2f18991f36cfac4",
+    "dry_run/A/f032_chain_20261109T233112_05b944.jsonl": "0c82ea44d01f99955e9b8145d960859cfa976e69af4f1db98876993034e09453",
+    "dry_run/B/f032_chain_20261109T233112_472140.jsonl": "0221b763ff25b84eabe0ed30d67aa54c0341386edb436402036bc8573c1486f1",
+    "dry_run/C/f032_chain_20261109T233112_e1b227.jsonl": "c2ddbd0480a0405dc2de489e20d0161e26e032dcec21d7c5b595f5ee314d1ea8",
+    "dry_run/solution/f032_chain_20261109T233112_66f38a.jsonl": "70bae600b2e935a73fac9aa7258945fc19fb2968405401d9fd67f3bc319e9b1b",
+    "manifest.json": "19a17da5c5076fa54ba35ffc70d7f354f829982e5c7e16b48443861c5ea4a311",
+    "ollama_journal_window.log": "bcd56eaa162bce056d0be9b01062e3187212ae6d7b8d3c5c721b2a3ef2804140",
+    "preload_journal.log": "3a2927656a5aa7d4933640723bccbb90f1ebc7dea33fe69e28240d421630cd7f",
+    "results.json": "8727300e7e68872557c35ae7bc73a304e95299be03ed2f639be57aa10b787068",
+    "run/A/f032_chain_20261109T233140_8718ff.jsonl": "ac7c9b59ae24240578416280b8dd1ab90115dbd6c13f9436f22e6ca7bae0b5ce",
+    "run/A/requests/t00.json": "68edee2472f14feb30607f6fe5595d82643de6727e3e295b462823a317f25361",
+    "run/A/requests/t01.json": "09a6ed7838cb88066ed28c9266dd55a4aa7d4ff57737a16bf2a6032d5b654986",
+    "run/A/requests/t02.json": "5bc78c0a67ed4aaf0bca7eef0a945af74150a502134b73013495d12f183b01fe",
+    "run/A/requests/t03.json": "c49fa44cd9842776e1ed6364d44f4e9cecf23e9cdb37155b697eacb3eb29d408",
+    "run/A/requests/t04.json": "994f10d3925bfd13e9a6db69d5365517b64bf8592febe54a3f2edc1521c94ad2",
+    "run/A/requests/t05.json": "275109c233e4d38207c0b6a7220f49a94f772ea1e91b6f7a82d48d7a826f3a1f",
+    "run/A/requests/t06.json": "a2e266d570c32a37eec189599b3f92414e0a558a178541d69d0e5c8bea0b1355",
+    "run/A/requests/t07.json": "cc8030641d82d0d403b5dd550c64575231f51f5f9446199bc4435dcda7928764",
+    "run/A/requests/t08.json": "fef8053ee237146f0de23ec46e91d3eabd7f9919cb360786d7fe727bc0b39084",
+    "run/A/requests/t09.json": "c711476b90128d671872e99bf2508de8baad37614a20cc01acc733a10fbcbea9",
+    "run/A/requests/t10.json": "77a3b903a314edf3207d91c6fe6314c2cb1d65e98d476b79bac4f4d42402ef11",
+    "run/A/responses/t00.json": "d842a649b8e76140cb1a023ed5406a05dfeef0761ee7574e7c1f4d725f88037d",
+    "run/A/responses/t01.json": "54a6b916549ad65ab8fa95489e5a1f1c527dde7c74c6e34db3e082e18f421d90",
+    "run/A/responses/t02.json": "bf3b8d89f0a5c9c680def7351c24db96c5a7662ae5284a45b4a3b0255c7e83e0",
+    "run/A/responses/t03.json": "33752991a125b95e5584042ee518beef6d1675b8e9500de23f162b4f0268a7a8",
+    "run/A/responses/t04.json": "7f3bd6d46ccb265429dfe638db6bfa134603004653497011e392017f968d8b7a",
+    "run/A/responses/t05.json": "3f03f991b7c453e07ff460301f447acf11e48852e11fd72aaa808568defce117",
+    "run/A/responses/t06.json": "d9919db87f66f8563f6cda9190f524333cbada89e08ab2611c73ff0f0dd6bb88",
+    "run/A/responses/t07.json": "cf1e09ca50df90e55f441ab0cb07e143f7ae8f4d6d9b93310ae6e57b96bcd25f",
+    "run/A/responses/t08.json": "273d5a7f135c3d325d72ca4161d2e75cc918deb4182bc58238556f96afb0f611",
+    "run/A/responses/t09.json": "abb6678ff3cd0dea9c728b600e597839cdf67eeffe390ba220a6f91228dd493e",
+    "run/A/responses/t10.json": "ea307b9f39b85c72a31f2b1349d26790c04312984c03075fc2d29d3b4fa41159",
+    "run/B/f032_chain_20261109T233433_5d53f0.jsonl": "4df34e1f16ee994878e5c81d41fa6c09b33a9b22bb6cbd59b2ae2a94d11e3696",
+    "run/B/plan/requests/t00.json": "d7eff4855ffe1b026cd9fd583b25f6795a9337264b07fb546ee29e1eba2f4dfa",
+    "run/B/plan/responses/t00.json": "4483fd60a0bd0d878ace27f1444b62876cb3f892a6052e1d9d896e29b56adf39",
+    "run/C/cycle0/requests/t00.json": "1ce91bcc27b2c8bbe68b4f2b6c26c10b69d56b822a572c45e939d05d4c59c15f",
+    "run/C/cycle0/requests/t01.json": "1cd5b284d470ad8b4af6d0943ddf9bad7f04dd655635fcd94a6c981fce0994ee",
+    "run/C/cycle0/responses/t00.json": "3ed8796a978f7b56330d16f3b456c3ad377cdb1e347144eea75652a7a3efd404",
+    "run/C/cycle0/responses/t01.json": "7939d824605a92babcad65e501cfd8b3cc074819e759c779e7037beb42421ff2",
+    "run/C/f032_chain_20261109T233433_d5238b.jsonl": "ad46c6d0e3c367ee1619043b7754d1d6426833c638ec817adfc25f140e236aef"
+   }
+  }
+ }
+}
