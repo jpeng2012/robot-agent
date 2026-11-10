@@ -1,5 +1,25 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F030 — action-contract-aware planning (complete)
+
+- **Intervention:** general open/pick/place contracts and resource rules, derived from the skill preconditions,
+  `placement_conflict` and the mock environment's effects. 17 clauses were validated against the code and frozen
+  (sha256 e9d211b4) before inference. The block was added to every F029 planning message; nothing else changed.
+- **Four frozen F029 episodes, one run each:**
+  - initial-plan validity 0/4 in both F029 and F030, with identical initial plans;
+  - task success 3/4 → 4/4;
+  - minimum action count reached in 2/4 episodes, against 0/4;
+  - 0 model-caused invalid physical actions in both;
+  - 14 vs 13 LLM calls.
+- **Finding:** the contracts did not improve initial planning. They may have improved validator-guided repair, but
+  the evidence is four deterministic episodes.
+- **Costs:** the D1 replan produced one prose-wrapped (`json_invalid`) reply and cost more (74.8 s vs 57.5 s); prompts
+  are about 15% longer.
+- **Verification:** no source changes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 582 passed, 3 skipped,
+  3 deselected.
+- **Committed:** `f030_eval.py`, the findings doc, `docs/f030` artifacts and the raw-trace sha256 manifest. Raw traces
+  stay gitignored.
+
 ## Session 2026-11-09: F027–F029 — feasibility query, verified planning, closed-loop replanning (complete)
 
 - **F027:**

@@ -426,6 +426,18 @@
       ],
       "verification": "Journal matches 14 calls, 0 truncations, thinking off, digest unchanged, no isolation violations, no tool calls, source unchanged during run",
       "notes": "Task success 3/4; initially valid plans 0/4; verified plans 3/4 initial cycles + 1/1 replan; 0 model-caused invalid physical actions. N1/N3: 7 physical (minimum 5). N2: verification budget exhausted (v2 overlap on red's put-down spot) -> stopped with 0 physical actions, no fallback execution. D1: disturbance refused the final delivery; replanned from the actual state (red held, blue back in delivery); recovered, 12 physical (minimum 10), 5 LLM calls. Totals 14 LLM calls, 19,030/1,522 tokens, 159 s. Details: docs/robot_agent_f027_f029_findings.md."
+    },
+    {
+      "id": "F030",
+      "title": "Action-contract-aware planning (explicit skill preconditions/effects in the planning prompt)",
+      "status": "complete",
+      "acceptance": [
+        "General open/pick/place contracts and resource rules derived from the skill preconditions, placement_conflict and mock env effects; 17 clauses validated against the code before inference",
+        "Only change from F029: the contract block inserted after the tool list in every planning message (checked to differ by exactly that block); f029_eval.py, checker, env, skills, follower, budgets and model settings unchanged",
+        "The four frozen F029 episodes (N1, N2, N3, D1), each run once"
+      ],
+      "verification": "Contracts in every request; journal matches 13 calls, 0 truncations, thinking off, digest unchanged, no isolation violations, source unchanged; F029 raw traces re-verified 43/43",
+      "notes": "Initial-plan validity 0/4 in both F029 and F030 (initial plans identical). Task success F029 3/4 -> F030 4/4. Minimum action count reached in 2/4 episodes (N2, N3) vs 0/4. Model-caused invalid physical actions 0 in both. LLM calls 14 vs 13; tokens 19,030/1,522 vs 21,852/1,648. Finding: contracts did not improve initial planning; they may have improved validator-guided repair (four deterministic episodes only). D1 replan produced one prose-wrapped (json_invalid) reply and higher cost (74.8 s vs 57.5 s). Details: docs/robot_agent_f030_findings.md."
     }
   ],
   "backlog": [
@@ -519,8 +531,9 @@
       "docs/robot_agent_f024_findings.md",
       "docs/robot_agent_f025_findings.md",
       "docs/robot_agent_f026_findings.md",
-      "docs/robot_agent_f027_f029_findings.md"
+      "docs/robot_agent_f027_f029_findings.md",
+      "docs/robot_agent_f030_findings.md"
     ],
-    "next_research_direction": "undecided; verified planning (F028/F029) is the most promising harness direction (0 model-caused invalid actions) but limited by plan quality (0/4 initially valid) and n=1 evidence. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
+    "next_research_direction": "undecided; verified planning (F028-F030) avoids model-caused invalid actions, but initial plans stay 0/4 valid with or without action contracts. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }
 }
