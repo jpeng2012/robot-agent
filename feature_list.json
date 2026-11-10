@@ -514,6 +514,18 @@
       ],
       "verification": "Journal matches all calls; no foreign requests; digest a0f244d4 unchanged; no isolation violations; source hashes unchanged at run and at close; no abort",
       "notes": "Task completion verified 6/6 vs reactive 5/6; physical attempts 33 vs 53 (minimum 31); model-caused physical rejections 0 vs 9; LLM calls 16 vs 66; tokens 25,748/1,488 vs 251,232/5,036; wall 244 s vs 936 s. Reactive D-PRE failed (failure budget; reviewed taxonomy: planning, the disturbance was handled on the next action). Verified arm with stated goals: 0/6 initially valid plans, all dependency-order failures (red into the occupied target first); bounded repairs succeeded (CLEAR 1 revision, SWAP 2, both replans valid first attempt); D-PRE recovery included two unnecessary actions (blue re-picked and re-parked). The architectures also differ in planning granularity, prompt presentation and scripted vs model-selected execution, so the improvement is not attributable to verification alone. Deterministic single episodes, counts not rates. Details: docs/robot_agent_f036_findings.md."
+    },
+    {
+      "id": "F037",
+      "title": "Spatial memory on a two-history Robosuite restore task (scripted feasibility, then Swift A/B/C)",
+      "status": "complete",
+      "acceptance": [
+        "Phase 1 (scripted, no model): H1 (red starts in target) and H2 (red starts in parking) share the instruction, task name, blue start and a semantic disturbance (red moved to (-0.05,-0.08) on the first execute call not involving red); both physically feasible; post-disturbance agent-visible states exactly equal (worst difference 0.0); object-centric memory (first/last-seen pose, region, held, step, t; updated only from agent-visible tool results) succeeded in both; deterministic memoryless policy succeeded only in H2; all 12 acceptance criteria true",
+        "Phase 2 (Swift): six inputs frozen before any model call (inputs sha256 726f6e61) after 22 checks (common continuation point, privileged binding check, A identical across histories, B/C carry the correct fact, A/B/C identical outside the history block, memory equals a summary of the raw observation, interfaces unchanged); one episode per condition/history pair; at most 2 checker-guided revisions; only verified plans executed",
+        "Information isolation: boolean goal feedback; replan reasons and planning messages without expected coordinates; goal-free checker (feasibility only, not goal satisfaction); privileged outcome check; a rejected finish ends the episode with no model call, so the model received no goal feedback"
+      ],
+      "verification": "Phase 1 selftest (10 checks) and Phase 2 selftest (11 checks) pass. Phase 2 run: journal matches all 8 calls; no foreign requests; 0 truncations; digest a0f244d4 unchanged; 8 model starts at 16K context, peak 2,695 tokens; no length finishes or tool calls; no isolation violations; sources unchanged; no abort. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped.",
+      "notes": "Goal completion: current-only 0/2 (identical inputs, the same plan in both: blue to target, red never moved); raw history 2/2 (both first replies recalled the correct start region and contained the correct plan but wrapped it in prose and fenced JSON, so one format revision each); structured memory 2/2 (valid first plans, no revisions). 16 physical actions, all successful; 0 physical rejections; no detected leakage. LLM calls 2/4/2 and inference latency 16.1 s/86.9 s/20.9 s for A/B/C. History was necessary to tell the histories apart; structured memory reduced calls and latency here, but the gain is not attributed only to the representation or to spatial reasoning (B's extra revision was a format failure; C precomputes region labels). Limitations: n=1 per cell, full visibility, short horizon, raw history is not full conversation history, goal-free checking verifies feasibility only. Details: docs/robot_agent_f037_findings.md."
     }
   ],
   "backlog": [
@@ -599,9 +611,9 @@
     }
   ],
   "meta": {
-    "last_updated": "2026-11-09",
+    "last_updated": "2026-11-10",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 622 passed, 3 skipped, 3 deselected (F033)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F037 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -614,8 +626,9 @@
       "docs/robot_agent_f033_findings.md",
       "docs/robot_agent_f034_findings.md",
       "docs/robot_agent_f035_findings.md",
-      "docs/robot_agent_f036_findings.md"
+      "docs/robot_agent_f036_findings.md",
+      "docs/robot_agent_f037_findings.md"
     ],
-    "next_research_direction": "undecided; verified planning outperformed reactive Swift on six paired Robosuite scenarios (single deterministic episodes). Open options: repeated seeds and more layouts, carried/placing disturbances, recovery-plan minimality, ablations separating verification from planning granularity and scripted execution."
+    "next_research_direction": "undecided; F037 showed that history is necessary for the two-history restore task and that Swift used both raw-observation and structured-memory history correctly (structured memory used fewer calls and less latency, n=1 per cell). Open options: repeated trials, a format-robust parser or prompt to separate format from representation, partial observability (needs an opt-in AgentLoop view and a sensing tool; an architecture change requiring approval), longer horizons, a comparison with full conversation history."
   }
 }

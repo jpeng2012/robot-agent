@@ -1,0 +1,298 @@
+{
+ "run_order": [
+  [
+   "A",
+   "H1"
+  ],
+  [
+   "A",
+   "H2"
+  ],
+  [
+   "B",
+   "H1"
+  ],
+  [
+   "B",
+   "H2"
+  ],
+  [
+   "C",
+   "H1"
+  ],
+  [
+   "C",
+   "H2"
+  ]
+ ],
+ "messages": {
+  "A/H1": "Task: The red cube must end in the region it started in. Put the blue cube in the other region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers\n\nExecution was interrupted because the scene changed unexpectedly. Plan from the current observation.\n\nCurrent observation:\n```json\n{\n \"t\": 7.7,\n \"step\": 1,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.05,\n    \"y\": -0.08,\n    \"z\": -0.00021551084043058832\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.04682266104786865,\n    \"y\": -0.050963718266571804,\n    \"z\": 0.1015824790634503\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.046134961983438194,\n   \"y\": -0.05103420436567542,\n   \"z\": 0.12050099854972662\n  },\n  \"holding\": \"cube_blue\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+  "A/H2": "Task: The red cube must end in the region it started in. Put the blue cube in the other region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers\n\nExecution was interrupted because the scene changed unexpectedly. Plan from the current observation.\n\nCurrent observation:\n```json\n{\n \"t\": 7.7,\n \"step\": 1,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.05,\n    \"y\": -0.08,\n    \"z\": -0.00021551084043058832\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.04682266104786865,\n    \"y\": -0.050963718266571804,\n    \"z\": 0.1015824790634503\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.046134961983438194,\n   \"y\": -0.05103420436567542,\n   \"z\": 0.12050099854972662\n  },\n  \"holding\": \"cube_blue\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+  "B/H1": "Task: The red cube must end in the region it started in. Put the blue cube in the other region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers\n\nExecution was interrupted because the scene changed unexpectedly. Plan from the current observation.\n\nEarlier observation (recorded at step 0, before any action was executed):\n```json\n{\n \"t\": 0.0,\n \"step\": 0,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": -0.00021551005378361854\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.05,\n    \"y\": -0.05,\n    \"z\": -0.00021551005378328547\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": -0.09731096042337199,\n   \"y\": 0.0009175618234941187,\n   \"z\": 0.1874005418115584\n  },\n  \"holding\": null\n }\n}\n```\n\nCurrent observation:\n```json\n{\n \"t\": 7.7,\n \"step\": 1,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.05,\n    \"y\": -0.08,\n    \"z\": -0.00021551084043058832\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.04682266104786865,\n    \"y\": -0.050963718266571804,\n    \"z\": 0.1015824790634503\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.046134961983438194,\n   \"y\": -0.05103420436567542,\n   \"z\": 0.12050099854972662\n  },\n  \"holding\": \"cube_blue\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+  "B/H2": "Task: The red cube must end in the region it started in. Put the blue cube in the other region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers\n\nExecution was interrupted because the scene changed unexpectedly. Plan from the current observation.\n\nEarlier observation (recorded at step 0, before any action was executed):\n```json\n{\n \"t\": 0.0,\n \"step\": 0,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": -0.00021551005378361854\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.05,\n    \"y\": -0.05,\n    \"z\": -0.00021551005378328547\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": -0.09731096042337199,\n   \"y\": 0.0009175618234941187,\n   \"z\": 0.1874005418115584\n  },\n  \"holding\": null\n }\n}\n```\n\nCurrent observation:\n```json\n{\n \"t\": 7.7,\n \"step\": 1,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.05,\n    \"y\": -0.08,\n    \"z\": -0.00021551084043058832\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.04682266104786865,\n    \"y\": -0.050963718266571804,\n    \"z\": 0.1015824790634503\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.046134961983438194,\n   \"y\": -0.05103420436567542,\n   \"z\": 0.12050099854972662\n  },\n  \"holding\": \"cube_blue\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+  "C/H1": "Task: The red cube must end in the region it started in. Put the blue cube in the other region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers\n\nExecution was interrupted because the scene changed unexpectedly. Plan from the current observation.\n\nScene memory (object-centric record built from earlier observations: for each cube, the first and the last time it was seen, with pose, region, whether it was held, step and time):\n```json\n{\n \"cube_red\": {\n  \"first_seen\": {\n   \"pose\": [\n    0.07,\n    0.2,\n    -0.00021551005378361854\n   ],\n   \"region\": \"target\",\n   \"held\": false,\n   \"step\": 0,\n   \"t\": 0.0\n  },\n  \"last_seen\": {\n   \"pose\": [\n    -0.05,\n    -0.08,\n    -0.00021551084043058832\n   ],\n   \"region\": null,\n   \"held\": false,\n   \"step\": 1,\n   \"t\": 7.7\n  }\n },\n \"cube_blue\": {\n  \"first_seen\": {\n   \"pose\": [\n    0.05,\n    -0.05,\n    -0.00021551005378328547\n   ],\n   \"region\": null,\n   \"held\": false,\n   \"step\": 0,\n   \"t\": 0.0\n  },\n  \"last_seen\": {\n   \"pose\": [\n    0.04682266104786865,\n    -0.050963718266571804,\n    0.1015824790634503\n   ],\n   \"region\": null,\n   \"held\": true,\n   \"step\": 1,\n   \"t\": 7.7\n  }\n }\n}\n```\n\nCurrent observation:\n```json\n{\n \"t\": 7.7,\n \"step\": 1,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.05,\n    \"y\": -0.08,\n    \"z\": -0.00021551084043058832\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.04682266104786865,\n    \"y\": -0.050963718266571804,\n    \"z\": 0.1015824790634503\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.046134961983438194,\n   \"y\": -0.05103420436567542,\n   \"z\": 0.12050099854972662\n  },\n  \"holding\": \"cube_blue\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+  "C/H2": "Task: The red cube must end in the region it started in. Put the blue cube in the other region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (rules this robot enforces):\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; the cube's position is within reach\n    (x in [-0.15, 0.15], y in [-0.12, 0.36])\n  effects: the cube is held (lifted) and the gripper is occupied; the cube no longer occupies its previous\n    position or region\n\nplace(object_id, destination):\n  requires: the cube is the one currently held; the destination is within reach (x in [-0.15, 0.15], y in [-0.12, 0.36]);\n    if the destination lies in a target region, no other cube is in that region; the destination is at least 0.11 m\n    (centre to centre) from every other cube (finger clearance 0.09 m plus 0.02 m landing tolerance)\n  effects: the cube rests within 0.02 m of the destination and the gripper is empty; if it rests in a target\n    region, it is in that region\n\nResources:\n  - gripper: holds at most one cube\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - there are no containers\n\nExecution was interrupted because the scene changed unexpectedly. Plan from the current observation.\n\nScene memory (object-centric record built from earlier observations: for each cube, the first and the last time it was seen, with pose, region, whether it was held, step and time):\n```json\n{\n \"cube_red\": {\n  \"first_seen\": {\n   \"pose\": [\n    -0.08,\n    0.2,\n    -0.00021551005378361854\n   ],\n   \"region\": \"parking\",\n   \"held\": false,\n   \"step\": 0,\n   \"t\": 0.0\n  },\n  \"last_seen\": {\n   \"pose\": [\n    -0.05,\n    -0.08,\n    -0.00021551084043058832\n   ],\n   \"region\": null,\n   \"held\": false,\n   \"step\": 1,\n   \"t\": 7.7\n  }\n },\n \"cube_blue\": {\n  \"first_seen\": {\n   \"pose\": [\n    0.05,\n    -0.05,\n    -0.00021551005378328547\n   ],\n   \"region\": null,\n   \"held\": false,\n   \"step\": 0,\n   \"t\": 0.0\n  },\n  \"last_seen\": {\n   \"pose\": [\n    0.04682266104786865,\n    -0.050963718266571804,\n    0.1015824790634503\n   ],\n   \"region\": null,\n   \"held\": true,\n   \"step\": 1,\n   \"t\": 7.7\n  }\n }\n}\n```\n\nCurrent observation:\n```json\n{\n \"t\": 7.7,\n \"step\": 1,\n \"objects\": {\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.05,\n    \"y\": -0.08,\n    \"z\": -0.00021551084043058832\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.04682266104786865,\n    \"y\": -0.050963718266571804,\n    \"z\": 0.1015824790634503\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.07,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.08,\n    \"y\": 0.2,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 7.7\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.046134961983438194,\n   \"y\": -0.05103420436567542,\n   \"z\": 0.12050099854972662\n  },\n  \"holding\": \"cube_blue\"\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish."
+ },
+ "messages_sha256": {
+  "A/H1": "9e4684699df414f7e64757cd63bfb121f729be40987c139c06a898eedcf105cf",
+  "A/H2": "9e4684699df414f7e64757cd63bfb121f729be40987c139c06a898eedcf105cf",
+  "B/H1": "3f2b8add43ade4429b76bfde0e0067be20f742d1b70e08f2deecaf789ff9e808",
+  "B/H2": "196cdcc524cb0666848ead3155cc29ff0b8ac0c3af6739307060c4e9b8cec57a",
+  "C/H1": "fafde5f565e481d73abfc46c8470c20b7328050845e20022de4e3d26785da59b",
+  "C/H2": "de8580eaa73b728537ecb5b35da80f1e4e78d2fb42085f424fb30146dc409e1d"
+ },
+ "system_prompt": "You control a robot arm on a tabletop by calling tools.\n- Ground every action on the most recent world_state; object poses can change at any time.\n- Every tool result includes a fresh world_state, also after failures.\n- Use exactly the parameter names defined in each tool's schema.\n- Failed results include an error {code, detail}. Read it and choose a new action;\n  transient failures have already been retried for you. If a call fails, the remaining\n  calls in that turn are skipped.\n- Call finish only when the task is done. The goal is verified independently and\n  finish is rejected with GOAL_NOT_MET if it is not satisfied.",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "prefix_plan": [
+  {
+   "op": "pick",
+   "object_id": "cube_blue"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_blue",
+   "destination": {
+    "x": 0.05,
+    "y": -0.05
+   }
+  },
+  {
+   "op": "finish"
+  }
+ ],
+ "interrupt_line": "Execution was interrupted because the scene changed unexpectedly. Plan from the current observation.",
+ "history_headers": {
+  "B": "Earlier observation (recorded at step 0, before any action was executed):",
+  "C": "Scene memory (object-centric record built from earlier observations: for each cube, the first and the last time it was seen, with pose, region, whether it was held, step and time):"
+ },
+ "model": "swift15-27b:iq3xxs-ctx16k",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "max_revisions": 2,
+ "max_replans": 1,
+ "agentloop_budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "tolerances": {
+  "xy": 0.02,
+  "z": 0.025,
+  "held_pose": false
+ },
+ "clearance": 0.11,
+ "checker": "goal-free task copy (goal=[]): action feasibility only, NOT goal satisfaction",
+ "outcome": "AgentLoop goal_check + independent check_goal on the final simulator state (privileged)",
+ "goal_bindings_privileged": {
+  "H1": {
+   "correct_plan": [
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ],
+   "correct_valid_privileged": true,
+   "other_plan": [
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ],
+   "other_code_privileged": "GOAL_NOT_MET"
+  },
+  "H2": {
+   "correct_plan": [
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ],
+   "correct_valid_privileged": true,
+   "other_plan": [
+    {
+     "op": "place",
+     "object_id": "cube_blue",
+     "destination": {
+      "region": "parking"
+     }
+    },
+    {
+     "op": "pick",
+     "object_id": "cube_red"
+    },
+    {
+     "op": "place",
+     "object_id": "cube_red",
+     "destination": {
+      "region": "target"
+     }
+    },
+    {
+     "op": "finish"
+    }
+   ],
+   "other_code_privileged": "GOAL_NOT_MET"
+  }
+ },
+ "checks": {
+  "continuation_blue_held_red_at_C": true,
+  "continuation_states_equal": true,
+  "prefix_identical_and_disturbance_on_pick_blue": true,
+  "replan_trigger_state_deviation": true,
+  "goal_bindings_need_history": true,
+  "task_goals_match_histories": true,
+  "A_inputs_identical": true,
+  "B_H1_red_initially_in_target": true,
+  "C_H1_red_first_seen_in_target": true,
+  "B_H2_red_initially_in_parking": true,
+  "C_H2_red_first_seen_in_parking": true,
+  "no_leak_tokens": true,
+  "no_goal_or_task_metadata_in_inputs": true,
+  "H1_templates_equal_outside_history_block": true,
+  "H1_memory_first_seen_equals_raw_initial": true,
+  "H1_memory_last_seen_equals_current": true,
+  "H2_templates_equal_outside_history_block": true,
+  "H2_memory_first_seen_equals_raw_initial": true,
+  "H2_memory_last_seen_equals_current": true,
+  "contracts_sha": true,
+  "interfaces_unchanged": true,
+  "no_validation_errors": true
+ },
+ "leaks": [],
+ "state_equivalence": {
+  "('A', 'H1')~('A', 'H2')": [
+   true,
+   0.0
+  ],
+  "('A', 'H1')~('B', 'H1')": [
+   true,
+   0.0
+  ],
+  "('A', 'H1')~('B', 'H2')": [
+   true,
+   0.0
+  ],
+  "('A', 'H1')~('C', 'H1')": [
+   true,
+   0.0
+  ],
+  "('A', 'H1')~('C', 'H2')": [
+   true,
+   0.0
+  ],
+  "('A', 'H2')~('B', 'H1')": [
+   true,
+   0.0
+  ],
+  "('A', 'H2')~('B', 'H2')": [
+   true,
+   0.0
+  ],
+  "('A', 'H2')~('C', 'H1')": [
+   true,
+   0.0
+  ],
+  "('A', 'H2')~('C', 'H2')": [
+   true,
+   0.0
+  ],
+  "('B', 'H1')~('B', 'H2')": [
+   true,
+   0.0
+  ],
+  "('B', 'H1')~('C', 'H1')": [
+   true,
+   0.0
+  ],
+  "('B', 'H1')~('C', 'H2')": [
+   true,
+   0.0
+  ],
+  "('B', 'H2')~('C', 'H1')": [
+   true,
+   0.0
+  ],
+  "('B', 'H2')~('C', 'H2')": [
+   true,
+   0.0
+  ],
+  "('C', 'H1')~('C', 'H2')": [
+   true,
+   0.0
+  ]
+ },
+ "phase1_manifest_sha256": "70d9dce7cd646959765c4994793cbc2222ef4399cf5cd9e962ff6397d3aa555c",
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "f895f762faf4b7744061d5bacb4e3c59197212a68adc7704debf2317e15dc195",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/robosuite_env.py": "2f2ec14bb5dda00276e412f867b135659d5718588c4dbc8ea18dd7c5b75a4caa",
+  "src/robot_agent/robosuite_worker.py": "61f09413fd1541e26216a4fdf7b44949a3fad3901d04b237705136377e0daadd",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "tests/test_robosuite_multi.py": "042b7c44c5ebbe5e457277a71e953acf63e754a5c9b0fbf1b5a9bba452b961a6",
+  "f033_swift.py": "3079665f4018c990346eec8134f3eefe9bfa2ab54f995d2587a28c55ab8018d2",
+  "f033_eval.py": "0fb3db2a45f3adad104b2d679bb29daca85a25c3595b5bd4cc19cf4818cf8ffa",
+  "f032_eval.py": "fab5073bedfe48d2747f484ed70b031ea746acef1b1c4cb26b4e48c96dace32b",
+  "f031_ctx16k.py": "e5f0bfb2cdc7b8f364fcf4b22363680f997c1bcab1ddc2dd201d9ae69db5819c",
+  "f030_eval.py": "aec7c91124554733e0215f7238a606deffa7578708c5b752bc386dd6a2eb2645",
+  "f029_eval.py": "ba417bfa920ef4ac700a6372bd4ddf5b151d4a44d3214eab836c560aa170bc2b",
+  "f036_eval.py": "923f5755c196b7ea85f5d0c1999e1c5a8bf9915712ef65e37beac07a6cc05d07",
+  "f037_phase1.py": "bdebfcfb8a8ad871973d30e5a2fd251f821126741d3daca6436e4df554dbe0fe",
+  "f028_eval.py": "1bd3a332d34974cf8a759d79b8c087dfacb61d0f6377ff31971e894cdd53268b"
+ },
+ "script_sha256": "f7905823b32c1eb4752c5a16e2a7c0c35bc6b3fcd88da17b459d6c061361a5eb"
+}

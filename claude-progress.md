@@ -1,5 +1,41 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F037 — spatial memory on a two-history Robosuite restore task (complete)
+
+- **Task:** "The red cube must end in the region it started in. Put the blue cube in the other region."
+  - H1: red starts in target. H2: red starts in parking.
+  - Same task name, blue start and semantic disturbance (red moved to C on the first execute call not involving red).
+  - After the disturbance the agent sees exactly equal states in H1 and H2 (worst difference 0.0): blue held, red at C.
+- **Isolation:**
+  - boolean goal feedback;
+  - no expected coordinates in replan reasons or planning messages;
+  - a goal-free checker, which establishes feasibility only, not goal satisfaction;
+  - a privileged outcome check;
+  - a rejected `finish` ends the episode with no model call.
+- **Phase 1 (scripted, `f037_phase1.py`):**
+  - object-centric memory succeeded in both histories;
+  - the deterministic memoryless policy succeeded only in H2;
+  - all 12 acceptance criteria true.
+- **Phase 2 (Swift, `f037_phase2.py`):**
+  - **Frozen inputs:** six inputs frozen before any call (sha256 `726f6e61`) after 22 checks.
+  - **Protocol:** the scripted prefix and disturbance were common to all six; one episode per condition and history;
+    at most 2 revisions.
+  - **Results:**
+    - current-only 0/2: identical inputs and the same plan in both (blue to target, red never moved);
+    - raw history 2/2: the correct recall in prose with fenced JSON, so one format revision each;
+    - structured memory 2/2: valid first plans, no revisions.
+  - **Execution:** 0 physical rejections; no detected leakage. LLM calls 2/4/2, inference latency 16.1/86.9/20.9 s
+    for A/B/C.
+  - **Model:** `swift15-27b:iq3xxs-ctx16k`, digest `a0f244d4`, 16K verified, peak 2,695 tokens.
+- **Interpretation:** history was necessary. Structured memory reduced calls and latency here, but the gain is not
+  attributed only to the representation: B's extra revision was a format failure, and C precomputes region labels.
+  Single trials, full visibility, short horizon. Raw history is not full conversation history.
+- **Verification:** both self-tests pass. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+  No source changes.
+- **Committed:** both scripts, the findings, the `docs/f037` artifacts (Phase 1 manifest and results; Phase 2 frozen
+  inputs and their hash, results, calls, pre-run journal) and the raw-trace sha256 manifest. Raw traces stay
+  gitignored.
+
 ## Session 2026-11-10: F036 — reactive vs verified-plan Swift on six paired Robosuite scenarios (complete), F033–F035 corrected
 
 - **Matrix:** frozen (sha256 3f67d73c): 2 nominal CLEAR, 2 nominal SWAP, D-PRE (pre-pick displacement), D-POST
