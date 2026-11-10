@@ -1,5 +1,27 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-09: F031 — cyclic dependency (two-cube swap), reactive vs verified-plan Swift (complete)
+
+- **Scenario:** the committed SWAP layout (each cube in the other's goal region) with the frozen F011c instruction.
+  No source changes were needed; 10 support checks passed, including a hand-written 6-action solution through
+  `AgentLoop`.
+- **Original reactive run:** INCOMPLETE. It cycled without staging (10 attempts, 4 rejections), then hit the
+  4,096-token context: 3 `length` finishes and the loop ended it. 14 calls, 146.9 s.
+- **Reactive 16K rerun (separately approved):**
+  - Model tag `swift15-27b:iq3xxs-ctx16k` (base plus `num_ctx 16384`, same weights and template, digest a0f244d4).
+  - The context was verified in the server journal before and during the run (`n_ctx` 16384 on all 17 starts, peak
+    6,075 tokens, 0 truncations).
+  - Result: success, 14 physical action attempts, 4 rejections plus a rejected finish, 17 LLM calls, 194.6 s. It
+    staged only after a rejected finish.
+- **Verified plan (F029 protocol plus F030 contracts):** success, 6 actions (minimum), 0 rejections, 3 planning calls
+  (2 revisions), 35.4 s.
+- **Attribution:** the verified workflow combines contracts, full-plan generation, verification and scripted
+  execution, so its advantage is not attributable to verification alone. n=1 per arm, one layout, mock.
+- **Verification:** no source changes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 582 passed, 3 skipped,
+  3 deselected.
+- **Committed:** `f031_eval.py`, `f031_ctx16k.py`, the findings doc, `docs/f031` artifacts and the raw-trace sha256
+  manifest. Raw traces stay gitignored.
+
 ## Session 2026-11-09: F030 — action-contract-aware planning (complete)
 
 - **Intervention:** general open/pick/place contracts and resource rules, derived from the skill preconditions,

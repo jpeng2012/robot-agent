@@ -1,0 +1,50 @@
+{
+ "purpose": "F031 arm R rerun without the 4,096-token context confound",
+ "f031_manifest_sha256": "76237ab7cc963d0441f5958b1ed5c7043197a6aa13277cb9a4223622e0ed671c",
+ "model": "swift15-27b:iq3xxs-ctx16k",
+ "base_model": "swift15-27b:iq3xxs",
+ "num_ctx": 16384,
+ "model_identity": {
+  "base_modelfile": [
+   "FROM /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "TEMPLATE {{ .Prompt }}",
+   "RENDERER qwen3.5",
+   "PARSER qwen3.5"
+  ],
+  "derived_modelfile": [
+   "FROM /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "TEMPLATE {{ .Prompt }}",
+   "RENDERER qwen3.5",
+   "PARSER qwen3.5",
+   "PARAMETER num_ctx 16384"
+  ],
+  "only_difference": true,
+  "same_template": true,
+  "same_details": true,
+  "same_model_info": true,
+  "base_digest": "0cba1eeef0eff91fa9cb9cf7625d9e0ec0f263095a0b8167e7c38ab48188b564",
+  "derived_digest": "a0f244d468230d4f41af99f26f2f3c35cd49e01f43489cc1f8daec429578b87b"
+ },
+ "preload_context_check": {
+  "llama_server_starts": 1,
+  "all_cmd_ctx": [
+   16384
+  ],
+  "all_n_ctx": [
+   16384
+  ],
+  "context_shift_flag": true
+ },
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "stop_rule": "finish_reason == length aborts the episode; no retry",
+ "script_sha256": "e5f0bfb2cdc7b8f364fcf4b22363680f997c1bcab1ddc2dd201d9ae69db5819c",
+ "f031_script_sha256": "c13f9be09cc2cd26d48c280a86129028790c33e643dd18cc19c995b17e7dce56"
+}

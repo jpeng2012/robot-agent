@@ -438,6 +438,18 @@
       ],
       "verification": "Contracts in every request; journal matches 13 calls, 0 truncations, thinking off, digest unchanged, no isolation violations, source unchanged; F029 raw traces re-verified 43/43",
       "notes": "Initial-plan validity 0/4 in both F029 and F030 (initial plans identical). Task success F029 3/4 -> F030 4/4. Minimum action count reached in 2/4 episodes (N2, N3) vs 0/4. Model-caused invalid physical actions 0 in both. LLM calls 14 vs 13; tokens 19,030/1,522 vs 21,852/1,648. Finding: contracts did not improve initial planning; they may have improved validator-guided repair (four deterministic episodes only). D1 replan produced one prose-wrapped (json_invalid) reply and higher cost (74.8 s vs 57.5 s). Details: docs/robot_agent_f030_findings.md."
+    },
+    {
+      "id": "F031",
+      "title": "Cyclic dependency (two-cube swap): reactive vs verified-plan Swift",
+      "status": "complete",
+      "acceptance": [
+        "Committed SWAP layout and goals with the frozen F011c unhinted instruction; no source changes; 10 support checks (two goals, checker rejects naive plan, hand-written 6-action solution valid and executes through AgentLoop, both arms scripted)",
+        "Paired run, one episode per arm: R = production reactive AgentLoop; V = F029 verified-plan protocol with the F030 contract planning message",
+        "Separately approved reactive rerun with a 16,384-token context (derived tag swift15-27b:iq3xxs-ctx16k = base + PARAMETER num_ctx 16384; effective context verified in the server journal before and during the run)"
+      ],
+      "verification": "Journal counts match; thinking off; digests recorded (base 0cba1eee, 16K tag a0f244d4); original R: 3 truncations at the 4,096-token context; 16K rerun: n_ctx 16384 on all 17 server starts, peak 6,075 tokens, 0 truncations, no length finishes; original traces unchanged",
+      "notes": "Original reactive: INCOMPLETE, ended by 4,096-token context truncation after cycling without staging (10 attempts, 4 rejections, 14 calls, 146.9 s). Reactive 16K rerun: success, 14 physical action attempts, 4 rejections plus a rejected finish, 17 LLM calls, 194.6 s; staging found only after a rejected finish. Verified plan: success, 6 actions (minimum), 0 rejections, 3 planning calls (2 revisions), 35.4 s. The verified workflow combines action contracts, full-plan generation, verification and scripted execution; improvements are not attributable to verification alone. n=1 per arm, one layout, mock. Details: docs/robot_agent_f031_findings.md."
     }
   ],
   "backlog": [
@@ -532,7 +544,8 @@
       "docs/robot_agent_f025_findings.md",
       "docs/robot_agent_f026_findings.md",
       "docs/robot_agent_f027_f029_findings.md",
-      "docs/robot_agent_f030_findings.md"
+      "docs/robot_agent_f030_findings.md",
+      "docs/robot_agent_f031_findings.md"
     ],
     "next_research_direction": "undecided; verified planning (F028-F030) avoids model-caused invalid actions, but initial plans stay 0/4 valid with or without action contracts. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }

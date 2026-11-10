@@ -1,0 +1,146 @@
+{
+ "task": {
+  "name": "f031_swap",
+  "instruction": "Put the red cube in the target region and the blue cube in the parking region.",
+  "layout": {
+   "target": [
+    "target_region",
+    0.05,
+    0.3
+   ],
+   "cube_blue": [
+    "cube",
+    0.05,
+    0.3
+   ],
+   "parking": [
+    "target_region",
+    -0.25,
+    0.3
+   ],
+   "cube_red": [
+    "cube",
+    -0.25,
+    0.3
+   ]
+  },
+  "goal": [
+   {
+    "obj": "cube_blue",
+    "region": "parking",
+    "half_x": 0.045,
+    "half_y": 0.045,
+    "z_tol": 0.025
+   },
+   {
+    "obj": "cube_red",
+    "region": "target",
+    "half_x": 0.045,
+    "half_y": 0.045,
+    "z_tol": 0.025
+   }
+  ]
+ },
+ "instruction": "Put the red cube in the target region and the blue cube in the parking region.",
+ "min_physical": 6,
+ "min_rationale": "each cube must be picked and placed at least once (4 actions); the first place of either cube cannot be its goal region, which the other cube occupies, so one cube must be staged and re-picked (+2): 6",
+ "hand_written_solution": [
+  {
+   "op": "pick",
+   "object_id": "cube_red"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_red",
+   "destination": {
+    "x": -0.25,
+    "y": 0.05
+   }
+  },
+  {
+   "op": "pick",
+   "object_id": "cube_blue"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_blue",
+   "destination": {
+    "region": "parking"
+   }
+  },
+  {
+   "op": "pick",
+   "object_id": "cube_red"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_red",
+   "destination": {
+    "region": "target"
+   }
+  },
+  {
+   "op": "finish"
+  }
+ ],
+ "support_checks": {
+  "two_goals": true,
+  "each_cube_occupies_the_others_goal": true,
+  "tools_without_containers": true,
+  "solution_checker_valid_6": true,
+  "naive_rejected_with_blocker": true,
+  "solution_executes_6_goal_met": true,
+  "solution_final_matches_checker": true,
+  "arm_v_scripted": true,
+  "arm_v_message_has_contracts": true,
+  "arm_r_scripted": true
+ },
+ "naive_check": {
+  "failed_step": 1,
+  "code": "DESTINATION_OCCUPIED",
+  "blockers": [
+   "cube_blue"
+  ]
+ },
+ "arms": {
+  "R": "production AgentLoop, SYSTEM_PROMPT, tool schemas; Swift chooses every action",
+  "V": "F029 verified-plan protocol with the F030 contract planning message"
+ },
+ "run_order": [
+  "R",
+  "V"
+ ],
+ "arm_v_planning_message": "Task: Put the red cube in the target region and the blue cube in the parking region.\n\nAvailable actions:\n- observe: Return the current world state.\n- pick: Move to (x, y) and grasp the object.\n- place: Move the held object to (x, y) and release it.\n- finish: Declare the task complete. The goal is verified independently.\n\nAction contracts (general rules the robot enforces for every task):\n\nopen(container_id):\n  requires: container_id is a container; the gripper is empty; the container is closed\n  effects: the container is open; objects inside it can now be picked (they stay inside until picked)\n\npick(object_id):\n  requires: the gripper is empty; the object is a cube; if the object is inside a container, that container is open\n  effects: the object is held (lifted off the table) and the gripper is occupied; the object is no longer inside any\n    container and no longer occupies its previous position or region\n\nplace(object_id, destination):\n  requires: the object is the one currently held; the destination is in the workspace (x and y in [-0.5, 0.5]);\n    if the destination lies in a target region, no other cube is in that region; the placed cube does not overlap\n    another cube resting on the table\n  effects: the object rests at the destination and the gripper is empty; if the destination is in a target region,\n    the object is in that region\n\nResources:\n  - gripper: holds at most one object\n  - target region: contains at most one cube; a cube is in a region when its centre is within 0.045 m of the\n    region centre in both x and y\n  - cubes are 0.04 m wide; two cubes overlap when their centres are less than 0.04 m apart in both x and y\n  - containers and target regions are not obstacles; placing does not put an object into a container\n\nInitial observation:\n```json\n{\n \"t\": 0.0,\n \"step\": 0,\n \"objects\": {\n  \"target\": {\n   \"id\": \"target\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": 0.05,\n    \"y\": 0.3,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"cube_blue\": {\n   \"id\": \"cube_blue\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": 0.05,\n    \"y\": 0.3,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"parking\": {\n   \"id\": \"parking\",\n   \"kind\": \"target_region\",\n   \"pose\": {\n    \"x\": -0.25,\n    \"y\": 0.3,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  },\n  \"cube_red\": {\n   \"id\": \"cube_red\",\n   \"kind\": \"cube\",\n   \"pose\": {\n    \"x\": -0.25,\n    \"y\": 0.3,\n    \"z\": 0.0\n   },\n   \"visible\": true,\n   \"confidence\": 1.0,\n   \"observed_at\": 0.0\n  }\n },\n \"gripper\": {\n  \"pose\": {\n   \"x\": 0.0,\n   \"y\": 0.0,\n   \"z\": 0.3\n  },\n  \"holding\": null\n }\n}\n```\n\nBefore any action is executed, write the complete plan for this task. The plan is checked before anything is executed. Do not call any tools. Reply with one JSON object and nothing else:\n{\"plan\": [<operation>, ...]}\nwhere each operation is one of:\n{\"op\": \"open\", \"container_id\": \"<container id>\"}\n{\"op\": \"pick\", \"object_id\": \"<object id>\"}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"region\": \"<target_region id>\"}}\n{\"op\": \"place\", \"object_id\": \"<id of the held object>\", \"destination\": {\"x\": <number>, \"y\": <number>}}\n{\"op\": \"finish\"}\npick and place are the actions above; pick coordinates are taken from the current observation. List the operations in execution order and end with finish.",
+ "arm_v_planning_message_sha256": "8f9882d5440e9629ed0e5a91f866ed07b960b3a8ac8d83cdbef55f22d44c54fc",
+ "contracts_sha256": "e9d211b428fe74521edb08e855cb2a4982158ada75843c731ce8124c6e4e296d",
+ "reactive_first_user_message": "Task: Put the red cube in the target region and the blue cube in the parking region.",
+ "reactive_tools_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+ "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+ "model": "swift15-27b:iq3xxs",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "max_revisions_per_cycle": 2,
+ "max_replans": 1,
+ "agentloop_budgets": {
+  "max_turns": 20,
+  "max_failures": 8,
+  "max_retries": 2
+ },
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "175f61eeb99b4e165bb18dbbfa246dfa40dcd799d02064ad054ba82dae2024b5",
+  "src/robot_agent/feasibility.py": "9d3dc44d332847dbc21c71940d5189773851b71312cd10522cee6def681b6666",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/env.py": "53d6d82ad6efc1fc22200a2bf586491c96181a044ea49d753b5c934f0ba2668b",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "src/robot_agent/goals.py": "e38c4e268fbec9423b7e8ea5cf67769524ca976a86205e609dc479eeccac6e94",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/llm.py": "32604bf22674ee7ed1e98d090228ba4f8b82e0131c119faf31b03beb2c89a3c8",
+  "f029_eval.py": "ba417bfa920ef4ac700a6372bd4ddf5b151d4a44d3214eab836c560aa170bc2b",
+  "f030_eval.py": "aec7c91124554733e0215f7238a606deffa7578708c5b752bc386dd6a2eb2645",
+  "tests/test_policies.py": "bdcaa26688d77d193a950216ab77f81d40f2ffdd2a2252056cb1e6de1aee48a3"
+ },
+ "script_sha256": "c13f9be09cc2cd26d48c280a86129028790c33e643dd18cc19c995b17e7dce56"
+}
