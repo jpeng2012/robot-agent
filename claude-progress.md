@@ -1,5 +1,32 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F033 — Robosuite verified-planning integration (complete)
+
+- **Implementation (opt-in, mock defaults unchanged):**
+  - `plan_check.physical_precheck` and `check_plan(bounds, clearance)` mirror the worker's reach and
+    finger-clearance refusals. `PlanFollower(tolerances=...)` takes `PHYSICAL_TOLERANCES`.
+  - Settings come from the backend: reach (−0.15, 0.15, −0.12, 0.36); clearance 0.09 + 0.02 = 0.11 m.
+  - Robosuite action contracts are rendered from backend values (11 clauses validated).
+  - No worker, controller, skill, `AgentLoop` or planner changes.
+- **Tests:** `test_plan_check_physical.py` (40), including 16 recorded Robosuite states (held ones too) reconstructed
+  exactly. The F028 regression test is unchanged.
+- **Phases (one deterministic episode each, seed 0):**
+  - **1, scripted CLEAR:** 4/4 actions, goal met, no divergence.
+  - **2, Swift CLEAR:** v0 bound red to the wrong region; v1 valid after 1 revision. 4/4 actions, goal met.
+  - **3, scripted SWAP preflight:** 6/6 actions, tightest clearance 0.119 m.
+  - **3, Swift SWAP:** v0 swapped bindings; v1 hit a blocker; v2 staged at (0, 0) and was valid after 2 revisions.
+    6/6 actions, goal met.
+- **Across all four:** every executed plan passed the checks before motion, with 0 model-caused rejections and no
+  divergence.
+- **Limitations:**
+  - deterministic simulator episodes only;
+  - no disturbance recovery and no reactive baseline on Robosuite;
+  - no staging generalisation;
+  - shadow verification does not predict control success.
+- **Verification:** full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 622 passed, 3 skipped, 3 deselected.
+- **Committed:** implementation, tests and fixture, `f033_eval.py`, `f033_swift.py`, `f033_swap.py`, the findings doc,
+  `docs/f033` artifacts and the raw-trace sha256 manifest. Raw traces stay gitignored.
+
 ## Session 2026-11-09: F032 — planning vs plan-verification ablation, three-cube dependency chain (complete)
 
 - **Task:** a depth-2 transitive chain (blue in target, green in parking, storage free; goals red→target,

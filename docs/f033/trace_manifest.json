@@ -1,0 +1,63 @@
+{
+ "note": "raw traces are gitignored; this manifest pins every file by sha256",
+ "roots": {
+  "traces/f033_v1": {
+   "count": 3,
+   "total_bytes": 48400,
+   "files": {
+    "episode/f015_two_cube_clear_20261110T002514_57d665.jsonl": "f360da0ce7485a38c5c00debf4cd8fec3d34f9c273c59a31413164dd300246e3",
+    "manifest.json": "8cad329c590597cf95e43b1937958e95413fb294ca9ecd41fb2630164d0c4706",
+    "results.json": "b4d9b2b54a982efefed865fe87949ac5fd8fb163402ceda044b5480faa6c879d"
+   }
+  },
+  "traces/f033_swift_v1": {
+   "count": 10,
+   "total_bytes": 186096,
+   "files": {
+    "calls.jsonl": "148831150decaa73db240adf368fba23ca1884269dc4fc8ff1bd8c172125564d",
+    "episode/cycle0/requests/t00.json": "56a83f20932f84cd23ed3df01711f8fb4b9d9d106319200aea73917233bf867e",
+    "episode/cycle0/requests/t01.json": "cfcac60c632498c7ba456780a05221aedc383adb3976fd584349f11fe50bdcaf",
+    "episode/cycle0/responses/t00.json": "6c76aed0f88aa1609c0aa9358da26ad9d9180a0795d0ead7a647e42f3356117b",
+    "episode/cycle0/responses/t01.json": "cc5575bdab6d7070178e065012502e631f6388ab8e9858feaefa8e9cb17cbd39",
+    "episode/f015_two_cube_clear_20261110T002922_bfdd59.jsonl": "1c18974f9965cfa1c33f8d5eeb805bedd7d39df68b0a92450b21ea1d688757c0",
+    "manifest.json": "d5740eb6dd11e1efc98d4f5368d0b57b5e1e0f373a708ce2fc4e56d506e19dc3",
+    "ollama_journal_window.log": "c7803ca97ca4f5ee29bd6ce8f165f5cf876b709546174b8e5506bfcf401c5ec9",
+    "preload_journal.log": "82a74f698f85c304d4873ae33859964e6bbe6fc018d7d014d34767436f339f5f",
+    "results.json": "7bf46e741ee02e5901146a9e826c89354977285cf4fabac895cc854b846de777"
+   }
+  },
+  "traces/f033_swap_preflight_v1": {
+   "count": 3,
+   "total_bytes": 55340,
+   "files": {
+    "episode/f016_two_cube_swap_20261110T003831_8bc727.jsonl": "33e24394e6a57c2056fd8e98c99c5445a13da31f53d9ebd24aeb8d8da17be47d",
+    "manifest.json": "88f84722c4112c83feaed4373dce7bee9f4c7329df16f5d803823487ab2ffc3d",
+    "results.json": "ae5a0c9a908319f5a9c456925196b488a96b1b5d82abd1ba41b45ef0ecc41e0f"
+   }
+  },
+  "traces/f033_swap_swift_v1": {
+   "count": 12,
+   "total_bytes": 249666,
+   "files": {
+    "calls.jsonl": "7c65547e9e197829835080ce56fe1634c4e990eb5c7c04f26628852fa2aa6884",
+    "episode/cycle0/requests/t00.json": "77d6083f476f8b931e665c8578770a9f8fef6d342a0bd422e2a1bfd4ba40eec6",
+    "episode/cycle0/requests/t01.json": "fd43227cfcdf452cb2517d2713970f27c519b4b313ac83437f98cb0c9188d39e",
+    "episode/cycle0/requests/t02.json": "21605099750f774cd2c16d18866c56237443306c210efe9415fb2b703df15f84",
+    "episode/cycle0/responses/t00.json": "04b738b289d92186362177469cd49d13653a10c0507142223743faf68d16407d",
+    "episode/cycle0/responses/t01.json": "a52de013cd5d471f593f1a75bc03e77e2e5996daac137a43e8a396d84aa837a1",
+    "episode/cycle0/responses/t02.json": "ff9512e52e2551b891406292f58dbf49ce85dc1e3dde36b93d51fb59fbe81be0",
+    "episode/f016_two_cube_swap_20261110T003915_00b8b0.jsonl": "bf42f8a5e206ce894477c899452494277cf2309d5cc989e4293d7b7c3e0ab52b",
+    "manifest.json": "484b2342f4218a0fdbf04709498f1c2b9558972f5288525afc63fc7709dc9f9d",
+    "ollama_journal_window.log": "7abd0eb66cefcb346bda4d9ea15a57a9d8e66b6babc19c38ae55db6e3b84058a",
+    "preload_journal.log": "5ac26173a616b5756c201c227dacc6b223f0311a17571965c754cff8f5316675",
+    "results.json": "39a264d72d7eac033aa401566b78b4c47eeab701ce773018a86eb179b007d7bb"
+   }
+  },
+  "traces": {
+   "count": 1,
+   "files": {
+    "f033_swap_swift_v1_wrapper.json": "f6e5f6aea9f1fd54f4aa3a66de3ba902bba7858af45d3793c704329a38eaba58"
+   }
+  }
+ }
+}

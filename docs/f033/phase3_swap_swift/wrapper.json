@@ -1,0 +1,51 @@
+{
+ "wrapper": "f033_swap.py",
+ "wrapper_sha256": "a26873af23fbbb94259be7c4b5b0e1eef96a4323a115e2bd0bda3631ec5a0616",
+ "f033_swift_sha256": "3079665f4018c990346eec8134f3eefe9bfa2ab54f995d2587a28c55ab8018d2",
+ "substitutions": {
+  "f033_swift.TASK": {
+   "name": "f016_two_cube_swap",
+   "instruction": "",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     -0.08,
+     0.2
+    ]
+   },
+   "goal": [
+    {
+     "obj": "cube_red",
+     "region": "target",
+     "half_x": 0.045,
+     "half_y": 0.045,
+     "z_tol": 0.025
+    },
+    {
+     "obj": "cube_blue",
+     "region": "parking",
+     "half_x": 0.045,
+     "half_y": 0.045,
+     "z_tol": 0.025
+    }
+   ]
+  },
+  "f033_eval.MIN_PHYSICAL": 6
+ },
+ "preflight_results_sha256": "ae5a0c9a908319f5a9c456925196b488a96b1b5d82abd1ba41b45ef0ecc41e0f"
+}

@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from robot_agent import feasibility
 from robot_agent.env import MockTabletopEnv
-from robot_agent.executor import deviation
+from robot_agent.executor import MOCK_TOLERANCES, Tolerances, deviation
 from robot_agent.goals import TaskSpec, check_goal
 from robot_agent.llm import AssistantTurn, call, latest_state
 from robot_agent.skills import validate_call, verify
@@ -146,11 +146,40 @@ def shadow_env(task: TaskSpec, state: WorldState, seed: int | None = 0) -> MockT
     return env
 
 
-def check_plan(ops: list, task: TaskSpec, plan_state: WorldState, seed: int | None = 0) -> dict:
+def physical_precheck(name: str, raw: dict, s: WorldState, bounds=None, clearance: float = 0.0) -> dict | None:
+    """F033 (opt-in): backend geometry the mock does not model, mirroring the robosuite worker's refusals.
+
+    bounds (x0, x1, y0, y1): pick and place points must satisfy x0 <= x <= x1 and y0 <= y <= y1 (worker
+    _reach_failure, inclusive). clearance: a place point must be at least `clearance` (Euclidean, centre to centre)
+    from every other cube, i.e. refused when distance < clearance (worker _tc_place PLACE_CLEARANCE; callers add a
+    landing margin). The held cube is excluded. Returns {code, detail, reasons, blockers} or None."""
+    if name not in ("pick", "place"):
+        return None
+    x, y = raw["x"], raw["y"]
+    if bounds is not None:
+        x0, x1, y0, y1 = bounds
+        if not (x0 <= x <= x1 and y0 <= y <= y1):
+            return {"code": "OUT_OF_WORKSPACE", "detail": f"({x:.3f}, {y:.3f}) outside backend reach x in [{x0}, {x1}], "
+                    f"y in [{y0}, {y1}]", "reasons": ["out_of_reach"], "blockers": []}
+    if name == "place" and clearance > 0:
+        near = sorted(k for k, o in s.objects.items() if o.kind == "cube" and k != s.gripper.holding
+                      and o.pose.dist_xy(x, y) < clearance)
+        if near:
+            d = min(s.objects[k].pose.dist_xy(x, y) for k in near)
+            return {"code": "DESTINATION_OCCUPIED", "detail": f"place at ({x:.3f}, {y:.3f}) is {d:.3f} m from "
+                    f"{', '.join(near)}; required clearance {clearance:.3f} m", "reasons": ["insufficient_clearance"],
+                    "blockers": near}
+    return None
+
+
+def check_plan(ops: list, task: TaskSpec, plan_state: WorldState, seed: int | None = 0,
+               bounds=None, clearance: float = 0.0) -> dict:
     """Simulate `ops` from `plan_state` in a fresh shadow env. Valid iff every step is accepted and verified, the
     plan ends with finish, and the task goals hold there. Reports only the first failure.
 
-    `predicted_states[i]` is the shadow state after op i was accepted (None for finish / unreached ops)."""
+    `predicted_states[i]` is the shadow state after op i was accepted (None for finish / unreached ops).
+    bounds / clearance (F033, default off): physical_precheck after the normal skill validation, as the worker
+    checks after the client. A pass means symbolic/geometric feasibility under these rules, not physical success."""
     shadow = shadow_env(task, plan_state, seed)  # fault-free, private to this call
     s = shadow.observe()
     accepted = 0
@@ -163,11 +192,13 @@ def check_plan(ops: list, task: TaskSpec, plan_state: WorldState, seed: int | No
                 "shadow_execute_calls": shadow.execute_calls, "final_state": s.model_dump(mode="json"),
                 "predicted_states": predicted}
 
-    def fail(i, code, detail, fq=None, **extra):
+    def fail(i, code, detail, fq=None, reasons=None, blockers=None, **extra):
         fr = feasibility.check(s, fq) if fq is not None else None
         return result(False, {"failed_step": i, "operation": ops[i].model_dump() if i < len(ops) else None,
-                              "code": str(code), "detail": detail, "reasons": fr["reasons"] if fr else [],
-                              "blockers": fr["blockers"] if fr else [], "feasibility": fr,
+                              "code": str(code), "detail": detail,
+                              "reasons": reasons if reasons is not None else (fr["reasons"] if fr else []),
+                              "blockers": blockers if blockers is not None else (fr["blockers"] if fr else []),
+                              "feasibility": fr,
                               "state_before_step": s.model_dump(mode="json"), **extra})
 
     for i, op in enumerate(ops):
@@ -184,6 +215,8 @@ def check_plan(ops: list, task: TaskSpec, plan_state: WorldState, seed: int | No
         args = validate_call(name, raw, s)
         if isinstance(args, Failure):
             return fail(i, args.code, args.detail, q)
+        if (pf := physical_precheck(name, raw, s, bounds, clearance)) is not None:
+            return fail(i, pf["code"], pf["detail"], q, reasons=pf["reasons"], blockers=pf["blockers"])
         outcome = shadow.execute(name, args)
         after = shadow.observe()
         if (f := verify(name, args, s, outcome, after)) is not None:
@@ -215,11 +248,11 @@ def feedback(check: dict | None, parse_error: dict | None = None) -> str:
 
 # ------------------------------------------------------------------ F029: following a checked plan (scripted client)
 
-def mismatch(expected: dict, actual: WorldState) -> str | None:
+def mismatch(expected: dict, actual: WorldState, tol: Tolerances = MOCK_TOLERANCES) -> str | None:
     """Why a delivered state differs from the checker's prediction: executor.deviation (held object, object set,
     kinds, poses) plus container state (open, inside)."""
     e = WorldState.model_validate(expected)
-    if (why := deviation(e, actual)) is not None:
+    if (why := deviation(e, actual, tol)) is not None:
         return why
     for k, o in e.objects.items():
         a = actual.objects[k]
@@ -255,8 +288,10 @@ class PlanFollower:
     calls fn on that fresh authoritative state. No fallback: None, or an exhausted replan budget, ends the episode
     with text-only stops (AgentLoop: llm_stopped)."""
 
-    def __init__(self, plan: list[dict] | None = None, source=None, max_replans: int = 0):
+    def __init__(self, plan: list[dict] | None = None, source=None, max_replans: int = 0,
+                 tolerances: Tolerances = MOCK_TOLERANCES):
         self.plan, self.source, self.max_replans = plan, source, max_replans
+        self.tolerances = tolerances  # F033: PHYSICAL_TOLERANCES for robosuite; mock default unchanged
         self.predicted, self.i, self.plan_no, self.replans = None, 0, 0, 0
         self.issued: dict[str, int] = {}  # call id -> plan step index (F028 parity tests read this)
         self._issued_plan: dict[str, int] = {}  # call id -> plan number
@@ -278,7 +313,7 @@ class PlanFollower:
         c = last["content"]
         if not c["ok"]:
             return {"trigger": "EXECUTION_FAILURE", "step": k, "operation": self.plan[k], **c["error"]}
-        if self.predicted is not None and self.predicted[k] is not None and (why := mismatch(self.predicted[k], s)):
+        if self.predicted is not None and self.predicted[k] is not None and (why := mismatch(self.predicted[k], s, self.tolerances)):
             return {"trigger": "STATE_DEVIATION", "step": k, "operation": self.plan[k], "detail": why}
         return None
 

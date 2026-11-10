@@ -1,0 +1,272 @@
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |     566.865µs |       127.0.0.1 | POST     "/api/show"
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |     532.771µs |       127.0.0.1 | POST     "/api/show"
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |     490.978µs |       127.0.0.1 | POST     "/api/show"
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |     524.045µs |       127.0.0.1 | POST     "/api/show"
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |    1.432684ms |       127.0.0.1 | GET      "/api/tags"
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |      31.882µs |       127.0.0.1 | GET      "/api/ps"
+Nov 10 00:38:50 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:50 | 200 |      12.403µs |       127.0.0.1 | GET      "/api/ps"
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.720-08:00 level=INFO source=server.go:107 msg="using llama-server for model" model=/usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.720-08:00 level=INFO source=llama_server.go:436 msg="starting llama-server" cmd="/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 35675 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.721-08:00 level=INFO source=sched.go:623 msg="system memory" total="62.2 GiB" free="28.2 GiB" free_swap="6.3 GiB"
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.721-08:00 level=INFO source=sched.go:630 msg="gpu memory" id=0 library=CUDA available="14.6 GiB" free="15.1 GiB" minimum="457.0 MiB" overhead="0 B"
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.721-08:00 level=INFO source=llama_server.go:1054 msg="loading model via llama-server" model=/usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.721-08:00 level=INFO source=llama_server.go:1307 msg="waiting for llama-server to start responding"
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:51.721-08:00 level=INFO source=llama_server.go:1362 msg="waiting for llama-server to become available" status="llm server not responding"
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: srv  llama_server: initializing ...
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: load_backend: loaded CPU backend from /usr/local/lib/ollama/libggml-cpu-alderlake.so
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: ggml_cuda_init: found 1 CUDA devices (Total VRAM: 15841 MiB):
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]:   Device 0: NVIDIA GeForce RTX 5080 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 15841 MiB
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: load_backend: loaded CUDA backend from /usr/local/lib/ollama/cuda_v13/libggml-cuda.so
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_param: common_params_print_info: build 1 (631109b34) with GNU 13.3.1 for Linux x86_64
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_param: device_info:
+Nov 10 00:38:51 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_param:   - CPU     : Intel(R) Core(TM) Ultra 9 275HX (63719 MiB, 63719 MiB free)
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 5080 Laptop GPU (15841 MiB, 15442 MiB free)
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 24 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | CUDA : ARCHS = 750,800,860,870,890,900,1000,1030,1100,1200,1210 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | BLACKWELL_NATIVE_FP4 = 1 |
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: srv  init_listene: The UI is disabled
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: srv          init: using 23 threads for HTTP server
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: loading model '/usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2'
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: local path '/usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2'
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: fitting params to device memory ...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_params_fit_impl: getting device memory data for initial parameters:
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:52.225-08:00 level=INFO source=llama_server.go:1362 msg="waiting for llama-server to become available" status="llm server loading model"
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_memory_breakdown_print: | memory breakdown [MiB]          | total    free     self   model   context   compute    unaccounted |
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_memory_breakdown_print: |   - CUDA0 (RTX 5080 Laptop GPU) | 15841 = 15290 + (10539 =  9227 +    1173 +     138) +       -9987 |
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_memory_breakdown_print: |   - Host                        |                    424 =   388 +       0 +      36                |
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_params_fit_impl: projected to use 10539 MiB of device memory vs. 15290 MiB of free device memory
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_params_fit_impl: will leave 4750 >= 1024 MiB of free device memory, no changes needed
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_fit_params: successfully fit params to free device memory
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: common_fit_params: fitting params to free memory took 0.53 seconds
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: loaded meta data with 52 key-value pairs and 851 tensors from /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 (version GGUF V3 (latest))
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   0:                       general.architecture str              = qwen35
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   1:                               general.type str              = model
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   5:                               general.name str              = Swift 1.5
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   6:                            general.version str              = 1.5
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   7:                           general.basename str              = Swift
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   8:                         general.size_label str              = 27B
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv   9:                            general.license str              = other
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  10:                       general.license.name str              = swift-open-license-1.0
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  11:                       general.license.link str              = https://huggingface.co/ukisai/Swift-1...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  12:                   general.base_model.count u32              = 1
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  13:                  general.base_model.0.name str              = Qwen3.8 27B
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  14:          general.base_model.0.organization str              = Qwen
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  15:              general.base_model.0.repo_url str              = https://huggingface.co/Qwen/Qwen3.8-27B
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  16:                               general.tags arr[str,7]       = ["qwen3_8", "reasoning", "efficient-t...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  17:                         qwen35.block_count u32              = 64
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  18:                      qwen35.context_length u32              = 262144
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  19:                    qwen35.embedding_length u32              = 5120
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  20:                 qwen35.feed_forward_length u32              = 17408
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  21:                qwen35.attention.head_count u32              = 24
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  22:             qwen35.attention.head_count_kv u32              = 4
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  23:             qwen35.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  24:                      qwen35.rope.freq_base f32              = 10000000.000000
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  25:    qwen35.attention.layer_norm_rms_epsilon f32              = 0.000001
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  26:                qwen35.attention.key_length u32              = 256
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  27:              qwen35.attention.value_length u32              = 256
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  28:                     qwen35.ssm.conv_kernel u32              = 4
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  29:                      qwen35.ssm.state_size u32              = 128
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  30:                     qwen35.ssm.group_count u32              = 16
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  31:                  qwen35.ssm.time_step_rank u32              = 48
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  32:                      qwen35.ssm.inner_size u32              = 6144
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  33:          qwen35.attention.recurrent_layers arr[bool,64]     = [true, true, true, false, true, true,...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  34:             qwen35.full_attention_interval u32              = 4
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  35:                qwen35.rope.dimension_count u32              = 64
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  36:                       tokenizer.ggml.model str              = gpt2
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  37:                         tokenizer.ggml.pre str              = qwen35
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  38:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  39:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  40:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  41:                tokenizer.ggml.eos_token_id u32              = 248046
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  42:            tokenizer.ggml.padding_token_id u32              = 248044
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  43:                tokenizer.ggml.bos_token_id u32              = 248044
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  44:               tokenizer.ggml.add_bos_token bool             = false
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  45:                    tokenizer.chat_template str              = {%- set image_count = namespace(value...
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  46:               general.quantization_version u32              = 2
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  47:                          general.file_type u32              = 23
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  48:                      quantize.imatrix.file str              = /data/out15b/imatrix-swift15-v1mix.gguf
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  49:                   quantize.imatrix.dataset str              = /data/calib/imatrix_calib.txt
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  50:             quantize.imatrix.entries_count u32              = 496
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - kv  51:              quantize.imatrix.chunks_count u32              = 2472
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type  f32:  353 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type q2_K:   28 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type q4_K:   19 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq2_xxs:   30 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq2_xs:   32 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq3_xxs:   83 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq1_s:    4 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq3_s:   97 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq2_s:   72 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq4_xs:   33 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type iq1_m:    4 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_model_loader: - type bf16:   96 tensors
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: print_info: file format = GGUF V3 (latest)
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: print_info: file type   = IQ3_XXS - 3.0625 bpw
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: print_info: file size   = 9.39 GiB (3.00 BPW)
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 5080 Laptop GPU) (0000:02:00.0) - 15440 MiB free
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load: 0 unused tokens
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load: printing all EOG tokens:
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load:   - 248044 ('<|endoftext|>')
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load:   - 248046 ('<|im_end|>')
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load:   - 248063 ('<|fim_pad|>')
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load:   - 248064 ('<|repo_name|>')
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load:   - 248065 ('<|file_sep|>')
+Nov 10 00:38:52 jonathan-Legion-Pro-7 ollama[2413]: load: special tokens cache size = 33
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load: token to piece cache size = 1.7581 MB
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: arch                  = qwen35
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: vocab_only            = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: no_alloc              = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_ctx_train           = 262144
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd_inp            = 5120
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd                = 5120
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd_out            = 5120
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_layer               = 64
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_layer_all           = 64
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_head                = 24
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_head_kv             = 4
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_rot                 = 64
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_swa                 = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: is_swa_any            = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: non_causal_type       = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd_head_k         = 256
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd_head_v         = 256
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_gqa                 = 6
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd_k_gqa          = 1024
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_embd_v_gqa          = 1024
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_norm_eps            = 0.0e+00
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_norm_rms_eps        = 1.0e-06
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_clamp_kqv           = 0.0e+00
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_max_alibi_bias      = 0.0e+00
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_logit_scale         = 0.0e+00
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_attn_scale          = 0.0e+00
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: f_attn_value_scale    = 0.0000
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_ff                  = 17408
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_expert              = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_expert_used         = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_expert_groups       = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_group_used          = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: causal attn           = 1
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: pooling type          = -1
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: rope type             = 40
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: rope scaling          = linear
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: freq_base_train       = 10000000.0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: freq_scale_train      = 1
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_ctx_orig_yarn       = 262144
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: rope_yarn_log_mul     = 0.0000
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: rope_finetuned        = unknown
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: mrope sections        = [11, 11, 10, 0]
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: ssm_d_conv            = 4
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: ssm_d_inner           = 6144
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: ssm_d_state           = 128
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: ssm_dt_rank           = 48
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: ssm_n_group           = 16
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: ssm_dt_b_c_rms        = 0
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: model type            = 27B
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: model params          = 26.90 B
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: general.name          = Swift 1.5
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: vocab type            = BPE
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_vocab               = 248320
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: n_merges              = 247587
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: BOS token             = 248044 '<|endoftext|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOS token             = 248046 '<|im_end|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOT token             = 248046 '<|im_end|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: PAD token             = 248044 '<|endoftext|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: LF token              = 198 'Ċ'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: FIM MID token         = 248061 '<|fim_middle|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: FIM REP token         = 248064 '<|repo_name|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: FIM SEP token         = 248065 '<|file_sep|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOG token             = 248044 '<|endoftext|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOG token             = 248046 '<|im_end|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOG token             = 248063 '<|fim_pad|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOG token             = 248064 '<|repo_name|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: EOG token             = 248065 '<|file_sep|>'
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: print_info: max token length      = 256
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load_tensors: offloading output layer to GPU
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load_tensors: offloading 63 repeating layers to GPU
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load_tensors: offloaded 65/65 layers to GPU
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load_tensors:   CPU_Mapped model buffer size =   388.38 MiB
+Nov 10 00:38:53 jonathan-Legion-Pro-7 ollama[2413]: load_tensors:        CUDA0 model buffer size =  9227.87 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: added <|endoftext|> logit bias = -inf
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: added <|im_end|> logit bias = -inf
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: added <|fim_pad|> logit bias = -inf
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: added <|repo_name|> logit bias = -inf
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: added <|file_sep|> logit bias = -inf
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: constructing llama_context
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_seq_max             = 1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_ctx                 = 16384
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_ctx_seq             = 16384
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_batch               = 512
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_ubatch              = 512
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: causal_attn           = 1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: flash_attn            = auto
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: kv_unified            = false
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: freq_base             = 10000000.0
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: freq_scale            = 1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_rs_seq              = 0
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_outputs_max         = 1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_outputs_max_per_seq = 1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_kv_cache:      CUDA0 KV buffer size =  1024.00 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_kv_cache: size = 1024.00 MiB ( 16384 cells,  16 layers,  1/1 seqs), K (f16):  512.00 MiB, V (f16):  512.00 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 256
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 256
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_memory_recurrent:      CUDA0 RS buffer size =   149.62 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: llama_memory_recurrent: size =  149.62 MiB (     1 cells,  64 layers,  1 seqs  0 rs_seq), R (f32):    5.62 MiB, S (f32):  144.00 MiB, P (f32):    0.00 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: sched_reserve: reserving ...
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: resolve_fused_ops: Flash Attention enabled
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: resolve_fused_ops: fused DeepSeek V4 HC post enabled
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: sched_reserve:      CUDA0 compute buffer size =   138.02 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: sched_reserve:  CUDA_Host compute buffer size =    36.02 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: sched_reserve: graph: nodes = 3751, splits = 2, input objects = 4, input tensors = 7
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: sched_reserve: reserve took 32.07 ms, sched copies = 1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn          init: llama threadpool init, n_threads = 4
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: cmn  common_conte: the context does not support partial sequence removal
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: speculative decoding will use checkpoints
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: spec common_specu: no implementations specified for speculative decoding
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: slot   load_model: id  0 | task -1 | new slot, n_ctx = 16384
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: use `--cache-ram 0` to disable the prompt cache
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv          init: idle slots will be saved to prompt cache upon starting a new task
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv          init: init: chat template, example_format: '<|im_start|>system
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: You are a helpful assistant<|im_end|>
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: <|im_start|>user
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: Hello<|im_end|>
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: <|im_start|>assistant
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: Hi there<|im_end|>
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: <|im_start|>user
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: How are you?<|im_end|>
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: <|im_start|>assistant
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: '
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv          init: init: chat template, thinking = 0
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv          init: preserve_reasoning kwarg: not supported by template
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv  llama_server: model loaded
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv  llama_server: listening on http://127.0.0.1:35675
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: srv  update_slots: all slots are idle
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:54.759-08:00 level=INFO source=llama_server.go:1374 msg="llama-server started in 3.04 seconds"
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:54.759-08:00 level=INFO source=images.go:418 msg="template selection" model=registry.ollama.ai/library/swift15-27b:iq3xxs-ctx16k selected=renderer_parser renderer=qwen3.5 parser=qwen3.5 go_template=null chat_template="[tools thinking completion]" harmony=null renderer_parser="[completion tools thinking]"
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:54.759-08:00 level=INFO source=sched.go:747 msg="loaded runners" count=1
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:54.759-08:00 level=INFO source=llama_server.go:1307 msg="waiting for llama-server to start responding"
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: time=2026-11-10T00:38:54.760-08:00 level=INFO source=llama_server.go:1374 msg="llama-server started in 3.04 seconds"
+Nov 10 00:38:54 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:54 | 200 |  4.519580909s |       127.0.0.1 | POST     "/api/generate"
+Nov 10 00:38:55 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:55 | 200 |      67.036µs |       127.0.0.1 | GET      "/api/ps"
+Nov 10 00:38:55 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:55 | 200 |     727.836µs |       127.0.0.1 | POST     "/api/generate"
+Nov 10 00:38:55 jonathan-Legion-Pro-7 ollama[2413]: [GIN] 2026/11/10 - 00:38:55 | 200 |  155.511317ms |       127.0.0.1 | GET      "/api/ps"

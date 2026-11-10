@@ -1,0 +1,1053 @@
+{
+ "note": "Robosuite two_cube world states copied verbatim from tool results in the gitignored F018 replay traces",
+ "episodes": {
+  "A1s0": {
+   "source": "traces/f018_replay_v1/episodes/A1s0/f017_A1s0_20261108T225049_ee4ed2.jsonl",
+   "source_sha256": "303b4c15f0b3647debf453266c4b8a7b61d91c5048e3c2cf98df585066187e06",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     0.05,
+     -0.05
+    ]
+   },
+   "states": [
+    {
+     "t": 0.0,
+     "step": 0,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.05,
+        "y": -0.05,
+        "z": -0.00021551005378361854
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": -0.00021551005378328547
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.09731096042337199,
+       "y": 0.0009175618234941187,
+       "z": 0.1874005418115584
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 8.2,
+     "step": 1,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.05,
+        "y": -0.05,
+        "z": -0.00021551084043058832
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 8.2
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.06669094195240385,
+        "y": 0.20028687470134957,
+        "z": 0.10322436024675485
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 8.2
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 8.2
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 8.2
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.0657802095381156,
+       "y": 0.2006433513652459,
+       "z": 0.12221051793358417
+      },
+      "holding": "cube_blue"
+     }
+    },
+    {
+     "t": 20.7,
+     "step": 2,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.05,
+        "y": -0.05,
+        "z": -0.00021551084043058832
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 20.7
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": -0.0856333585987784,
+        "y": 0.20110422690305926,
+        "z": -0.0002155108421150187
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 20.7
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 20.7
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 20.7
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.09035975105408656,
+       "y": 0.20145641406508147,
+       "z": 0.13083379982140653
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 28.8,
+     "step": 3,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.04675368401915983,
+        "y": -0.05027382882053251,
+        "z": 0.10156777053325672
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 28.8
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08563335859889964,
+        "y": 0.20110422690288068,
+        "z": -0.00021551084043425206
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 28.8
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 28.8
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 28.8
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.04616790260403168,
+       "y": -0.05028448485710582,
+       "z": 0.12080040104801426
+      },
+      "holding": "cube_red"
+     }
+    },
+    {
+     "t": 52.0,
+     "step": 4,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.067840479995867,
+        "y": 0.20147333545164292,
+        "z": -0.00021551084182547253
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08563335859889964,
+        "y": 0.20110422690288068,
+        "z": -0.00021551084043425206
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.061965240772867594,
+       "y": 0.20079772854750497,
+       "z": 0.1320082092365682
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 52.0,
+     "step": 4,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.067840479995867,
+        "y": 0.20147333545164292,
+        "z": -0.00021551084182547253
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08563335859889964,
+        "y": 0.20110422690288068,
+        "z": -0.00021551084043425206
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 52.0
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.061965240772867594,
+       "y": 0.20079772854750497,
+       "z": 0.1320082092365682
+      },
+      "holding": null
+     }
+    }
+   ]
+  },
+  "C3": {
+   "source": "traces/f018_replay_v1/episodes/C3/f017_C3_20261108T225317_45cc23.jsonl",
+   "source_sha256": "d10a053d50a5ac9b2ee30cc24193e55a343d7345057eef7e47e977e46101e600",
+   "layout": {
+    "target": [
+     "target_region",
+     0.07,
+     0.2
+    ],
+    "cube_blue": [
+     "cube",
+     0.07,
+     0.2
+    ],
+    "parking": [
+     "target_region",
+     -0.08,
+     0.2
+    ],
+    "cube_red": [
+     "cube",
+     -0.08,
+     0.2
+    ]
+   },
+   "states": [
+    {
+     "t": 0.0,
+     "step": 0,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": -0.00021551005378361854
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": -0.00021551005378328547
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 0.0
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.09731096042337199,
+       "y": 0.0009175618234941187,
+       "z": 0.1874005418115584
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 7.7,
+     "step": 1,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08476833966015987,
+        "y": 0.19955372091379373,
+        "z": 0.10157785064978009
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 7.7
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": -0.00021551084043058832
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 7.7
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 7.7
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 7.7
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.08702751907989544,
+       "y": 0.2001054439790995,
+       "z": 0.12110588592271976
+      },
+      "holding": "cube_red"
+     }
+    },
+    {
+     "t": 22.1,
+     "step": 2,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": -0.10410444490681425,
+        "y": 0.08325550996901208,
+        "z": -0.0002155108422324803
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 22.1
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": -0.00021551084043058832
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 22.1
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 22.1
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 22.1
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.11273390754898119,
+       "y": 0.07985371236906395,
+       "z": 0.13128820181233503
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 29.9,
+     "step": 3,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08,
+        "y": 0.13,
+        "z": -0.00021551084043058832
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 29.9
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.06611033196446371,
+        "y": 0.1998574762848935,
+        "z": 0.10139973741347075
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 29.9
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 29.9
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 29.9
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.0652377574702318,
+       "y": 0.2006394015074267,
+       "z": 0.12053467689309061
+      },
+      "holding": "cube_blue"
+     }
+    },
+    {
+     "t": 44.1,
+     "step": 4,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08,
+        "y": 0.13,
+        "z": -0.00021551084043058832
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 44.1
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.04677993736765891,
+        "y": 0.0816591721937937,
+        "z": -0.0002155108424241048
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 44.1
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 44.1
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 44.1
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.04322173948382939,
+       "y": 0.08255250024572895,
+       "z": 0.13195051248320566
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 51.6,
+     "step": 5,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08612376014291226,
+        "y": 0.12867268975485868,
+        "z": 0.1018536905639249
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 51.6
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.046779937367644686,
+        "y": 0.08165917219389882,
+        "z": -0.00021551084043425206
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 51.6
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 51.6
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 51.6
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.08792303961701599,
+       "y": 0.12917782323181076,
+       "z": 0.12165577912986758
+      },
+      "holding": "cube_red"
+     }
+    },
+    {
+     "t": 73.3,
+     "step": 6,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.06660017015519716,
+        "y": 0.20033091536580694,
+        "z": -0.00021551084192428238
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 73.3
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.046779937367644686,
+        "y": 0.08165917219389882,
+        "z": -0.00021551084043425206
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 73.3
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 73.3
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 73.3
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.059751670500606854,
+       "y": 0.20172039217517596,
+       "z": 0.13172444461208987
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 80.7,
+     "step": 7,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.06660017015517201,
+        "y": 0.20033091536563638,
+        "z": -0.00021551084043414104
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 80.7
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": 0.04341822140574908,
+        "y": 0.0807802018772544,
+        "z": 0.10199703094146284
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 80.7
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 80.7
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 80.7
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": 0.04272739045901385,
+       "y": 0.0814141026548339,
+       "z": 0.12128575451313728
+      },
+      "holding": "cube_blue"
+     }
+    },
+    {
+     "t": 95.8,
+     "step": 8,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.06660017015517201,
+        "y": 0.20033091536563638,
+        "z": -0.00021551084043414104
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08642510094050605,
+        "y": 0.2018743605598305,
+        "z": -0.00021551084042881197
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.09319145323463662,
+       "y": 0.19635829619372705,
+       "z": 0.13259634352723937
+      },
+      "holding": null
+     }
+    },
+    {
+     "t": 95.8,
+     "step": 8,
+     "objects": {
+      "cube_red": {
+       "id": "cube_red",
+       "kind": "cube",
+       "pose": {
+        "x": 0.06660017015517201,
+        "y": 0.20033091536563638,
+        "z": -0.00021551084043414104
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      },
+      "cube_blue": {
+       "id": "cube_blue",
+       "kind": "cube",
+       "pose": {
+        "x": -0.08642510094050605,
+        "y": 0.2018743605598305,
+        "z": -0.00021551084042881197
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      },
+      "target": {
+       "id": "target",
+       "kind": "target_region",
+       "pose": {
+        "x": 0.07,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      },
+      "parking": {
+       "id": "parking",
+       "kind": "target_region",
+       "pose": {
+        "x": -0.08,
+        "y": 0.2,
+        "z": 0.0
+       },
+       "visible": true,
+       "confidence": 1.0,
+       "observed_at": 95.8
+      }
+     },
+     "gripper": {
+      "pose": {
+       "x": -0.09319145323463662,
+       "y": 0.19635829619372705,
+       "z": 0.13259634352723937
+      },
+      "holding": null
+     }
+    }
+   ]
+  }
+ }
+}

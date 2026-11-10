@@ -462,6 +462,19 @@
       ],
       "verification": "Journal matches 14 calls; 0 truncations; no length finishes; peak context 6,044; all 14 server starts n_ctx 16384; thinking off; digest a0f244d4 unchanged; B/C initial plan identical; source unchanged",
       "notes": "A reactive: success, 9 attempts (min 6), 1 rejection, 11 calls, 160.3 s. B plan-only: failed at the second action (mention-order plan; DESTINATION_OCCUPIED), 1 call. C verified: success, 6 actions, 0 rejections; repair v0 blocked by blue -> v1 blocked by green -> v2 valid; 2 new calls (3 incl. B's plan), ~39.4 s incl. B's call. B vs C isolates verification plus repair combined, not verification alone; B/C use scripted replay, A autonomous selection; deterministic single counts, not rates. Potential scaling limit: one dependency resolved per revision vs a 2-revision budget. Details: docs/robot_agent_f032_findings.md."
+    },
+    {
+      "id": "F033",
+      "title": "Robosuite verified-planning integration (physical plan checker, physical tolerances, Swift on CLEAR and SWAP)",
+      "status": "complete",
+      "acceptance": [
+        "plan_check: opt-in physical_precheck / check_plan(bounds, clearance) mirroring the worker's reach (inclusive) and finger-clearance (Euclidean, strict) refusals; PlanFollower(tolerances=...) for PHYSICAL_TOLERANCES; mock defaults unchanged (F028 regression passes)",
+        "Backend-derived settings: bounds = backend_info reach (-0.15, 0.15, -0.12, 0.36); clearance = 0.09 + 0.02 = 0.11 m; Robosuite action contracts rendered from backend values and validated (11 clauses)",
+        "tests/test_plan_check_physical.py 40 passed (boundaries, tolerances, 16 recorded Robosuite states reconstructed incl. held, isolation); full suite 622 passed, 3 skipped, 3 deselected",
+        "Phases: 1 scripted CLEAR; 2 Swift CLEAR; 3 scripted SWAP preflight + Swift SWAP; one deterministic episode each; no worker/controller/skill/AgentLoop/planner changes"
+      ],
+      "verification": "Every executed plan passed symbolic/geometric checks before motion; 0 model-caused physical rejections; no divergence under PHYSICAL_TOLERANCES (or mock tolerances); goal check passed in all four episodes; 16K context verified (load-only + all model starts), 0 truncations; digest a0f244d4 unchanged",
+      "notes": "Phase 1 scripted CLEAR: 4/4 actions, goal met, no divergence. Phase 2 Swift CLEAR: v0 GOAL_NOT_MET (wrong region binding), v1 valid after 1 revision, 4/4, goal met, 2 calls, 19.4 s inference. Phase 3 scripted SWAP preflight: 6/6, tightest clearance 0.119 m; Swift SWAP: v0 GOAL_NOT_MET, v1 DESTINATION_OCCUPIED, v2 valid (stages red at (0, 0)) after 2 revisions, 6/6, goal met, 3 calls, 34.6 s inference. Limitations: deterministic simulator episodes only; no disturbance recovery tested on Robosuite; no robust staging generalisation; no reactive Robosuite baseline; shadow verification does not predict physical control success; 0.11 m clearance conservative; failed-place grasp-context limit untested. Details: docs/robot_agent_f033_findings.md."
     }
   ],
   "backlog": [
@@ -549,7 +562,7 @@
   "meta": {
     "last_updated": "2026-11-09",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 582 passed, 3 skipped, 3 deselected (F029)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 622 passed, 3 skipped, 3 deselected (F033)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -558,7 +571,8 @@
       "docs/robot_agent_f027_f029_findings.md",
       "docs/robot_agent_f030_findings.md",
       "docs/robot_agent_f031_findings.md",
-      "docs/robot_agent_f032_findings.md"
+      "docs/robot_agent_f032_findings.md",
+      "docs/robot_agent_f033_findings.md"
     ],
     "next_research_direction": "undecided; verified planning (F028-F030) avoids model-caused invalid actions, but initial plans stay 0/4 valid with or without action contracts. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }
