@@ -1,5 +1,32 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F035 — Robosuite post-success state divergence (complete)
+
+- **Disturbance:** the existing test-only hook, no code change: `{2: (cube_blue, −0.05, −0.08)}`. It moved blue during
+  the next action (the pick of red), after blue's earlier verified successful placement. The shadow prediction stayed
+  fault-free. F033 was reused unchanged: the frozen `f033_swift.py`, with the disturbance attached in memory.
+- **Preflight (scripted, no model):** passed. The disturbance was applied once, and `STATE_DEVIATION` was raised on
+  the successful pick. The replan started from the fresh observation with red held. The hand-written recovery verified:
+  6/6 actions, goal met.
+- **Swift episode:**
+  - initial plan valid after one revision;
+  - the pick of red succeeded, but its returned observation showed blue displaced (0.28 m);
+  - `STATE_DEVIATION` detected on that successful action;
+  - replanning started from the actual state, with red held;
+  - the recovery plan needed two revisions before verification passed (it omitted blue, then picked while holding);
+  - all six physical actions succeeded, with zero physical rejections;
+  - final goal met;
+  - 5 LLM calls, 58.6 s episode wall time.
+- **Limitations:**
+  - one deterministic episode and layout;
+  - the disturbance is injected at the start of an action, not between actions;
+  - no reactive baseline;
+  - recovery exhausted the fixed revision budget.
+- **Verification:** no source changes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 622 passed, 3 skipped,
+  3 deselected.
+- **Committed:** `f035_eval.py`, the findings doc, `docs/f035` artifacts and the raw-trace sha256 manifest. Raw traces
+  stay gitignored.
+
 ## Session 2026-11-10: F034 — Robosuite disturbance recovery with verified planning (complete)
 
 - **Scenario:** F015 CLEAR, seed 0, with the registered F017 C1 test-only disturbance (red moved to (−0.05, −0.08) at

@@ -487,6 +487,18 @@
       ],
       "verification": "Journal matches 3 calls; 16K context verified (load-only + 3 model starts, peak 1,799, 0 truncations); thinking off; digest a0f244d4 unchanged; source unchanged; attribution of the failed pick recomputed from the trace (docs/f034/swift/attribution_correction.json)",
       "notes": "Initial plan valid after one revision (v0 bound red to parking). Disturbance detected during the affected pick (OBJECT_NOT_AT_POSE, 0 actions latency). Replanning from the actual observed Robosuite state (blue already parked, red at (-0.05, -0.08)). Recovery plan (pick red, place in target) valid on its first attempt; two successful recovery actions; final goal met. 0 model-caused physical rejections (the one failed pick is disturbance-induced; the raw f033_swift summary field mislabels it and is corrected in attribution_correction.json). 3 LLM calls, 4,365/187 tokens, 36.7 s episode wall time. Limits: one deterministic layout, one pre-pick disturbance, no carried-object disturbance, no reactive comparison. Details: docs/robot_agent_f034_findings.md."
+    },
+    {
+      "id": "F035",
+      "title": "Robosuite post-success state divergence detection and recovery",
+      "status": "complete",
+      "acceptance": [
+        "Existing test-only hook, no code change: {2: (cube_blue, -0.05, -0.08)} moves blue out of parking at the start of the pick of red, after blue's verified successful place; shadow prediction fault-free",
+        "Scripted preflight: disturbance applied once; pick of red succeeded; STATE_DEVIATION on that successful action; replan from the fresh observation with red held; hand-written recovery verified; 6/6 actions, goal met",
+        "One Swift episode reusing F033 unchanged (contracts, 0.11 m checker, PHYSICAL_TOLERANCES, 2 revisions per cycle, 1 replan); no architecture changes"
+      ],
+      "verification": "Journal matches 5 calls; 16K context verified (load-only + 5 model starts, peak 2,415, 0 truncations); thinking off; digest a0f244d4 unchanged; source unchanged",
+      "notes": "The registered disturbance moved blue during the next action, after its earlier successful placement. The pick of red succeeded, but its returned observation showed blue displaced (0.28 m). STATE_DEVIATION detected on that successful action. Replanning started from the actual state with red held. Recovery plan required two revisions before verification (v0 omitted blue, v1 picked while holding, v2 valid with 3 actions). All six physical actions succeeded, zero physical rejections; final goal met; 5 LLM calls, 8,540/297 tokens, 58.6 s episode wall time. Limits: one deterministic episode and layout; disturbance injected at the start of an action, not between actions; no reactive baseline; recovery exhausted the fixed revision budget. Details: docs/robot_agent_f035_findings.md."
     }
   ],
   "backlog": [
@@ -585,7 +597,8 @@
       "docs/robot_agent_f031_findings.md",
       "docs/robot_agent_f032_findings.md",
       "docs/robot_agent_f033_findings.md",
-      "docs/robot_agent_f034_findings.md"
+      "docs/robot_agent_f034_findings.md",
+      "docs/robot_agent_f035_findings.md"
     ],
     "next_research_direction": "undecided; verified planning (F028-F030) avoids model-caused invalid actions, but initial plans stay 0/4 valid with or without action contracts. Open options: larger pre-registered verified-planning evaluation, robosuite shadow semantics, language grounding."
   }
