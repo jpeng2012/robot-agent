@@ -1,5 +1,47 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F038 — temporal-spatial memory in Robosuite and RoboCasa (complete)
+
+- **Task:** "Put the red cube back where it was when the task began. Put the blue cube where the red cube was just before
+  the robot first picked the red cube up."
+  - H1: red starts at A1 (0.12, −0.07). H2: red starts at A2 (−0.12, −0.07).
+  - The same six-action scripted history in both. A test-only disturbance moves red to S (0, −0.07) on the first pick of
+    blue.
+  - Answers: red → A_h, blue → S.
+  - The goal is empty, so there is no goal feedback. A feasibility-only checker and a privileged 0.03 m outcome check.
+- **Phase 1 (Robosuite, scripted):**
+  - H1/H2 continuation states exactly equal;
+  - the timeline recovers both facts, first/last only red's start, current-only nothing;
+  - 10/10 criteria, after an offline correction of my criterion-10 check.
+- **Phase 2 (Robosuite, Swift):**
+  - frozen inputs `299a92ec`;
+  - current-only 0/2, raw history 2/2, timeline 2/2;
+  - 13 calls; 3 of 4 history first replies were prose + plan (format revision);
+  - 0 physical rejections.
+- **Phase 3 (RoboCasa):**
+  - **Install:** a separate `robocasa` env (Python 3.11.18, robosuite master `5ce6643f`, RoboCasa 1.0.1 `3443cdf3`,
+    MuJoCo 3.3.1); minimal assets only.
+  - **Evaluation-only worker:** scripted pick/place.
+    - Failures found and fixed: the SugarCube001 asset defect (transit slip); gripper contact with the wall at y = 0.36,
+      so reach is now y ≤ 0.30; the default spawn in front of the sink.
+    - Gate 1 17/17 (identical repeat).
+  - **Gate 2:** adapter 9/9.
+  - **Gate 3:** original run failed 2 criteria (H1/H2 0.17 mm vs 1e-6); preserved.
+  - **proj1:** 1 mm pose rounding, 28/28 offline checks.
+  - **Swift:**
+    - frozen inputs `35686646` and a 9-check preflight;
+    - current-only 0/2, raw history 2/2, timeline 2/2;
+    - all 4 history first replies had correct destinations but failed strict parsing (one format revision each);
+    - exactly 14 calls; 0 physical rejections; no projection disagreements; no leaks.
+- **Interpretation:** history was necessary. Swift retrieved both temporal facts in 8/8 history-enabled episodes. The
+  timeline used fewer prompt tokens but did not improve observed correctness; formatting was the main failure.
+- **Limitations:** n = 1 per cell, one layout; scripted manipulation of two chosen cube assets, not general RoboCasa skill
+  support; ground-truth poses, no perception; RoboCasa equivalence only after the 1 mm projection.
+- **Verification:** both F038 selftests pass. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+  No source changes.
+- **Committed:** the six F038 scripts, the findings, the `docs/f038` artifacts (byte-identical copies, including the
+  failed Gate 3 run) and the raw-trace sha256 manifest (110 files). Raw traces stay gitignored.
+
 ## Session 2026-11-10: F037 — spatial memory on a two-history Robosuite restore task (complete)
 
 - **Task:** "The red cube must end in the region it started in. Put the blue cube in the other region."

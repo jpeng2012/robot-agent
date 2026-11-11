@@ -1,0 +1,200 @@
+{
+ "acceptance": {
+  "1_history_actions_succeed": true,
+  "2_disturbance_fired_once": true,
+  "3_final_agent_visible_states_match": true,
+  "4_timeline_from_agent_visible_only": true,
+  "5_timeline_identifies_both_facts": true,
+  "6_firstlast_lacks_intermediate_event": true,
+  "7_timeline_continuation_feasible_and_reaches": true,
+  "8_final_resting_clearance": true,
+  "9_current_inputs_identical_no_goal_info": true,
+  "10_no_channel_leaks": true,
+  "all_physical_actions_pass_checks": true
+ },
+ "evidence": {
+  "equivalence": {
+   "H1~H2:timeline:last_history_result_state": [
+    true,
+    0.0
+   ],
+   "H1~H2:timeline:continuation_observation": [
+    true,
+    0.0
+   ],
+   "H1~H2:firstlast:last_history_result_state": [
+    true,
+    0.0
+   ],
+   "H1~H2:firstlast:continuation_observation": [
+    true,
+    0.0
+   ],
+   "H1~H2:current:last_history_result_state": [
+    true,
+    0.0
+   ],
+   "H1~H2:current:continuation_observation": [
+    true,
+    0.0
+   ],
+   "H1:policies_identical_until_continuation": true,
+   "H2:policies_identical_until_continuation": true
+  },
+  "timeline_determination": {
+   "H1": {
+    "red_start": [
+     0.12,
+     -0.07
+    ],
+    "err_start": 0.0,
+    "before_pick": [
+     8.600073969074263e-19,
+     -0.07
+    ],
+    "err_before": 8.600073969074263e-19
+   },
+   "H2": {
+    "red_start": [
+     -0.12,
+     -0.07
+    ],
+    "err_start": 0.0,
+    "before_pick": [
+     8.600073969074263e-19,
+     -0.07
+    ],
+    "err_before": 8.600073969074263e-19
+   }
+  },
+  "firstlast_representation": {
+   "H1": {
+    "records_per_object": {
+     "cube_red": 2,
+     "cube_blue": 2
+    },
+    "red_records": [
+     {
+      "pose": [
+       0.12,
+       -0.07,
+       -0.00021551005378361854
+      ],
+      "held": false,
+      "step": 0,
+      "t": 0.0
+     },
+     {
+      "pose": [
+       0.06781806857087168,
+       0.2016888413837441,
+       -0.00021551084043425206
+      ],
+      "held": false,
+      "step": 6,
+      "t": 75.5
+     }
+    ],
+    "red_has_held_record": false,
+    "red_poses_near_S": [],
+    "timeline_red_transitions": 4,
+    "determination": {
+     "red_start": [
+      0.12,
+      -0.07
+     ],
+     "red_start_why": "record at step 0",
+     "red_before_first_pick": null,
+     "red_before_first_pick_why": "no held record for cube_red"
+    }
+   },
+   "H2": {
+    "records_per_object": {
+     "cube_red": 2,
+     "cube_blue": 2
+    },
+    "red_records": [
+     {
+      "pose": [
+       -0.12,
+       -0.07,
+       -0.00021551005378361854
+      ],
+      "held": false,
+      "step": 0,
+      "t": 0.0
+     },
+     {
+      "pose": [
+       0.06781806857087168,
+       0.2016888413837441,
+       -0.00021551084043425206
+      ],
+      "held": false,
+      "step": 6,
+      "t": 75.5
+     }
+    ],
+    "red_has_held_record": false,
+    "red_poses_near_S": [],
+    "timeline_red_transitions": 4,
+    "determination": {
+     "red_start": [
+      -0.12,
+      -0.07
+     ],
+     "red_start_why": "record at step 0",
+     "red_before_first_pick": null,
+     "red_before_first_pick_why": "no held record for cube_red"
+    }
+   }
+  },
+  "final_clearance": {
+   "H1/timeline": {
+    "red_blue_dist": 0.11959003682135637,
+    "ok_worker_0.09": true,
+    "ok_checker_0.11": true
+   },
+   "H1/firstlast": {
+    "red_blue_dist": 0.2563303830045377,
+    "ok_worker_0.09": true,
+    "ok_checker_0.11": true
+   },
+   "H1/current": {
+    "red_blue_dist": 0.22147449293291036,
+    "ok_worker_0.09": true,
+    "ok_checker_0.11": true
+   },
+   "H2/timeline": {
+    "red_blue_dist": 0.12170479244126185,
+    "ok_worker_0.09": true,
+    "ok_checker_0.11": true
+   },
+   "H2/firstlast": {
+    "red_blue_dist": 0.12876927782422468,
+    "ok_worker_0.09": true,
+    "ok_checker_0.11": true
+   },
+   "H2/current": {
+    "red_blue_dist": 0.22147449293291036,
+    "ok_worker_0.09": true,
+    "ok_checker_0.11": true
+   }
+  },
+  "loop_user_messages": [
+   "Task: Put the red cube back where it was when the task began. Put the blue cube where the red cube was just before the robot first picked the red cube up."
+  ],
+  "leaks": {
+   "H1/timeline": [],
+   "H1/firstlast": [],
+   "H1/current": [],
+   "H2/timeline": [],
+   "H2/firstlast": [],
+   "H2/current": []
+  },
+  "model_facing_leaks": []
+ },
+ "results_sha256": "70f8a6e199e4d6725f6a9c668cf5367617e4cf4cc90aafccfc9d2afea000bd8d",
+ "script_sha256": "4ca3b00cd35a9c027f566f70c4a5efa3e13f338da323a4a8bb8bf24ae314e064",
+ "note": "criterion 10 sub-check corrected: decision inputs are compared with the agent-visible states available at decision time (8), not with all states of the episode; recomputed from the unchanged results.json"
+}

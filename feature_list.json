@@ -526,6 +526,29 @@
       ],
       "verification": "Phase 1 selftest (10 checks) and Phase 2 selftest (11 checks) pass. Phase 2 run: journal matches all 8 calls; no foreign requests; 0 truncations; digest a0f244d4 unchanged; 8 model starts at 16K context, peak 2,695 tokens; no length finishes or tool calls; no isolation violations; sources unchanged; no abort. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped.",
       "notes": "Goal completion: current-only 0/2 (identical inputs, the same plan in both: blue to target, red never moved); raw history 2/2 (both first replies recalled the correct start region and contained the correct plan but wrapped it in prose and fenced JSON, so one format revision each); structured memory 2/2 (valid first plans, no revisions). 16 physical actions, all successful; 0 physical rejections; no detected leakage. LLM calls 2/4/2 and inference latency 16.1 s/86.9 s/20.9 s for A/B/C. History was necessary to tell the histories apart; structured memory reduced calls and latency here, but the gain is not attributed only to the representation or to spatial reasoning (B's extra revision was a format failure; C precomputes region labels). Limitations: n=1 per cell, full visibility, short horizon, raw history is not full conversation history, goal-free checking verifies feasibility only. Details: docs/robot_agent_f037_findings.md."
+    },
+    {
+      "id": "F038",
+      "title": "Temporal-spatial memory ('undo the tidy-up'): Robosuite scripted feasibility and Swift A/B/C, then RoboCasa integration and Swift A/B/C",
+      "status": "complete",
+      "acceptance": [
+        "Phase 1 (Robosuite, scripted): six-action history with a test-only disturbance (red -> S on the first pick of blue); H1/H2 continuation states exactly equal (0.0); timeline recovers red's start and its pose before the first pick; first/last lacks the intermediate event; all 10 criteria true (criterion 10 corrected offline after a check bug, results.json unchanged)",
+        "Phase 2 (Robosuite, Swift): six inputs frozen (sha256 299a92ec) after 27 checks; current-only inputs byte-identical; B = 8 agent-visible states, C = timeline of the same states; clarified CURRENT-state planning instruction; at most 2 revisions; goal empty (no goal feedback); privileged 0.03 m outcome check",
+        "Phase 3 (RoboCasa): evaluation-only worker and client adapter; Gate 1 scripted pick/place 17/17 (repeat identical); Gate 2 adapter checks 9/9; Gate 3 original run failed criteria 3 and 9 (H1/H2 differ by 0.17 mm vs the declared 1e-6) and is preserved; separately versioned proj1 (1 mm pose rounding) passed 28/28 offline checks; Swift inputs frozen (sha256 35686646) after 22 checks and a 9-check scripted preflight"
+      ],
+      "verification": "f038_phase1.py and f038_phase2.py selftests pass. Phase 2 run: journal matches 13 calls, digest a0f244d4 unchanged, 16K context, peak 7,656 tokens, no leaks or isolation violations. Phase 3 Swift run: journal matches 14 calls, digest unchanged, 16K context, peak 6,132 tokens, no projection disagreements, no leaks. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped.",
+      "notes": "Robosuite Swift: current-only 0/2, raw history 2/2 (format revision each), timeline 2/2 (H1 valid first plan; H2 one format revision). RoboCasa Swift: current-only 0/2, raw history 2/2, timeline 2/2; all four history-enabled first replies had correct red and blue destinations but failed strict parsing (prose + fenced plan), each fixed by one format revision; exactly 14 model calls. All executed actions passed physical verification with zero physical rejections in both simulators. No identity, wrong-time or coordinate-grounding errors. RoboCasa development: SugarCube001 rejected (collision body ~1.2 cm vs 2.8 cm visual; slipped in transit), reach reduced to y <= 0.30 after gripper-wall contact at y = 0.36, robot moved off the sink; assets SugarCube002 (cube_red) and IceCube004 (cube_blue), ids are labels only. Limitations: one deterministic layout and trial per condition/history; structured memory reduced prompt tokens but did not improve observed retrieval correctness; scripted manipulation of two selected cube assets is not general RoboCasa skill support; ground-truth object poses, no learned perception; RoboCasa equivalence holds only after the 1 mm projection (0.12 mm rounding margin).",
+      "artifacts": [
+        "f038_phase1.py",
+        "f038_phase2.py",
+        "f038_robocasa_worker.py",
+        "f038_phase3.py",
+        "f038_phase3_projection.py",
+        "f038_phase3_swift.py",
+        "docs/robot_agent_f038_findings.md",
+        "docs/f038/",
+        "docs/f038/trace_manifest.json"
+      ]
     }
   ],
   "backlog": [
@@ -613,7 +636,7 @@
   "meta": {
     "last_updated": "2026-11-10",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F037 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F038 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -627,8 +650,9 @@
       "docs/robot_agent_f034_findings.md",
       "docs/robot_agent_f035_findings.md",
       "docs/robot_agent_f036_findings.md",
-      "docs/robot_agent_f037_findings.md"
+      "docs/robot_agent_f037_findings.md",
+      "docs/robot_agent_f038_findings.md"
     ],
-    "next_research_direction": "undecided; F037 showed that history is necessary for the two-history restore task and that Swift used both raw-observation and structured-memory history correctly (structured memory used fewer calls and less latency, n=1 per cell). Open options: repeated trials, a format-robust parser or prompt to separate format from representation, partial observability (needs an opt-in AgentLoop view and a sensing tool; an architecture change requiring approval), longer horizons, a comparison with full conversation history."
+    "next_research_direction": "undecided; F038 showed that history is necessary for the temporal-spatial undo task in Robosuite and RoboCasa and that Swift retrieved both temporal facts from raw observations and from a timeline (8/8 history-enabled episodes); the timeline used fewer prompt tokens but did not improve observed correctness, and the dominant failure was output formatting (7/8 first replies). Open options: repeated trials or layouts, a format-robust parser or prompt, harder retrieval (longer histories, distractor events), partial observability (architecture change requiring approval), broader RoboCasa skills (would need a general controller; not started)."
   }
 }

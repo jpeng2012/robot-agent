@@ -1,0 +1,401 @@
+{
+ "checks": {
+  "reach_declared": true,
+  "frame_reset_poses_match_layout": true,
+  "state_shape_two_cubes_two_regions": true,
+  "asset_mapping": true,
+  "refusals_and_successes_as_expected": true,
+  "refusal_changes_nothing": true,
+  "successful_results_pass_verify": true,
+  "checker_uses_backend_reach": true,
+  "perturbation_hook": true
+ },
+ "evidence": {
+  "backend_info": {
+   "scene": "f038_robocasa_counter",
+   "reach": [
+    -0.15,
+    0.15,
+    -0.12,
+    0.3
+   ],
+   "place_clearance": 0.09,
+   "target_half_size": [
+    0.045,
+    0.045
+   ],
+   "place_tol": 0.02,
+   "control_freq": 20,
+   "controller": "HybridMobileBase",
+   "frame": {
+    "origin_world_xy": [
+     2.4,
+     -0.45
+    ],
+    "counter_top_z": 0.92,
+    "grip_zref": 0.935,
+    "axes": "x, y parallel to world x, y; +y away from the robot",
+    "base_xy_world": [
+     2.4,
+     -0.8
+    ]
+   },
+   "cubes": {
+    "cube_red": {
+     "model": "lightwheel/sugar_cube/SugarCube002/model.xml",
+     "model_sha256": "1c695974422ae10c8b85861534eab4ed5ae699d48e5e7c9468620887ee6deebb",
+     "size": [
+      0.02811972,
+      0.0281041,
+      0.028098739999999997
+     ],
+     "z_ref": 0.934026165094534,
+     "mass": 0.0021821492234327614
+    },
+    "cube_blue": {
+     "model": "lightwheel/ice_cube/IceCube004/model.xml",
+     "model_sha256": "1a186b8fcbb35ab49789d9d63e6a064bf0db3c60b579637f695ed0eadc6091dc",
+     "size": [
+      0.03373,
+      0.03373,
+      0.0348175
+     ],
+     "z_ref": 0.9373897091133888,
+     "mass": 0.003897624491416329
+    }
+   },
+   "regions": {
+    "target": [
+     0.07,
+     0.2
+    ],
+    "parking": [
+     -0.08,
+     0.2
+    ]
+   },
+   "init": {
+    "seed": 0,
+    "base_world": [
+     2.399836785689752,
+     -0.800641427525028,
+     0.0
+    ],
+    "eef_world": [
+     2.4013981005304594,
+     -0.35169348443559567,
+     1.0576788814762288
+    ],
+    "home": {
+     "steps": 102,
+     "converged": true,
+     "why": null
+    },
+    "cube_world": {
+     "cube_red": [
+      2.5200106647705054,
+      -0.5199914431573393,
+      0.9340267161305928
+     ],
+     "cube_blue": [
+      2.399993276563592,
+      -0.37000184940194475,
+      0.9373856098895471
+     ]
+    },
+    "z_ref": {
+     "cube_red": 0.934026165094534,
+     "cube_blue": 0.9373897091133888
+    },
+    "tilt_deg": {
+     "cube_red": 0.053031714863085166,
+     "cube_blue": 0.026074515603176283
+    },
+    "counter_top_z": 0.92
+   },
+   "constants": {
+    "GRASP_DZ": 0.004,
+    "RELEASE_DZ": 0.006,
+    "RETREAT_Z": 0.12,
+    "LIFTED_Z": 0.08,
+    "REST_Z_TOL": 0.025,
+    "DISTURB_TOL": 0.005,
+    "BASE_TOL": 0.002,
+    "BUDGET": {
+     "transit": 260,
+     "descend": 80,
+     "close": 15,
+     "lift": 80,
+     "open": 12,
+     "retreat": 60,
+     "settle": 15
+    },
+    "UPRIGHT_TOL_DEG": 15.0
+   },
+   "versions": {
+    "python": "3.11.18",
+    "robosuite": "1.5.2",
+    "mujoco": "3.3.1",
+    "numpy": "2.2.5",
+    "robocasa_commit": "3443cdf3dd20f9ae8ed41adba442059b506891d0",
+    "robosuite_commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+    "worker_sha256": "e6121cae2db11f7f32ee9bdf20b2b2c73ba492259d50a1ec1b04b1385f919b87",
+    "layout_style": [
+     1,
+     1
+    ]
+   }
+  },
+  "reset_frame_error": {
+   "target": 0.0,
+   "parking": 0.0,
+   "cube_red": 1.3673217845694537e-05,
+   "cube_blue": 6.97315457210497e-06
+  },
+  "perturbation": {
+   "applied": {
+    "execute_index": 8,
+    "object_id": "cube_red",
+    "to": [
+     0.0,
+     -0.07
+    ]
+   },
+   "red_after": [
+    6.459682714510251e-06,
+    -0.06999521822890092
+   ],
+   "pick_ok": true
+  },
+  "calls": [
+   {
+    "call": "place",
+    "args": {
+     "x": 0.0,
+     "y": 0.0
+    },
+    "ok": false,
+    "code": "NOT_HOLDING",
+    "detail": "gripper is empty",
+    "verify": null,
+    "holding_after": null,
+    "cubes_after": {
+     "cube_red": [
+      0.12001066477050548,
+      -0.06999144315733924,
+      5.510360588933949e-07
+     ],
+     "cube_blue": [
+      -6.723436408062611e-06,
+      0.07999815059805526,
+      -4.099223841702582e-06
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "pick",
+    "args": {
+     "object_id": "cube_green",
+     "x": 0.0,
+     "y": 0.0
+    },
+    "ok": false,
+    "code": "UNKNOWN_OBJECT",
+    "detail": "'cube_green' is not graspable",
+    "verify": null,
+    "holding_after": null,
+    "cubes_after": {
+     "cube_red": [
+      0.12001066477050548,
+      -0.06999144315733924,
+      5.510360588933949e-07
+     ],
+     "cube_blue": [
+      -6.723436408062611e-06,
+      0.07999815059805526,
+      -4.099223841702582e-06
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "pick",
+    "args": {
+     "object_id": "cube_blue",
+     "x": 0.2,
+     "y": 0.08
+    },
+    "ok": false,
+    "code": "OUT_OF_WORKSPACE",
+    "detail": "(0.200, 0.080) outside robocasa counter reach x\u2208[-0.15, 0.15], y\u2208[-0.12, 0.3]",
+    "verify": null,
+    "holding_after": null,
+    "cubes_after": {
+     "cube_red": [
+      0.12001066477050548,
+      -0.06999144315733924,
+      5.510360588933949e-07
+     ],
+     "cube_blue": [
+      -6.723436408062611e-06,
+      0.07999815059805526,
+      -4.099223841702582e-06
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "pick",
+    "args": {
+     "object_id": "cube_blue",
+     "x": -6.723436408062611e-06,
+     "y": 0.07999815059805526
+    },
+    "ok": true,
+    "code": null,
+    "detail": null,
+    "verify": null,
+    "holding_after": "cube_blue",
+    "cubes_after": {
+     "cube_red": [
+      0.1200103387189908,
+      -0.06999222612767092,
+      3.9827574138673327e-07
+     ],
+     "cube_blue": [
+      0.00014996288598245755,
+      0.07958105334144117,
+      0.10809307178816241
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "pick",
+    "args": {
+     "object_id": "cube_red",
+     "x": 0.12001066477050548,
+     "y": -0.06999144315733924
+    },
+    "ok": false,
+    "code": "ALREADY_HOLDING",
+    "detail": "already holding cube_blue",
+    "verify": null,
+    "holding_after": "cube_blue",
+    "cubes_after": {
+     "cube_red": [
+      0.1200103387189908,
+      -0.06999222612767092,
+      3.9827574138673327e-07
+     ],
+     "cube_blue": [
+      0.00014996288598245755,
+      0.07958105334144117,
+      0.10809307178816241
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "place",
+    "args": {
+     "x": 0.07001066477050548,
+     "y": -0.06999144315733924
+    },
+    "ok": false,
+    "code": "DESTINATION_OCCUPIED",
+    "detail": "place at (0.070, -0.070) is 0.050 m from cube_red; finger clearance needs >= 0.09",
+    "verify": null,
+    "holding_after": "cube_blue",
+    "cubes_after": {
+     "cube_red": [
+      0.1200103387189908,
+      -0.06999222612767092,
+      3.9827574138673327e-07
+     ],
+     "cube_blue": [
+      0.00014996288598245755,
+      0.07958105334144117,
+      0.10809307178816241
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "place",
+    "args": {
+     "x": 0.0,
+     "y": 0.33
+    },
+    "ok": false,
+    "code": "OUT_OF_WORKSPACE",
+    "detail": "(0.000, 0.330) outside robocasa counter reach x\u2208[-0.15, 0.15], y\u2208[-0.12, 0.3]",
+    "verify": null,
+    "holding_after": "cube_blue",
+    "cubes_after": {
+     "cube_red": [
+      0.1200103387189908,
+      -0.06999222612767092,
+      3.9827574138673327e-07
+     ],
+     "cube_blue": [
+      0.00014996288598245755,
+      0.07958105334144117,
+      0.10809307178816241
+     ]
+    },
+    "pass": true
+   },
+   {
+    "call": "place",
+    "args": {
+     "x": -0.08,
+     "y": 0.2
+    },
+    "ok": true,
+    "code": null,
+    "detail": null,
+    "verify": null,
+    "holding_after": null,
+    "cubes_after": {
+     "cube_red": [
+      0.12000980706848274,
+      -0.06999346413454871,
+      -1.9884984769902303e-09
+     ],
+     "cube_blue": [
+      -0.07968365826348078,
+      0.20017135451024964,
+      6.868652952407572e-06
+     ]
+    },
+    "pass": true
+   }
+  ]
+ },
+ "wall_s": 18.7,
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "f895f762faf4b7744061d5bacb4e3c59197212a68adc7704debf2317e15dc195",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/robosuite_env.py": "2f2ec14bb5dda00276e412f867b135659d5718588c4dbc8ea18dd7c5b75a4caa",
+  "src/robot_agent/robosuite_worker.py": "61f09413fd1541e26216a4fdf7b44949a3fad3901d04b237705136377e0daadd",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "tests/test_robosuite_multi.py": "042b7c44c5ebbe5e457277a71e953acf63e754a5c9b0fbf1b5a9bba452b961a6",
+  "f033_swift.py": "3079665f4018c990346eec8134f3eefe9bfa2ab54f995d2587a28c55ab8018d2",
+  "f033_eval.py": "0fb3db2a45f3adad104b2d679bb29daca85a25c3595b5bd4cc19cf4818cf8ffa",
+  "f032_eval.py": "fab5073bedfe48d2747f484ed70b031ea746acef1b1c4cb26b4e48c96dace32b",
+  "f031_ctx16k.py": "e5f0bfb2cdc7b8f364fcf4b22363680f997c1bcab1ddc2dd201d9ae69db5819c",
+  "f030_eval.py": "aec7c91124554733e0215f7238a606deffa7578708c5b752bc386dd6a2eb2645",
+  "f029_eval.py": "ba417bfa920ef4ac700a6372bd4ddf5b151d4a44d3214eab836c560aa170bc2b",
+  "f036_eval.py": "923f5755c196b7ea85f5d0c1999e1c5a8bf9915712ef65e37beac07a6cc05d07",
+  "f037_phase1.py": "bdebfcfb8a8ad871973d30e5a2fd251f821126741d3daca6436e4df554dbe0fe",
+  "f038_phase1.py": "4ca3b00cd35a9c027f566f70c4a5efa3e13f338da323a4a8bb8bf24ae314e064",
+  "f038_phase2.py": "be00c1df1253c36ae4f790f980b60d9cfafde9d7a489732905a2bc2fc01817b1",
+  "f028_eval.py": "1bd3a332d34974cf8a759d79b8c087dfacb61d0f6377ff31971e894cdd53268b",
+  "f038_robocasa_worker.py": "e6121cae2db11f7f32ee9bdf20b2b2c73ba492259d50a1ec1b04b1385f919b87"
+ },
+ "script_sha256": "c224d76eaec12bb65c2016ef3ccdf1c8ba10fc0dbde396b47da439251acc52e9"
+}

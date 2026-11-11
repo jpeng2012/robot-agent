@@ -1,0 +1,34 @@
+{
+ "revision": "proj1",
+ "supersedes_nothing": "original gate3 (traces/f038_phase3_v1) is kept unchanged as the failed result",
+ "source_results_sha256": "5de35fadd2f0fc694b698c5b6d3894eaf1a5d6af5a10fb2cb305346e7ab12d64",
+ "source_manifest_sha256": "3fde04ac99e5d8d15c03b4252173c1295bc291e081faa9bf5509a9f0534ec814",
+ "projection": {
+  "pose_decimals": 3,
+  "rounding": "Python round (half to even), -0.0 -> 0.0",
+  "applies_to": "every agent-visible WorldState before A/B/C inputs, timeline and checker",
+  "unchanged_fields": "ids, kinds, visible, confidence, observed_at, t, step, holding, open/inside"
+ },
+ "physical_equivalence_tol_m": 0.001,
+ "unchanged_thresholds": {
+  "reach": [
+   -0.15,
+   0.15,
+   -0.12,
+   0.3
+  ],
+  "clearance": 0.11,
+  "PLACE_TOL": 0.02,
+  "CHANGE_EPS": 0.005,
+  "OUTCOME_TOL": 0.03
+ },
+ "execution": "unchanged: grounding, verify and execution use the raw simulator state",
+ "script_sha256": "b40503fe51056a42fb161104e0fe7ea44eea8d533637104e8b97e5a1a20f1408",
+ "source_sha256": {
+  "f038_phase1.py": "4ca3b00cd35a9c027f566f70c4a5efa3e13f338da323a4a8bb8bf24ae314e064",
+  "f038_phase2.py": "be00c1df1253c36ae4f790f980b60d9cfafde9d7a489732905a2bc2fc01817b1",
+  "f038_phase3.py": "c224d76eaec12bb65c2016ef3ccdf1c8ba10fc0dbde396b47da439251acc52e9",
+  "f038_robocasa_worker.py": "e6121cae2db11f7f32ee9bdf20b2b2c73ba492259d50a1ec1b04b1385f919b87",
+  "f037_phase1.py": "bdebfcfb8a8ad871973d30e5a2fd251f821126741d3daca6436e4df554dbe0fe"
+ }
+}

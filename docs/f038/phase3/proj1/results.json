@@ -1,0 +1,517 @@
+{
+ "checks": {
+  "original_gate3_failed_as_recorded": true,
+  "raw_continuation_non_pose_fields_equal": true,
+  "raw_states_identical_across_policies": true,
+  "physical_equivalence_within_1mm": true,
+  "identical_action_feasibility_raw_and_projected": true,
+  "projected_continuation_exactly_equal": true,
+  "A_inputs_byte_identical": true,
+  "B_C_differ_across_histories": true,
+  "H1_templates_equal_outside_history_block": true,
+  "B_H1_is_projected_8_states": true,
+  "C_H1_equals_timeline_of_B_states": true,
+  "H1_facts_recoverable_within_change_eps": true,
+  "H1_timeline_transitions_preserved": true,
+  "H1_scorer_correct_on_projected": true,
+  "H2_templates_equal_outside_history_block": true,
+  "B_H2_is_projected_8_states": true,
+  "C_H2_equals_timeline_of_B_states": true,
+  "H2_facts_recoverable_within_change_eps": true,
+  "H2_timeline_transitions_preserved": true,
+  "H2_scorer_correct_on_projected": true,
+  "constraint_feedback_identical_across_histories_projected": true,
+  "format_feedback_state_free": true,
+  "leak_scan_clean": true,
+  "A_has_no_answer_coordinates": true,
+  "leak_scan_positive_control": true,
+  "coordinate_scan_positive_control": true,
+  "feedback_coordinate_leak_positive_control": true,
+  "projection_idempotent_and_history_free": true
+ },
+ "evidence": {
+  "raw_continuation_field_diff": {
+   "gripper.pose.x": 1.3469415080624714e-05,
+   "gripper.pose.y": 4.1206249534742057e-07,
+   "gripper.pose.z": 1.6121223962439757e-06,
+   "objects.cube_blue.pose.x": 0.0001428790274640157,
+   "objects.cube_blue.pose.y": 9.134994432102861e-05,
+   "objects.cube_blue.pose.z": 9.476494139293301e-06,
+   "objects.cube_red.pose.x": 0.00016864105993574796,
+   "objects.cube_red.pose.y": 2.0320192564982076e-05,
+   "objects.cube_red.pose.z": 1.574741147480907e-06
+  },
+  "raw_max_diff_per_step": [
+   4.055203366659654e-06,
+   0.00010648430897727823,
+   9.95322516287589e-05,
+   0.0001690292944354077,
+   0.00016909794923547494,
+   0.00016864105993574796,
+   0.00016864105993574796
+  ],
+  "physical_equivalence": {
+   "continuation": [
+    true,
+    0.00016864105993574796
+   ],
+   "last_history_result": [
+    true,
+    0.00016864105993574796
+   ],
+   "tol_m": 0.001
+  },
+  "feasibility": {
+   "H1_answer": {
+    "H1/raw": [
+     true,
+     null,
+     null
+    ],
+    "H1/projected": [
+     true,
+     null,
+     null
+    ],
+    "H2/raw": [
+     true,
+     null,
+     null
+    ],
+    "H2/projected": [
+     true,
+     null,
+     null
+    ]
+   },
+   "H2_answer": {
+    "H1/raw": [
+     true,
+     null,
+     null
+    ],
+    "H1/projected": [
+     true,
+     null,
+     null
+    ],
+    "H2/raw": [
+     true,
+     null,
+     null
+    ],
+    "H2/projected": [
+     true,
+     null,
+     null
+    ]
+   },
+   "red_only_H1": {
+    "H1/raw": [
+     true,
+     null,
+     null
+    ],
+    "H1/projected": [
+     true,
+     null,
+     null
+    ],
+    "H2/raw": [
+     true,
+     null,
+     null
+    ],
+    "H2/projected": [
+     true,
+     null,
+     null
+    ]
+   },
+   "red_only_H2": {
+    "H1/raw": [
+     true,
+     null,
+     null
+    ],
+    "H1/projected": [
+     true,
+     null,
+     null
+    ],
+    "H2/raw": [
+     true,
+     null,
+     null
+    ],
+    "H2/projected": [
+     true,
+     null,
+     null
+    ]
+   },
+   "swap_H1": {
+    "H1/raw": [
+     true,
+     null,
+     null
+    ],
+    "H1/projected": [
+     true,
+     null,
+     null
+    ],
+    "H2/raw": [
+     true,
+     null,
+     null
+    ],
+    "H2/projected": [
+     true,
+     null,
+     null
+    ]
+   },
+   "both_in_target": {
+    "H1/raw": [
+     false,
+     "DESTINATION_OCCUPIED",
+     3
+    ],
+    "H1/projected": [
+     false,
+     "DESTINATION_OCCUPIED",
+     3
+    ],
+    "H2/raw": [
+     false,
+     "DESTINATION_OCCUPIED",
+     3
+    ],
+    "H2/projected": [
+     false,
+     "DESTINATION_OCCUPIED",
+     3
+    ]
+   },
+   "out_of_reach": {
+    "H1/raw": [
+     false,
+     "OUT_OF_WORKSPACE",
+     1
+    ],
+    "H1/projected": [
+     false,
+     "OUT_OF_WORKSPACE",
+     1
+    ],
+    "H2/raw": [
+     false,
+     "OUT_OF_WORKSPACE",
+     1
+    ],
+    "H2/projected": [
+     false,
+     "OUT_OF_WORKSPACE",
+     1
+    ]
+   },
+   "clearance": {
+    "H1/raw": [
+     false,
+     "DESTINATION_OCCUPIED",
+     1
+    ],
+    "H1/projected": [
+     false,
+     "DESTINATION_OCCUPIED",
+     1
+    ],
+    "H2/raw": [
+     false,
+     "DESTINATION_OCCUPIED",
+     1
+    ],
+    "H2/projected": [
+     false,
+     "DESTINATION_OCCUPIED",
+     1
+    ]
+   },
+   "finish_only": {
+    "H1/raw": [
+     true,
+     null,
+     null
+    ],
+    "H1/projected": [
+     true,
+     null,
+     null
+    ],
+    "H2/raw": [
+     true,
+     null,
+     null
+    ],
+    "H2/projected": [
+     true,
+     null,
+     null
+    ]
+   }
+  },
+  "projected_continuation_field_diff": {},
+  "rounding_margins_continuation": {
+   "cube_red.x": {
+    "h1": 0.06918885992811186,
+    "h2": 0.0693575009880476,
+    "straddles": false,
+    "min_margin_to_boundary": 0.00014249901195240167
+   },
+   "cube_red.y": {
+    "h1": 0.19997736527819776,
+    "h2": 0.19995704508563278,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0004570450856327679
+   },
+   "cube_red.z": {
+    "h1": 4.278955997749634e-06,
+    "h2": 2.704214850268727e-06,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0004957210440022504
+   },
+   "cube_blue.x": {
+    "h1": -0.09988710829424585,
+    "h2": -0.10002998732170987,
+    "straddles": false,
+    "min_margin_to_boundary": 0.00038710829424584703
+   },
+   "cube_blue.y": {
+    "h1": 0.05986432508204809,
+    "h2": 0.059955675026369115,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0003643250820480892
+   },
+   "cube_blue.z": {
+    "h1": 6.2517960707220155e-06,
+    "h2": -3.2246980685712856e-06,
+    "straddles": false,
+    "min_margin_to_boundary": 0.000493748203929278
+   },
+   "target.x": {
+    "h1": 0.07,
+    "h2": 0.07,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0005000000000000004
+   },
+   "target.y": {
+    "h1": 0.2,
+    "h2": 0.2,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0005000000000000004
+   },
+   "target.z": {
+    "h1": 0.0,
+    "h2": 0.0,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0005
+   },
+   "parking.x": {
+    "h1": -0.08,
+    "h2": -0.08,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0005000000000000004
+   },
+   "parking.y": {
+    "h1": 0.2,
+    "h2": 0.2,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0005000000000000004
+   },
+   "parking.z": {
+    "h1": 0.0,
+    "h2": 0.0,
+    "straddles": false,
+    "min_margin_to_boundary": 0.0005
+   },
+   "gripper.x": {
+    "h1": -0.10010633455619233,
+    "h2": -0.10009286514111171,
+    "straddles": false,
+    "min_margin_to_boundary": 0.00039366544380767254
+   },
+   "gripper.y": {
+    "h1": 0.060621067577033894,
+    "h2": 0.060620655514538546,
+    "straddles": false,
+    "min_margin_to_boundary": 0.00012065551453854795
+   },
+   "gripper.z": {
+    "h1": 0.1183371279012706,
+    "h2": 0.11833551577887436,
+    "straddles": false,
+    "min_margin_to_boundary": 0.000162872098729408
+   }
+  },
+  "H1_projected_retrieval": {
+   "from_B": {
+    "red_start": [
+     0.12,
+     -0.07
+    ],
+    "red_start_why": "record at step 0",
+    "red_before_first_pick": [
+     0.0,
+     -0.07
+    ],
+    "red_before_first_pick_why": "last resting record before the first held record"
+   },
+   "from_C": {
+    "red_start": [
+     0.12,
+     -0.07
+    ],
+    "red_start_why": "record at step 0",
+    "red_before_first_pick": [
+     0.0,
+     -0.07
+    ],
+    "red_before_first_pick_why": "last resting record before the first held record"
+   },
+   "err_m": {
+    "red_start": 0.0,
+    "before_pick": 0.0
+   }
+  },
+  "H2_projected_retrieval": {
+   "from_B": {
+    "red_start": [
+     -0.12,
+     -0.07
+    ],
+    "red_start_why": "record at step 0",
+    "red_before_first_pick": [
+     0.0,
+     -0.07
+    ],
+    "red_before_first_pick_why": "last resting record before the first held record"
+   },
+   "from_C": {
+    "red_start": [
+     -0.12,
+     -0.07
+    ],
+    "red_start_why": "record at step 0",
+    "red_before_first_pick": [
+     0.0,
+     -0.07
+    ],
+    "red_before_first_pick_why": "last resting record before the first held record"
+   },
+   "err_m": {
+    "red_start": 0.0,
+    "before_pick": 0.0
+   }
+  },
+  "model_visible_channels": {
+   "planning_message": "current observation (projected) + history block (B: projected states; C: timeline of projected states)",
+   "revision_feedback_format": "parse error text only (no state)",
+   "revision_feedback_constraint": "checker output on the projected current state: failed_step, operation (model's own), code, detail, reasons, blockers, state_before_step (predicted from the projected state)",
+   "execution_results": "not shown to the model (max_replans 0; any unexpected result ends the episode)",
+   "goal_feedback": "none (goal empty; finish never rejected)",
+   "object_fields": [
+    "confidence",
+    "id",
+    "kind",
+    "observed_at",
+    "pose",
+    "visible"
+   ]
+  },
+  "feedback_identity": {
+   "both_in_target": {
+    "projected_identical": true,
+    "raw_identical": false
+   },
+   "out_of_reach": {
+    "projected_identical": true,
+    "raw_identical": false
+   },
+   "clearance": {
+    "projected_identical": true,
+    "raw_identical": false
+   }
+  },
+  "projected_continuation_state": {
+   "t": 51.65,
+   "step": 6,
+   "objects": {
+    "cube_red": {
+     "id": "cube_red",
+     "kind": "cube",
+     "pose": {
+      "x": 0.069,
+      "y": 0.2,
+      "z": 0.0
+     },
+     "visible": true,
+     "confidence": 1.0,
+     "observed_at": 51.65
+    },
+    "cube_blue": {
+     "id": "cube_blue",
+     "kind": "cube",
+     "pose": {
+      "x": -0.1,
+      "y": 0.06,
+      "z": 0.0
+     },
+     "visible": true,
+     "confidence": 1.0,
+     "observed_at": 51.65
+    },
+    "target": {
+     "id": "target",
+     "kind": "target_region",
+     "pose": {
+      "x": 0.07,
+      "y": 0.2,
+      "z": 0.0
+     },
+     "visible": true,
+     "confidence": 1.0,
+     "observed_at": 51.65
+    },
+    "parking": {
+     "id": "parking",
+     "kind": "target_region",
+     "pose": {
+      "x": -0.08,
+      "y": 0.2,
+      "z": 0.0
+     },
+     "visible": true,
+     "confidence": 1.0,
+     "observed_at": 51.65
+    }
+   },
+   "gripper": {
+    "pose": {
+     "x": -0.1,
+     "y": 0.061,
+     "z": 0.118
+    },
+    "holding": null
+   }
+  }
+ },
+ "messages_sha256": {
+  "A/H1": "64758f177ee98439499fbc370d2ae6e3e39df524abaad106e00dff69233a6322",
+  "A/H2": "64758f177ee98439499fbc370d2ae6e3e39df524abaad106e00dff69233a6322",
+  "B/H1": "366945919e10b35c75fb8f7d3b430fb2969a015affb214e0e41d2120e16ed5e3",
+  "B/H2": "700a9bdc06bad74ac02d5c3848e212d489b49ab9f003c933971c982e62b088a8",
+  "C/H1": "5e0331b21a28e8ef140fd4b0728200b2b641179a5fef4fe8049c386984131264",
+  "C/H2": "2fb0e5b4dc348fe4140142953dee604e94cc0481ccfe7edd9f3b47dda4ac3782"
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "backend": "f038_robocasa_counter",
+ "worker": "f038_robocasa_worker.py",
+ "asset_mapping": {
+  "cube_red": "lightwheel/sugar_cube/SugarCube002",
+  "cube_blue": "lightwheel/ice_cube/IceCube004"
+ },
+ "histories": {
+  "H1": {
+   "red_start": [
+    0.12,
+    -0.07
+   ],
+   "task": {
+    "name": "f038_undo",
+    "instruction": "Put the red cube back where it was when the task began. Put the blue cube where the red cube was just before the robot first picked the red cube up.",
+    "layout": {
+     "target": [
+      "target_region",
+      0.07,
+      0.2
+     ],
+     "parking": [
+      "target_region",
+      -0.08,
+      0.2
+     ],
+     "cube_red": [
+      "cube",
+      0.12,
+      -0.07
+     ],
+     "cube_blue": [
+      "cube",
+      0.0,
+      0.08
+     ]
+    },
+    "goal": []
+   }
+  },
+  "H2": {
+   "red_start": [
+    -0.12,
+    -0.07
+   ],
+   "task": {
+    "name": "f038_undo",
+    "instruction": "Put the red cube back where it was when the task began. Put the blue cube where the red cube was just before the robot first picked the red cube up.",
+    "layout": {
+     "target": [
+      "target_region",
+      0.07,
+      0.2
+     ],
+     "parking": [
+      "target_region",
+      -0.08,
+      0.2
+     ],
+     "cube_red": [
+      "cube",
+      -0.12,
+      -0.07
+     ],
+     "cube_blue": [
+      "cube",
+      0.0,
+      0.08
+     ]
+    },
+    "goal": []
+   }
+  }
+ },
+ "positions": {
+  "T": [
+   0.07,
+   0.2
+  ],
+  "P": [
+   -0.08,
+   0.2
+  ],
+  "S": [
+   0.0,
+   -0.07
+  ],
+  "B0": [
+   0.0,
+   0.08
+  ],
+  "F": [
+   -0.1,
+   0.06
+  ]
+ },
+ "instruction": "Put the red cube back where it was when the task began. Put the blue cube where the red cube was just before the robot first picked the red cube up.",
+ "history_ops": [
+  {
+   "op": "pick",
+   "object_id": "cube_blue"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_blue",
+   "destination": {
+    "region": "parking"
+   }
+  },
+  {
+   "op": "pick",
+   "object_id": "cube_red"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_red",
+   "destination": {
+    "region": "target"
+   }
+  },
+  {
+   "op": "pick",
+   "object_id": "cube_blue"
+  },
+  {
+   "op": "place",
+   "object_id": "cube_blue",
+   "destination": {
+    "x": -0.1,
+    "y": 0.06
+   }
+  }
+ ],
+ "disturbance": {
+  "object_id": "cube_red",
+  "to": [
+   0.0,
+   -0.07
+  ],
+  "trigger": "first execute call not involving cube_red (F037 rule)"
+ },
+ "policies": [
+  "timeline",
+  "firstlast",
+  "current"
+ ],
+ "equivalence_tol_m": 1e-06,
+ "outcome_tol_m": 0.03,
+ "seed": 0,
+ "checker": "CHECK_TASK (kinds only, goal empty), backend reach, clearance 0.09 + PLACE_TOL: feasibility only",
+ "outcome": "phase 1 outcome() on the final simulator state (privileged)",
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "f895f762faf4b7744061d5bacb4e3c59197212a68adc7704debf2317e15dc195",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "src/robot_agent/robosuite_env.py": "2f2ec14bb5dda00276e412f867b135659d5718588c4dbc8ea18dd7c5b75a4caa",
+  "src/robot_agent/robosuite_worker.py": "61f09413fd1541e26216a4fdf7b44949a3fad3901d04b237705136377e0daadd",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "tests/test_robosuite_multi.py": "042b7c44c5ebbe5e457277a71e953acf63e754a5c9b0fbf1b5a9bba452b961a6",
+  "f033_swift.py": "3079665f4018c990346eec8134f3eefe9bfa2ab54f995d2587a28c55ab8018d2",
+  "f033_eval.py": "0fb3db2a45f3adad104b2d679bb29daca85a25c3595b5bd4cc19cf4818cf8ffa",
+  "f032_eval.py": "fab5073bedfe48d2747f484ed70b031ea746acef1b1c4cb26b4e48c96dace32b",
+  "f031_ctx16k.py": "e5f0bfb2cdc7b8f364fcf4b22363680f997c1bcab1ddc2dd201d9ae69db5819c",
+  "f030_eval.py": "aec7c91124554733e0215f7238a606deffa7578708c5b752bc386dd6a2eb2645",
+  "f029_eval.py": "ba417bfa920ef4ac700a6372bd4ddf5b151d4a44d3214eab836c560aa170bc2b",
+  "f036_eval.py": "923f5755c196b7ea85f5d0c1999e1c5a8bf9915712ef65e37beac07a6cc05d07",
+  "f037_phase1.py": "bdebfcfb8a8ad871973d30e5a2fd251f821126741d3daca6436e4df554dbe0fe",
+  "f038_phase1.py": "4ca3b00cd35a9c027f566f70c4a5efa3e13f338da323a4a8bb8bf24ae314e064",
+  "f038_phase2.py": "be00c1df1253c36ae4f790f980b60d9cfafde9d7a489732905a2bc2fc01817b1",
+  "f028_eval.py": "1bd3a332d34974cf8a759d79b8c087dfacb61d0f6377ff31971e894cdd53268b",
+  "f038_robocasa_worker.py": "e6121cae2db11f7f32ee9bdf20b2b2c73ba492259d50a1ec1b04b1385f919b87"
+ },
+ "script_sha256": "c224d76eaec12bb65c2016ef3ccdf1c8ba10fc0dbde396b47da439251acc52e9"
+}

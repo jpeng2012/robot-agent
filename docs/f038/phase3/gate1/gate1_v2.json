@@ -1,0 +1,1909 @@
+{
+ "trials": [
+  {
+   "trial": "center_and_corners",
+   "reset_obs": {
+    "t": 0.0,
+    "step": 0,
+    "objects": {
+     "sugar_cube": {
+      "id": "sugar_cube",
+      "kind": "cube",
+      "pose": {
+       "x": 0.12001066477050548,
+       "y": -0.06999144315733924,
+       "z": 5.510360588933949e-07
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "ice_cube": {
+      "id": "ice_cube",
+      "kind": "cube",
+      "pose": {
+       "x": -6.723436408062611e-06,
+       "y": 0.07999815059805526,
+       "z": -4.099223841702582e-06
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.0013981005304595229,
+      "y": 0.09830651556440434,
+      "z": 0.12267888147622874
+     },
+     "holding": null
+    }
+   },
+   "home": {
+    "steps": 102,
+    "converged": true,
+    "why": null
+   },
+   "init_tilt": {
+    "sugar_cube": 0.053031714863085166,
+    "ice_cube": 0.026074515603176283
+   },
+   "moves": [
+    {
+     "object": "ice_cube",
+     "from": [
+      -6.723436408062611e-06,
+      0.07999815059805526
+     ],
+     "dest": [
+      -0.08,
+      0.2
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 9,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 55,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.039803194880047556,
+       -0.039800201643151026
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 73,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 181
+     },
+     "verified": {
+      "err_xy": 0.00035977001326804056,
+      "z": 6.868652952407572e-06,
+      "holding": null,
+      "tilt_deg": 0.08121604236806358,
+      "other_displacement": {
+       "sugar_cube": 1.3473356271470159e-06
+      },
+      "base_world": [
+       2.399833783360578,
+       -0.8006373797154177,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "sugar_cube",
+     "from": [
+      0.12000980706848274,
+      -0.06999346413454871
+     ],
+     "dest": [
+      0.07,
+      0.2
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 89,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 56,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03981147891533796,
+       -0.03980847650901516
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 137,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 54,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 30,
+        "converged": true
+       }
+      ],
+      "control_steps": 248
+     },
+     "verified": {
+      "err_xy": 0.00026913434159308696,
+      "z": 3.928183393786533e-06,
+      "holding": null,
+      "tilt_deg": 0.03335495854922649,
+      "other_displacement": {
+       "ice_cube": 1.0778965369299721e-05
+      },
+      "base_world": [
+       2.399826943566052,
+       -0.8006360121189208,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      -0.07967954845545266,
+      0.20014101339285756
+     ],
+     "dest": [
+      -0.1,
+      0.06
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 40,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 55,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980303529199611,
+       -0.039800364866765754
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 71,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 50,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 177
+     },
+     "verified": {
+      "err_xy": 0.0002426627059149165,
+      "z": 2.1456020736776438e-06,
+      "holding": null,
+      "tilt_deg": 0.06836279576546707,
+      "other_displacement": {
+       "sugar_cube": 2.963155843689854e-05
+      },
+      "base_world": [
+       2.3998372121750466,
+       -0.8006345261236294,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "sugar_cube",
+     "from": [
+      0.06973616451695142,
+      0.199940160242087
+     ],
+     "dest": [
+      0.12,
+      -0.07
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 59,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 33,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 57,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03981110346460979,
+       -0.03980886102057371
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 136,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 51,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 30,
+        "converged": true
+       }
+      ],
+      "control_steps": 244
+     },
+     "verified": {
+      "err_xy": 0.0005625896574405287,
+      "z": 5.736769392861163e-09,
+      "holding": null,
+      "tilt_deg": 0.052566486288314444,
+      "other_displacement": {
+       "ice_cube": 3.183872855523219e-05
+      },
+      "base_world": [
+       2.3998298003936682,
+       -0.8006327579006072,
+       0.0
+      ]
+     },
+     "physical_success": true
+    }
+   ],
+   "wall_s": 46.5
+  },
+  {
+   "trial": "mirror",
+   "reset_obs": {
+    "t": 0.0,
+    "step": 0,
+    "objects": {
+     "sugar_cube": {
+      "id": "sugar_cube",
+      "kind": "cube",
+      "pose": {
+       "x": -0.11998924702043778,
+       "y": -0.06999422671221295,
+       "z": 5.478636674327575e-07
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "ice_cube": {
+      "id": "ice_cube",
+      "kind": "cube",
+      "pose": {
+       "x": -6.723282814036224e-06,
+       "y": 0.07999815062417631,
+       "z": -4.100260652784016e-06
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.0013985665630817934,
+      "y": 0.09830570444602554,
+      "z": 0.12267941610226041
+     },
+     "holding": null
+    }
+   },
+   "home": {
+    "steps": 102,
+    "converged": true,
+    "why": null
+   },
+   "init_tilt": {
+    "sugar_cube": 0.04045176077279197,
+    "ice_cube": 0.02607207013980996
+   },
+   "moves": [
+    {
+     "object": "sugar_cube",
+     "from": [
+      -0.11998924702043778,
+      -0.06999422671221295
+     ],
+     "dest": [
+      0.0,
+      -0.07
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 56,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 57,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980258489039187,
+       -0.03980034857647259
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 58,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 166
+     },
+     "verified": {
+      "err_xy": 0.0001683583773803462,
+      "z": 2.7354651311872757e-06,
+      "holding": null,
+      "tilt_deg": 0.03293556636162171,
+      "other_displacement": {
+       "ice_cube": 2.1701887751136967e-05
+      },
+      "base_world": [
+       2.3998341338194393,
+       -0.8006347331250299,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      7.320011374822855e-07,
+      0.08001524124755932
+     ],
+     "dest": [
+      0.12,
+      0.28
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 41,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 32,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 55,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.039803524813488804,
+       -0.039799869737443296
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 118,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 53,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 227
+     },
+     "verified": {
+      "err_xy": 0.00042254036865073294,
+      "z": -1.2865941080297816e-06,
+      "holding": null,
+      "tilt_deg": 0.057820251473011806,
+      "other_displacement": {
+       "sugar_cube": 7.562912190723146e-07
+      },
+      "base_world": [
+       2.3998318640012455,
+       -0.8006385991015744,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "sugar_cube",
+     "from": [
+      -0.00016902576859578744,
+      -0.0699963208155428
+     ],
+     "dest": [
+      -0.14,
+      0.28
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 98,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 30,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 56,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03981172415880476,
+       -0.03980823095313193
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 188,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 54,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 30,
+        "converged": true
+       }
+      ],
+      "control_steps": 299
+     },
+     "verified": {
+      "err_xy": 9.589224555944769e-05,
+      "z": 2.707020976044916e-06,
+      "holding": null,
+      "tilt_deg": 0.03312155676844463,
+      "other_displacement": {
+       "ice_cube": 3.433159734067926e-05
+      },
+      "base_world": [
+       2.3998349548696525,
+       -0.8006366817754992,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      0.1196758269275473,
+      0.280289951113516
+     ],
+     "dest": [
+      0.14,
+      -0.11
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 69,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 32,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 56,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980276897765951,
+       -0.03980063786621312
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 195,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 50,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 301
+     },
+     "verified": {
+      "err_xy": 0.0006695560070898095,
+      "z": -9.407833981067704e-06,
+      "holding": null,
+      "tilt_deg": 0.02599782915325921,
+      "other_displacement": {
+       "sugar_cube": 7.426931847888036e-07
+      },
+      "base_world": [
+       2.399817185135496,
+       -0.8006330821173437,
+       0.0
+      ]
+     },
+     "physical_success": true
+    }
+   ],
+   "wall_s": 48.6
+  },
+  {
+   "trial": "far_near",
+   "reset_obs": {
+    "t": 0.0,
+    "step": 0,
+    "objects": {
+     "sugar_cube": {
+      "id": "sugar_cube",
+      "kind": "cube",
+      "pose": {
+       "x": -2.19845834736887e-06,
+       "y": 0.29000202074244535,
+       "z": -8.901263548466432e-08
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "ice_cube": {
+      "id": "ice_cube",
+      "kind": "cube",
+      "pose": {
+       "x": 1.262651491806821e-06,
+       "y": -0.10002153659170171,
+       "z": -3.4192198712701405e-05
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.0013981066922221785,
+      "y": 0.09830650808345581,
+      "z": 0.12267888649805636
+     },
+     "holding": null
+    }
+   },
+   "home": {
+    "steps": 102,
+    "converged": true,
+    "why": null
+   },
+   "init_tilt": {
+    "sugar_cube": 0.030208686452929977,
+    "ice_cube": 0.050496131359639575
+   },
+   "moves": [
+    {
+     "object": "sugar_cube",
+     "from": [
+      -2.19845834736887e-06,
+      0.29000202074244535
+     ],
+     "dest": [
+      -0.13,
+      -0.1
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 34,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 58,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.039811583879370976,
+       -0.03980838089647667
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 204,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 30,
+        "converged": true
+       }
+      ],
+      "control_steps": 313
+     },
+     "verified": {
+      "err_xy": 0.000596577141057816,
+      "z": 1.089785198749027e-07,
+      "holding": null,
+      "tilt_deg": 0.03131881289919786,
+      "other_displacement": {
+       "ice_cube": 4.3287569857439144e-05
+      },
+      "base_world": [
+       2.3998372832579777,
+       -0.8006356365990881,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      -1.4859884379880839e-05,
+      -0.0999553167266603
+     ],
+     "dest": [
+      0.13,
+      0.29
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 35,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 33,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 53,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980357127034891,
+       -0.03979982446692572
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 205,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 313
+     },
+     "verified": {
+      "err_xy": 4.749862242998298e-05,
+      "z": -1.6439267822132564e-05,
+      "holding": null,
+      "tilt_deg": 0.0173217214559935,
+      "other_displacement": {
+       "sugar_cube": 8.566026510894891e-07
+      },
+      "base_world": [
+       2.399829949221941,
+       -0.8006390869859368,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "sugar_cube",
+     "from": [
+      -0.12940792042986793,
+      -0.09993759359463422
+     ],
+     "dest": [
+      0.0,
+      0.12
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 124,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 30,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 56,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980287943521811,
+       -0.03980004283095117
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 126,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 53,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 235
+     },
+     "verified": {
+      "err_xy": 0.00041506704882340574,
+      "z": -4.5140260562792633e-07,
+      "holding": null,
+      "tilt_deg": 0.02491049717793702,
+      "other_displacement": {
+       "ice_cube": 5.7485243257534175e-05
+      },
+      "base_world": [
+       2.3998380573392897,
+       -0.800634338659334,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      0.13000180005939432,
+      0.290018416866505
+     ],
+     "dest": [
+      -0.12,
+      -0.07
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 59,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 33,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 57,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.039803277502963294,
+       -0.03980012543966187
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 218,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 51,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 325
+     },
+     "verified": {
+      "err_xy": 0.0007872527708639415,
+      "z": -6.336837765297254e-06,
+      "holding": null,
+      "tilt_deg": 0.08184538885125262,
+      "other_displacement": {
+       "sugar_cube": 5.795142875912251e-06
+      },
+      "base_world": [
+       2.3998386681149624,
+       -0.8006335543118719,
+       0.0
+      ]
+     },
+     "physical_success": true
+    }
+   ],
+   "wall_s": 54.6
+  },
+  {
+   "trial": "f038_history",
+   "reset_obs": {
+    "t": 0.0,
+    "step": 0,
+    "objects": {
+     "sugar_cube": {
+      "id": "sugar_cube",
+      "kind": "cube",
+      "pose": {
+       "x": 0.12001066477050548,
+       "y": -0.06999144315733924,
+       "z": 5.510360588933949e-07
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "ice_cube": {
+      "id": "ice_cube",
+      "kind": "cube",
+      "pose": {
+       "x": -6.723436408062611e-06,
+       "y": 0.07999815059805526,
+       "z": -4.099223841702582e-06
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "target": {
+      "id": "target",
+      "kind": "target_region",
+      "pose": {
+       "x": 0.07,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     },
+     "parking": {
+      "id": "parking",
+      "kind": "target_region",
+      "pose": {
+       "x": -0.08,
+       "y": 0.2,
+       "z": 0.0
+      },
+      "visible": true,
+      "confidence": 1.0,
+      "observed_at": 0.0
+     }
+    },
+    "gripper": {
+     "pose": {
+      "x": 0.0013981005304595229,
+      "y": 0.09830651556440434,
+      "z": 0.12267888147622874
+     },
+     "holding": null
+    }
+   },
+   "home": {
+    "steps": 102,
+    "converged": true,
+    "why": null
+   },
+   "init_tilt": {
+    "sugar_cube": 0.053031714863085166,
+    "ice_cube": 0.026074515603176283
+   },
+   "moves": [
+    {
+     "object": "ice_cube",
+     "from": [
+      -6.723436408062611e-06,
+      0.07999815059805526
+     ],
+     "dest": [
+      -0.08,
+      0.2
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 9,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 55,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.039803194880047556,
+       -0.039800201643151026
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 73,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 181
+     },
+     "verified": {
+      "err_xy": 0.00035977001326804056,
+      "z": 6.868652952407572e-06,
+      "holding": null,
+      "tilt_deg": 0.08121604236806358,
+      "other_displacement": {
+       "sugar_cube": 1.3473356271470159e-06
+      },
+      "base_world": [
+       2.399833783360578,
+       -0.8006373797154177,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "sugar_cube",
+     "from": [
+      0.12000980706848274,
+      -0.06999346413454871
+     ],
+     "dest": [
+      0.07,
+      0.2
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 89,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 56,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03981147891533796,
+       -0.03980847650901516
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 137,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 54,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 30,
+        "converged": true
+       }
+      ],
+      "control_steps": 248
+     },
+     "verified": {
+      "err_xy": 0.00026913434159308696,
+      "z": 3.928183393786533e-06,
+      "holding": null,
+      "tilt_deg": 0.03335495854922649,
+      "other_displacement": {
+       "ice_cube": 1.0778965369299721e-05
+      },
+      "base_world": [
+       2.399826943566052,
+       -0.8006360121189208,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      -0.07967954845545266,
+      0.20014101339285756
+     ],
+     "dest": [
+      -0.1,
+      0.06
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 40,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 31,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 55,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980303529199611,
+       -0.039800364866765754
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 71,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 50,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 177
+     },
+     "verified": {
+      "err_xy": 0.0002426627059149165,
+      "z": 2.1456020736776438e-06,
+      "holding": null,
+      "tilt_deg": 0.06836279576546707,
+      "other_displacement": {
+       "sugar_cube": 2.963155843689854e-05
+      },
+      "base_world": [
+       2.3998372121750466,
+       -0.8006345261236294,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "sugar_cube",
+     "from": [
+      0.06973616451695142,
+      0.199940160242087
+     ],
+     "dest": [
+      -0.12,
+      -0.07
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 59,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 33,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 57,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.039811575978903606,
+       -0.03980838758518659
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 163,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 52,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 30,
+        "converged": true
+       }
+      ],
+      "control_steps": 272
+     },
+     "verified": {
+      "err_xy": 0.0005530827547649445,
+      "z": 1.5007212720297147e-06,
+      "holding": null,
+      "tilt_deg": 0.04135986883284713,
+      "other_displacement": {
+       "ice_cube": 2.2713196349020133e-05
+      },
+      "base_world": [
+       2.399834227831009,
+       -0.8006330800976444,
+       0.0
+      ]
+     },
+     "physical_success": true
+    },
+    {
+     "object": "ice_cube",
+     "from": [
+      -0.10023329513430612,
+      0.05989825240147251
+     ],
+     "dest": [
+      0.0,
+      -0.07
+     ],
+     "pick": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "rise",
+        "steps": 0,
+        "converged": true
+       },
+       {
+        "phase": "transit",
+        "steps": 36,
+        "converged": true
+       },
+       {
+        "phase": "descend",
+        "steps": 32,
+        "converged": true
+       },
+       {
+        "phase": "close",
+        "steps": 15
+       },
+       {
+        "phase": "lift",
+        "steps": 55,
+        "converged": true
+       }
+      ],
+      "finger_qpos": [
+       0.03980277569599258,
+       -0.03980063126281931
+      ]
+     },
+     "place": {
+      "ok": true,
+      "failure": null,
+      "phases": [
+       {
+        "phase": "transit",
+        "steps": 81,
+        "converged": true
+       },
+       {
+        "phase": "lower",
+        "steps": 50,
+        "converged": true
+       },
+       {
+        "phase": "open",
+        "steps": 12
+       },
+       {
+        "phase": "retreat",
+        "steps": 29,
+        "converged": true
+       }
+      ],
+      "control_steps": 187
+     },
+     "verified": {
+      "err_xy": 0.00024170928113113473,
+      "z": 2.936575645984263e-06,
+      "holding": null,
+      "tilt_deg": 0.0659552880572348,
+      "other_displacement": {
+       "sugar_cube": 5.778061054105632e-07
+      },
+      "base_world": [
+       2.3998315357434628,
+       -0.8006340805942349,
+       0.0
+      ]
+     },
+     "physical_success": true
+    }
+   ],
+   "wall_s": 52.8
+  }
+ ],
+ "info": {
+  "scene": "f038_robocasa_counter",
+  "reach": [
+   -0.15,
+   0.15,
+   -0.12,
+   0.3
+  ],
+  "place_clearance": 0.09,
+  "target_half_size": [
+   0.045,
+   0.045
+  ],
+  "place_tol": 0.02,
+  "control_freq": 20,
+  "controller": "HybridMobileBase",
+  "frame": {
+   "origin_world_xy": [
+    2.4,
+    -0.45
+   ],
+   "counter_top_z": 0.92,
+   "grip_zref": 0.935,
+   "axes": "x, y parallel to world x, y; +y away from the robot",
+   "base_xy_world": [
+    2.4,
+    -0.8
+   ]
+  },
+  "cubes": {
+   "sugar_cube": {
+    "model": "lightwheel/sugar_cube/SugarCube002/model.xml",
+    "model_sha256": "1c695974422ae10c8b85861534eab4ed5ae699d48e5e7c9468620887ee6deebb",
+    "size": [
+     0.02811972,
+     0.0281041,
+     0.028098739999999997
+    ],
+    "z_ref": 0.934026165094534,
+    "mass": 0.0021821492234327614
+   },
+   "ice_cube": {
+    "model": "lightwheel/ice_cube/IceCube004/model.xml",
+    "model_sha256": "1a186b8fcbb35ab49789d9d63e6a064bf0db3c60b579637f695ed0eadc6091dc",
+    "size": [
+     0.03373,
+     0.03373,
+     0.0348175
+    ],
+    "z_ref": 0.9373897091133888,
+    "mass": 0.003897624491416329
+   }
+  },
+  "regions": {
+   "target": [
+    0.07,
+    0.2
+   ],
+   "parking": [
+    -0.08,
+    0.2
+   ]
+  },
+  "init": {
+   "seed": 0,
+   "base_world": [
+    2.399836785689752,
+    -0.800641427525028,
+    0.0
+   ],
+   "eef_world": [
+    2.4013981005304594,
+    -0.35169348443559567,
+    1.0576788814762288
+   ],
+   "home": {
+    "steps": 102,
+    "converged": true,
+    "why": null
+   },
+   "cube_world": {
+    "sugar_cube": [
+     2.5200106647705054,
+     -0.5199914431573393,
+     0.9340267161305928
+    ],
+    "ice_cube": [
+     2.399993276563592,
+     -0.37000184940194475,
+     0.9373856098895471
+    ]
+   },
+   "z_ref": {
+    "sugar_cube": 0.934026165094534,
+    "ice_cube": 0.9373897091133888
+   },
+   "tilt_deg": {
+    "sugar_cube": 0.053031714863085166,
+    "ice_cube": 0.026074515603176283
+   },
+   "counter_top_z": 0.92
+  },
+  "constants": {
+   "GRASP_DZ": 0.004,
+   "RELEASE_DZ": 0.006,
+   "RETREAT_Z": 0.12,
+   "LIFTED_Z": 0.08,
+   "REST_Z_TOL": 0.025,
+   "DISTURB_TOL": 0.005,
+   "BASE_TOL": 0.002,
+   "BUDGET": {
+    "transit": 260,
+    "descend": 80,
+    "close": 15,
+    "lift": 80,
+    "open": 12,
+    "retreat": 60,
+    "settle": 15
+   },
+   "UPRIGHT_TOL_DEG": 15.0
+  },
+  "versions": {
+   "python": "3.11.18",
+   "robosuite": "1.5.2",
+   "mujoco": "3.3.1",
+   "numpy": "2.2.5",
+   "robocasa_commit": "3443cdf3dd20f9ae8ed41adba442059b506891d0",
+   "robosuite_commit": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+   "worker_sha256": "3b14c610be48529eedd3025b66f7bf2d320985f36a7fcf64907cf9644b1356d9",
+   "layout_style": [
+    1,
+    1
+   ]
+  }
+ }
+}
