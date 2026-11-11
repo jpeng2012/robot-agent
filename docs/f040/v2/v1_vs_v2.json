@@ -1,0 +1,246 @@
+{
+ "v1": {
+  "F1": {
+   "n": 18,
+   "acceptance_rate": 0.857,
+   "max_attempts": 2,
+   "signatures": 5,
+   "moves_mean": 2.67,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 0.67
+  },
+  "F2": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 5,
+   "moves_mean": 2.83,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": 181.5,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 1.0
+  },
+  "F3": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 5,
+   "moves_mean": 2.83,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 0.44
+  },
+  "F4": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 10,
+   "moves_mean": 3.94,
+   "moves_range": [
+    3,
+    6
+   ],
+   "staging_free_points_median_PB_lattice": 248.0,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 1.0
+  },
+  "F5": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 4,
+   "moves_mean": 4,
+   "moves_range": [
+    4,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": 364.5,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 1.0
+  },
+  "F6": {
+   "n": 18,
+   "acceptance_rate": 0.947,
+   "max_attempts": 2,
+   "signatures": 8,
+   "moves_mean": 1,
+   "moves_range": [
+    1,
+    1
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 0.67
+  },
+  "F7": {
+   "n": 18,
+   "acceptance_rate": 0.45,
+   "max_attempts": 6,
+   "signatures": 18,
+   "moves_mean": 1,
+   "moves_range": [
+    1,
+    1
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": 0.25,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 0.28
+  },
+  "F8": {
+   "n": 13,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 10,
+   "moves_mean": 2.77,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": 160,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.0,
+   "share_on_boundary": 1.0
+  }
+ },
+ "v2": {
+  "F1": {
+   "n": 18,
+   "acceptance_rate": 0.857,
+   "max_attempts": 3,
+   "signatures": 6,
+   "moves_mean": 2.72,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F2": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 5,
+   "moves_mean": 2.83,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": 194.0,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F3": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 5,
+   "moves_mean": 2.83,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F4": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 10,
+   "moves_mean": 3.94,
+   "moves_range": [
+    3,
+    6
+   ],
+   "staging_free_points_median_PB_lattice": 194.5,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F5": {
+   "n": 18,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 4,
+   "moves_mean": 4,
+   "moves_range": [
+    4,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": 326.5,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F6": {
+   "n": 18,
+   "acceptance_rate": 0.75,
+   "max_attempts": 3,
+   "signatures": 8,
+   "moves_mean": 1,
+   "moves_range": [
+    1,
+    1
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F7": {
+   "n": 18,
+   "acceptance_rate": 0.439,
+   "max_attempts": 5,
+   "signatures": 18,
+   "moves_mean": 1,
+   "moves_range": [
+    1,
+    1
+   ],
+   "staging_free_points_median_PB_lattice": null,
+   "f7_valid_fraction_median": 0.335,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  },
+  "F8": {
+   "n": 13,
+   "acceptance_rate": 1.0,
+   "max_attempts": 1,
+   "signatures": 7,
+   "moves_mean": 2.77,
+   "moves_range": [
+    2,
+    4
+   ],
+   "staging_free_points_median_PB_lattice": 160,
+   "f7_valid_fraction_median": null,
+   "min_boundary_margin_m": 0.01,
+   "share_on_boundary": 0.0
+  }
+ }
+}

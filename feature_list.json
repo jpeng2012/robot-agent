@@ -569,6 +569,28 @@
         "docs/f039/",
         "docs/f039/trace_manifest.json"
       ]
+    },
+    {
+      "id": "F040",
+      "title": "Frozen RoboCasa manipulation benchmark (F1-F8) and Swift verified-plan baseline (development 42 + held-out 84 + F8 12)",
+      "status": "complete",
+      "acceptance": [
+        "Benchmark versions preserved: v1 (73fd9d77) failed preflight on an object generated on the planning boundary -> generator bounds; v2 (8f810a47) failed on an F7 reference settling 0.03 mm outside its zone -> 0.02 m interior reference margin, strict in-zone scoring kept; v3 (b9bc8b5a) pilot invocation 1 NameError before any request (setup event preserved), re-frozen v3b 328af4b0, 7/7; v3 dev preflight failed on a 0.1105 m gap settling to 0.109 m -> 0.005 m spacing margin; v4 (d453a2af) frozen",
+        "v4 physical preflight of scripted lower-bound references: dev 42/42, held-out 84/84 F1-F7 + 12/12 F8 (518 actions, 0 rejections, 0 verify failures, predicted vs observed <= 2.3 mm)",
+        "Two separately frozen protocols with identical agent configuration: dev_inputs.json 25774347 (42, budget 252); heldout_inputs.json ec96ebc1 (96 = heldout 84 + f8 12 reported separately, budget 576); model digest a0f244d4, worker 0b917002, evaluator ca2f8d0a (dev snapshot a8e07163), 18 source hashes; no privileged goals or reference answers in model-visible messages",
+        "Each instance run once; durable request ledger reconciled with the server journal after every batch; resume skipped completed jobs; no reruns, tuning or criterion changes"
+      ],
+      "verification": "f040_bench.py selftest 61/61. Dev: 68 requests (22/31/15), ledger = journal, 0 infrastructure failures. Held-out: 7 batches, 181 requests (16/35/35/33/20/17/25), ledger = journal every batch, 0 request errors, digest and 16K context unchanged, thinking off, no length finishes, no leaks or isolation violations; audit docs/f040/v4/heldout/audit_final.txt: PROBLEMS none. Analyses: f040_dev_analysis.py -> dev_analysis.json e0d12bd7; f040_heldout_analysis.py -> heldout_analysis.json f27bc3ca. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set (uv run python -m pytest -q): 625 passed, 3 skipped",
+      "notes": "Held-out F1-F7 60/84, F8 11/12, combined 71/96; development 36/42. Held-out failures 25 = 21 planning_infeasible (F2 x5, F3 x4, F4 x9, F5 x2, F8 x1; every first-attempt failure DESTINATION_OCCUPIED) + 4 goal (F4-002 incomplete accepted swap plan; F6-005 wrong referent; F7-001 and F7-011 goal-correct plans commanded onto the zone edge with 0 mm margin, settled 0.1 / 0.03 mm outside under strict scoring) + 0 control. Development failures: dev-F2-004, F3-004, F4-002, F4-005 planning; dev-F4-004 (swap no-op), dev-F6-003 (wrong referent) goal. First plan feasible 45/96 (43 goal-correct); 29/50 infeasible first plans repaired by checker-guided revision; 0 replans (the replan path was never exercised). 348/348 physical actions verified, 0 rejections - applies only to the 75 accepted and executed episodes; the 21 planning failures executed nothing. Held-out is structurally harder: F4 [3,1]/[2,2]/[4] absent from dev and 0/7 (all F4 beyond single swaps 0/9), F3 depth 4 1/5 (dev 0/1), F2 two blockers 2/4 (absent from dev); matched structures similar (F4 single swap 2/3 in both). F5 caveat: failed F5 plans leave the start poses, so goal fraction is 1.0 with milestone 0.0; use milestone fraction (0.833). Limitations: one counter, four assets, simulator-derived poses, one run per instance, no execution-replan test, feasibility-only checker, F8 covers 2 templates and 2 of 5 relations. report_dev TypeError defect preserved (dev reporting via f040_dev_analysis.py). No production code changes.",
+      "artifacts": [
+        "f040_bench.py",
+        "f040_robocasa_worker.py",
+        "f040_dev_analysis.py",
+        "f040_heldout_analysis.py",
+        "docs/robot_agent_f040_findings.md",
+        "docs/f040/",
+        "docs/f040/trace_manifest.json"
+      ]
     }
   ],
   "backlog": [
@@ -654,9 +676,9 @@
     }
   ],
   "meta": {
-    "last_updated": "2026-11-10",
+    "last_updated": "2026-11-11",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F039 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F040 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -672,8 +694,9 @@
       "docs/robot_agent_f036_findings.md",
       "docs/robot_agent_f037_findings.md",
       "docs/robot_agent_f038_findings.md",
-      "docs/robot_agent_f039_findings.md"
+      "docs/robot_agent_f039_findings.md",
+      "docs/robot_agent_f040_findings.md"
     ],
-    "next_research_direction": "undecided; F039 found that Swift's goal assignment for a four-cube rotation was correct in all received first replies, while failures were dependency/staging feasibility errors (V3, both conditions); a task-independent scene graph did not change any of three paired outcomes and roughly doubled prompt tokens (n=1 per cell, G/V4 missing). Open options: repeated trials and layouts, a format-robust parser or prompt, explicit constraint-targeted representations or checker-guided staging, a longer client timeout for long replies (protocol change), partial observability with genuine scene-graph memory (architecture change requiring approval)."
+    "next_research_direction": "undecided; F040 held-out (60/84 F1-F7, 11/12 F8) shows the frozen Swift verified-plan baseline failing mainly on long dependency structures (F4 cycles beyond single swaps 0/9, F3 depth 4 1/5) with all first-attempt infeasibilities DESTINATION_OCCUPIED; goal-wrong plans pass the feasibility-only checker; the replan path is untested. Open options (each needs approval): repeated trials, structure-matched dev/held-out splits, goal-aware plan verification, checker-guided staging/ordering, an execution-perturbation test of replanning, perception or partial observability."
   }
 }

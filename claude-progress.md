@@ -1,5 +1,55 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-11: F040 — frozen RoboCasa manipulation benchmark and Swift baseline (complete)
+
+- **Benchmark:** the F038/F039 RoboCasa counter, scripted top-down worker (`0b917002…`), 1 mm projected ground-truth poses.
+  - Families F1 delivery, F2 clearing, F3 chains, F4 cycles, F5 restoration, F6 spatial selection, F7 zone placement,
+    and F8 composition (held-out only, reported separately).
+  - Each instance has a lower-bound-certified scripted reference.
+- **Versions (all preserved):**
+  - **v1** `73fd9d77…`: object generated on the planning boundary → generator bounds.
+  - **v2** `8f810a47…`: F7 reference settled 0.03 mm outside its zone → 0.02 m interior reference margin; strict scoring
+    kept.
+  - **v3** `b9bc8b5a…`: pilot invocation 1 hit a `NameError` before any request (setup event preserved). Re-frozen as
+    v3b `328af4b0…`, 7/7. A development-preflight gap of 0.1105 m settled to 0.109 m → 0.005 m spacing margin.
+  - **v4** `d453a2af…`: frozen. Physical preflight dev 42/42, held-out 84/84 + F8 12/12 (518 actions, 0 rejections).
+- **Development protocol** (`dev_inputs.json` `25774347…`, budget 252):
+  - **36/42 success.** 68 requests, ledger = journal.
+  - Failures: dev-F2-004, F3-004, F4-002, F4-005 planning; dev-F4-004 (swap no-op) and dev-F6-003 (wrong referent)
+    goal.
+  - The `report_dev` `TypeError` is preserved; reporting uses `f040_dev_analysis.py`.
+- **Held-out protocol** (`heldout_inputs.json` `ec96ebc1…`, budget 576, configuration identical to development):
+  - **F1–F7 60/84, F8 11/12, combined 71/96.**
+  - 7 batches, 181 requests; ledger = journal in every batch; resume verified.
+  - 0 infrastructure, isolation or leak issues.
+- **Held-out failures (25):**
+  - **21 planning:** F2 ×5, F3 ×4, F4 ×9, F5 ×2, F8 ×1. Every first-attempt failure was `DESTINATION_OCCUPIED`.
+  - **4 goal:**
+    - F4-002: incomplete accepted swap plan;
+    - F6-005: wrong referent;
+    - F7-001 and F7-011: goal-correct plans commanded onto the zone edge, settled 0.1 / 0.03 mm outside under strict
+      scoring.
+  - **0 control.**
+- **Physical execution:** 348/348 actions verified, 0 rejections, 0 replans. This covers only the 75 accepted and executed
+  episodes; the replan path was never exercised.
+- **Distribution shift:** held-out contains F4 [3,1], [2,2] and [4] cycles (0/7, absent from development), more depth-4
+  F3 chains (1/5) and two-blocker F2 instances (2/4). Matched structures are similar (F4 single swap 2/3 in both).
+- **F5 caveat:** a failed F5 plan leaves the start poses, so goal fraction is 1.0 with milestone 0.0; use the milestone
+  fraction.
+- **Limitations:** one counter, four assets, simulator-derived poses, one run per instance, no execution-replan test,
+  feasibility-only checker.
+- **Verification:**
+  - `f040_bench.py` selftest 61/61;
+  - per-batch audits clean (`docs/f040/v4/heldout/audit_final.txt`);
+  - Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set (uv run python -m pytest -q): 625 passed, 3 skipped;
+  - no production changes.
+- **Committed:**
+  - `f040_bench.py`, `f040_robocasa_worker.py`, `f040_dev_analysis.py`, `f040_heldout_analysis.py`;
+  - `docs/robot_agent_f040_findings.md`;
+  - `docs/f040/`: version summaries and snapshots, v4 instances, frozen inputs, analyses, ledgers, batch manifests,
+    audit;
+  - `docs/f040/trace_manifest.json`, pinning 1,281 raw trace files. Raw traces stay gitignored.
+
 ## Session 2026-11-10: F039 — RoboCasa scene-graph planning, four-cube rotation (complete)
 
 - **Task:** on the F038 RoboCasa counter, four cubes in four full slots (neutral ids, not in ring order). "Move every cube

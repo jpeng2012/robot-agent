@@ -1,0 +1,129 @@
+{
+ "batch": 2,
+ "jobs_ran": 14,
+ "jobs_skipped_resumed": 28,
+ "abort": null,
+ "wall_s": 823.9,
+ "requests_started_this_batch_ledger": 35,
+ "replies_this_batch": 35,
+ "ledger_requests_total": 86,
+ "budget_cap": 576,
+ "journal_chat_requests": 35,
+ "journal_matches_ledger": true,
+ "journal_truncations": 0,
+ "journal_no_foreign_requests": true,
+ "model_digest_unchanged": true,
+ "isolation_violations": [],
+ "every_model_start_ctx_16384": true,
+ "no_length_finish": true,
+ "thinking_off_verified": true,
+ "timeout_s": [
+  600
+ ],
+ "heldout_inputs_sha256": "ec96ebc11e6b9950547ab7afb1d7ac2f5bcacd801181799fe9eaa20a03c07378",
+ "source_unchanged": true,
+ "provenance": {
+  "start": {
+   "stage": "f040heldout:2:start",
+   "ts": 1794420799.3934634,
+   "git_head": "38f63dd00b91ff7b9cd9c8ca1b87528ed1a895cb",
+   "src_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "git_status_porcelain": "?? ablation_first_action.py\n?? ablation_recovery_variants.py\n?? compare_memory_fix.py\n?? f011c_planfirst.py\n?? f011c_planonly.py\n?? f011d_goalorder.py\n?? f011d_repair.py\n?? f012_e2e.py\n?? f012a_goals.py\n?? f012a_items.json\n?? f012b2_parity.py\n?? f012b_planner.py\n?? f013_grounding.py\n?? f014_evidence.py\n?? f014_items.json\n?? f017_robustness.py\n?? f018_replay.py\n?? f019_common.py\n?? f019_data.py\n?? f019_eval.py\n?? f019_train.py\n?? f020_dagger.py\n?? f023_amp_design.md\n?? f023_baseline.py\n?? f023_bench.py\n?? f023_dryrun.py\n?? f023_sdk.md\n?? f023_swift.py\n?? f023_swift_v2.py\n?? f023_system.md\n?? f040_bench.py\n?? f040_dev_analysis.py\n?? f040_robocasa_worker.py\n?? inspect_memory.py\n?? ollama_repro_audit.py\n?? pilot_corrected_output.log\n?? pilot_memory_eval.py\n?? robosuite_baseline.py",
+   "script_sha256": "965714d44d19100b08edab8154862bb0739cc6e20f978daa5be226b7f87cd3f5",
+   "uv_lock_sha256": "eb82b0205cebb01afa041e78054b0dfafdf31c6b6ea6a3a5e5366532b373ea4f",
+   "python": "3.12.12",
+   "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 595.99.02",
+   "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+   "tool_schemas_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+   "nudge_sha256": "54ab1ee34b70fc0760d189d0034bbf343cf6f1687ee0cc89c1f9416095a9fe3d",
+   "frozen_index_sha256": "d533fb73427eec6f639028753b653225778b8655eea6a1395f4b3e5a0221f34e",
+   "request_options": {
+    "model": "swift15-27b:iq3xxs-ctx16k",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "think": false,
+    "seed": null,
+    "num_ctx": null
+   },
+   "budgets": {
+    "max_turns": 20,
+    "max_failures": 8,
+    "max_retries": 2
+   },
+   "ollama_version": {
+    "version": "0.40.2"
+   },
+   "model_digest": "a0f244d468230d4f41af99f26f2f3c35cd49e01f43489cc1f8daec429578b87b",
+   "model_show": {
+    "parameters": "num_ctx                        16384",
+    "details": {
+     "parent_model": "swift15-27b:iq3xxs",
+     "format": "gguf",
+     "family": "qwen35",
+     "families": [
+      "qwen35"
+     ],
+     "parameter_size": "26.9B",
+     "quantization_level": "IQ3_XXS",
+     "runner": "llamacpp"
+    },
+    "template": "{{ .Prompt }}"
+   },
+   "loaded_models": [],
+   "model_blob": "sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "llama_server_cmd_latest": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 39647 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+   "llama_server_cmd_normalised": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+  },
+  "end": {
+   "stage": "f040heldout:2:end",
+   "ts": 1794421622.2088456,
+   "git_head": "38f63dd00b91ff7b9cd9c8ca1b87528ed1a895cb",
+   "src_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "git_status_porcelain": "?? ablation_first_action.py\n?? ablation_recovery_variants.py\n?? compare_memory_fix.py\n?? f011c_planfirst.py\n?? f011c_planonly.py\n?? f011d_goalorder.py\n?? f011d_repair.py\n?? f012_e2e.py\n?? f012a_goals.py\n?? f012a_items.json\n?? f012b2_parity.py\n?? f012b_planner.py\n?? f013_grounding.py\n?? f014_evidence.py\n?? f014_items.json\n?? f017_robustness.py\n?? f018_replay.py\n?? f019_common.py\n?? f019_data.py\n?? f019_eval.py\n?? f019_train.py\n?? f020_dagger.py\n?? f023_amp_design.md\n?? f023_baseline.py\n?? f023_bench.py\n?? f023_dryrun.py\n?? f023_sdk.md\n?? f023_swift.py\n?? f023_swift_v2.py\n?? f023_system.md\n?? f040_bench.py\n?? f040_dev_analysis.py\n?? f040_robocasa_worker.py\n?? inspect_memory.py\n?? ollama_repro_audit.py\n?? pilot_corrected_output.log\n?? pilot_memory_eval.py\n?? robosuite_baseline.py",
+   "script_sha256": "965714d44d19100b08edab8154862bb0739cc6e20f978daa5be226b7f87cd3f5",
+   "uv_lock_sha256": "eb82b0205cebb01afa041e78054b0dfafdf31c6b6ea6a3a5e5366532b373ea4f",
+   "python": "3.12.12",
+   "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 595.99.02",
+   "system_prompt_sha256": "e4777b15315407e9687629d955a6c99c11f3b203cfaf06672ee1d78404fdf1f9",
+   "tool_schemas_sha256": "c3c3187f81acc6e5bcff60e58f276060dfe748bf7c1792fd26a5adb3f102dc1b",
+   "nudge_sha256": "54ab1ee34b70fc0760d189d0034bbf343cf6f1687ee0cc89c1f9416095a9fe3d",
+   "frozen_index_sha256": "d533fb73427eec6f639028753b653225778b8655eea6a1395f4b3e5a0221f34e",
+   "request_options": {
+    "model": "swift15-27b:iq3xxs-ctx16k",
+    "temperature": 0.0,
+    "reasoning_effort": "none",
+    "think": false,
+    "seed": null,
+    "num_ctx": null
+   },
+   "budgets": {
+    "max_turns": 20,
+    "max_failures": 8,
+    "max_retries": 2
+   },
+   "ollama_version": {
+    "version": "0.40.2"
+   },
+   "model_digest": "a0f244d468230d4f41af99f26f2f3c35cd49e01f43489cc1f8daec429578b87b",
+   "model_show": {
+    "parameters": "num_ctx                        16384",
+    "details": {
+     "parent_model": "swift15-27b:iq3xxs",
+     "format": "gguf",
+     "family": "qwen35",
+     "families": [
+      "qwen35"
+     ],
+     "parameter_size": "26.9B",
+     "quantization_level": "IQ3_XXS",
+     "runner": "llamacpp"
+    },
+    "template": "{{ .Prompt }}"
+   },
+   "loaded_models": [],
+   "model_blob": "sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2",
+   "llama_server_cmd_latest": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --port 38009 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+   "llama_server_cmd_normalised": "/usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-86969b8bde72e602bfb42deb83eb8bb3706c8f14250641f6444dd2355f934ac2 --host 127.0.0.1 --no-webui --offline -c 16384 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "setup_events": [
+  {
+   "event": "pilot_startup_failure",
+   "classification": "setup/infrastructure (not an agent episode)",
+   "invocation": 1,
+   "log": "traces/f040_bench_v3_pilot_inv1.log",
+   "log_sha256": "373fdcfc59b12a5a68609164ed51b4e58dfbaf0ee4702f2ede23c6e3866cd443",
+   "error": "NameError: name 'load_only_context_check' is not defined",
+   "model_chat_requests_in_journal": 0,
+   "result_records": 0,
+   "simulator_actions": 0,
+   "script_sha256": "0f1df0ff5c8eb590a117ed2a5129ee111af5def48e11d276ab92ade341007104",
+   "frozen_inputs_sha256": "384a6b8d06c5f70fd79509a804ef17e74acd50c34b267dc50157be8e85b93979"
+  }
+ ]
+}
