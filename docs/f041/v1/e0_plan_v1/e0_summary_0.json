@@ -1,0 +1,85 @@
+{
+ "0": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9655618768588119,
+   -0.8980428355088437,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.6366426384795777,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": false,
+  "reach_failures": {
+   "pre_high": {
+    "pos_err_m": 0.056281752567390694,
+    "rot_err_rad": 0.5864721356423443,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "pre": {
+    "pos_err_m": 0.1975186702802174,
+    "rot_err_rad": 1.1212901925364762,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "grasp": {
+    "pos_err_m": 0.1857442812780546,
+    "rot_err_rad": 0.9066201979587525,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "pull_0.25": {
+    "pos_err_m": 0.19809537275575567,
+    "rot_err_rad": 1.0700930673516398,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "pull_0.50": {
+    "pos_err_m": 0.19340054945898247,
+    "rot_err_rad": 1.1675797489108415,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "pull_0.75": {
+    "pos_err_m": 0.17849134371476086,
+    "rot_err_rad": 1.2211465588482462,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "pull_end": {
+    "pos_err_m": 0.15623012188799223,
+    "rot_err_rad": 1.2457135989089732,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "backoff": {
+    "pos_err_m": 0.13256010144654215,
+    "rot_err_rad": 1.2474174747965996,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   },
+   "retreat": {
+    "pos_err_m": 0.02445844253235667,
+    "rot_err_rad": 0.9046328475038102,
+    "joint_limit_margin_rad": 0.009999999999999787,
+    "contacts_disallowed": []
+   }
+  },
+  "min_joint_margin": 0.009999999999999787,
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "1ea365ca9accbc58498d9cb1f9e3ac8f9127b848cbf11225fc37b4d63df296e3"
+ }
+}

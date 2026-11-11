@@ -591,6 +591,33 @@
         "docs/f040/",
         "docs/f040/trace_manifest.json"
       ]
+    },
+    {
+      "id": "F041",
+      "title": "Scripted RoboCasa OpenDrawer skill via open(container_id): physical validation, official-horizon optimization (v2) and joint-limit monitor (v3)",
+      "status": "complete",
+      "acceptance": [
+        "Native OpenDrawer, layout 1 / style 1, PandaOmron, RoboCasa placement, OSC_POSE arm with base held; drawer exposed as kind=container with open=_check_success (fraction >= 0.95); existing open(container_id) through validate_call/verify; no WorldState schema change; no handle/joint/fraction values agent-visible",
+        "v1 (cd8aac2b): E0 threshold test 20/20, reach 17/20 (revised plan; first plan preserved as infeasible); E1 seed 0 succeeded on attempt 3 after two diagnosed and amended pull-logic bugs (budget sizing; unreachable termination); E2 registered seeds 13,15,1,2,3 5/5, fraction 0.983-0.985, 0 safety events",
+        "Phase 2 audit: OpenDrawer registered horizon 750 is enforced by the official runner (LeRobot lerobot_eval max_steps, success after every action, episode ends at first success), not by Kitchen (ignore_done=True); v1 first success at episode steps 777-805 -> not valid under the official protocol",
+        "v2 (0b6fb079): bounded free-space lookahead (lateral, transit only) on the same reach-checked path; offline 10/10; first success 668-696 on all six seeds (<= 750), savings 107-114 steps; full skill completes at 827-855 (after 750; benchmark success != full completion)",
+        "Phase 4: paired v1/v2 logging replay bit-identical; robot0_joint2 at its configured lower limit (-1.7628 rad, margin -0.0004..-0.0005) in approach/close/pull on seeds 15,1,3, identical in v1 and v2; no task-space tracking or grasp degradation; scratch-IK reach check optimistic about joint margins",
+        "v3 (subclass of unchanged v2): joint-limit warning (< 0.05 rad) plus abort on sustained tracking error at the limit (thresholds registered from nominal v2 data); offline 17/17 including positive/negative and worker-level controls; six seeds bit-identical to v2, warnings only, no aborts"
+      ],
+      "verification": "f041_drawer.py selftest 12/12; f041_v2_offline.py 10/10; f041_v3_offline.py 17/17; v2 E0 reach/threshold/observe byte-identical to v1 on six seeds; diag and v3 replays bit-identical to v2 (eef/fraction/phase/pads) with identical official first-success steps and postconditions. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set (uv run python -m pytest -q): 625 passed, 3 skipped",
+      "notes": "Benchmark success (first _check_success by env.timestep 750, reset steps counted) is reached at 668-696; release/retreat/verification end at 827-855, outside the official episode (the runner would end at first success). Joint 2 saturation leaves no redundancy for harder targets (lower drawers, farther handles, reaching into the drawer for cup retrieval); the v3 monitor detects failure only after tracking degrades and the reach check is optimistic. Remaining limits: one kitchen, two drawers, privileged fixture geometry, six seeds x one run, 3/20 E0 seeds unreachable, slip/stall/contact/joint-limit abort paths not exercised physically, official runner emulated in-worker. v3 records lack the monitor summary block (recomputed from per-step trace fields). No production code changes.",
+      "artifacts": [
+        "f041_drawer.py",
+        "f041_drawer_worker.py",
+        "f041_drawer_worker_v2.py",
+        "f041_drawer_worker_v3.py",
+        "f041_drawer_diag_worker.py",
+        "f041_v2_offline.py",
+        "f041_v3_offline.py",
+        "docs/robot_agent_f041_findings.md",
+        "docs/f041/",
+        "docs/f041/trace_manifest.json"
+      ]
     }
   ],
   "backlog": [
@@ -678,7 +705,7 @@
   "meta": {
     "last_updated": "2026-11-11",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F040 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F041 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -695,8 +722,9 @@
       "docs/robot_agent_f037_findings.md",
       "docs/robot_agent_f038_findings.md",
       "docs/robot_agent_f039_findings.md",
-      "docs/robot_agent_f040_findings.md"
+      "docs/robot_agent_f040_findings.md",
+      "docs/robot_agent_f041_findings.md"
     ],
-    "next_research_direction": "undecided; F040 held-out (60/84 F1-F7, 11/12 F8) shows the frozen Swift verified-plan baseline failing mainly on long dependency structures (F4 cycles beyond single swaps 0/9, F3 depth 4 1/5) with all first-attempt infeasibilities DESTINATION_OCCUPIED; goal-wrong plans pass the feasibility-only checker; the replan path is untested. Open options (each needs approval): repeated trials, structure-matched dev/held-out splits, goal-aware plan verification, checker-guided staging/ordering, an execution-perturbation test of replanning, perception or partial observability."
+    "next_research_direction": "undecided; F041 gives a scripted OpenDrawer skill under the existing open(container_id) contract that meets the official 750-step horizon (v2/v3) on six seeds, but joint 2 saturates at its lower limit during the grasp and the scratch-IK reach check is optimistic. Before cup retrieval or other drawers: a controller-aware reach prediction or posture-target change (separately versioned and validated); options also include integrating the drawer skill into an agent task, or a LeRobot-runner confirmation (needs an install/bridge approval)."
   }
 }

@@ -1,0 +1,928 @@
+{
+ "0": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9655618768588119,
+   -0.8980428355088437,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.6366426384795777,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_b",
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.033498730694581536,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00031893538965780993,
+     "max_rot_err_rad": 0.00045244484310797203,
+     "min_joint_limit_margin_rad": 0.033498730694581536,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": true,
+    "min_joint_margin": 0.14785746873371397,
+    "first_failing_segment": null
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "2455eb3534d5b3dfd961f79d674229a2844293e9aa1a7cfe3d6ebcac56dcb124"
+ },
+ "1": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.3350593428883744,
+   -0.9233010120021574,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366420757621528,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.2144860304503886,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.043064552631237873,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0002928167611468594,
+     "max_rot_err_rad": 0.0004001701989835708,
+     "min_joint_limit_margin_rad": 0.043064552631237873,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "b7abede08123a4d98684b65bf2c0acb840cd830e0900d8d07fdb5acbd75bd928"
+ },
+ "2": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.338506937186372,
+   -0.852728293453383,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366421068009053,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.33307806500513837,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.041850673250913406,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0003427820082302749,
+     "max_rot_err_rad": 0.00038431773194709117,
+     "min_joint_limit_margin_rad": 0.041850673250913406,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "f575074526aee84abbbab36dc4f9c52b6b849db115c3b562c9391a37f280f2da"
+ },
+ "3": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.3466448207912145,
+   -0.9475506255361004,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366420757621528,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.29922903671341183,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.027010781770185455,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0003701614228268633,
+     "max_rot_err_rad": 0.00037513186372498884,
+     "min_joint_limit_margin_rad": 0.027010781770185455,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "8930be3e4277e32283abef5f3e3c99b446971b8a14860a66720d80b4b5f415b2"
+ },
+ "4": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.2994670539877413,
+   -0.8527560320331129,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6371818371057619,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.35548752609636103,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.02755891179030634,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00034040490537283827,
+     "max_rot_err_rad": 0.00044933112532105765,
+     "min_joint_limit_margin_rad": 0.02755891179030634,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "e601075822380b184a7c588c4dcfe0308c310653ddbf23615a331a31085d5ce0"
+ },
+ "5": {
+  "drawer": "stack_4_main_group_2",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   4.736788598723527,
+   -1.0915456476402612,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366454027458829,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": false,
+  "grasp_roll": null,
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.6918822002794749,
+    "first_failing_segment": {
+     "segment": "lateral",
+     "max_pos_err_m": 0.0003180737712636376,
+     "max_rot_err_rad": 0.0006598574159304784,
+     "min_joint_limit_margin_rad": 0.6918822002794749,
+     "contacts_disallowed": [
+      "robot0_link7_collision~fridge_main_group_fridge_door_handle_main"
+     ]
+    }
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.6918822002794749,
+    "first_failing_segment": {
+     "segment": "lateral",
+     "max_pos_err_m": 0.0003180737712636376,
+     "max_rot_err_rad": 0.0006598574159304784,
+     "min_joint_limit_margin_rad": 0.6918822002794749,
+     "contacts_disallowed": [
+      "robot0_link7_collision~fridge_main_group_fridge_door_handle_main"
+     ]
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "355e0b0ce13d8f975d74f1e1cbc20270f89d1103e185d6d2ea1465f1a2898da4"
+ },
+ "6": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.2827051936868656,
+   -0.9144043295210829,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366722839824756,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.3053521918310014,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.0415199575016858,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00031311982070244903,
+     "max_rot_err_rad": 0.00045102798525592345,
+     "min_joint_limit_margin_rad": 0.0415199575016858,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "8518403b7d42825ce77d15b110a0735f0e7ccf2a3294f917ffdbb2ba7f0a2e1b"
+ },
+ "7": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.296805475141219,
+   -0.8731744836171393,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6368534408217658,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.3084421797458605,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.029963860236216222,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0003129525251440451,
+     "max_rot_err_rad": 0.0004366252758332057,
+     "min_joint_limit_margin_rad": 0.029963860236216222,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "ee21e36b5a645a6f2c667920f0d32809136b9c042d4457d8988afcc0f415b134"
+ },
+ "8": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.3002681925424473,
+   -0.8795531491592194,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366421787332702,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.2944545481263219,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.028541236205272824,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0002920410310089277,
+     "max_rot_err_rad": 0.00041317659594537607,
+     "min_joint_limit_margin_rad": 0.028541236205272824,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "14ec607908aaaf4799df9b4d5078e53dab84de0f480dd8b2f27266cac647b750"
+ },
+ "9": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.3268651939772877,
+   -0.8965962519749706,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6368459532900879,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.37614050795467313,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.040368533749890245,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.000420484467614655,
+     "max_rot_err_rad": 0.00047323455391191623,
+     "min_joint_limit_margin_rad": 0.040368533749890245,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "1c52482ce2fe904aa5aa6c8942f5a8fe80720c09253a5865dbd9a76e6fe2774c"
+ },
+ "10": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.282862012578203,
+   -0.8926226284312861,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6368864706760337,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.34013888134435843,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.02612131244967153,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00032004135499362246,
+     "max_rot_err_rad": 0.0004472996360571321,
+     "min_joint_limit_margin_rad": 0.02612131244967153,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "43107e07fa7fb36120bf0c1fee4f2f062647dce686259d05ef7b4715a7f504cf"
+ },
+ "11": {
+  "drawer": "stack_4_main_group_2",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   4.073162805485062,
+   -1.097896125687047,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6369082135562077,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": false,
+  "grasp_roll": null,
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.042622793866565534,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0002986253728735536,
+     "max_rot_err_rad": 0.00021188279700067638,
+     "min_joint_limit_margin_rad": 0.042622793866565534,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.0452934473223352,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00018367897242267027,
+     "max_rot_err_rad": 0.00040796002281004646,
+     "min_joint_limit_margin_rad": 0.0452934473223352,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "3929b45f60ccd38c7b5e96ce4d7af80cae1cf3e4703c1e420863c5500033bcd4"
+ },
+ "12": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.2892657339608316,
+   -0.8530367263455781,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6369318828905414,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.33660687013427837,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.04697468190450471,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0003205610927074809,
+     "max_rot_err_rad": 0.00044130136392958835,
+     "min_joint_limit_margin_rad": 0.04697468190450471,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "108c0f294f902a6f9e4a6a48ccc879e1899d0bb5ccac07b6c082c41b78d384ee"
+ },
+ "13": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9420945381089694,
+   -0.8836889106653834,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.636645747258085,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_b",
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.04326707735311208,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0003356181222102272,
+     "max_rot_err_rad": 0.00045906399617334743,
+     "min_joint_limit_margin_rad": 0.04326707735311208,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": true,
+    "min_joint_margin": 0.12896846064332457,
+    "first_failing_segment": null
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "fa7edc3c895126459b5e5d0b7febcb5a2c6d86740d0c4cfe2bc55d6edebb0758"
+ },
+ "14": {
+  "drawer": "stack_4_main_group_2",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   4.492277104536336,
+   -1.0752047922543162,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366420757621528,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": false,
+  "grasp_roll": null,
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.6891198450457834,
+    "first_failing_segment": {
+     "segment": "lateral",
+     "max_pos_err_m": 0.00016653586508729316,
+     "max_rot_err_rad": 0.00017118676285390365,
+     "min_joint_limit_margin_rad": 0.6891198450457834,
+     "contacts_disallowed": [
+      "gripper0_right_hand_collision~fridge_main_group_fridge_door_handle_main"
+     ]
+    }
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.6891198450457834,
+    "first_failing_segment": {
+     "segment": "lateral",
+     "max_pos_err_m": 0.00016653586508729316,
+     "max_rot_err_rad": 0.00017118676285390365,
+     "min_joint_limit_margin_rad": 0.6891198450457834,
+     "contacts_disallowed": [
+      "gripper0_right_hand_collision~fridge_main_group_fridge_door_handle_main"
+     ]
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "2d8e4eff8e214ae0e6fe6ced5598953f9a991af92d7d445dc8d8dd4e12069759"
+ },
+ "15": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9985171643783701,
+   -0.9213583430770464,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.6366434951154744,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_b",
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.013687595396711494,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0002635830225179777,
+     "max_rot_err_rad": 0.0004305801696518327,
+     "min_joint_limit_margin_rad": 0.013687595396711494,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": true,
+    "min_joint_margin": 0.0931547240906343,
+    "first_failing_segment": null
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "dfdc52598d32a99f8f13bf4b7ff7d5925a4709606d551169a1450d8f54a39908"
+ },
+ "16": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9919842020097341,
+   -0.9281613178877641,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.637192316237156,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_b",
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.042151657211712656,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.0002761532263512094,
+     "max_rot_err_rad": 0.0004200548105368586,
+     "min_joint_limit_margin_rad": 0.042151657211712656,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": true,
+    "min_joint_margin": 0.12702500209131262,
+    "first_failing_segment": null
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "9c5e543327efc7fc731571b57c710a547edba5c917ef15af908bba131ba488ac"
+ },
+ "17": {
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "lang": "Open the right drawer.",
+  "base_world": [
+   3.3285914455931875,
+   -0.9018114664766226,
+   0.0
+  ],
+  "bar_world": [
+   3.8646626494078515,
+   -0.6366420768065023,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_a",
+  "per_roll": {
+   "roll_a": {
+    "ok": true,
+    "min_joint_margin": 0.2824357634433472,
+    "first_failing_segment": null
+   },
+   "roll_b": {
+    "ok": false,
+    "min_joint_margin": 0.037254337888924516,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.000330131699010767,
+     "max_rot_err_rad": 0.00040425489714257295,
+     "min_joint_limit_margin_rad": 0.037254337888924516,
+     "contacts_disallowed": []
+    }
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "3aafd1313c22c97e66d6d545e10148f32f4e0020750242c1eec6d1ba408c0e76"
+ },
+ "18": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9231692913647878,
+   -0.8567228279276291,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.6366420757621528,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_b",
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.04395416030418464,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00035678554484569697,
+     "max_rot_err_rad": 0.00047322453764801385,
+     "min_joint_limit_margin_rad": 0.04395416030418464,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": true,
+    "min_joint_margin": 0.13202394891189728,
+    "first_failing_segment": null
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "c7728b87232629177cb2f3882aef36b54550305cdf6b9f45291683e4bbd96b72"
+ },
+ "19": {
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "lang": "Open the left drawer.",
+  "base_world": [
+   0.9493233863224523,
+   -0.8595386336247754,
+   0.0
+  ],
+  "bar_world": [
+   0.5,
+   -0.6366421632869417,
+   0.7850000051739868
+  ],
+  "opening_direction": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "required_travel_m": 0.3135,
+  "reach_ok": true,
+  "grasp_roll": "roll_b",
+  "per_roll": {
+   "roll_a": {
+    "ok": false,
+    "min_joint_margin": 0.039846016469672785,
+    "first_failing_segment": {
+     "segment": "transit",
+     "max_pos_err_m": 0.00030830351538957233,
+     "max_rot_err_rad": 0.0004478227117006529,
+     "min_joint_limit_margin_rad": 0.039846016469672785,
+     "contacts_disallowed": []
+    }
+   },
+   "roll_b": {
+    "ok": true,
+    "min_joint_margin": 0.15394237749482653,
+    "first_failing_segment": null
+   }
+  },
+  "threshold_ok": true,
+  "agent_state_leaks": [],
+  "rest_robot_base_contacts": [],
+  "sha256": "64591d476cd3e61d4dd8ce0b5c25a170d38eda9d8c91ca91e94f9d2cf1760cf2"
+ }
+}

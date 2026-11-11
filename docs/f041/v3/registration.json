@@ -1,0 +1,43 @@
+{
+ "registered": "2026-11-11 14:14:53",
+ "phase": "F041 Phase 5: v2 + joint-limit monitor",
+ "v1_worker_sha256": "cd8aac2b09705c0e578d7cb69f32b1516febb4693f56d502449bee76e5b94291",
+ "v2_worker_sha256": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+ "v3_worker_sha256": "4c7ffa37e33a6f4bf2bae29f4105be72b7cae7047d4221ab1113a68080647317",
+ "harness_sha256": "afdd12227a8bd326c665d26ccd99eb7a6c9fad92427c120a05ab37597fd644f9",
+ "offline_checks_sha256": "cb848fc614ab054604333a361202d33e3f471a63d8a089f2f5c5f6ac81b5739a",
+ "thresholds": {
+  "warn_margin_rad": 0.05,
+  "at_limit_rad": 0.005,
+  "te_abort_m": {
+   "free": 0.03,
+   "near": 0.01,
+   "hold": 0.01
+  },
+  "sustain_steps": 10
+ },
+ "threshold_derivation": {
+  "source": "traces/f041_drawer_v2/nominal_tracking.json",
+  "sha256": "ca3719014ec1b4b706a2b9e1f6fa11e9640087a6ab8d2f45f6bb1f2abb972386",
+  "nominal_max_te_m": {
+   "free": 0.0147,
+   "near": 0.0039,
+   "hold": 0.0017
+  },
+  "rule": "near/hold: ~2.6x the near-handle nominal maximum, below the 0.015 m slip tolerance; free: ~2x the free-space nominal maximum"
+ },
+ "seeds": {
+  "e1": [
+   0
+  ],
+  "e2": [
+   13,
+   15,
+   1,
+   2,
+   3
+  ]
+ },
+ "expected": "motion bit-identical to v2 (eef/fraction/phase/pads), identical official first-success steps and postconditions; joint-limit warnings on seeds 15, 1, 3 (joint 2) and possibly 2; no aborts",
+ "stop_rule": "if motion or safety outcomes differ from v2, stop and report"
+}

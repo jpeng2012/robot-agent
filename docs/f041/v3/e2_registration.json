@@ -1,0 +1,12 @@
+{
+ "seeds": [
+  13,
+  15,
+  1,
+  2,
+  3
+ ],
+ "worker_sha256": "4c7ffa37e33a6f4bf2bae29f4105be72b7cae7047d4221ab1113a68080647317",
+ "harness_sha256": "afdd12227a8bd326c665d26ccd99eb7a6c9fad92427c120a05ab37597fd644f9",
+ "registered_at": "2026-11-11 14:15:22"
+}

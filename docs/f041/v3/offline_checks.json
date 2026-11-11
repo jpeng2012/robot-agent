@@ -1,0 +1,104 @@
+{
+ "checks": {
+  "thresholds_equal_registration": true,
+  "normal_margins_no_warning_no_abort": true,
+  "nominal_limit_engagement_is_warning_only": true,
+  "warning_records_joint_phase_duration": true,
+  "sustained_tracking_failure_at_limit_aborts": true,
+  "transient_spikes_do_not_abort": true,
+  "tracking_error_without_limit_does_not_abort": true,
+  "warning_band_without_limit_does_not_abort": true,
+  "free_space_threshold_applied": true,
+  "other_joint_detected": true,
+  "te_line_geometry": true,
+  "only_bookkeeping_methods_overridden": true,
+  "overrides_delegate_to_v2": true,
+  "v3_does_not_call_act_or_step": true,
+  "agent_visible_abort_detail_has_no_values": true,
+  "worker_positive_control_aborts_with_recovery": true,
+  "worker_negative_control_warning_only": true
+ },
+ "all_ok": true,
+ "detail": {
+  "nominal_pattern": {
+   "thresholds": {
+    "warn_margin_rad": 0.05,
+    "at_limit_rad": 0.005,
+    "te_abort_m": {
+     "free": 0.03,
+     "near": 0.01,
+     "hold": 0.01
+    },
+    "sustain_steps": 10
+   },
+   "monitored_steps": 369,
+   "min_margin_rad": -0.0005,
+   "min_joint": "robot0_joint2",
+   "min_phase": "approach",
+   "warning": true,
+   "steps_below_warn": {
+    "robot0_joint2": {
+     "approach": 16,
+     "close": 20,
+     "pull": 33
+    }
+   },
+   "steps_at_limit": {
+    "robot0_joint2": 69
+   },
+   "engagements": [
+    {
+     "joint": "robot0_joint2",
+     "start_step": 50,
+     "steps": 69,
+     "phases": [
+      "approach",
+      "close",
+      "pull"
+     ],
+     "min_margin": -0.0005
+    }
+   ],
+   "max_te_at_limit_m": 0.0039,
+   "max_consecutive_over_threshold": 0,
+   "aborted": null
+  },
+  "overridden": [
+   "_hold",
+   "_log",
+   "_track",
+   "info",
+   "open_drawer"
+  ],
+  "worker_abort": {
+   "bad": {
+    "ok": false,
+    "failure": {
+     "code": "POSTCONDITION_FAILED",
+     "detail": "safety_abort: the arm reached a joint limit and could not follow the planned motion"
+    },
+    "joint_limit": {
+     "step": 18,
+     "joint": "robot0_joint2",
+     "phase": "pull",
+     "te_m": 0.039,
+     "margin": -0.000500000000000167
+    }
+   },
+   "good": {
+    "ok": true,
+    "warning": true
+   }
+  }
+ },
+ "registered": {
+  "WARN_MARGIN": 0.05,
+  "AT_LIMIT": 0.005,
+  "TE_ABORT": {
+   "free": 0.03,
+   "near": 0.01,
+   "hold": 0.01
+  },
+  "SUSTAIN": 10
+ }
+}

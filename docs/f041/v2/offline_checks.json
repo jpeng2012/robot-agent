@@ -1,0 +1,96 @@
+{
+ "static_equal": {
+  "_refs": true,
+  "_grasp_rolls": true,
+  "_segments": true,
+  "_substeps": true,
+  "reach_check": true,
+  "choose_grasp": true,
+  "_servo": true,
+  "_hold": true,
+  "_settle": true,
+  "_rot_err": true,
+  "_contacts": true,
+  "_pad_handle": true,
+  "_abort": true,
+  "_drawer_obj_inside": true,
+  "observe": true,
+  "privileged": true,
+  "e0": true,
+  "execute": true,
+  "_monitor_except_events_reset": true
+ },
+ "changed_functions": [
+  "__init__",
+  "_act",
+  "_log",
+  "_margins",
+  "_monitor",
+  "_open_drawer",
+  "_report",
+  "_track",
+  "info",
+  "open_drawer",
+  "reset"
+ ],
+ "constants_differing": [],
+ "new_constants": [
+  "CLEAR_DISTMAX",
+  "CLEAR_RADIUS",
+  "DEV_TOL",
+  "LOOKAHEAD",
+  "LOOKAHEAD_PHASES",
+  "OFFICIAL_HORIZON"
+ ],
+ "synthetic": {
+  "transit": {
+   "converged": true,
+   "steps": 121,
+   "violation": null,
+   "track_stats": {
+    "steps": 121,
+    "lookahead_steps": 116,
+    "fallback_steps": 0,
+    "max_dev_m": 2.7928509224031823e-16,
+    "max_ahead": 4
+   }
+  },
+  "descend": {
+   "converged": true,
+   "steps": 209,
+   "violation": null,
+   "track_stats": {
+    "steps": 209,
+    "lookahead_steps": 0,
+    "fallback_steps": 0,
+    "max_dev_m": 3.5760557644884744e-16,
+    "max_ahead": 0
+   }
+  },
+  "transit_drift": {
+   "converged": true,
+   "steps": 146,
+   "violation": null,
+   "track_stats": {
+    "steps": 146,
+    "lookahead_steps": 122,
+    "fallback_steps": 19,
+    "max_dev_m": 0.03858081884855701,
+    "max_ahead": 4
+   }
+  }
+ },
+ "checks": {
+  "static_path_and_safety_functions_identical": true,
+  "only_expected_functions_changed": true,
+  "v1_constants_unchanged_in_v2": true,
+  "transit_converges_with_lookahead": true,
+  "lookahead_used_in_transit": true,
+  "no_lookahead_outside_free_space_phases": true,
+  "lookahead_faster_than_conservative_on_same_segment": true,
+  "lookahead_never_beyond_LOOKAHEAD_substeps": true,
+  "lateral_disturbance_triggers_conservative_fallback": true,
+  "drifted_transit_still_converges": true
+ },
+ "all_ok": true
+}

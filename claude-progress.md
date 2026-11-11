@@ -1,5 +1,42 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-11: F041 — scripted RoboCasa OpenDrawer skill, official horizon and joint-limit monitor (complete)
+
+- **Task:** native `OpenDrawer`, layout 1 / style 1, PandaOmron with RoboCasa's placement, OSC arm with the base held.
+  - The drawer is a `kind="container"` object; `open` is RoboCasa's `_check_success` (fraction ≥ 0.95).
+  - It uses the existing `open(container_id)` skill through `validate_call` / `verify`, with no schema change and no
+    handle/joint/fraction values visible to the agent.
+- **v1 (`cd8aac2b…`):** scripted state machine using privileged fixture geometry.
+  - Reach check: scratch-IK continuation along the exact path. Grasp verification, then a monitored pull, release and verify.
+  - Contact allowance: gripper to target handle only, in the grasp, pull and release phases.
+  - E0 reach 17/20.
+  - E1 seed 0 succeeded on attempt 3 (pull-budget and pull-termination bugs, both preserved and amended).
+  - **E2 5/5** (0.983–0.985, 0 safety events).
+- **Horizon audit:** 750 is enforced by the official runner (first success after any action ends the episode), not by
+  `Kitchen`. v1 first success came at steps 777–805, so it was **not** horizon-compatible.
+- **v2 (`0b6fb079…`):** bounded lookahead in lateral/transit only, along the same reach-checked path.
+  - **First success at steps 668–696 on six seeds** (54–82 steps of margin).
+  - The full skill ends at steps 827–855, after 750: benchmark success is not full completion.
+- **Joint-limit diagnosis:** joint 2 sits at its real lower limit (−1.7628 rad) during approach, close and pull on seeds 15, 1
+  and 3.
+  - Identical in v1 and v2 (paired logging replay, bit-identical).
+  - No tracking or grasp effect was measured. The reach check is optimistic about joint margins.
+- **v3** (a subclass of v2): warning below 0.05 rad, and an abort on sustained tracking error at the limit (thresholds
+  registered from nominal v2 data).
+  - Offline 17/17.
+  - Six seeds bit-identical to v2: warnings only, no aborts.
+- **Remaining risks:**
+  - joint-2 saturation blocks harder reaches, including cup retrieval;
+  - one kitchen, six seeds × one run, 3/20 seeds unreachable;
+  - abort paths are untested physically;
+  - the official runner is emulated in-worker.
+- **Verification:** selftest 12/12; offline v2 10/10 and v3 17/17. 625 passed, 3 skipped. No production changes.
+- **Committed:**
+  - the F041 workers, harness, diagnostic wrapper and offline checks;
+  - the findings;
+  - `docs/f041/` (registrations, summaries, analyses, snapshots);
+  - `docs/f041/trace_manifest.json` (89 raw files). Raw traces stay gitignored.
+
 ## Session 2026-11-11: F040 — frozen RoboCasa manipulation benchmark and Swift baseline (complete)
 
 - **Benchmark:** the F038/F039 RoboCasa counter, scripted top-down worker (`0b917002…`), 1 mm projected ground-truth poses.

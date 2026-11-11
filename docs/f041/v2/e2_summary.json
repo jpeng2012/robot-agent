@@ -1,0 +1,107 @@
+[
+ {
+  "seed": 13,
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "success": true,
+  "failure": null,
+  "fraction_before": 1.1128536745551248e-05,
+  "fraction_after": 0.9843104577303647,
+  "joint_travel_m": 0.32481877863389436,
+  "control_steps": 817,
+  "skill_latency_s": 21.15,
+  "wall_s": 27.1,
+  "official": {
+   "horizon": 750,
+   "first_success_timestep": 668,
+   "success_within_horizon": true,
+   "timestep_at_skill_start": 10,
+   "timestep_at_skill_end": 827
+  },
+  "leaks": []
+ },
+ {
+  "seed": 15,
+  "drawer": "stack_1_main_group_4",
+  "side": "left",
+  "success": true,
+  "failure": null,
+  "fraction_before": 4.281959377090954e-06,
+  "fraction_after": 0.9835078103298434,
+  "joint_travel_m": 0.3245561643622539,
+  "control_steps": 824,
+  "skill_latency_s": 22.9,
+  "wall_s": 28.9,
+  "official": {
+   "horizon": 750,
+   "first_success_timestep": 676,
+   "success_within_horizon": true,
+   "timestep_at_skill_start": 10,
+   "timestep_at_skill_end": 834
+  },
+  "leaks": []
+ },
+ {
+  "seed": 1,
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "success": true,
+  "failure": null,
+  "fraction_before": 7.763246049087764e-16,
+  "fraction_after": 0.9826721345905559,
+  "joint_travel_m": 0.3242818044148832,
+  "control_steps": 834,
+  "skill_latency_s": 20.05,
+  "wall_s": 27.7,
+  "official": {
+   "horizon": 750,
+   "first_success_timestep": 686,
+   "success_within_horizon": true,
+   "timestep_at_skill_start": 10,
+   "timestep_at_skill_end": 844
+  },
+  "leaks": []
+ },
+ {
+  "seed": 2,
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "success": true,
+  "failure": null,
+  "fraction_before": 9.405694947984798e-08,
+  "fraction_after": 0.9831520179231035,
+  "joint_travel_m": 0.32444013487583084,
+  "control_steps": 845,
+  "skill_latency_s": 20.98,
+  "wall_s": 26.9,
+  "official": {
+   "horizon": 750,
+   "first_success_timestep": 696,
+   "success_within_horizon": true,
+   "timestep_at_skill_start": 10,
+   "timestep_at_skill_end": 855
+  },
+  "leaks": []
+ },
+ {
+  "seed": 3,
+  "drawer": "stack_4_main_group_2",
+  "side": "right",
+  "success": true,
+  "failure": null,
+  "fraction_before": 7.348146117007651e-16,
+  "fraction_after": 0.9845284169689188,
+  "joint_travel_m": 0.324894377599743,
+  "control_steps": 832,
+  "skill_latency_s": 21.62,
+  "wall_s": 29.3,
+  "official": {
+   "horizon": 750,
+   "first_success_timestep": 684,
+   "success_within_horizon": true,
+   "timestep_at_skill_start": 10,
+   "timestep_at_skill_end": 842
+  },
+  "leaks": []
+ }
+]

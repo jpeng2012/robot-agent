@@ -1,0 +1,27 @@
+{
+ "registered": "2026-11-11 13:52:12",
+ "purpose": "F041 Phase 4 paired joint-limit diagnostic replay (logging only)",
+ "seeds": [
+  15,
+  1,
+  3
+ ],
+ "bases": [
+  "v1",
+  "v2"
+ ],
+ "v1_worker_sha256": "cd8aac2b09705c0e578d7cb69f32b1516febb4693f56d502449bee76e5b94291",
+ "v2_worker_sha256": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+ "diag_wrapper_sha256": "423b770e6fd885b0872471ee772059a008ac70fb6ecd05fae17b09f41b46a95a",
+ "harness_sha256": "624bcdf4bd1774d7b0bf273bd435c164d9c5451a74e701aff231fdfaa00a4b8d",
+ "check": "diag eef/fraction/phase trace must equal the original v1/v2 E2 records (logging does not change motion)",
+ "note": "harness wrote to traces/v1 and traces/v2 (it keeps only the last path component of <out>); both directories were created by this run and moved unchanged into traces/f041_diag/",
+ "records_sha256": {
+  "traces/f041_diag/v1/e1/seed_1.json": "df97f4c635691fac287d3370a82071df3b42347ade9eeccd6f592b617495000b",
+  "traces/f041_diag/v1/e1/seed_15.json": "b6c6122364b2f1c49764baa179ab2060cab0bf356e00252935b3c63a718d5a95",
+  "traces/f041_diag/v1/e1/seed_3.json": "a08bc86587637442129f4043326f4f2cea2b0b90072f450b070a0755f03167d3",
+  "traces/f041_diag/v2/e1/seed_1.json": "8ab1eafa970b2d93f9cf844b467f8d26c729021401022ddb9a536872262992e4",
+  "traces/f041_diag/v2/e1/seed_15.json": "8c9a412a456778cb0d6b10854c2cb856c344ec8061ac94cdf447e30c2810d6b2",
+  "traces/f041_diag/v2/e1/seed_3.json": "9832cc556663a6eaf7a9302604c77661ea62aecb2a545c8563644bd3fcee48e3"
+ }
+}
