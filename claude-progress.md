@@ -1,5 +1,38 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-10: F039 — RoboCasa scene-graph planning, four-cube rotation (complete)
+
+- **Task:** on the F038 RoboCasa counter, four cubes in four full slots (neutral ids, not in ring order). "Move every cube
+  to the next slot clockwise [counterclockwise] as seen from above."
+  - A temporary place ≥ 0.11 m from all cubes is required; the minimum is 10 physical actions.
+  - Variants V1–V4: two assignments × two directions.
+  - **O:** projected observation only. **G:** O plus a task-independent scene graph (poses, occupancy, containment,
+    directional relations, distances, clearance flags; no goals, successors or staging hints).
+- **Phase 1 preflight:**
+  - **v1 failed** P0 (settling 1.18 mm, tilt 2.31° vs my 1 mm / 1°), P1 (a cube placed at the reach edge rested just
+    outside it and could not be re-picked) and P4 (a false-positive token, "required").
+  - **Approved corrections:** 2 mm / 5° limits; planning bounds = worker reach minus 0.02 m (worker reach and safety
+    unchanged); the token fix.
+  - **v2 failed** P1 only, on my layout-dependent info check.
+  - **v2b passed all gates:** P1 24/24, P2 4/4 reference solutions in 10 actions with 0 rejections.
+  - Frozen inputs `56a6cdc1…`.
+- **Phase 2 (eight frozen attempts):**
+  - O 3/4 success; G 2/3 completed evaluations plus one infrastructure timeout.
+  - **G/V4:** the request timed out after 300 s; `results.json`'s `planning_infeasible` label is preserved, corrected to
+    infrastructure in `results_correction_v1.json`.
+  - Three valid pairs, with identical outcomes.
+  - All 7 received first replies had correct goal assignments. V3 failed in both conditions on dependency/staging
+    feasibility.
+  - 6 of 7 first replies failed strict parsing (format revision).
+  - 40 physical actions, 0 rejections. G used about 1.6–2.1× the prompt tokens.
+- **Interpretation:** the bottleneck was move ordering and staging, not goal reasoning. The graph changed no paired
+  outcome. No statistical or general claim; ground-truth current-frame poses, not perception or memory.
+- **Verification:** `f039_scene_graph.py` selftest passes. Full suite with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625
+  passed, 3 skipped. No production changes.
+- **Committed:** `f039_robocasa_worker.py`, `f039_scene_graph.py`, `f039_run.py`, the findings, the `docs/f039` artifacts
+  (all preflight versions, the frozen inputs, the Phase 2 raw results and correction) and the raw-trace sha256 manifest
+  (62 files). Raw traces stay gitignored.
+
 ## Session 2026-11-10: F038 — temporal-spatial memory in Robosuite and RoboCasa (complete)
 
 - **Task:** "Put the red cube back where it was when the task began. Put the blue cube where the red cube was just before

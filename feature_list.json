@@ -549,6 +549,26 @@
         "docs/f038/",
         "docs/f038/trace_manifest.json"
       ]
+    },
+    {
+      "id": "F039",
+      "title": "Scene-graph planning for a four-cube RoboCasa rotation (physical preflight, then frozen Swift O vs G)",
+      "status": "complete",
+      "acceptance": [
+        "Phase 1 preflight (scripted, no model): v1 failed P0 (settling 1.18 mm / tilt 2.31 deg vs declared 1 mm / 1 deg), P1 (cube placed at the reach edge rested just outside and could not be re-picked) and P4 (false-positive token 'required'); approved corrections: 2 mm / 5 deg limits, planning bounds = worker reach minus 0.02 m for contracts, checker and probes (worker reach and safety unchanged), token fix; v2 failed P1 only on a harness check comparing layout-dependent backend info; v2b passed all five gates (P1 24/24 moves, P2 4/4 reference solutions in 10 actions with 0 rejections)",
+        "Frozen protocol: eight O/G inputs (traces/f039_phase1_v2b/inputs.json sha256 56a6cdc1d1dd41e674f916bec2b0a499628dc210997da596ae7abc4655f22bbc) after 31 checks; G = O plus a task-independent scene graph from the projected observation (no goal bindings, successors or staging hints); goal-free checker on projected and full-precision states; privileged outcome check",
+        "Phase 2: one episode per condition/variant; each live reset reproduced its frozen message; inputs re-verified before every call; at most 2 revisions; no execution-triggered replans"
+      ],
+      "verification": "f039_scene_graph.py selftest passes (43 checks); v2b preflight gates all true; Phase 2 run: digest unchanged, 16K context, peak 8,904 tokens, thinking off, no leaks, no projection disagreements; journal check false (17 requests vs 16 calls: the G/V4 timed-out request). Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped.",
+      "notes": "Observation-only 3/4 success; graph 2/3 completed evaluations plus one infrastructure timeout (G/V4: first request timed out after 300 s, journal recorded it, no response or execution; original results.json label planning_infeasible preserved, corrected to infrastructure in results_correction_v1.json). Three valid pairs (V1, V2, V3) with identical O/G outcomes. All seven received first replies had correct clockwise/counterclockwise slot assignments; V3 failed under both conditions because of dependency/staging feasibility errors (O: no staging, then staging within 0.081 and 0.106 m of cubes; G: occupied-slot ordering). Six of seven first replies failed strict parsing (prose + plan; one format revision each). 40 physical actions executed, 0 rejections. Graph prompts used about 1.6-2.1x the prompt tokens. No statistically established effect and no general claim about scene-graph value (n=1 per cell, 3 valid pairs). The graph uses simulator-derived poses of the current observation, not learned perception or persistent memory.",
+      "artifacts": [
+        "f039_robocasa_worker.py",
+        "f039_scene_graph.py",
+        "f039_run.py",
+        "docs/robot_agent_f039_findings.md",
+        "docs/f039/",
+        "docs/f039/trace_manifest.json"
+      ]
     }
   ],
   "backlog": [
@@ -636,7 +656,7 @@
   "meta": {
     "last_updated": "2026-11-10",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F038 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F039 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -651,8 +671,9 @@
       "docs/robot_agent_f035_findings.md",
       "docs/robot_agent_f036_findings.md",
       "docs/robot_agent_f037_findings.md",
-      "docs/robot_agent_f038_findings.md"
+      "docs/robot_agent_f038_findings.md",
+      "docs/robot_agent_f039_findings.md"
     ],
-    "next_research_direction": "undecided; F038 showed that history is necessary for the temporal-spatial undo task in Robosuite and RoboCasa and that Swift retrieved both temporal facts from raw observations and from a timeline (8/8 history-enabled episodes); the timeline used fewer prompt tokens but did not improve observed correctness, and the dominant failure was output formatting (7/8 first replies). Open options: repeated trials or layouts, a format-robust parser or prompt, harder retrieval (longer histories, distractor events), partial observability (architecture change requiring approval), broader RoboCasa skills (would need a general controller; not started)."
+    "next_research_direction": "undecided; F039 found that Swift's goal assignment for a four-cube rotation was correct in all received first replies, while failures were dependency/staging feasibility errors (V3, both conditions); a task-independent scene graph did not change any of three paired outcomes and roughly doubled prompt tokens (n=1 per cell, G/V4 missing). Open options: repeated trials and layouts, a format-robust parser or prompt, explicit constraint-targeted representations or checker-guided staging, a longer client timeout for long replies (protocol change), partial observability with genuine scene-graph memory (architecture change requiring approval)."
   }
 }

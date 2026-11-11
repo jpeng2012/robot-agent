@@ -1,0 +1,70 @@
+{
+ "frozen_inputs": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f039_phase1_v2b/inputs.json",
+ "frozen_sha256": "56a6cdc1d1dd41e674f916bec2b0a499628dc210997da596ae7abc4655f22bbc",
+ "run_order": [
+  [
+   "O",
+   "V1"
+  ],
+  [
+   "G",
+   "V1"
+  ],
+  [
+   "O",
+   "V2"
+  ],
+  [
+   "G",
+   "V2"
+  ],
+  [
+   "O",
+   "V3"
+  ],
+  [
+   "G",
+   "V3"
+  ],
+  [
+   "O",
+   "V4"
+  ],
+  [
+   "G",
+   "V4"
+  ]
+ ],
+ "model": "swift15-27b:iq3xxs-ctx16k",
+ "request": {
+  "temperature": 0.0,
+  "reasoning_effort": "none"
+ },
+ "max_revisions": 2,
+ "preserved_records": {
+  "traces/f039_phase1_v1/preflight.json": true,
+  "traces/f039_phase1_v2/preflight.json": true,
+  "traces/f039_phase1_v2b/preflight.json": true
+ },
+ "source_sha256": {
+  "src/robot_agent/plan_check.py": "f895f762faf4b7744061d5bacb4e3c59197212a68adc7704debf2317e15dc195",
+  "src/robot_agent/feasibility.py": "9d3dc44d332847dbc21c71940d5189773851b71312cd10522cee6def681b6666",
+  "src/robot_agent/skills.py": "c98d3cb20ef58df889625ea307559a67f7ca4c1ea6ddcd76321d7af1c5fc360f",
+  "src/robot_agent/env.py": "53d6d82ad6efc1fc22200a2bf586491c96181a044ea49d753b5c934f0ba2668b",
+  "src/robot_agent/world.py": "05d34fade7aeaf601a636e0ec06d98e2a957c0f15ce9effe25d46cdb0ed61c2b",
+  "src/robot_agent/goals.py": "e38c4e268fbec9423b7e8ea5cf67769524ca976a86205e609dc479eeccac6e94",
+  "src/robot_agent/loop.py": "f4aa40bf4318db51f6588bfb8b7081d511cb87ffbc1fc0326dcd136b7480a972",
+  "src/robot_agent/robosuite_env.py": "2f2ec14bb5dda00276e412f867b135659d5718588c4dbc8ea18dd7c5b75a4caa",
+  "src/robot_agent/executor.py": "7871e7f572a207e3055a35a877626e986d37d67819bf05deffac64ecbb389d60",
+  "f039_robocasa_worker.py": "28c8e704090134756501f28f1e04ef994864e2225d71727a8f5463ca554f5bd6",
+  "f038_phase2.py": "be00c1df1253c36ae4f790f980b60d9cfafde9d7a489732905a2bc2fc01817b1",
+  "f038_phase3_projection.py": "b40503fe51056a42fb161104e0fe7ea44eea8d533637104e8b97e5a1a20f1408",
+  "f028_eval.py": "1bd3a332d34974cf8a759d79b8c087dfacb61d0f6377ff31971e894cdd53268b",
+  "f033_eval.py": "0fb3db2a45f3adad104b2d679bb29daca85a25c3595b5bd4cc19cf4818cf8ffa",
+  "f037_phase1.py": "bdebfcfb8a8ad871973d30e5a2fd251f821126741d3daca6436e4df554dbe0fe",
+  "f039_scene_graph.py": "77bd13a263dbd53ce0989d7754e4f4792c995dbf22fded23d943892c092bd947",
+  "f032_eval.py": "fab5073bedfe48d2747f484ed70b031ea746acef1b1c4cb26b4e48c96dace32b",
+  "f031_ctx16k.py": "e5f0bfb2cdc7b8f364fcf4b22363680f997c1bcab1ddc2dd201d9ae69db5819c"
+ },
+ "script_sha256": "564c5f4ab3ece4a8b5b19b575910fa516559ccedd763af6f1c8551d1318321d3"
+}

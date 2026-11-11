@@ -1,0 +1,32 @@
+{
+ "correction": "f039_phase2_v1 attribution correction v1",
+ "episode": "G/V4",
+ "original_label": "planning_infeasible",
+ "corrected_label": "infrastructure",
+ "evidence": {
+  "termination": "llm_error",
+  "trace_llm_error": [
+   "TimeoutError('timed out')"
+  ],
+  "model_calls_recorded_for_episode": 0,
+  "attempts_recorded": 0,
+  "live_message_reproduced_frozen": true,
+  "journal_chat_requests": 17,
+  "calls_jsonl_rows": 16,
+  "journal_line_of_timed_out_request": "[2703]: [GIN] 2026/11/10 - 21:51:04 | 500 |          5m0s |       127.0.0.1 | POST     \"/v1/chat/completions\"",
+  "client_timeout_s": 300,
+  "physical_actions": 0,
+  "executed_plan": null
+ },
+ "summary": "The first model request timed out after 300 s (client timeout); the server journal recorded it (HTTP 500 after 5m0s). No response, no executable plan and no physical execution. The runner's infrastructure abort did not trigger because AgentLoop returned the timeout as an llm_error termination (no exception reached the runner), and its category logic mapped 'no verified plan' to planning_infeasible. G/V4 is a missing result, not a planning outcome.",
+ "pinned": {
+  "results.json": "d2e2471262a5d2b4f73d0b3802d7012cc1cc9a59266285fa8922fb74123269b2",
+  "ollama_journal_window.log": "bf7d3a8bb752c13fb560b1a6cc9e248df2b2c099791e91e1c417d55c14e0c706",
+  "calls.jsonl": "77af55106914d5239da565375952f3adb718c2705e038ae41a1fff24e858b2d0",
+  "episode_trace": {
+   "path": "/home/jonathan/workspace/robot_policy/robot-agent/traces/f039_phase2_v1/run/G/V4/f039_rotate_20261110T214559_2ca300.jsonl",
+   "sha256": "71edd4280a49022f89a852e5abcbf028605851f53a0ef52b723b0d4ec3cb38ad"
+  }
+ },
+ "original_results_unchanged": true
+}
