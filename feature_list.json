@@ -658,6 +658,54 @@
         "docs/f042/",
         "docs/f042/trace_manifest.json"
       ]
+    },
+    {
+      "id": "F043",
+      "title": "Measuring-cup extraction skill: 20-scene generalisation audit, pitch-assisted extraction, frozen scratch evaluation, registered transfer on four scenes, and a fresh 20-scene scratch test (extraction only)",
+      "status": "complete",
+      "acceptance": [
+        "Phase 0 (geometric + scratch dynamic): frozen F042 method on all 20 measuring-cup scenes -> 1/20 (seed 18); 15 scenes fail before extraction planning",
+        "Phases 1-4 (geometric, registered protocols): angled approach adds grasps on seeds 6, 12 (5 -> 7 scenes); coupled lift-and-withdrawal makes seed 9 monitor-compatible with 1-2 mm margins; pitch during withdrawal gives monitor-compatible paths on long cups 7, 15, 16 from top-down grasps; 7 scenes fail at the reset pose (arm within 3 cm of the drawer front), 6 on counter clearance",
+        "Phases 5-6 (scratch dynamic, frozen candidates): long cups first stopped after lift-off (cup 1.73-1.76 cm above the floor); a lift-off completion guard fixed that; seed 16 extracted; 7 and 15 stopped later on the unchanged 1.8 cm carried-cup monitor",
+        "Autonomous improvement (9 iterations, 64 scene runs, scratch dynamic): balanced lift-off height from a clearance scan, margin-aware planning, path-parameterised tracking, cup-frame compensation -> seeds 7, 15, 16, 18 extract; 12/12 across the three best-ranked plans",
+        "Frozen scratch evaluation (one attempt on the seven grasp-accessible scenes): 4/7 (7, 15, 16, 18); 6 and 12 have no top-down grasp; 9 rejected before dynamics (approach IK discontinuity); traces byte-identical to development on the four",
+        "Registered transfer validation (frozen algorithm, one attempt each, full preflight incl. scratch replay and fault injection): extraction complete on seeds 18, 16, 15, 7 with no stop; carried-cup clearance 3.40 / 2.24 / 2.09 / 2.03 cm (limit 1.8); scratch vs registered within 1 step per phase, 0.1 mm and 0.001 rad",
+        "Fresh-scene test (seeds 20-39, registered before the scenes were built, scratch only): funnel 20 built -> 15 pre-grasp -> 5 top-down grasp -> 3 plan -> 2 pre-dynamics -> 1 extraction (seed 37, the same short cup model as seed 18); seed 31 stopped dynamically on pad-contact loss"
+      ],
+      "verification": "All evaluations after the autonomous phase ran against frozen hashes (algorithm c9e5ea2a..., 17-file import chain, inputs, simulator revisions, package list) verified before each run; one attempt per scene; no retuning after results. Registered runs: provenance, live-scene, plan re-derivation, scratch replay (identical trace hash) and four fault-injection tests passed before each attempt. F042 evidence verified unchanged at every stage. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set (uv run python -m pytest -q): 625 passed, 3 skipped",
+      "notes": "F043 evaluates extraction only: no placement, no native task success. Generalisation is poor: 4/20 on the development block and 1/20 on a fresh block, with no fresh long cup extracted. Main limits: about three quarters of scenes have no top-down grasp from the fixed base; ~4 mm clearance margin at best for long cups; a 5 mm handle pinch lets 14-16 g cups creep (0.03-0.04 rad) and lost the cup on fresh seed 31; the continuity filter does not cover the approach (seeds 9, 35); runtime compensation, guard and monitors read simulator cup pose (a real system needs in-hand tracking at ~1 mm / 0.005 rad, a registered cavity model and tactile sensing); latched stop never triggered in a registered run; scratch simulation confirmed against registered runs on four scenes only. Two earlier statements were corrected in the record (Phase 0 pre-grasp count 15 -> 12 with the whole path checked; 'near miss' clearance values were not distances to feasibility). No production code changes.",
+      "artifacts": [
+        "f043_auto.py",
+        "f043_auto_worker.py",
+        "f043_frozen.py",
+        "f043_gen.py",
+        "f043_gen_worker.py",
+        "f043_p0.py",
+        "f043_p0_analysis.py",
+        "f043_p0_worker.py",
+        "f043_p1.py",
+        "f043_p1_analysis.py",
+        "f043_p1_worker.py",
+        "f043_p2.py",
+        "f043_p2_analysis.py",
+        "f043_p2_worker.py",
+        "f043_p3.py",
+        "f043_p3_analysis.py",
+        "f043_p3_worker.py",
+        "f043_p4.py",
+        "f043_p4_analysis.py",
+        "f043_p4_worker.py",
+        "f043_p5.py",
+        "f043_p5_select.py",
+        "f043_p5_worker.py",
+        "f043_p6.py",
+        "f043_p6_worker.py",
+        "f043_transfer.py",
+        "f043_transfer_worker.py",
+        "docs/robot_agent_f043_findings.md",
+        "docs/f043/",
+        "docs/f043/trace_manifest.json"
+      ]
     }
   ],
   "backlog": [
@@ -743,9 +791,9 @@
     }
   ],
   "meta": {
-    "last_updated": "2026-11-11",
+    "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F042 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F043 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -764,8 +812,9 @@
       "docs/robot_agent_f039_findings.md",
       "docs/robot_agent_f040_findings.md",
       "docs/robot_agent_f041_findings.md",
-      "docs/robot_agent_f042_findings.md"
+      "docs/robot_agent_f042_findings.md",
+      "docs/robot_agent_f043_findings.md"
     ],
-    "next_research_direction": "proposed F043 (not started): how far does the F042 method reach beyond its one engineered case? As a no-motion study first: with the same executor, monitors and scratch-validated preflight and no per-seed hand tuning, on how many of the 20 registered measuring-cup scenes can a complete native-task plan be found and verified in scratch, what limits the rest (cup length, lip clearance, reach), and can any verified plan fit the original 750-step limit. Alternatives: composing F041 drawer opening with retrieval; a physical test of the latched stop; re-timing the seed-18 path to 750 steps."
+    "next_research_direction": "undecided. F043 shows the scripted extraction skill transfers from scratch to registered simulation on its four development-block scenes but does not generalise (1/20 on fresh scenes). The dominant losses are upstream of the skill: no top-down grasp from the fixed base on about three quarters of scenes, then joint-margin, arm-clearance, approach-continuity and pinch-retention failures. Candidate directions, none started: base placement or initial arm configuration as a planned variable; a grasp that holds heavier cups (deeper or different contact); approach-continuity in the planner; appending the F042 placement to reach native task success on the four transferred scenes."
   }
 }

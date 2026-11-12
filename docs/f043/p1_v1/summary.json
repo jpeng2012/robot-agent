@@ -1,0 +1,3144 @@
+{
+ "registration_sha256": "af89a4b069de1e877e3551909301c7d193ac73a59c325f9c2d14b161fb0bb2e0",
+ "raw_sha256": {
+  "seed_0.json": "1b744581b4befdc9934ab3f5eb95a051ee90590627bd89b69f6f1649f99eb653",
+  "seed_1.json": "bbbc69917843647ff11bebf08d27b7b0d3afe9e365c19546f3bef14b6bc79085",
+  "seed_2.json": "efbca1b1a36a93b70e5893f5d11b663489ba3e39bd5f0116b52dab1d0cbe706c",
+  "seed_3.json": "3e30b9c1fd506b49583ac8a056bbe15bd768d8caa52d24ea3cbf2317d97c4351",
+  "seed_4.json": "9a7ed9c8c944b64ef7b7f6950dd751d62126b3b288b4d4f12de8aa9c1004f761",
+  "seed_5.json": "f697d2d426eb4499bdd0a3c098fb595a2628a7b9688bdfff2767d042c9f40e23",
+  "seed_6.json": "67f282d45117358663414d3c56343106a0e2c85ba9d5f87d1e378a4d4a01ade3",
+  "seed_7.json": "868105fcbd2ab5cfc4ed84d60023d1ede5efc90352c6b82c3f1a10d23ff65574",
+  "seed_8.json": "3770c8e227f185aa54d284a7a4920f5720ff51f55b0aafd73f62cfd8ea729b32",
+  "seed_9.json": "1f56648383e1267cea76c48640cb3d8dcf5708e90045e452bfe14cd893c05c9d",
+  "seed_10.json": "0d88bf62f45275c63487f6f97aa14f3b37ba47ec13f287754dbf179e7a336334",
+  "seed_11.json": "0b8b0b17501d4a486535b6cc6d0d55add8416f7728917ef7a8e0360a98dac71c",
+  "seed_12.json": "c9b48f2b16f6d1b62f0c95d1bab17f76d409396b2e67e531f33cf9da2ca54e2a",
+  "seed_13.json": "92fdebd2bb0dcf9fc2c1e33e909425a58a5a7975514f210131f8219e4e636a01",
+  "seed_14.json": "e6769a01c90f1ffe1342c3e96d895855bcee268520072e1a6e3f1d945c904cd1",
+  "seed_15.json": "48404550911a3b2c4cc802ec57dc1dd3b509285169ff611bde67996eccc909c1",
+  "seed_16.json": "e48a580d11a71f858ce0b4037b0c7171b2307e9d682c9e99263312204bce46bb",
+  "seed_17.json": "970e239c3bad2894e4599fc6bcdc9f3ee575a4f01d5605c37cbedb3192e56e91",
+  "seed_18.json": "d1b31b0f7653335ad5dbd98ed95a29aa2eeb37cc31458243fde5ec5ff66ce1cf",
+  "seed_19.json": "5832ab292e8bb929d2642130c7ffd7c323c8fed7129ad25ad8b32bdf62942773"
+ },
+ "aggregate": {
+  "scenes": 20,
+  "built": 20,
+  "coverage": {
+   "A": {
+    "L1": 12,
+    "L2": 5,
+    "L3": 5
+   },
+   "B": {
+    "L1": 13,
+    "L2": 7,
+    "L3": 7
+   },
+   "union": {
+    "L1": 13,
+    "L2": 7,
+    "L3": 7
+   }
+  },
+  "coverage_seeds": {
+   "A": {
+    "L1": [
+     0,
+     2,
+     6,
+     7,
+     9,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "L2": [
+     7,
+     9,
+     15,
+     16,
+     18
+    ],
+    "L3": [
+     7,
+     9,
+     15,
+     16,
+     18
+    ]
+   },
+   "B": {
+    "L1": [
+     0,
+     1,
+     2,
+     6,
+     7,
+     9,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "L2": [
+     6,
+     7,
+     9,
+     12,
+     15,
+     16,
+     18
+    ],
+    "L3": [
+     6,
+     7,
+     9,
+     12,
+     15,
+     16,
+     18
+    ]
+   },
+   "union": {
+    "L1": [
+     0,
+     1,
+     2,
+     6,
+     7,
+     9,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "L2": [
+     6,
+     7,
+     9,
+     12,
+     15,
+     16,
+     18
+    ],
+    "L3": [
+     6,
+     7,
+     9,
+     12,
+     15,
+     16,
+     18
+    ]
+   }
+  },
+  "phase0_registered_levels": {
+   "L1": 15,
+   "L2": 5,
+   "L3": 5
+  },
+  "recovered_L3_scenes": [
+   6,
+   12
+  ],
+  "recovered_L1_scenes": [
+   1
+  ],
+  "lost_vs_phase0": [],
+  "evaluations": {
+   "A": 674,
+   "B": 16092
+  },
+  "B_L3_under_counter_scenes": [],
+  "any_env_step": false
+ },
+ "remaining_failure_taxonomy": {
+  "no collision-free gripper placement (L2)": [
+   {
+    "seed": 0,
+    "first_failed": {
+     "descend:arm_clearance": 599,
+     "descend:joint_margin": 31
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01799671710357742,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 30,
+     "azimuth_deg": -25,
+     "under_counter": false
+    }
+   },
+   {
+    "seed": 1,
+    "first_failed": {
+     "descend:arm_clearance": 62
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01791182940479763,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_right_main_group_top_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 30,
+     "azimuth_deg": -25,
+     "under_counter": false
+    }
+   },
+   {
+    "seed": 2,
+    "first_failed": {
+     "descend:arm_clearance": 405,
+     "descend:joint_margin": 51
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01795371624619313,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 15,
+     "azimuth_deg": 25,
+     "under_counter": true
+    }
+   },
+   {
+    "seed": 14,
+    "first_failed": {
+     "descend:arm_clearance": 230,
+     "descend:joint_margin": 14
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017951221232227706,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_hand_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "descend",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": false
+    }
+   },
+   {
+    "seed": 17,
+    "first_failed": {
+     "descend:arm_clearance": 422,
+     "descend:joint_margin": 29
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017893964868986645,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 45,
+     "azimuth_deg": -25,
+     "under_counter": true
+    }
+   },
+   {
+    "seed": 19,
+    "first_failed": {
+     "descend:arm_clearance": 839,
+     "descend:contact": 6,
+     "descend:joint_margin": 6
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017962763701616303,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 15,
+     "azimuth_deg": 0,
+     "under_counter": false
+    }
+   }
+  ],
+  "no reachable pre-grasp (L1)": [
+   {
+    "seed": 3,
+    "first_failed": {
+     "lateral:arm_clearance": 1134
+    },
+    "nearest_clearance_miss": {
+     "m": 0.023920094534082493,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": -25,
+     "under_counter": true
+    }
+   },
+   {
+    "seed": 4,
+    "first_failed": {
+     "lateral:arm_clearance": 504
+    },
+    "nearest_clearance_miss": {
+     "m": 0.027411929749572975,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    }
+   },
+   {
+    "seed": 5,
+    "first_failed": {
+     "lateral:arm_clearance": 666
+    },
+    "nearest_clearance_miss": {
+     "m": 0.029915056744378832,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    }
+   },
+   {
+    "seed": 8,
+    "first_failed": {
+     "lateral:arm_clearance": 648
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02378695011376263,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": -25,
+     "under_counter": false
+    }
+   },
+   {
+    "seed": 10,
+    "first_failed": {
+     "lateral:arm_clearance": 558
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02672664274801861,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    }
+   },
+   {
+    "seed": 11,
+    "first_failed": {
+     "lateral:arm_clearance": 882
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02776060949848013,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": false
+    }
+   },
+   {
+    "seed": 13,
+    "first_failed": {
+     "lateral:arm_clearance": 1152
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02092649577319848,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    }
+   }
+  ]
+ },
+ "indicators": {
+  "L1_fail_reasons_all_scenes_B": {
+   "lateral:arm_clearance:drawer_front": 6270,
+   "transit:joint_margin": 2416,
+   "pre_grasp:joint_margin": 569,
+   "transit:arm_clearance:drawer_front": 386,
+   "transit:arm_clearance:other": 19,
+   "pre_grasp:arm_clearance:drawer_front": 1
+  },
+  "L2_fail_reasons_all_scenes_B": {
+   "descend:arm_clearance:counter": 4747,
+   "descend:arm_clearance:drawer_front": 1155,
+   "descend:joint_margin": 223,
+   "descend:contact:cup": 103,
+   "descend:arm_clearance:drawer": 51,
+   "descend:arm_clearance:other": 10
+  }
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "model": "MeasuringCup010",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.9344874390693604,
+    -0.8285091839894764
+   ],
+   "cup_length_m": 0.18369197794976835,
+   "cup_under_counter_m": 0.11550328708719793,
+   "exposed_share": 0.14535147392290249,
+   "cup_y": [
+    -0.7142063553266801,
+    -0.5344967129128022
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 20,
+    "grasp_points_under_counter": 0,
+    "evaluations": 40,
+    "n_L1": 30,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 30
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01702724488832272,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 10
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 30
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 57,
+    "grasp_points_under_counter": 37,
+    "evaluations": 1026,
+    "n_L1": 630,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 599,
+     "descend:joint_margin": 31
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01799671710357742,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 30,
+     "azimuth_deg": -25,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 333,
+     "pre_grasp:joint_margin": 63
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 501,
+     "descend:arm_clearance:drawer_front": 84,
+     "descend:joint_margin": 31,
+     "descend:arm_clearance:drawer": 14
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 6.2,
+    "total": 161.1
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 1,
+   "model": "MeasuringCup012",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.4165137053176746,
+    -0.9350851063536758
+   ],
+   "cup_length_m": 0.18661001646601244,
+   "cup_under_counter_m": 0.1019164633280385,
+   "exposed_share": 0.05375461633155519,
+   "cup_y": [
+    -0.6999515149156187,
+    -0.5480835366719615
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 9,
+    "grasp_points_under_counter": 0,
+    "evaluations": 18,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 18
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02997662172591382,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 18
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 46,
+    "grasp_points_under_counter": 37,
+    "evaluations": 828,
+    "n_L1": 62,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 62
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01791182940479763,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_right_main_group_top_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 30,
+     "azimuth_deg": -25,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 726,
+     "pre_grasp:joint_margin": 17,
+     "transit:joint_margin": 14,
+     "transit:arm_clearance:drawer_front": 9
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 51,
+     "descend:arm_clearance:drawer_front": 11
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": true,
+   "wall_s": {
+    "A": 1.3,
+    "total": 64.0
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 2,
+   "model": "MeasuringCup003",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.3069904074662314,
+    -0.9932166952028159
+   ],
+   "cup_length_m": 0.15189440015543004,
+   "cup_under_counter_m": 0.12401625341869804,
+   "exposed_share": 0.08576051779935275,
+   "cup_y": [
+    -0.6779152481286725,
+    -0.5259837465813021
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 4,
+    "grasp_points_under_counter": 0,
+    "evaluations": 8,
+    "n_L1": 4,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 4
+    },
+    "nearest_clearance_miss": {
+     "m": 0.016202388652485078,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:arm_clearance:drawer_front": 4
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 4
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 64,
+    "grasp_points_under_counter": 60,
+    "evaluations": 1152,
+    "n_L1": 456,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 405,
+     "descend:joint_margin": 51
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01795371624619313,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 15,
+     "azimuth_deg": 25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:arm_clearance:drawer_front": 267,
+     "transit:joint_margin": 258,
+     "pre_grasp:joint_margin": 152,
+     "transit:arm_clearance:other": 19
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 395,
+     "descend:joint_margin": 51,
+     "descend:arm_clearance:other": 10
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 1.0,
+    "total": 128.9
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 3,
+   "model": "MeasuringCup004",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.790011842623067,
+    -0.9671278153949521
+   ],
+   "cup_length_m": 0.20233735309219766,
+   "cup_under_counter_m": 0.07224368524874647,
+   "exposed_share": 0.2275373323209314,
+   "cup_y": [
+    -0.7417670845718227,
+    -0.5777563147512537
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    false,
+    false,
+    false
+   ],
+   "phase0_class": "G1",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 28,
+    "grasp_points_under_counter": 0,
+    "evaluations": 56,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 56
+    },
+    "nearest_clearance_miss": {
+     "m": 0.023920079105136813,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 56
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 63,
+    "grasp_points_under_counter": 35,
+    "evaluations": 1134,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 1134
+    },
+    "nearest_clearance_miss": {
+     "m": 0.023920094534082493,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": -25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 1134
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.4,
+    "total": 3.5
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 4,
+   "model": "MeasuringCup007",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.5315850223590286,
+    -0.982421011142026
+   ],
+   "cup_length_m": 0.21134588119604553,
+   "cup_under_counter_m": 0.10419187830337573,
+   "exposed_share": 0.07717250324254216,
+   "cup_y": [
+    -0.7431781777185339,
+    -0.5458081216966243
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    false,
+    false,
+    false
+   ],
+   "phase0_class": "G1",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 12,
+    "grasp_points_under_counter": 0,
+    "evaluations": 24,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 24
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02741191795097836,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 24
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 28,
+    "grasp_points_under_counter": 16,
+    "evaluations": 504,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 504
+    },
+    "nearest_clearance_miss": {
+     "m": 0.027411929749572975,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 504
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.2,
+    "total": 1.7
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 5,
+   "model": "MeasuringCup005",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.510208000388323,
+    -0.9850323632756278
+   ],
+   "cup_length_m": 0.14307596853950072,
+   "cup_under_counter_m": 0.1097660823431672,
+   "exposed_share": 0.07663964627855564,
+   "cup_y": [
+    -0.678851709663475,
+    -0.5402339176568328
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 4,
+    "grasp_points_under_counter": 0,
+    "evaluations": 8,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 8
+    },
+    "nearest_clearance_miss": {
+     "m": 0.029914388991200046,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 8
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 37,
+    "grasp_points_under_counter": 33,
+    "evaluations": 666,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 666
+    },
+    "nearest_clearance_miss": {
+     "m": 0.029915056744378832,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 666
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.2,
+    "total": 2.2
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 6,
+   "model": "MeasuringCup004",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.9143313214218648,
+    -0.7952384450095923
+   ],
+   "cup_length_m": 0.20234124866704667,
+   "cup_under_counter_m": 0.08153270647002009,
+   "exposed_share": 0.13895216400911162,
+   "cup_y": [
+    -0.7700701939526435,
+    -0.56846729352998
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 26,
+    "grasp_points_under_counter": 0,
+    "evaluations": 52,
+    "n_L1": 39,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 39
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01788259947625186,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 13
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 39
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 64,
+    "grasp_points_under_counter": 38,
+    "evaluations": 1152,
+    "n_L1": 839,
+    "n_L2": 6,
+    "n_L3": 6,
+    "n_L3_retention_plausible": 4,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 2,
+     "tilt_deg": 15,
+     "azimuth_deg": 0,
+     "roll": "roll_b",
+     "xy": [
+      0.5157174511018476,
+      -0.699487392229919
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.5157174511018476,
+      -0.6981932970044064,
+      0.779664790813545
+     ],
+     "approach_axis": [
+      0.0,
+      0.25881904510252074,
+      -0.9659258262890683
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.025940289122456377,
+     "path_arm_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "path_min_joint_margin_rad": 0.34853850521002094,
+     "finger_clear_m": 0.025940289122456377,
+     "finger_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.03235969626805346,
+     "wrist_pair": [
+      "robot0_link7_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "fingertip_above_floor_m": 0.027800764007711476,
+     "closing_asymmetry_m": 0.013000000000000001,
+     "pad_normal_alignment": 0.9817976874072477,
+     "closure_gap_m": 0.048
+    },
+    "L3_by_tilt": {
+     "15": 3,
+     "30": 3,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 287,
+     "pre_grasp:joint_margin": 26
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 561,
+     "descend:arm_clearance:drawer_front": 179,
+     "descend:contact:cup": 61,
+     "descend:joint_margin": 32
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": true,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 9.0,
+    "total": 210.0
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 7,
+   "model": "MeasuringCup007",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.4185181625510968,
+    -0.985905354865047
+   ],
+   "cup_length_m": 0.211345886764649,
+   "cup_under_counter_m": 0.11559697434422833,
+   "exposed_share": 0.07652399481193256,
+   "cup_y": [
+    -0.7426443652377944,
+    -0.5344030256557717
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    true,
+    true,
+    true
+   ],
+   "phase0_class": "G4",
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 15,
+    "grasp_points_under_counter": 0,
+    "evaluations": 30,
+    "n_L1": 30,
+    "n_L2": 4,
+    "n_L3": 4,
+    "n_L3_retention_plausible": 4,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_b",
+     "xy": [
+      3.879710724013665,
+      -0.7324665038385173
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      3.879710724013665,
+      -0.7324665038385173,
+      0.8102961542740224
+     ],
+     "approach_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.038603607428651765,
+     "path_arm_pair": [
+      "robot0_link7_collision",
+      "counter_right_main_group_top_0"
+     ],
+     "path_min_joint_margin_rad": 0.1738747974388848,
+     "finger_clear_m": 0.06,
+     "finger_pair": null,
+     "wrist_clear_m": 0.038603607428651765,
+     "wrist_pair": [
+      "robot0_link7_collision",
+      "counter_right_main_group_top_0"
+     ],
+     "fingertip_above_floor_m": 0.058033726894373916,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.9969516348158735,
+     "closure_gap_m": 0.032
+    },
+    "L3_by_tilt": {
+     "0": 4
+    },
+    "L1_fail_counts": {},
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 26
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 31,
+    "grasp_points_under_counter": 16,
+    "evaluations": 558,
+    "n_L1": 549,
+    "n_L2": 50,
+    "n_L3": 50,
+    "n_L3_retention_plausible": 50,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 15,
+     "azimuth_deg": 0,
+     "roll": "roll_b",
+     "xy": [
+      3.879710724013665,
+      -0.7324665038385173
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      3.879710724013665,
+      -0.7311724086130047,
+      0.810466525142577
+     ],
+     "approach_axis": [
+      0.0,
+      0.25881904510252074,
+      -0.9659258262890683
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.05516736649590514,
+     "path_arm_pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "path_min_joint_margin_rad": 0.33872040468286535,
+     "finger_clear_m": 0.056472264142549355,
+     "finger_pair": [
+      "gripper0_right_finger1_collision",
+      "stack_4_main_group_2_inner_bottom"
+     ],
+     "wrist_clear_m": 0.06,
+     "wrist_pair": null,
+     "fingertip_above_floor_m": 0.05860643036993929,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.995708095953306,
+     "closure_gap_m": 0.032
+    },
+    "L3_by_tilt": {
+     "15": 18,
+     "30": 18,
+     "45": 14
+    },
+    "L1_fail_counts": {
+     "pre_grasp:joint_margin": 8,
+     "transit:joint_margin": 1
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 379,
+     "descend:arm_clearance:drawer_front": 120
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 5.6,
+    "total": 110.0
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 8,
+   "model": "MeasuringCup008",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.652269155136556,
+    -0.9787966022169687
+   ],
+   "cup_length_m": 0.17401492275945152,
+   "cup_under_counter_m": 0.07441150649818862,
+   "exposed_share": 0.07640449438202247,
+   "cup_y": [
+    -0.7345923467609174,
+    -0.5755884935018114
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    false,
+    false,
+    false
+   ],
+   "phase0_class": "G1",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 17,
+    "grasp_points_under_counter": 0,
+    "evaluations": 34,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 34
+    },
+    "nearest_clearance_miss": {
+     "m": 0.023786823042591266,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 34
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 36,
+    "grasp_points_under_counter": 19,
+    "evaluations": 648,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 648
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02378695011376263,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": -25,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 648
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.3,
+    "total": 2.0
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 9,
+   "model": "MeasuringCup008",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.8488194552002738,
+    -0.9483674349765121
+   ],
+   "cup_length_m": 0.17401479088909796,
+   "cup_under_counter_m": 0.07057530374412235,
+   "exposed_share": 0.09044943820224718,
+   "cup_y": [
+    -0.7503855506776508,
+    -0.5794246962558778
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    true,
+    true
+   ],
+   "phase0_class": "G4",
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 20,
+    "grasp_points_under_counter": 0,
+    "evaluations": 40,
+    "n_L1": 32,
+    "n_L2": 2,
+    "n_L3": 2,
+    "n_L3_retention_plausible": 2,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "xy": [
+      0.4793212803500365,
+      -0.7403076206169805
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.4793212803500365,
+      -0.7403076206169805,
+      0.7935430188956732
+     ],
+     "approach_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.04184717019757256,
+     "path_arm_pair": [
+      "robot0_link7_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "path_min_joint_margin_rad": 0.4303167809144437,
+     "finger_clear_m": 0.043559513002068506,
+     "finger_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.04184717019757256,
+     "wrist_pair": [
+      "robot0_link7_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "fingertip_above_floor_m": 0.041411360600006386,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.9988340095658171,
+     "closure_gap_m": 0.022000000000000002
+    },
+    "L3_by_tilt": {
+     "0": 2
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 8
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 30
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 36,
+    "grasp_points_under_counter": 16,
+    "evaluations": 648,
+    "n_L1": 431,
+    "n_L2": 10,
+    "n_L3": 10,
+    "n_L3_retention_plausible": 10,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 15,
+     "azimuth_deg": 25,
+     "roll": "roll_a",
+     "xy": [
+      0.4793212803500365,
+      -0.7403076206169805
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.47877437207530343,
+      -0.7391347720369315,
+      0.7937133897642279
+     ],
+     "approach_axis": [
+      -0.109381654946615,
+      0.23456971600980447,
+      -0.9659258262890683
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.02700193403873158,
+     "path_arm_pair": [
+      "robot0_link5_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "path_min_joint_margin_rad": 0.29404665895877535,
+     "finger_clear_m": 0.03977153302246672,
+     "finger_pair": [
+      "gripper0_right_finger1_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.03091277615458922,
+     "wrist_pair": [
+      "robot0_link6_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "fingertip_above_floor_m": 0.041937867072051715,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.9979531616994783,
+     "closure_gap_m": 0.022000000000000002
+    },
+    "L3_by_tilt": {
+     "15": 10,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 165,
+     "pre_grasp:joint_margin": 52
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 282,
+     "descend:arm_clearance:drawer_front": 139
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 6.3,
+    "total": 105.0
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 10,
+   "model": "MeasuringCup002",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.6624976794929548,
+    -0.9817323290932558
+   ],
+   "cup_length_m": 0.20920612780791298,
+   "cup_under_counter_m": 0.09946708004059113,
+   "exposed_share": 0.10459183673469388,
+   "cup_y": [
+    -0.7594097095441554,
+    -0.550532919959409
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    false,
+    false,
+    false
+   ],
+   "phase0_class": "G1",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 19,
+    "grasp_points_under_counter": 0,
+    "evaluations": 38,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 38
+    },
+    "nearest_clearance_miss": {
+     "m": 0.026726260975686752,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 38
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 31,
+    "grasp_points_under_counter": 12,
+    "evaluations": 558,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 558
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02672664274801861,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 558
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.2,
+    "total": 1.5
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 11,
+   "model": "MeasuringCup010",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.4156175004310394,
+    -0.9251668510429427
+   ],
+   "cup_length_m": 0.18369167746652887,
+   "cup_under_counter_m": 0.11388072706414254,
+   "exposed_share": 0.14535147392290249,
+   "cup_y": [
+    -0.6956907394222378,
+    -0.5361192729358575
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 8,
+    "grasp_points_under_counter": 0,
+    "evaluations": 16,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 16
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02776027106066357,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 16
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 49,
+    "grasp_points_under_counter": 41,
+    "evaluations": 882,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 882
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02776060949848013,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 882
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.2,
+    "total": 2.9
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 12,
+   "model": "MeasuringCup004",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.9215138487456235,
+    -0.9334354937879459
+   ],
+   "cup_length_m": 0.20232245144546618,
+   "cup_under_counter_m": 0.09656574861731393,
+   "exposed_share": 0.10124019235636547,
+   "cup_y": [
+    -0.7562044877715715,
+    -0.5534342513826862
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 19,
+    "grasp_points_under_counter": 0,
+    "evaluations": 38,
+    "n_L1": 28,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 28
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017432664606179146,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 10
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 28
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 62,
+    "grasp_points_under_counter": 43,
+    "evaluations": 1116,
+    "n_L1": 864,
+    "n_L2": 2,
+    "n_L3": 2,
+    "n_L3_retention_plausible": 2,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 2,
+     "tilt_deg": 30,
+     "azimuth_deg": 0,
+     "roll": "roll_b",
+     "xy": [
+      0.4337925953654097,
+      -0.6852925590124154
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.4337925953654097,
+      -0.6827925590124154,
+      0.7801767447369
+     ],
+     "approach_axis": [
+      0.0,
+      0.49999999999999994,
+      -0.8660254037844387
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.022048120253667036,
+     "path_arm_pair": [
+      "gripper0_right_hand_collision",
+      "stack_1_main_group_4_inner_left"
+     ],
+     "path_min_joint_margin_rad": 0.6832076979813477,
+     "finger_clear_m": 0.027238165303414937,
+     "finger_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.022048120253667036,
+     "wrist_pair": [
+      "gripper0_right_hand_collision",
+      "stack_1_main_group_4_inner_left"
+     ],
+     "fingertip_above_floor_m": 0.029328000286961697,
+     "closing_asymmetry_m": 0.013000000000000001,
+     "pad_normal_alignment": 0.9796580746140002,
+     "closure_gap_m": 0.048
+    },
+    "L3_by_tilt": {
+     "15": 1,
+     "30": 1,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 252
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 624,
+     "descend:arm_clearance:drawer_front": 177,
+     "descend:contact:cup": 36,
+     "descend:arm_clearance:drawer": 25
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": true,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 6.7,
+    "total": 205.7
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 13,
+   "model": "MeasuringCup003",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.687321196900126,
+    -0.9763481930206728
+   ],
+   "cup_length_m": 0.15189450116844294,
+   "cup_under_counter_m": 0.06805192086432732,
+   "exposed_share": 0.09385113268608414,
+   "cup_y": [
+    -0.7336452760652296,
+    -0.5819480791356728
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    false,
+    false,
+    false
+   ],
+   "phase0_class": "G1",
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 17,
+    "grasp_points_under_counter": 0,
+    "evaluations": 34,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 34
+    },
+    "nearest_clearance_miss": {
+     "m": 0.020894789350315836,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 34
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 64,
+    "grasp_points_under_counter": 47,
+    "evaluations": 1152,
+    "n_L1": 0,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 0,
+    "first_failed_constraint": {
+     "lateral:arm_clearance": 1152
+    },
+    "nearest_clearance_miss": {
+     "m": 0.02092649577319848,
+     "required": 0.03,
+     "pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "segment": "lateral",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "lateral:arm_clearance:drawer_front": 1152
+    },
+    "L2_fail_counts": {},
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": false,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 0.2,
+    "total": 2.9
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 14,
+   "model": "MeasuringCup007",
+   "drawer": "stack_4_main_group_2",
+   "base_xy": [
+    3.641616049223812,
+    -0.9871137099408378
+   ],
+   "cup_length_m": 0.21134588435953316,
+   "cup_under_counter_m": 0.08774810594475124,
+   "exposed_share": 0.23216601815823606,
+   "cup_y": [
+    -0.7319581105377512,
+    -0.5622518940552488
+   ],
+   "lip_y": -0.65,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 22,
+    "grasp_points_under_counter": 0,
+    "evaluations": 44,
+    "n_L1": 22,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 22
+    },
+    "nearest_clearance_miss": {
+     "m": 0.01563260781704504,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_right_main_group_top_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:arm_clearance:drawer_front": 22
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 22
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 28,
+    "grasp_points_under_counter": 6,
+    "evaluations": 504,
+    "n_L1": 244,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 230,
+     "descend:joint_margin": 14
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017951221232227706,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_hand_collision",
+      "stack_4_main_group_2_door_g1"
+     ],
+     "segment": "descend",
+     "tilt_deg": 45,
+     "azimuth_deg": 25,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:arm_clearance:drawer_front": 107,
+     "transit:joint_margin": 84,
+     "pre_grasp:joint_margin": 69
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 216,
+     "descend:joint_margin": 14,
+     "descend:arm_clearance:drawer_front": 14
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 5.4,
+    "total": 71.4
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 15,
+   "model": "MeasuringCup007",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.8891238952084335,
+    -0.8111994035565658
+   ],
+   "cup_length_m": 0.21134588317772993,
+   "cup_under_counter_m": 0.10136107334495614,
+   "exposed_share": 0.07976653696498054,
+   "cup_y": [
+    -0.7564716707626902,
+    -0.548638926655044
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    true,
+    true
+   ],
+   "phase0_class": "G4",
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 16,
+    "grasp_points_under_counter": 0,
+    "evaluations": 32,
+    "n_L1": 25,
+    "n_L2": 2,
+    "n_L3": 2,
+    "n_L3_retention_plausible": 2,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "xy": [
+      0.516134238599597,
+      -0.7462720912466663
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.516134238599597,
+      -0.7462720912466663,
+      0.8102965646210091
+     ],
+     "approach_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.048245470775870825,
+     "path_arm_pair": [
+      "robot0_link7_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "path_min_joint_margin_rad": 0.3506888340014891,
+     "finger_clear_m": 0.06,
+     "finger_pair": null,
+     "wrist_clear_m": 0.048245470775870825,
+     "wrist_pair": [
+      "robot0_link7_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "fingertip_above_floor_m": 0.058110870396236414,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.9969514041158587,
+     "closure_gap_m": 0.032
+    },
+    "L3_by_tilt": {
+     "0": 2
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 7
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 23
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 28,
+    "grasp_points_under_counter": 12,
+    "evaluations": 504,
+    "n_L1": 291,
+    "n_L2": 12,
+    "n_L3": 12,
+    "n_L3_retention_plausible": 12,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 15,
+     "azimuth_deg": 25,
+     "roll": "roll_a",
+     "xy": [
+      0.516134238599597,
+      -0.7462720912466663
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.5155873303248639,
+      -0.7450992426666172,
+      0.8104669354895637
+     ],
+     "approach_axis": [
+      -0.109381654946615,
+      0.23456971600980447,
+      -0.9659258262890683
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.04186460338408283,
+     "path_arm_pair": [
+      "robot0_link5_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "path_min_joint_margin_rad": 0.26406819618339616,
+     "finger_clear_m": 0.056867203018258435,
+     "finger_pair": [
+      "gripper0_right_finger1_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.04797872566236914,
+     "wrist_pair": [
+      "robot0_link6_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "fingertip_above_floor_m": 0.05904750923746349,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.9954274796178586,
+     "closure_gap_m": 0.032
+    },
+    "L3_by_tilt": {
+     "15": 12,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 200,
+     "pre_grasp:joint_margin": 13
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 196,
+     "descend:arm_clearance:drawer_front": 77,
+     "descend:joint_margin": 6
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 5.1,
+    "total": 81.3
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 16,
+   "model": "MeasuringCup002",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.7863572387111348,
+    -0.9894724570529054
+   ],
+   "cup_length_m": 0.20920632588244908,
+   "cup_under_counter_m": 0.0941995802726574,
+   "exposed_share": 0.13860544217687074,
+   "cup_y": [
+    -0.7649742256275976,
+    -0.5558004197273427
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    true,
+    true
+   ],
+   "phase0_class": "G4",
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 16,
+    "grasp_points_under_counter": 0,
+    "evaluations": 32,
+    "n_L1": 32,
+    "n_L2": 6,
+    "n_L3": 6,
+    "n_L3_retention_plausible": 6,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 1,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "xy": [
+      0.5083639653102154,
+      -0.7391949874736448
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.5083639653102154,
+      -0.7391949874736448,
+      0.8061385140860408
+     ],
+     "approach_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.042129926648570855,
+     "path_arm_pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "path_min_joint_margin_rad": 0.2671963209407693,
+     "finger_clear_m": 0.05658790421837955,
+     "finger_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.045555330879605276,
+     "wrist_pair": [
+      "robot0_link7_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "fingertip_above_floor_m": 0.05443732438696991,
+     "closing_asymmetry_m": 0.002,
+     "pad_normal_alignment": 0.999646760543431,
+     "closure_gap_m": 0.027999999999999997
+    },
+    "L3_by_tilt": {
+     "0": 6
+    },
+    "L1_fail_counts": {},
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 26
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 28,
+    "grasp_points_under_counter": 12,
+    "evaluations": 504,
+    "n_L1": 398,
+    "n_L2": 44,
+    "n_L3": 44,
+    "n_L3_retention_plausible": 42,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 15,
+     "azimuth_deg": 25,
+     "roll": "roll_a",
+     "xy": [
+      0.5087327388197019,
+      -0.7549578681484357
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.5081858305449689,
+      -0.7537850195683866,
+      0.8060810958717289
+     ],
+     "approach_axis": [
+      -0.109381654946615,
+      0.23456971600980447,
+      -0.9659258262890683
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.04212991232376206,
+     "path_arm_pair": [
+      "robot0_link1_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "path_min_joint_margin_rad": 0.10785370718866183,
+     "finger_clear_m": 0.05009604106670462,
+     "finger_pair": [
+      "gripper0_right_finger1_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.043935687314296194,
+     "wrist_pair": [
+      "robot0_link6_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "fingertip_above_floor_m": 0.05474948991030493,
+     "closing_asymmetry_m": 0.0,
+     "pad_normal_alignment": 0.9988401915167147,
+     "closure_gap_m": 0.03
+    },
+    "L3_by_tilt": {
+     "15": 29,
+     "30": 11,
+     "45": 4
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 64,
+     "pre_grasp:joint_margin": 38,
+     "transit:arm_clearance:drawer_front": 3,
+     "pre_grasp:arm_clearance:drawer_front": 1
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 280,
+     "descend:arm_clearance:drawer_front": 49,
+     "descend:joint_margin": 25
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 5.5,
+    "total": 83.4
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 17,
+   "model": "MeasuringCup012",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.8249714605865966,
+    -0.9490059245265949
+   ],
+   "cup_length_m": 0.18661539348297537,
+   "cup_under_counter_m": 0.10645312002968388,
+   "exposed_share": 0.05375461633155519,
+   "cup_y": [
+    -0.7178287678245402,
+    -0.5435468799703163
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 8,
+    "grasp_points_under_counter": 0,
+    "evaluations": 16,
+    "n_L1": 11,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 11
+    },
+    "nearest_clearance_miss": {
+     "m": 0.013722743055486231,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 5
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 11
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 41,
+    "grasp_points_under_counter": 33,
+    "evaluations": 738,
+    "n_L1": 451,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 422,
+     "descend:joint_margin": 29
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017893964868986645,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 45,
+     "azimuth_deg": -25,
+     "under_counter": true
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 242,
+     "pre_grasp:joint_margin": 45
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 398,
+     "descend:joint_margin": 29,
+     "descend:arm_clearance:drawer_front": 24
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 2.3,
+    "total": 103.6
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 18,
+   "model": "MeasuringCup005",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.8722938614088536,
+    -0.960504446643507
+   ],
+   "cup_length_m": 0.14308706691928497,
+   "cup_under_counter_m": 0.02444816635430158,
+   "exposed_share": 0.5637435519528371,
+   "cup_y": [
+    -0.7526506046558472,
+    -0.6255518336456986
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    true,
+    true
+   ],
+   "phase0_class": "S",
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 29,
+    "grasp_points_under_counter": 0,
+    "evaluations": 58,
+    "n_L1": 42,
+    "n_L2": 3,
+    "n_L3": 3,
+    "n_L3_retention_plausible": 3,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "xy": [
+      0.5401691551748296,
+      -0.743042468584447
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.5401691551748296,
+      -0.743042468584447,
+      0.778115406755577
+     ],
+     "approach_axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.02732334263959491,
+     "path_arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "path_min_joint_margin_rad": 0.39554425984346553,
+     "finger_clear_m": 0.028002459502403657,
+     "finger_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.035885571574938165,
+     "wrist_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "fingertip_above_floor_m": 0.025854067525726165,
+     "closing_asymmetry_m": 0.002,
+     "pad_normal_alignment": 0.9999999988030013,
+     "closure_gap_m": 0.018
+    },
+    "L3_by_tilt": {
+     "0": 3
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 16
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 39
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "grasp_points": 37,
+    "grasp_points_under_counter": 8,
+    "evaluations": 666,
+    "n_L1": 365,
+    "n_L2": 18,
+    "n_L3": 18,
+    "n_L3_retention_plausible": 17,
+    "n_L3_under_counter": 0,
+    "furthest_level": 3,
+    "first_failed_constraint": {},
+    "nearest_clearance_miss": null,
+    "best": {
+     "cand": 8,
+     "tilt_deg": 30,
+     "azimuth_deg": -25,
+     "roll": "roll_b",
+     "xy": [
+      0.5615477080217257,
+      -0.7080233573793656
+     ],
+     "axis": "short",
+     "depth_m": 0.005,
+     "under_counter": false,
+     "grasp_site": [
+      0.5626042536760775,
+      -0.705757587911774,
+      0.7818723000076754
+     ],
+     "approach_axis": [
+      0.2113091308703497,
+      0.4531538935183249,
+      -0.8660254037844387
+     ],
+     "retention_plausible": true,
+     "path_min_arm_clear_m": 0.027956221540844425,
+     "path_arm_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "path_min_joint_margin_rad": 0.35075471443660833,
+     "finger_clear_m": 0.027956221540844425,
+     "finger_pair": [
+      "gripper0_right_finger2_collision",
+      "stack_1_main_group_4_inner_bottom"
+     ],
+     "wrist_clear_m": 0.03607873916418702,
+     "wrist_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "fingertip_above_floor_m": 0.03132123992360902,
+     "closing_asymmetry_m": 0.002,
+     "pad_normal_alignment": 0.9989197040081063,
+     "closure_gap_m": 0.018
+    },
+    "L3_by_tilt": {
+     "15": 11,
+     "30": 5,
+     "45": 2
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 235,
+     "pre_grasp:joint_margin": 66
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 189,
+     "descend:arm_clearance:drawer_front": 120,
+     "descend:joint_margin": 29,
+     "descend:arm_clearance:drawer": 9
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 8.6,
+    "total": 101.4
+   },
+   "env_timestep": 0
+  },
+  {
+   "seed": 19,
+   "model": "MeasuringCup004",
+   "drawer": "stack_1_main_group_4",
+   "base_xy": [
+    0.8717079521259921,
+    -0.8612090653048755
+   ],
+   "cup_length_m": 0.20233087459301077,
+   "cup_under_counter_m": 0.078885893225358,
+   "exposed_share": 0.17286762844849404,
+   "cup_y": [
+    -0.7585981373012874,
+    -0.5711141067746421
+   ],
+   "lip_y": -0.6500000000000001,
+   "phase0_levels_registered": [
+    true,
+    false,
+    false
+   ],
+   "phase0_class": "G2",
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 28,
+    "grasp_points_under_counter": 0,
+    "evaluations": 56,
+    "n_L1": 43,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 43
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017908633622986093,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "0": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 13
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 43
+    },
+    "L3_fail_counts": {}
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "grasp_points": 64,
+    "grasp_points_under_counter": 36,
+    "evaluations": 1152,
+    "n_L1": 851,
+    "n_L2": 0,
+    "n_L3": 0,
+    "n_L3_retention_plausible": 0,
+    "n_L3_under_counter": 0,
+    "furthest_level": 1,
+    "first_failed_constraint": {
+     "descend:arm_clearance": 839,
+     "descend:contact": 6,
+     "descend:joint_margin": 6
+    },
+    "nearest_clearance_miss": {
+     "m": 0.017962763701616303,
+     "required": 0.018,
+     "pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "segment": "descend",
+     "tilt_deg": 15,
+     "azimuth_deg": 0,
+     "under_counter": false
+    },
+    "best": null,
+    "L3_by_tilt": {
+     "15": 0,
+     "30": 0,
+     "45": 0
+    },
+    "L1_fail_counts": {
+     "transit:joint_margin": 281,
+     "pre_grasp:joint_margin": 20
+    },
+    "L2_fail_counts": {
+     "descend:arm_clearance:counter": 675,
+     "descend:arm_clearance:drawer_front": 161,
+     "descend:contact:cup": 6,
+     "descend:joint_margin": 6,
+     "descend:arm_clearance:drawer": 3
+    },
+    "L3_fail_counts": {}
+   },
+   "union": {
+    "L1": true,
+    "L2": false,
+    "L3": false
+   },
+   "recovered_L3": false,
+   "recovered_L1": false,
+   "wall_s": {
+    "A": 9.2,
+    "total": 198.9
+   },
+   "env_timestep": 0
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "experiment": "F043 registered-simulation transfer validation of the frozen extraction algorithm (extraction only; no placement, no native-task claim)",
+ "registered_at": "2026-11-12T03:41:09",
+ "git_head": "ad214709ea3c6256eafeadd4b21fdd7bdb6c087f",
+ "worker_sha256": "ffd939aac1281d3e07e739d0612d29b5cf8034a5701fe799a53d4a504eb6ba94",
+ "client_sha256": "2b31857accd1d33503b6abeb5d8e43f793b9bb1cc6479f5cf4528e6539a84518",
+ "frozen_registration_sha256": "dc624d581ec9b2520b3e61fb2afd883fa38700213002f538e13bb357958f27fb",
+ "frozen_algorithm_sha256": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+ "frozen_results_sha256": {
+  "traces/f043_frozen_v1/seed_12.json": "81bdb8ade173d349d1d72982afbb06d6c037f7d6f7967f7ca6225e8649ed4992",
+  "traces/f043_frozen_v1/seed_15.json": "f9474c78cc591d66d8f8448ff84fef38ea30cd6bd75cda2a6253569dc0873085",
+  "traces/f043_frozen_v1/seed_16.json": "b83be6a4681b27b5f951c30bc52228527411c45d9cf1baf22ad7e2a9cfe9fda7",
+  "traces/f043_frozen_v1/seed_18.json": "ad5cbb30d9a8aebf1615e3eda279ec79aa71355aa1998bc255917ae6c1653879",
+  "traces/f043_frozen_v1/seed_6.json": "39008347c8fb0e9f73340e4f29ce7bae22a93cbc146686d4b3b6a7c409ca2d7a",
+  "traces/f043_frozen_v1/seed_7.json": "89d9f293c3b5bc92de3f3c43404940dddad9403fc1ba7126d01b1a6568439ca9",
+  "traces/f043_frozen_v1/seed_9.json": "9531fbbd5d748241bb6f0fd762831ffa3c1e5763bcc48a8533e90a58231101b1",
+  "traces/f043_frozen_v1/summary.json": "3a146204eed4ccbf94f89383d9427e22e69a561d0dd30320349f8a1972800ddd",
+  "traces/f043_frozen_v1/trace_15.json": "3459a90010e8634b26e4dd62ee1e2639c2157c4f491b4900472e40d1288a5eae",
+  "traces/f043_frozen_v1/trace_16.json": "60a55141c855d77721c4448444b356a9770f45eb2f582ed6960e6659b0d97bc0",
+  "traces/f043_frozen_v1/trace_18.json": "4738451fc8794caec5c51f033b8bb01de8d388b06d2c205fcc31d40123b87df8",
+  "traces/f043_frozen_v1/trace_7.json": "f69efae126bb96ace06db44886780277869fba9a09704f0b0c7090d60be327b0"
+ },
+ "basis": {
+  "plan": "traces/f043_frozen_v1/registered_validation_plan.md",
+  "sha256": "fd2998e2d3e70610cd51dac80086419fbd4b8cf153aec372625eb90501b00ffc"
+ },
+ "sequence": [
+  18,
+  16,
+  15,
+  7
+ ],
+ "attempts": "one registered attempt per scene, no retry, no replanning",
+ "frozen_plans": {
+  "18": {
+   "grasp": {
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a",
+    "family": "A"
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": 0.0,
+    "theta_deg": 20,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 30
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.02732334263959491,
+    "min_cup_clear_m": 0.03458047168214585,
+    "min_joint_margin_rad": 0.39554425984346553
+   }
+  },
+  "16": {
+   "grasp": {
+    "cand": 2,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_b",
+    "family": "A"
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": -0.06,
+    "theta_deg": 40,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.02968467470177094,
+    "min_cup_clear_m": 0.022560336767255773,
+    "min_joint_margin_rad": 0.29471416851296217
+   }
+  },
+  "15": {
+   "grasp": {
+    "cand": 1,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a",
+    "family": "A"
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": -0.06,
+    "theta_deg": 35,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.032787673458129794,
+    "min_cup_clear_m": 0.022068526415601756,
+    "min_joint_margin_rad": 0.36280180717613364
+   }
+  },
+  "7": {
+   "grasp": {
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a",
+    "family": "A"
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": 0.06,
+    "theta_deg": 40,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.03406284922085492,
+    "min_cup_clear_m": 0.02189609441246098,
+    "min_joint_margin_rad": 0.5902565778833448
+   }
+  }
+ },
+ "unchanged": [
+  "algorithm and default settings (frozen hashes)",
+  "selected plans",
+  "controller",
+  "simulator physics",
+  "monitor thresholds",
+  "task definition"
+ ],
+ "infrastructure_only_change": "begin() is overridden so the same frozen pipeline steps the registered environment instead of the scratch simulation",
+ "horizon": "executor limit 1,050 steps, as in the scratch evaluation (not the 750-step task limit; extraction only)",
+ "per_scene_preflight": {
+  "client": "frozen source/input hashes, frozen results, simulator revisions with no tracked changes, git head and clean tree, dependency list hash, infrastructure hashes",
+  "worker": [
+   "V1 environment at reset",
+   "V2 live scene equals the frozen scratch scene",
+   "V3 re-derived plan equals the frozen plan",
+   "V4 scratch replay reproduces the frozen result (summary and per-step trace hash)",
+   "V5 fault injection: soft stop -> monitored latched hold; hard stop -> no further command; lift-off guard blocks on a tracking fault; hard violation during a hold terminates it",
+   "V6 environment still at reset"
+  ],
+  "rule": "any failed check -> no registered step for that scene and the sequence stops"
+ },
+ "acceptance": "registered extraction complete = all six checkpoints pass with no monitor stop",
+ "sequence_stop_conditions": [
+  "a registered stop (any monitor, guard, checkpoint or budget)",
+  "material mismatch vs scratch: any phase differing by more than 1 step, carried-cup clearance more than 1 mm below scratch, cup rotation in the hand more than 0.02 rad above scratch",
+  "failed preflight",
+  "infrastructure error"
+ ],
+ "constants": {
+  "horizon_steps": 1050,
+  "mismatch": {
+   "phase_steps": 1,
+   "cup_clearance_loss_m": 0.001,
+   "cup_rotation_gain_rad": 0.02
+  },
+  "faults": {
+   "soft_tracking": [
+    [
+     "withdraw_lift",
+     10,
+     "te_m",
+     0.02
+    ]
+   ],
+   "hard_arm_clearance": [
+    [
+     "withdraw_lift",
+     10,
+     "arm_clear_m",
+     0.017
+    ]
+   ],
+   "guard_blocks_on_tracking": [
+    [
+     "lift_off_settle",
+     0,
+     "pos_err_m",
+     0.004
+    ]
+   ],
+   "hard_during_hold": [
+    [
+     "withdraw_lift",
+     10,
+     "te_m",
+     0.02
+    ],
+    [
+     "latched_hold",
+     5,
+     "joint_margins",
+     0.04
+    ]
+   ]
+  }
+ },
+ "development": {
+  "dir": "traces/f043_transfer_dev",
+  "note": "scratch-only preflights on seeds 18, 16, 15, 7 (all passed; no code change after the first); no registered step before this registration",
+  "sha256": {
+   "traces/f043_transfer_dev/preflight_15.json": "c04205e569b66b4d6dc5a7ecef8b67a500519edd74a6347d6f7f5282204d3121",
+   "traces/f043_transfer_dev/preflight_16.json": "2e870390081220817fa4895bfdb6eaab11d400299757421c4260cb70e45d4b95",
+   "traces/f043_transfer_dev/preflight_18.json": "5a1a4e5994bd02db84918e47e81693ca6c1cd5ded3a81ee4c645649b7f6007b5",
+   "traces/f043_transfer_dev/preflight_7.json": "aaec7f7b101b240d089a6637a4850c6f1966b7b9281ecb6600629ba579849b86"
+  }
+ },
+ "registered_env_steps_before_registration": 0
+}

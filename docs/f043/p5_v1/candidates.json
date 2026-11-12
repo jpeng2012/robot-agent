@@ -1,0 +1,268 @@
+{
+ "continuity_limit_rad": 0.1,
+ "candidates": {
+  "7": {
+   "seed": 7,
+   "kind": "pitch",
+   "grasp": {
+    "family": "A",
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a",
+    "grasp_site": [
+     3.879710724013665,
+     -0.7324665038385173,
+     0.8102961542740224
+    ],
+    "approach_axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "path": {
+    "yaw_deg": -30,
+    "dx_m": 0.0,
+    "theta_deg": 30,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.030835712140345937,
+    "min_cup_clear_m": 0.02003249780065486,
+    "min_joint_margin_rad": 0.4296851672291049,
+    "withdraw_m": 0.14121417537722902,
+    "rise_m": 0.1184927624760366,
+    "final_lift_m": 0.07052343165162112,
+    "max_joint_step_rad": 0.03245540714240075
+   },
+   "selection": {
+    "top_down_grasps_with_compatible_path": 4,
+    "of_which_ik_continuous": 4,
+    "rejected_for_discontinuity": []
+   },
+   "source": "traces/f043_p4_v1/seed_7.json",
+   "id": "7",
+   "role": "primary"
+  },
+  "15": {
+   "seed": 15,
+   "kind": "pitch",
+   "grasp": {
+    "family": "A",
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a",
+    "grasp_site": [
+     0.516134238599597,
+     -0.7462720912466663,
+     0.8102965646210091
+    ],
+    "approach_axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": -0.06,
+    "theta_deg": 30,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.022312873966822692,
+    "min_cup_clear_m": 0.020061218451363994,
+    "min_joint_margin_rad": 0.3506888340014891,
+    "withdraw_m": 0.13136107334495573,
+    "rise_m": 0.11022502819480397,
+    "final_lift_m": 0.0787911583167803,
+    "max_joint_step_rad": 0.04601307248910902
+   },
+   "selection": {
+    "top_down_grasps_with_compatible_path": 2,
+    "of_which_ik_continuous": 2,
+    "rejected_for_discontinuity": []
+   },
+   "source": "traces/f043_p4_v1/seed_15.json",
+   "id": "15",
+   "role": "primary"
+  },
+  "16": {
+   "seed": 16,
+   "kind": "pitch",
+   "grasp": {
+    "family": "A",
+    "cand": 1,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_b",
+    "grasp_site": [
+     0.5083639653102154,
+     -0.7391949874736448,
+     0.8061385140860408
+    ],
+    "approach_axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "path": {
+    "yaw_deg": -30,
+    "dx_m": -0.06,
+    "theta_deg": 20,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.02103201596915324,
+    "min_cup_clear_m": 0.01990311986276372,
+    "min_joint_margin_rad": 0.26050013222300983,
+    "withdraw_m": 0.10767232883788314,
+    "rise_m": 0.09034781141586654,
+    "final_lift_m": 0.09875674036252702,
+    "max_joint_step_rad": 0.049875839643676964
+   },
+   "selection": {
+    "top_down_grasps_with_compatible_path": 4,
+    "of_which_ik_continuous": 2,
+    "rejected_for_discontinuity": [
+     [
+      1,
+      "roll_a",
+      0.27452872279353535
+     ],
+     [
+      2,
+      "roll_a",
+      0.35948692347160777
+     ]
+    ]
+   },
+   "source": "traces/f043_p4_v1/seed_16.json",
+   "id": "16",
+   "role": "primary"
+  },
+  "9": {
+   "seed": 9,
+   "kind": "coupled",
+   "grasp": {
+    "family": "B",
+    "cand": 6,
+    "tilt_deg": 15,
+    "azimuth_deg": 25,
+    "roll": "roll_a",
+    "grasp_site": [
+     0.47035145937510503,
+     -0.7015636490841486,
+     0.7936926928421899
+    ],
+    "approach_axis": [
+     -0.109381654946615,
+     0.23456971600980447,
+     -0.9659258262890683
+    ]
+   },
+   "path": {
+    "yaw_deg": -30,
+    "dx_m": 0.0,
+    "phi_deg": 30
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.01937080802725512,
+    "min_cup_clear_m": 0.01961381552477604,
+    "min_joint_margin_rad": 0.35216871310155806,
+    "withdraw_m": 0.09866669800317784,
+    "rise_m": 0.056965244652186234,
+    "final_lift_m": 0.1321353463642303,
+    "max_joint_step_rad": 0.06448083604575006
+   },
+   "selection": {
+    "grasps_with_compatible_path": 5,
+    "note": "all Phase 3 compatible paths on this scene use angled grasps"
+   },
+   "source": "traces/f043_p3_v1/seed_9.json",
+   "id": "9",
+   "role": "control"
+  },
+  "18a": {
+   "seed": 18,
+   "kind": "f042",
+   "grasp": {
+    "family": "A",
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a"
+   },
+   "path": {
+    "lift_m": 0.04,
+    "yaw_deg": 30,
+    "dx_m": -0.06
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.02732334263959491,
+    "min_cup_clear_m": 0.03006845648437162,
+    "min_joint_margin_rad": 0.39554425984346553
+   },
+   "source": "traces/f042_e0d_v1/seed_18.json",
+   "id": "18a",
+   "role": "control"
+  },
+  "18b": {
+   "seed": 18,
+   "kind": "pitch",
+   "grasp": {
+    "family": "A",
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_b",
+    "grasp_site": [
+     0.5401691551748296,
+     -0.743042468584447,
+     0.778115406755577
+    ],
+    "approach_axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": -0.06,
+    "theta_deg": 20,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.023218589548735458,
+    "min_cup_clear_m": 0.020061635196524596,
+    "min_joint_margin_rad": 0.3320112213241728,
+    "withdraw_m": 0.05444816635430105,
+    "rise_m": 0.045687436306173196,
+    "final_lift_m": 0.14337735039852095,
+    "max_joint_step_rad": 0.06619598967502979
+   },
+   "selection": {
+    "top_down_grasps_with_compatible_path": 3,
+    "of_which_ik_continuous": 2,
+    "rejected_for_discontinuity": [
+     [
+      0,
+      "roll_a",
+      0.11644790992737364
+     ]
+    ]
+   },
+   "source": "traces/f043_p4_v1/seed_18.json",
+   "id": "18b",
+   "role": "control"
+  }
+ }
+}

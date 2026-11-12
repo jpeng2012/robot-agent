@@ -1,0 +1,204 @@
+{
+ "experiment": "F043 Phase 0: measuring-cup generalisation audit across the 20 registered scenes (scratch only; no registered episode; worker has no run operation)",
+ "registered_at": "2026-11-11T23:02:55",
+ "worker_sha256": "d58bfbca98018d37f21de5c1a8ad4da3e487f64b6c2c7e8afe89195493dda4b6",
+ "client_sha256": "40776d3ffbdae0b1d07560c46e5b3fa2285da994c908bfad5404c4e5bf9bef57",
+ "git_head": "ad214709ea3c6256eafeadd4b21fdd7bdb6c087f",
+ "f042_scripts_unchanged_vs_committed_manifest": true,
+ "f042_scripts_sha256": {
+  "f042_e0d.py": "4be6bf0f167a7b98d60f897faa5f4c97b89c85fbaf71f164bd103c4a948dc8a5",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_e1a.py": "eb128ed905ba1c02eef3cebe9709d7d2d8c3e21e91db6f9b4161c7d9d92ec658",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e1b.py": "0f20a0384c116df56a1c2471f8e9d56e58fb7c8188123c315608a378f7470c96",
+  "f042_e1b_analysis.py": "4477c5b3e9766dde076106500a33d07b34b5120dc5e84814494a0cdb86d90a7a",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1c.py": "45cab7dac60ca53be45d217278cb7b4facce2ede80b709581abc771461fcb9f9",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1d.py": "e58cc7bc87bb34d04aa471051c43b55aba4b1a295568361cd4f2555e7d6c5fb8",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1e.py": "0ac89a2cc9dbe8e913a54510c09967626ee7fa67ef18317ee13decc651bffdb4",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e2.py": "28f8d1dcf01793d6795e20cba548b1b96950bbf8ae0982c361dc51e229a8e2d9",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0.py": "55405298da173939a8b7cf72865a45b5e74eefe21f2f9839bc7a72849084b4d1",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_gate.py": "26e97178147987754fa14f2daef967cae8c09dc8cccb47061133b6d56bba094d",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "seed_rule": "all 20 registered seeds, measuring_cup group pinned exactly as in F042 E0c; no selection, no exclusion",
+ "task": "native PickPlaceDrawerToCounter, layout 1 / style 1, PandaOmron, native base placement, delta OSC (unchanged controller configuration)",
+ "selection_algorithm": {
+  "grasp_candidates": "F042 GateE0c.candidates + stage_a (mesh-based, L1-L3), unchanged",
+  "trajectory_search": "F042 E0d.e0d on its registered grid, unchanged: every L3 grasp x 2 rolls x lift {0.02,0.04,0.06,0.08} m x yaw {0,+-30,+-60,+-90} deg x lateral {0,+-0.06,+-0.12} m; tilted grasps (15/30/45 deg, first two grasp points, yaw {0,+-45,+-90}, lateral {0,+-0.08}) only if the top-down search finds nothing",
+  "candidate_ranking": "records with a complete L1-L4 solution, by (min(arm clearance, carried-cup clearance), joint margin) of the record's best path, descending; ties: top-down first, lower grasp index, roll_a",
+  "executor_parameters": "grasp index/roll/lift/yaw/lateral from the selected record's best path; placement shift dy = smallest multiple of 5 mm putting the predicted cup footprint >= 2 cm behind the counter lip, within [0.05, 0.30] m; target counter-top geom = the counter-top geom under the predicted cup centroid"
+ },
+ "adaptation_variables_and_bounds": {
+  "grasp point / roll": "from the E0c candidate set",
+  "lift_m": [
+   0.02,
+   0.08
+  ],
+  "yaw_deg": [
+   -90,
+   90
+  ],
+  "lateral_dx_m": [
+   -0.12,
+   0.12
+  ],
+  "tilt_deg": [
+   0,
+   45
+  ],
+  "slide_m and final_lift_m": "derived by the E0d formulas",
+  "placement_dy_m": [
+   0.05,
+   0.3
+  ],
+  "target_counter_geom": "derived"
+ },
+ "fixed_not_adapted": {
+  "controller": "installed delta OSC configuration",
+  "executor": "F042 E2 executor unchanged (descent transition z = 0.92 m, two-speed final lift, 8-step carry settle, release/clear/withdraw profile, budgets, checkpoints, latched-hold stop handling)",
+  "thresholds": "all F042 monitor thresholds (arm clearance 0.03/0.018 m, joint margin 0.05 rad, tracking 0.01 m / 0.10 rad x5, carried-cup clearance 0.018 m, slip 0.01 m / 0.15 rad, cup stability 0.01 m / 0.1 rad, contact allowances as in E2)",
+  "constants": {
+   "group": "measuring_cup",
+   "max_dynamic_candidates": 3,
+   "dy_step_m": 0.005,
+   "dy_min_m": 0.05,
+   "dy_max_m": 0.3,
+   "lip_margin_m": 0.02,
+   "horizons": [
+    750,
+    1050
+   ],
+   "placement_clear_m": 0.018,
+   "near_miss_m": 0.001,
+   "fixed": {
+    "descent_transition_z": 0.92,
+    "carry_settle_steps": 8,
+    "withdraw": [
+     0.0,
+     -0.19,
+     0.13
+    ],
+    "clear_dz_m": 0.03,
+    "drop_m": 0.0015,
+    "release_steps": 15,
+    "settle_steps": 20,
+    "fast_cap_m": 0.015,
+    "slow_cap_m": 0.004
+   },
+   "e0d_grid": {
+    "lift_m": [
+     0.02,
+     0.04,
+     0.06,
+     0.08
+    ],
+    "yaw_deg": [
+     0,
+     30,
+     -30,
+     60,
+     -60,
+     90,
+     -90
+    ],
+    "dx_m": [
+     0.0,
+     0.06,
+     -0.06,
+     0.12,
+     -0.12
+    ],
+    "tilt_deg": [
+     15,
+     30,
+     45
+    ],
+    "stage2_yaw_deg": [
+     0,
+     45,
+     -45,
+     90,
+     -90
+    ],
+    "stage2_dx_m": [
+     0.0,
+     0.08,
+     -0.08
+    ],
+    "stage2_max_grasp_points": 2
+   }
+  }
+ },
+ "search_budget_and_stopping": {
+  "geometric": "the full E0d grid for the scene (no early stop)",
+  "dynamic": "at most 3 ranked candidates per scene, in rank order; stop at the first candidate with native success within 1,050 steps; a tilted candidate is recorded as an executor blocker and does not count against the 3",
+  "no_manual_changes": "no parameter or candidate is changed after seeing a scene's result"
+ },
+ "scoring": {
+  "geometrically_feasible": "a complete L1-L4 solution exists in the registered search",
+  "scratch_validated_complete_task": "a candidate completes the full task in scratch dynamic simulation with no monitor stop and all five extraction checkpoints passed",
+  "native_success": "the re-implemented native predicate is true on all 20 verification steps and at the end",
+  "native_success_within_H": "the predicate's first true step is <= H and no monitor stop occurs before it (official-runner semantics: the episode ends at first success); H in {750, 1050}",
+  "verified_completion_within_H": "the whole task including the 20-step verification finishes by step H",
+  "minimum_completion_horizon": "the first step at which the predicate is true under the single registered executor profile; faster untested trajectories are not credited"
+ },
+ "failure_classes": {
+  "G0": "scene cannot be built",
+  "G1": "no reachable pre-grasp (L1)",
+  "G2": "no collision-free gripper placement (L2)",
+  "G3": "no two-pad closure (L3)",
+  "G4": "grasp exists but no extraction path within the registered grid",
+  "G5": "no safe placement by the registered rule",
+  "X1": "executor blocker (tilted grasp)",
+  "D1": "dynamic: stop before the grasp checkpoint",
+  "D2": "dynamic: grasp checkpoint failed",
+  "D3": "dynamic: stop during extraction",
+  "D4": "dynamic: stop during carry or lowering",
+  "D5": "dynamic: release failed",
+  "D6": "dynamic: stop after release",
+  "D7": "dynamic: completed without native success",
+  "S": "native success",
+  "rule": "a scene's class is the furthest stage reached by its best candidate; the first violated constraint is recorded verbatim",
+  "infeasibility_claims": "only G0 is a proven infeasibility; G1-G5 mean no candidate was found within the registered search, reported with the dominant rejection reason and the nearest clearance miss (near miss = within 1 mm of a threshold)"
+ },
+ "prior_knowledge": "F042 E0c v3 and E0d already evaluated these scenes with the same planner (L3 on seeds 7, 9, 15, 16, 18; complete solution only on seed 18). The pipeline here uses that planner and grid unchanged, so no search parameter was designed with knowledge of per-scene outcomes; the new parts are the automatic selection, the placement rule and the scratch dynamic validation.",
+ "development": {
+  "dir": "traces/f043_p0_dev",
+  "note": "one pipeline check on seed 18 only (the known F042 scene): reproduces F042 E2 (grasp 0 roll_a, lift 0.04, yaw 30, dx -0.06, dy 0.195, 911 steps, native first true at 873)",
+  "seed_18_sha256": "37a6f7bb98ff6708d4f7c5f0d06e63024b5b788ab09e1e341d407e33f33f9177"
+ },
+ "limitations_known_before_the_sweep": [
+  "the scratch dynamic simulation was validated against registered telemetry on seed 18 only",
+  "base and torso are held fixed in scratch",
+  "the executor uses privileged simulator state"
+ ],
+ "env_steps": 0
+}

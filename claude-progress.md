@@ -1,5 +1,40 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-12: F043 — measuring-cup extraction skill, registered transfer and fresh-scene test (complete)
+
+- **Scope:** extraction only (no placement, no native task success). Same task and setup as F042; all monitors and thresholds
+  unchanged.
+- **Generalisation audit (original 20 scenes):** the frozen F042 method solves 1/20 (seed 18). 15 scenes fail before any
+  extraction planning.
+- **Geometric studies (Phases 1–4, each registered before its screen):**
+  - an angled approach adds two-pad grasps on seeds 6 and 12 (5 → 7 scenes);
+  - coupled lift-and-withdrawal makes seed 9 monitor-compatible with 1–2 mm margins;
+  - pitching the cup during withdrawal gives monitor-compatible paths for long cups 7, 15, 16 from top-down grasps;
+  - 7 scenes fail at the reset pose (arm within 3 cm of the drawer front) and 6 on counter clearance in the descent.
+- **Scratch dynamics (Phases 5–6):** long cups first stopped right after lift-off (cup 1.73–1.76 cm above the floor). A lift-off
+  completion guard fixed that; seed 16 extracted, 7 and 15 stopped later on the 1.8 cm carried-cup monitor.
+- **Autonomous improvement (9 iterations, 64 scene runs):** balanced lift-off height from a clearance scan, margin-aware
+  planning, path-parameterised tracking and cup-frame compensation. Seeds 7, 15, 16, 18 extract in scratch.
+- **Frozen scratch evaluation (7 grasp-accessible scenes, one attempt each):** 4/7. The three scenes not used in development
+  (6, 9, 12) fail before dynamics.
+- **Registered transfer (frozen algorithm, one attempt each):** extraction complete on **seeds 18, 16, 15, 7**, no stop.
+  - Carried-cup clearance 3.40 / 2.24 / 2.09 / 2.03 cm (limit 1.8); arm clearance ≥ 2.73 cm; joint margin ≥ 0.30 rad.
+  - Scratch and registered runs agree within one step per phase, 0.1 mm and 0.001 rad.
+- **Fresh-scene test (seeds 20–39, scratch, registered before the scenes were built):** funnel 20 built → 15 pre-grasp → 5
+  top-down grasp → 3 plan → 2 pre-dynamics → **1 extraction** (seed 37, the same short cup as seed 18).
+  - Seed 31 stopped dynamically: the pads lost the cup after the pitched lift.
+  - Seeds 20 and 38 have no plan (joint margin; arm clearance); seed 35 has an approach IK discontinuity.
+- **Limitations:**
+  - poor generalisation (4/20 development block, 1/20 fresh block, no fresh long cup);
+  - about three quarters of scenes have no top-down grasp from the fixed base;
+  - about 4 mm clearance margin at best for long cups; the 5 mm handle pinch is marginal for 14–16 g cups;
+  - runtime compensation, guard and monitors read simulator cup pose;
+  - the latched stop was never triggered in a registered run.
+- **Verification:** frozen hashes checked before every evaluation run; F042 evidence unchanged. 625 passed, 3 skipped.
+  No production changes.
+- **Committed:** 27 F043 scripts, `docs/robot_agent_f043_findings.md`, `docs/f043/` (55 artifacts) and
+  `docs/f043/trace_manifest.json` (569 raw files). Raw traces stay gitignored.
+
 ## Session 2026-11-11: F042 — native RoboCasa cup retrieval, first native task success (complete)
 
 - **Task:** native `PickPlaceDrawerToCounter`, measuring cup, seed 18, layout 1 / style 1, PandaOmron with RoboCasa's placement,

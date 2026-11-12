@@ -1,0 +1,155 @@
+{
+ "experiment": "F043 frozen scratch evaluation of the autonomous extraction skill (scratch dynamic simulation only; no registered episode; no native-task claim)",
+ "registered_at": "2026-11-12T03:20:05",
+ "git_head": "ad214709ea3c6256eafeadd4b21fdd7bdb6c087f",
+ "scenes": [
+  6,
+  7,
+  9,
+  12,
+  15,
+  16,
+  18
+ ],
+ "scene_rule": "the seven scenes with a two-pad grasp in F043 Phase 1; exactly one attempt each; development scenes 7, 15, 16 (and control 18) are marked as such, 6, 9, 12 were not used in development",
+ "development_scenes": [
+  7,
+  15,
+  16
+ ],
+ "regression_control": [
+  18
+ ],
+ "held_out_from_development": [
+  6,
+  9,
+  12
+ ],
+ "algorithm": "f043_auto_worker.py with DEFAULT settings (config {}), unchanged since the final development run",
+ "default_config": {
+  "lift_cap_m": 0.04,
+  "lift_min_m": 0.02,
+  "cup_margin_m": 0.002,
+  "arm_margin_m": 0.002,
+  "families": [
+   "A"
+  ],
+  "yaw_deg": [
+   0,
+   30,
+   -30
+  ],
+  "dx_m": [
+   0.0,
+   0.06,
+   -0.06
+  ],
+  "theta_deg": [
+   20,
+   25,
+   30,
+   35,
+   40
+  ],
+  "phi_deg": [
+   20,
+   30,
+   40,
+   50
+  ],
+  "continuity_rad": 0.1,
+  "rank": "margin",
+  "gate_margin_m": 0.001,
+  "carried_cap_m": null,
+  "lift_bias": 0.5,
+  "sync_rotation": true,
+  "lead_m": 0.012,
+  "lead_rad": 0.05,
+  "plan_joint_margin_rad": 0.2,
+  "sag_rad": 0.0,
+  "sag_margin_m": 0.0005,
+  "compensate": true,
+  "plan_rank": 0,
+  "comp_max_rad": 0.08,
+  "comp_max_m": 0.012
+ },
+ "source_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6"
+ },
+ "input_sha256": {
+  "traces/f043_p1_v1/seed_6.json": "67f282d45117358663414d3c56343106a0e2c85ba9d5f87d1e378a4d4a01ade3",
+  "traces/f043_p1_v1/seed_7.json": "868105fcbd2ab5cfc4ed84d60023d1ede5efc90352c6b82c3f1a10d23ff65574",
+  "traces/f043_p1_v1/seed_9.json": "1f56648383e1267cea76c48640cb3d8dcf5708e90045e452bfe14cd893c05c9d",
+  "traces/f043_p1_v1/seed_12.json": "c9b48f2b16f6d1b62f0c95d1bab17f76d409396b2e67e531f33cf9da2ca54e2a",
+  "traces/f043_p1_v1/seed_15.json": "48404550911a3b2c4cc802ec57dc1dd3b509285169ff611bde67996eccc909c1",
+  "traces/f043_p1_v1/seed_16.json": "e48a580d11a71f858ce0b4037b0c7171b2307e9d682c9e99263312204bce46bb",
+  "traces/f043_p1_v1/seed_18.json": "d1b31b0f7653335ad5dbd98ed95a29aa2eeb37cc31458243fde5ec5ff66ce1cf"
+ },
+ "simulator_sources": {
+  "robocasa": {
+   "path": "/home/jonathan/workspace/robot_policy/robocasa_src/robocasa",
+   "head": "3443cdf3dd20f9ae8ed41adba442059b506891d0",
+   "tracked_changes": ""
+  },
+  "robosuite": {
+   "path": "/home/jonathan/workspace/robot_policy/robocasa_src/robosuite",
+   "head": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+   "tracked_changes": ""
+  }
+ },
+ "dependencies": {
+  "python": "3.11.18",
+  "mujoco": "3.3.1",
+  "numpy": "2.2.5",
+  "scipy": "1.15.3",
+  "pip_freeze_sha256": "55e0960da35bd153947372b6496a74eb4441430a5b3abd8e969683fb05114b8c",
+  "pip_freeze_file": "traces/f043_frozen_v1/pip_freeze.txt",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
+ },
+ "controller_and_monitors": "installed delta OSC and gripper; all F042 E1a/E1c/E1e monitors and thresholds; Phase 6 lift-off guard; nothing changed for this evaluation",
+ "scoring": {
+  "dynamic_extraction": "all expected checkpoints pass with no monitor stop in scratch dynamic simulation",
+  "failure_classes": [
+   "no_plan (planner finds no path meeting the margin, joint-margin and continuity requirements)",
+   "preflight_failed_no_dynamics",
+   "dynamic_stopped (first violated monitor recorded)",
+   "error"
+  ],
+  "no_retuning": "results are reported as they are; the algorithm is not modified after any result"
+ },
+ "reproducibility_reference": {
+  "dir": "traces/f043_auto/final_defaults",
+  "sha256": {
+   "traces/f043_auto/final_defaults/seed_15.json": "162dde99f815ff3db5d90ce0a16970c1705f20c13a19b29be7a941c739520d53",
+   "traces/f043_auto/final_defaults/seed_16.json": "7df87ed6f174e0f25ea6be75662e292678fe5da9e4a9404b2c329e09a732ec47",
+   "traces/f043_auto/final_defaults/seed_18.json": "3c8a46b75281525a40a1ec15e72b68cc73c91c8c96c0408b7cffb656b7ee6cce",
+   "traces/f043_auto/final_defaults/seed_7.json": "4c8eea22f902a2bc6417aeaab76139eef4270fc6e8a91242f41ef393d7faad8b",
+   "traces/f043_auto/final_defaults/trace_15.json": "3459a90010e8634b26e4dd62ee1e2639c2157c4f491b4900472e40d1288a5eae",
+   "traces/f043_auto/final_defaults/trace_16.json": "60a55141c855d77721c4448444b356a9770f45eb2f582ed6960e6659b0d97bc0",
+   "traces/f043_auto/final_defaults/trace_18.json": "4738451fc8794caec5c51f033b8bb01de8d388b06d2c205fcc31d40123b87df8",
+   "traces/f043_auto/final_defaults/trace_7.json": "f69efae126bb96ace06db44886780277869fba9a09704f0b0c7090d60be327b0"
+  }
+ },
+ "preserved": {
+  "f043_auto_log_sha256": "162dfbb9ab1bd8bcf348088b83201e08dc4b6ead13e1ee3c2e0510c88b2f8c4e",
+  "f043_auto_iterations_sha256": "3def4f66eb2eef34128430046be6e9239233dbd40ea616352be48aca4f0e6e78"
+ },
+ "env_steps": 0
+}

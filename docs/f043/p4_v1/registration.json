@@ -1,0 +1,214 @@
+{
+ "experiment": "F043 Phase 4: pitch-assisted extraction (scratch geometric search only; no registered episode, no dynamic simulation)",
+ "registered_at": "2026-11-12T01:17:40",
+ "worker_sha256": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+ "client_sha256": "26a58bfacd9e271f349ccb710d28babfe5c3b9c473218a10e2933aed8b8bc0e2",
+ "git_head": "ad214709ea3c6256eafeadd4b21fdd7bdb6c087f",
+ "f042_scripts_unchanged_vs_committed_manifest": true,
+ "preserved": {
+  "f043_p0_p3_files_sha256": {
+   "traces/f043_p0_v1/dyn_trace_seed_0.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_1.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_10.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_11.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_12.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_13.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_14.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_15.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_16.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_17.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_18.json": "c91ee8a54e4b08684eb80866621c70e52e2f302e70acaffd2c7365446b540ec7",
+   "traces/f043_p0_v1/dyn_trace_seed_19.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_2.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_3.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_4.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_5.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_6.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_7.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_8.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/dyn_trace_seed_9.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "traces/f043_p0_v1/f043_p0_client_snapshot.py": "40776d3ffbdae0b1d07560c46e5b3fa2285da994c908bfad5404c4e5bf9bef57",
+   "traces/f043_p0_v1/f043_p0_worker_snapshot.py": "d58bfbca98018d37f21de5c1a8ad4da3e487f64b6c2c7e8afe89195493dda4b6",
+   "traces/f043_p0_v1/registration.json": "b5cb47fe411a081d478253bc30cce2b0b3be45c18a31643fac0c7de811be8537",
+   "traces/f043_p0_v1/seed_0.json": "57dfcc25f56cd3aa677223ea54d1a0b46218ac700ab1aa367b58be8381199589",
+   "traces/f043_p0_v1/seed_1.json": "dce9f4cee9c3ff3eb0a62053cbd823491f9e58e9f2f25274d53c19d2ebf8c0e0",
+   "traces/f043_p0_v1/seed_10.json": "d9216ff1c1dcf7b991b33d75077978919dc95c5da7cba123d71748af9887a905",
+   "traces/f043_p0_v1/seed_11.json": "72e16c219677ca72c0b24b829d8405bf72638a484d79a58b3bc12736e359c0e9",
+   "traces/f043_p0_v1/seed_12.json": "b35613b693a78e16098fa85cf67d7352175fcf59dd0dfbc93473b9f10f5da74b",
+   "traces/f043_p0_v1/seed_13.json": "3a717190a6e417049718ecf2f2567cc7a74eb1a89a21a87f3387222c0cf3bd6a",
+   "traces/f043_p0_v1/seed_14.json": "e5b11481aa9d6d34054dd664833f0a348913985ba10a2aa038ac59266e76eda5",
+   "traces/f043_p0_v1/seed_15.json": "5a38c535c7478d82e3e7b416592c775b33ee89cffef52343fd81acc37af36d18",
+   "traces/f043_p0_v1/seed_16.json": "2bc1c1e0da85b1013bcdd3d2d726bc4667b82a77bb8493c9710e064fd1e71f7e",
+   "traces/f043_p0_v1/seed_17.json": "fe4057204bfae5e2f0e0d8e8cb26db6993be66188af958b93095bac752d4e703",
+   "traces/f043_p0_v1/seed_18.json": "e6797c88a8cf6dedeca94d51df37dc303ced67ba73b9dc65ca4612917499109a",
+   "traces/f043_p0_v1/seed_19.json": "5e1a5c2c171de57ca58a06fcd2a106a8a2ffeb50eb4a780884b19ff2548c4874",
+   "traces/f043_p0_v1/seed_2.json": "37607c18ad73d38c254fc04d18b194458a9a383affedb180a923c101e2a5293c",
+   "traces/f043_p0_v1/seed_3.json": "556cb23a01842f6b9cfe48e0774eefbfd2fbeaff1bbaf953e2a09ca0219111c0",
+   "traces/f043_p0_v1/seed_4.json": "ecb48e13665a1488e2ff7faebaf0897ba7be54bfe397b490abc6197a042f2ffc",
+   "traces/f043_p0_v1/seed_5.json": "b5211b2ec7f96c614ec36bfebaf0fa351fb2984c85faa5f1b2ff48f240239d28",
+   "traces/f043_p0_v1/seed_6.json": "2986b0e5111067bd722621127f1e6373464840b6b58bacf47343377580756864",
+   "traces/f043_p0_v1/seed_7.json": "285062ec1006242cba4c91578f303b6b0316c460db3f8f084b93fcd63d7bdfff",
+   "traces/f043_p0_v1/seed_8.json": "c77e94513667b493ed419f3ce4f0b30c643031e0a933a70073abc79c56fea847",
+   "traces/f043_p0_v1/seed_9.json": "ec63b501f13c72b609a7d3ff9950f87730fc088cd8d383ab2b5129a998733768",
+   "traces/f043_p0_v1/summary.json": "ce0728aba972a8893c584c3da7cc6798339046c485a41ae3063d5255d37e99e7",
+   "traces/f043_p1_v1/f043_p1_client_snapshot.py": "e0cb513ead824fc0fc34014a59efe46dccac6aa895160326d203da54a70c598d",
+   "traces/f043_p1_v1/f043_p1_worker_snapshot.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+   "traces/f043_p1_v1/registration.json": "af89a4b069de1e877e3551909301c7d193ac73a59c325f9c2d14b161fb0bb2e0",
+   "traces/f043_p1_v1/seed_0.json": "1b744581b4befdc9934ab3f5eb95a051ee90590627bd89b69f6f1649f99eb653",
+   "traces/f043_p1_v1/seed_1.json": "bbbc69917843647ff11bebf08d27b7b0d3afe9e365c19546f3bef14b6bc79085",
+   "traces/f043_p1_v1/seed_10.json": "0d88bf62f45275c63487f6f97aa14f3b37ba47ec13f287754dbf179e7a336334",
+   "traces/f043_p1_v1/seed_11.json": "0b8b0b17501d4a486535b6cc6d0d55add8416f7728917ef7a8e0360a98dac71c",
+   "traces/f043_p1_v1/seed_12.json": "c9b48f2b16f6d1b62f0c95d1bab17f76d409396b2e67e531f33cf9da2ca54e2a",
+   "traces/f043_p1_v1/seed_13.json": "92fdebd2bb0dcf9fc2c1e33e909425a58a5a7975514f210131f8219e4e636a01",
+   "traces/f043_p1_v1/seed_14.json": "e6769a01c90f1ffe1342c3e96d895855bcee268520072e1a6e3f1d945c904cd1",
+   "traces/f043_p1_v1/seed_15.json": "48404550911a3b2c4cc802ec57dc1dd3b509285169ff611bde67996eccc909c1",
+   "traces/f043_p1_v1/seed_16.json": "e48a580d11a71f858ce0b4037b0c7171b2307e9d682c9e99263312204bce46bb",
+   "traces/f043_p1_v1/seed_17.json": "970e239c3bad2894e4599fc6bcdc9f3ee575a4f01d5605c37cbedb3192e56e91",
+   "traces/f043_p1_v1/seed_18.json": "d1b31b0f7653335ad5dbd98ed95a29aa2eeb37cc31458243fde5ec5ff66ce1cf",
+   "traces/f043_p1_v1/seed_19.json": "5832ab292e8bb929d2642130c7ffd7c323c8fed7129ad25ad8b32bdf62942773",
+   "traces/f043_p1_v1/seed_2.json": "efbca1b1a36a93b70e5893f5d11b663489ba3e39bd5f0116b52dab1d0cbe706c",
+   "traces/f043_p1_v1/seed_3.json": "3e30b9c1fd506b49583ac8a056bbe15bd768d8caa52d24ea3cbf2317d97c4351",
+   "traces/f043_p1_v1/seed_4.json": "9a7ed9c8c944b64ef7b7f6950dd751d62126b3b288b4d4f12de8aa9c1004f761",
+   "traces/f043_p1_v1/seed_5.json": "f697d2d426eb4499bdd0a3c098fb595a2628a7b9688bdfff2767d042c9f40e23",
+   "traces/f043_p1_v1/seed_6.json": "67f282d45117358663414d3c56343106a0e2c85ba9d5f87d1e378a4d4a01ade3",
+   "traces/f043_p1_v1/seed_7.json": "868105fcbd2ab5cfc4ed84d60023d1ede5efc90352c6b82c3f1a10d23ff65574",
+   "traces/f043_p1_v1/seed_8.json": "3770c8e227f185aa54d284a7a4920f5720ff51f55b0aafd73f62cfd8ea729b32",
+   "traces/f043_p1_v1/seed_9.json": "1f56648383e1267cea76c48640cb3d8dcf5708e90045e452bfe14cd893c05c9d",
+   "traces/f043_p1_v1/summary.json": "8276c62f6620c734566b416f4e255f689e6d5b7dc51f1215792c0901e6240620",
+   "traces/f043_p2_v1/f043_p2_client_snapshot.py": "97b452db8a7c3fea859e946be6596ed28383adf72fca43dd75683a9d81cd7afc",
+   "traces/f043_p2_v1/f043_p2_worker_snapshot.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+   "traces/f043_p2_v1/registration.json": "2e3463a6a55d5beef933e82416b7c54c0195cc4be675102fccd5eee05b97bddb",
+   "traces/f043_p2_v1/seed_12.json": "5ab563fa7239419db519590ae048a43149735f6a712be8074f4aa046d071aec2",
+   "traces/f043_p2_v1/seed_15.json": "55521b72a8eb9cd11106a6db6e11e26cccc24369c9c2a0eab735cd80e36a5d7e",
+   "traces/f043_p2_v1/seed_16.json": "aa16384f318959607a32472d5716393ea1e0835640e83e5e282513b4d7c00fea",
+   "traces/f043_p2_v1/seed_18.json": "4a531bd4b079d490d21930d3e7cb146d81ecaf54b937d6b2d58bdceff5ab0c74",
+   "traces/f043_p2_v1/seed_6.json": "babe715f3f7f9df6c920b9e9ee52d3926875f177cb5a6039fc4647c6f263ea46",
+   "traces/f043_p2_v1/seed_7.json": "ff33eb66b21018eb9dfa0ba54d118f543dcb1b1d3ab46f095b79502b79b6c9bd",
+   "traces/f043_p2_v1/seed_9.json": "44543462ab4927d317f3665a961e1dc88b7e2896921278d6e391cf8673c4c481",
+   "traces/f043_p2_v1/summary.json": "4d8ae66bab2e27357bb95e6ef8ddcd8e08224fc1943f49dc2196e325b98c3404",
+   "traces/f043_p3_v1/f043_p3_client_snapshot.py": "5c8c061a1109c950512d9df1221e90184f74d657fb73a7babceb8f0cbf9154fc",
+   "traces/f043_p3_v1/f043_p3_worker_snapshot.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+   "traces/f043_p3_v1/registration.json": "6cd7941f34376c188a934010c489790e48761f14943c9f7d92ebeaef97cb9a65",
+   "traces/f043_p3_v1/seed_12.json": "cc18a136f64262d87d024ebd7eb3d134528fa9c30d62c6c21c2a81bdd4bd18d9",
+   "traces/f043_p3_v1/seed_15.json": "2a12a905d0fec0c50dff0cca94c618fc074b52c14e45a7f8225fd6926bd3345f",
+   "traces/f043_p3_v1/seed_16.json": "945fa31f83a1a570ab0a1baa42027534bbf550203594f9a51b5d7ac3087dae94",
+   "traces/f043_p3_v1/seed_18.json": "058321795266fc5657ef44523919c7b8537644b2079c52d635a65bad215c61a8",
+   "traces/f043_p3_v1/seed_6.json": "77614cc7cfb5e90e9a291284578129a7fe46ff29d2885bc2e763167ee84576c3",
+   "traces/f043_p3_v1/seed_7.json": "4fad55a10893b118fb05c3d5b520fb84596ab51b8add8ac4861b142c9f5c039d",
+   "traces/f043_p3_v1/seed_9.json": "ef5741fa23808554b082112dfb8f4cba97534577bd89a3e63ab15c0bcc962033",
+   "traces/f043_p3_v1/summary.json": "5b4f48b93bd56bfda948e233f4d67cc99191410038f6d01269e7a3596bab9dee"
+  },
+  "f043_scripts_sha256": {
+   "f043_p0.py": "40776d3ffbdae0b1d07560c46e5b3fa2285da994c908bfad5404c4e5bf9bef57",
+   "f043_p0_analysis.py": "3b19d75566cf75aeac53274d63865b6dc85e28d8e67c478a600952f9026710eb",
+   "f043_p0_worker.py": "d58bfbca98018d37f21de5c1a8ad4da3e487f64b6c2c7e8afe89195493dda4b6",
+   "f043_p1.py": "e0cb513ead824fc0fc34014a59efe46dccac6aa895160326d203da54a70c598d",
+   "f043_p1_analysis.py": "61281ba0da1ba20f83ef7c18eff1ab53cd7280ce2c901f816c0839b79b215f75",
+   "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+   "f043_p2.py": "97b452db8a7c3fea859e946be6596ed28383adf72fca43dd75683a9d81cd7afc",
+   "f043_p2_analysis.py": "0b0f246b837d72252c3dbcd488b94f4debc40ec02c87a5505b4fd5145f9cf3d6",
+   "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+   "f043_p3.py": "5c8c061a1109c950512d9df1221e90184f74d657fb73a7babceb8f0cbf9154fc",
+   "f043_p3_analysis.py": "8be758ae51a57a47cc89a9c31fa0b995c80e0008d0220f151b7ba15c674e4733",
+   "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b"
+  }
+ },
+ "seeds": [
+  6,
+  7,
+  9,
+  12,
+  15,
+  16,
+  18
+ ],
+ "grasps": "the 159 grasps accepted in Phase 1 on these scenes, rebuilt exactly as in Phases 2 and 3; no subsample, no re-ranking",
+ "pitch": {
+  "axis": "world x through the grip site (horizontal, perpendicular to the -y withdrawal direction)",
+  "direction": "raises the cup's near end (toward the drawer front) and lowers its far end (under the counter lip): R_pitched = Rx(-theta) R",
+  "angles_deg": [
+   10,
+   20,
+   30,
+   40
+  ]
+ },
+ "sequencing": {
+  "pitch_then_withdraw": "lift_off +0.02 m -> reorient (yaw psi, lateral dx) -> pitch in place -> withdraw_lift (straight -y by d, +z by d tan(phi), pitched) -> lift (pitched) -> level (pitch back to 0 in place at the top)",
+  "pitch_while_withdraw": "lift_off +0.02 m -> reorient -> withdraw_lift with the pitch interpolated 0 -> theta along the same straight translation -> lift (pitched) -> level",
+  "d": "puts both the pitched and the level cup 0.03 m in front of the counter lip",
+  "final_height": "level cup 0.03 m above max(counter top, drawer front top)",
+  "endpoint": "the level cup, as in F042"
+ },
+ "grid": {
+  "yaw_deg": [
+   0,
+   30,
+   -30
+  ],
+  "dx_m": [
+   0.0,
+   0.06,
+   -0.06
+  ],
+  "theta_deg": [
+   10,
+   20,
+   30,
+   40
+  ],
+  "sequencing": 2,
+  "phi_deg": [
+   20,
+   40
+  ],
+  "paths_per_grasp": 144,
+  "note": "yaw and lateral are narrowed to the values at which any path was accepted in Phases 2-3; this narrowing was fixed before the pitch screen and uses no pitch result"
+ },
+ "interpolation": "F042 substeps: translation linear, orientation slerp, <= 0.01 m and <= 0.03 rad per IK step",
+ "checker": "F042 E0d.run unchanged, every substep: IK tolerance (0.003 m / 0.03 rad), joint margin >= 0.05 rad, robot contact with anything but the gripped cup, cup contact with anything, whole-arm clearance >= 0.018 m; cup carried rigidly with the full grasp transform; no pruning",
+ "classes": "as Phase 3: rejected / accepted_incompatible / compatible (carried-cup clearance >= 0.018 m at every substep after the lift-off)",
+ "completion": "level cup >= 0.03 m in front of the lip and >= 0.03 m above max(counter top, drawer front top), no cup contact (3 mm IK tolerance)",
+ "selection": "per grasp, best accepted and best compatible path by (min(arm clearance, carried-cup clearance), joint margin); a scene is recovered if >= 1 compatible path exists on a grasp with plausible retention",
+ "budget": "all 144 paths for each of the 159 grasps (22,896 paths), no early stop",
+ "failure_classification": "first failing segment (lift_off, reorient, pitch, withdraw_lift, lift, level, end), constraint and obstacle group; per grasp also the number of paths that got past the withdrawal (cup passed between lip and drawer front), by pitch angle",
+ "reported_per_best_path": "IK position/orientation residuals and maximum joint step between substeps; static hang quantities of the pinch (cup mass, centre-of-mass lever arm from the grip site, gravity torque) with no retention claim",
+ "controls_in_run": {
+  "seed_18": "the F042 path must be reproduced identically",
+  "seeds_9_and_18": "the Phase 3 best compatible coupled path must be reproduced identically"
+ },
+ "decision_boundary": "multiple new monitor-compatible scenes with useful margins -> recommend a separately scoped dynamic experiment; otherwise stop expanding F043 motion primitives",
+ "interpretation_limits": [
+  "geometric feasibility under the sampled primitives only",
+  "no dynamic feasibility, grasp retention or native-task success is claimed",
+  "angled-grasp and pitched paths are not executable by the F042 executor"
+ ],
+ "development": {
+  "dir": "traces/f043_p4_dev",
+  "note": "seed 18 (control) only: both in-run controls reproduce identically; no parameter was changed after this run",
+  "seed_18_sha256": "e6ade2167f41e775ae7a5d9452ed1e7f244d5725ffef6c9a1b2ef185da866ce8"
+ },
+ "env_steps": 0,
+ "seed_roles": {
+  "primary": [
+   6,
+   7,
+   12,
+   15,
+   16
+  ],
+  "controls": [
+   9,
+   18
+  ]
+ },
+ "amendments": [
+  {
+   "at": "2026-11-12T01:18:33",
+   "change": "format only: 'seeds' is now the flat list the client checks; the primary/control roles moved to 'seed_roles'",
+   "reason": "the first launch was refused by the client's seed check for all seven seeds before any worker started; no result file existed and nothing was evaluated",
+   "previous_registration_sha256": "366ca735b8d4c8e186d0c60b4a0ace8064d44debc6e6bc6efcb9d8ccc5346cb1",
+   "protocol_changed": false
+  }
+ ]
+}

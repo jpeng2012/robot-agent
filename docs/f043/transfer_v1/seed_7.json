@@ -1,0 +1,826 @@
+{
+ "seed": 7,
+ "preflight": {
+  "seed": 7,
+  "passed": true,
+  "checks": {
+   "V1_environment_at_reset": true,
+   "V2_live_scene_matches_frozen_scratch_scene": true,
+   "V3_plan_equals_frozen_plan": true,
+   "V4_scratch_replay_reproduces_frozen_result": true,
+   "V5_fault_injection_behaviour": true,
+   "V6_environment_still_at_reset": true
+  },
+  "detail": {
+   "scene": {
+    "model": [
+     "MeasuringCup007/model.xml",
+     "MeasuringCup007/model.xml"
+    ],
+    "lift_off_m": [
+     0.022,
+     0.022
+    ],
+    "cup_top_z": [
+     0.8155417835338628,
+     0.8155417835338628
+    ],
+    "lip_underside_z": [
+     0.89,
+     0.89
+    ],
+    "cup": [
+     {
+      "length_m": 0.211345886764649,
+      "height_m": 0.07455797766152072,
+      "mass_kg": 0.014278248380217412
+     },
+     {
+      "length_m": 0.211345886764649,
+      "height_m": 0.07455797766152072,
+      "mass_kg": 0.014278248380217412
+     }
+    ],
+    "static_best_clear_m": [
+     0.021983805872342055,
+     0.021983805872342055
+    ]
+   },
+   "plan": {
+    "grasp": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "family": "A"
+    },
+    "path": {
+     "yaw_deg": 0,
+     "dx_m": 0.06,
+     "theta_deg": 40,
+     "sequencing": "pitch_while_withdraw",
+     "phi_deg": 40
+    },
+    "planned": {
+     "min_arm_clear_m": 0.03406284922085492,
+     "min_cup_clear_m": 0.02189609441246098,
+     "min_joint_margin_rad": 0.5902565778833448
+    }
+   },
+   "scratch_replay": {
+    "outcome": "dynamic_extraction_complete",
+    "frozen_outcome": "dynamic_extraction_complete",
+    "trace_sha256": "f69efae126bb96ace06db44886780277869fba9a09704f0b0c7090d60be327b0",
+    "frozen_trace_sha256": "f69efae126bb96ace06db44886780277869fba9a09704f0b0c7090d60be327b0",
+    "steps": 831
+   },
+   "fault_tests": {
+    "soft_tracking": {
+     "stop": {
+      "reason": "tracking error > 0.01 m for 5 steps",
+      "phase": "withdraw_lift",
+      "k": 486,
+      "t_env": 487
+     },
+     "first_injected_k": 482,
+     "steps_to_stop": 5,
+     "hold": {
+      "class": "soft",
+      "invoked": true,
+      "steps": 20,
+      "stabilised": true,
+      "terminated": null
+     },
+     "hold_records": 20,
+     "all_hold_steps_monitored": true,
+     "checkpoints": {
+      "grasp": true,
+      "lift": true,
+      "yaw": true
+     },
+     "ok": true
+    },
+    "hard_arm_clearance": {
+     "stop": {
+      "reason": "clearance 0.0170 m < 0.018 (['gripper0_right_hand_collision', 'counter_right_main_group_top_1'])",
+      "phase": "withdraw_lift",
+      "k": 482,
+      "t_env": 483
+     },
+     "first_injected_k": 482,
+     "steps_to_stop": 1,
+     "hold": {
+      "class": "hard",
+      "invoked": false,
+      "steps": 0,
+      "stabilised": false,
+      "terminated": "hard violation: no further command issued"
+     },
+     "hold_records": 0,
+     "all_hold_steps_monitored": true,
+     "checkpoints": {
+      "grasp": true,
+      "lift": true,
+      "yaw": true
+     },
+     "ok": true
+    },
+    "guard_blocks_on_tracking": {
+     "stop": {
+      "reason": "lift-off completion guard not satisfied within 60 steps (position error 0.0040 m, carried-cup clearance 0.0216 m)",
+      "phase": "lift_off_settle",
+      "k": 440,
+      "t_env": 441
+     },
+     "first_injected_k": 381,
+     "steps_to_stop": 60,
+     "hold": {
+      "class": "soft",
+      "invoked": true,
+      "steps": 20,
+      "stabilised": true,
+      "terminated": null
+     },
+     "hold_records": 20,
+     "all_hold_steps_monitored": true,
+     "checkpoints": {
+      "grasp": true
+     },
+     "ok": true
+    },
+    "hard_during_hold": {
+     "stop": {
+      "reason": "tracking error > 0.01 m for 5 steps",
+      "phase": "withdraw_lift",
+      "k": 486,
+      "t_env": 487
+     },
+     "first_injected_k": 482,
+     "steps_to_stop": 5,
+     "hold": {
+      "class": "soft",
+      "invoked": true,
+      "steps": 6,
+      "stabilised": false,
+      "terminated": "hard violation during the hold: joint margin 0.0400 rad < 0.05"
+     },
+     "hold_records": 6,
+     "all_hold_steps_monitored": true,
+     "checkpoints": {
+      "grasp": true,
+      "lift": true,
+      "yaw": true
+     },
+     "ok": true
+    }
+   }
+  },
+  "constants": {
+   "horizon_steps": 1050,
+   "mismatch": {
+    "phase_steps": 1,
+    "cup_clearance_loss_m": 0.001,
+    "cup_rotation_gain_rad": 0.02
+   },
+   "faults": {
+    "soft_tracking": [
+     [
+      "withdraw_lift",
+      10,
+      "te_m",
+      0.02
+     ]
+    ],
+    "hard_arm_clearance": [
+     [
+      "withdraw_lift",
+      10,
+      "arm_clear_m",
+      0.017
+     ]
+    ],
+    "guard_blocks_on_tracking": [
+     [
+      "lift_off_settle",
+      0,
+      "pos_err_m",
+      0.004
+     ]
+    ],
+    "hard_during_hold": [
+     [
+      "withdraw_lift",
+      10,
+      "te_m",
+      0.02
+     ],
+     [
+      "latched_hold",
+      5,
+      "joint_margins",
+      0.04
+     ]
+    ]
+   }
+  },
+  "worker_sha256": "ffd939aac1281d3e07e739d0612d29b5cf8034a5701fe799a53d4a504eb6ba94",
+  "wall_s": 113.0
+ },
+ "executed": true,
+ "registered": {
+  "outcome": "dynamic_extraction_complete",
+  "chosen": {
+   "grasp": {
+    "cand": 0,
+    "tilt_deg": 0,
+    "azimuth_deg": 0,
+    "roll": "roll_a",
+    "family": "A"
+   },
+   "path": {
+    "yaw_deg": 0,
+    "dx_m": 0.06,
+    "theta_deg": 40,
+    "sequencing": "pitch_while_withdraw",
+    "phi_deg": 40
+   },
+   "recorded": {
+    "min_arm_clear_m": 0.03406284922085492,
+    "min_cup_clear_m": 0.02189609441246098,
+    "min_joint_margin_rad": 0.5902565778833448
+   }
+  },
+  "lift_off_m": 0.022,
+  "preflight_of_algorithm": {
+   "reset_state_untouched": true,
+   "grasp_rebuilt_from_phase1_record": true,
+   "grasp_L1_L3_and_retention_plausible": true,
+   "swept_path_passes_checker": true,
+   "swept_path_matches_recorded_margins": true,
+   "carried_cup_clearance_at_least_monitor": true,
+   "ik_path_continuous": true,
+   "predicted_per_step_joint_motion_within_limit": true,
+   "predicted_steps_within_horizon": true
+  },
+  "dynamic": {
+   "steps": 830,
+   "phase_steps": {
+    "lateral": 126,
+    "transit": 16,
+    "pre_grasp": 35,
+    "descend_fast": 32,
+    "descend": 106,
+    "close": 25,
+    "verify": 20,
+    "lift_off": 20,
+    "lift_off_settle": 7,
+    "cp_lift": 10,
+    "reorient": 64,
+    "cp_yaw": 10,
+    "withdraw_lift": 179,
+    "cp_withdraw": 10,
+    "lift": 62,
+    "cp_raised": 10,
+    "level": 88,
+    "cp_extraction": 10
+   },
+   "checkpoints": {
+    "grasp": true,
+    "lift": true,
+    "yaw": true,
+    "withdraw": true,
+    "raised": true,
+    "extraction": true
+   },
+   "first_slip_event": {
+    "t_env": 513,
+    "phase": "withdraw_lift",
+    "drift_m": 0.00201,
+    "drift_rad": 0.02083
+   },
+   "max_grasp_drift_m": 0.00586,
+   "max_grasp_drift_rad": 0.043,
+   "both_pads_maintained": true,
+   "pads_lost_steps_while_carried": 0,
+   "min_finger_gap_carried_m": 0.02899,
+   "max_te_mm": 5.68,
+   "max_rot_err_rad": 0.08912,
+   "min_arm_clear_m": 0.03172,
+   "min_arm_clear_phase": "withdraw_lift",
+   "min_carried_cup_clear_m": 0.02029,
+   "min_carried_cup_clear_phase": "withdraw_lift",
+   "min_joint_margin_rad": 0.70243,
+   "max_joint_step_rad": 0.013050000000000006,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "final_cup": {
+    "max_y": -0.6801533112468717,
+    "lip_y": -0.65,
+    "in_front_of_lip_m": 0.030153311246871706,
+    "lowest_z": 0.9478791313247337,
+    "above_counter_m": 0.02787913132473363,
+    "cleared_lip": true
+   },
+   "pitch": {
+    "planned_peak_deg": 39.99958582581703,
+    "hand_peak_deg": 39.93979546529648,
+    "cup_peak_deg": 41.42399448408078,
+    "max_hand_minus_planned_deg": 4.152514009795347,
+    "max_cup_minus_hand_deg": 1.5595089254848347,
+    "final_hand_deg": -0.9297151939021074,
+    "final_cup_deg": 0.6059300891625664,
+    "samples": [
+     [
+      472,
+      "withdraw_lift",
+      2.41,
+      0.03,
+      0.09
+     ],
+     [
+      482,
+      "withdraw_lift",
+      4.51,
+      2.13,
+      2.4
+     ],
+     [
+      492,
+      "withdraw_lift",
+      6.45,
+      4.22,
+      4.76
+     ],
+     [
+      502,
+      "withdraw_lift",
+      8.4,
+      6.2,
+      7.03
+     ],
+     [
+      512,
+      "withdraw_lift",
+      10.35,
+      8.16,
+      9.28
+     ],
+     [
+      522,
+      "withdraw_lift",
+      12.46,
+      10.15,
+      11.38
+     ],
+     [
+      532,
+      "withdraw_lift",
+      14.68,
+      12.3,
+      13.57
+     ],
+     [
+      542,
+      "withdraw_lift",
+      16.88,
+      14.49,
+      15.78
+     ],
+     [
+      552,
+      "withdraw_lift",
+      19.07,
+      16.68,
+      18.0
+     ],
+     [
+      562,
+      "withdraw_lift",
+      21.27,
+      18.89,
+      20.22
+     ],
+     [
+      572,
+      "withdraw_lift",
+      23.47,
+      21.09,
+      22.45
+     ],
+     [
+      582,
+      "withdraw_lift",
+      25.67,
+      23.29,
+      24.67
+     ],
+     [
+      592,
+      "withdraw_lift",
+      27.86,
+      25.49,
+      26.89
+     ],
+     [
+      602,
+      "withdraw_lift",
+      30.05,
+      27.69,
+      29.1
+     ],
+     [
+      612,
+      "withdraw_lift",
+      32.24,
+      29.88,
+      31.3
+     ],
+     [
+      622,
+      "withdraw_lift",
+      34.44,
+      32.08,
+      33.51
+     ],
+     [
+      632,
+      "withdraw_lift",
+      36.62,
+      34.28,
+      35.71
+     ],
+     [
+      642,
+      "withdraw_lift",
+      38.54,
+      36.75,
+      38.19
+     ],
+     [
+      652,
+      "cp_withdraw",
+      38.54,
+      39.18,
+      40.62
+     ],
+     [
+      662,
+      "lift",
+      39.13,
+      38.82,
+      40.27
+     ],
+     [
+      672,
+      "lift",
+      39.31,
+      39.09,
+      40.55
+     ],
+     [
+      682,
+      "lift",
+      39.48,
+      39.3,
+      40.76
+     ],
+     [
+      692,
+      "lift",
+      39.65,
+      39.48,
+      40.94
+     ],
+     [
+      702,
+      "lift",
+      39.83,
+      39.67,
+      41.14
+     ],
+     [
+      712,
+      "lift",
+      40.0,
+      39.86,
+      41.34
+     ],
+     [
+      722,
+      "lift",
+      40.0,
+      39.94,
+      41.42
+     ],
+     [
+      732,
+      "cp_raised",
+      38.49,
+      38.86,
+      40.35
+     ],
+     [
+      742,
+      "level",
+      30.97,
+      34.92,
+      36.42
+     ],
+     [
+      752,
+      "level",
+      26.7,
+      30.66,
+      32.16
+     ],
+     [
+      762,
+      "level",
+      22.39,
+      26.35,
+      27.87
+     ],
+     [
+      772,
+      "level",
+      18.06,
+      22.04,
+      23.57
+     ],
+     [
+      782,
+      "level",
+      13.74,
+      17.73,
+      19.27
+     ],
+     [
+      792,
+      "level",
+      9.44,
+      13.42,
+      14.98
+     ],
+     [
+      802,
+      "level",
+      5.12,
+      9.1,
+      10.65
+     ],
+     [
+      812,
+      "level",
+      0.79,
+      4.77,
+      6.31
+     ],
+     [
+      822,
+      "cp_extraction",
+      -1.56,
+      0.55,
+      2.09
+     ]
+    ]
+   },
+   "stop": null,
+   "hold": null,
+   "extraction_complete": true,
+   "grasp_established": true,
+   "te_by_phase_mm": {
+    "lateral": 3.63,
+    "transit": 2.31,
+    "pre_grasp": 2.61,
+    "descend_fast": 0.79,
+    "descend": 1.16,
+    "close": 3.04,
+    "verify": 0.31,
+    "lift_off": 0.92,
+    "lift_off_settle": 2.49,
+    "cp_lift": 0.57,
+    "reorient": 1.08,
+    "cp_yaw": 2.54,
+    "withdraw_lift": 1.96,
+    "cp_withdraw": 3.32,
+    "lift": 0.77,
+    "cp_raised": 5.68,
+    "level": 0.93,
+    "cp_extraction": 0.33
+   },
+   "rot_err_by_phase_rad": {
+    "lateral": 0.0106,
+    "transit": 0.0891,
+    "pre_grasp": 0.0177,
+    "descend_fast": 0.0043,
+    "descend": 0.0034,
+    "close": 0.002,
+    "verify": 0.0013,
+    "lift_off": 0.0023,
+    "lift_off_settle": 0.002,
+    "cp_lift": 0.0019,
+    "reorient": 0.0042,
+    "cp_yaw": 0.0031,
+    "withdraw_lift": 0.0383,
+    "cp_withdraw": 0.012,
+    "lift": 0.0064,
+    "cp_raised": 0.027,
+    "level": 0.0732,
+    "cp_extraction": 0.0429
+   },
+   "max_joint_step_by_phase": {
+    "lateral": 0.0131,
+    "transit": 0.0118,
+    "pre_grasp": 0.0113,
+    "descend_fast": 0.011,
+    "descend": 0.0073,
+    "close": 0.0023,
+    "verify": 0.0,
+    "lift_off": 0.0029,
+    "lift_off_settle": 0.0021,
+    "cp_lift": 0.0007,
+    "reorient": 0.0032,
+    "cp_yaw": 0.0028,
+    "withdraw_lift": 0.007,
+    "cp_withdraw": 0.0016,
+    "lift": 0.0026,
+    "cp_raised": 0.0033,
+    "level": 0.0062,
+    "cp_extraction": 0.0057
+   },
+   "drift_by_phase": {
+    "verify": [
+     0.00019,
+     0.00064
+    ],
+    "lift_off": [
+     0.00033,
+     0.00104
+    ],
+    "lift_off_settle": [
+     0.00038,
+     0.00133
+    ],
+    "cp_lift": [
+     0.00046,
+     0.00175
+    ],
+    "reorient": [
+     0.00095,
+     0.00341
+    ],
+    "cp_yaw": [
+     0.00102,
+     0.00362
+    ],
+    "withdraw_lift": [
+     0.00317,
+     0.02702
+    ],
+    "cp_withdraw": [
+     0.00325,
+     0.02726
+    ],
+    "lift": [
+     0.00376,
+     0.02857
+    ],
+    "cp_raised": [
+     0.00384,
+     0.02876
+    ],
+    "level": [
+     0.00569,
+     0.043
+    ],
+    "cp_extraction": [
+     0.00586,
+     0.03644
+    ]
+   }
+  },
+  "env_timestep_end": 830,
+  "horizon_steps": 1050,
+  "wall_s": 65.5,
+  "trace_sha256": "263943939b23ea0db91c9da264e760e17f8562c0306604b3c0eb3bbd5e1beb58",
+  "settle": {
+   "steps": 7,
+   "lift_off_track_steps": 20,
+   "pos_err_at_lift_off_end_mm": 3.26,
+   "commanded_cup_clear_m": 0.02189609441246098,
+   "cup_clear_first_m": 0.01948,
+   "cup_clear_max_m": 0.02128,
+   "step_of_max": 7,
+   "cup_clear_final_m": 0.02128,
+   "commanded_minus_measured_final_mm": 0.6160944124609796,
+   "commanded_minus_measured_best_mm": 0.6160944124609796,
+   "cup_clear_pair_final": [
+    "obj_g6",
+    "stack_4_main_group_2_inner_bottom"
+   ],
+   "cup_low_above_floor_final_m": 0.021280000000000077,
+   "pos_err_final_mm": 0.54,
+   "pos_err_min_mm": 0.54,
+   "steps_at_or_above_gate": 7,
+   "steps_at_or_above_monitor": 7,
+   "guard_first_satisfied_step": 7,
+   "cup_clear_min_after_guard_m": 0.02128,
+   "clearance_trend_last_20_mm": null,
+   "max_grasp_drift_m": 0.00038,
+   "max_grasp_drift_rad": 0.00133,
+   "grasp_drift_final": [
+    0.00038,
+    0.00133
+   ],
+   "both_pads_every_step": true,
+   "cup_contacts": [],
+   "robot_fixture_contacts": 0,
+   "min_arm_clear_m": 0.04077,
+   "min_joint_margin_rad": 0.76933,
+   "max_te_mm": 2.49,
+   "series_every_5": [
+    [
+     381,
+     2.49,
+     19.48,
+     19.48,
+     0.34,
+     0.0011,
+     0
+    ],
+    [
+     386,
+     0.66,
+     21.16,
+     21.16,
+     0.38,
+     0.0013,
+     4
+    ]
+   ]
+  }
+ },
+ "comparison": {
+  "steps": [
+   831,
+   830
+  ],
+  "phase_step_differences": {
+   "descend": -1
+  },
+  "carried_cup_clearance_m": [
+   0.02033,
+   0.02029
+  ],
+  "arm_clearance_m": [
+   0.03174,
+   0.03172
+  ],
+  "cup_translation_in_hand_m": [
+   0.00587,
+   0.00586
+  ],
+  "cup_rotation_in_hand_rad": [
+   0.04327,
+   0.043
+  ],
+  "tracking_error_mm": [
+   5.6499999999999995,
+   5.68
+  ],
+  "orientation_error_rad": [
+   0.08914,
+   0.08912
+  ],
+  "joint_margin_rad": [
+   0.70243,
+   0.70243
+  ],
+  "joint_step_rad": [
+   0.013050000000000006,
+   0.013050000000000006
+  ],
+  "material_mismatch_flags": {
+   "phase_steps_differ_by_more_than_1": false,
+   "carried_cup_clearance_more_than_1mm_below_scratch": false,
+   "cup_rotation_more_than_0.02rad_above_scratch": false
+  },
+  "material_mismatch": false
+ },
+ "outcome": "registered_extraction_complete",
+ "sequence_may_continue": true,
+ "provenance": {
+  "frozen_registration_sha256_ok": true,
+  "frozen_files_mismatched": [],
+  "frozen_results_ok": true,
+  "simulator_sources_ok": {
+   "robocasa": true,
+   "robosuite": true
+  },
+  "git_head_ok": true,
+  "tracked_changes": "",
+  "dependencies_ok": true,
+  "infrastructure_ok": true,
+  "ok": true
+ }
+}

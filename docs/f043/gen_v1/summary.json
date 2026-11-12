@@ -1,0 +1,1427 @@
+{
+ "registration_sha256": "950136eb2508d3ce2cc63e7943c3a40b19896500c20678cba2b7c603417a13ce",
+ "funnel": {
+  "generated": 20,
+  "built": 20,
+  "top_down_pregrasp_reachable": [
+   20,
+   21,
+   23,
+   24,
+   25,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   34,
+   35,
+   37,
+   38
+  ],
+  "top_down_grasp": [
+   20,
+   31,
+   35,
+   37,
+   38
+  ],
+  "plan_found": [
+   31,
+   35,
+   37
+  ],
+  "pre_dynamics_checks_passed": [
+   31,
+   37
+  ],
+  "dynamic_extraction_complete": [
+   37
+  ],
+  "angled_grasp_only": [
+   21,
+   23,
+   24,
+   29,
+   30,
+   32
+  ],
+  "any_grasp": [
+   20,
+   21,
+   23,
+   24,
+   29,
+   30,
+   31,
+   32,
+   35,
+   37,
+   38
+  ]
+ },
+ "funnel_counts": {
+  "generated": 20,
+  "built": 20,
+  "top_down_pregrasp_reachable": 15,
+  "top_down_grasp": 5,
+  "plan_found": 3,
+  "pre_dynamics_checks_passed": 2,
+  "dynamic_extraction_complete": 1,
+  "angled_grasp_only": 6,
+  "any_grasp": 11
+ },
+ "reconciliation": {
+  "sources_unchanged": true,
+  "results_recorded": 20,
+  "screens_recorded": 20,
+  "registered_scenes": 20
+ },
+ "rows": [
+  {
+   "seed": 20,
+   "built": true,
+   "model": "MeasuringCup002",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.20920604573694418,
+   "cup_height_m": 0.07255349776938602,
+   "cup_under_counter_m": 0.10350012327692037,
+   "exposed_share": 0.10459183673469388,
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 3,
+    "first_failed": {},
+    "nearest": null
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 7
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.024,
+   "static_best_clear_m": 0.02289513591540637,
+   "search": {
+    "grasps": 3,
+    "paths": 540,
+    "accepted_with_margin": 0,
+    "rejections": {
+     "reorient:joint_margin": 160,
+     "reorient:arm_clearance": 120,
+     "below_required_margin": 92,
+     "reorient:contact": 60,
+     "withdraw_lift:arm_clearance": 45,
+     "withdraw_lift:contact": 44
+    },
+    "best_below_margin": [
+     [
+      0.0049,
+      0.0229,
+      "ack_1_main_group_4_top",
+      0.0343,
+      "1_main_group_4_door_g1",
+      2,
+      "roll_a",
+      0,
+      0.0,
+      40,
+      40
+     ],
+     [
+      0.0047,
+      0.0227,
+      "ack_1_main_group_4_top",
+      0.0247,
+      "1_main_group_4_door_g1",
+      0,
+      "roll_a",
+      0,
+      0.0,
+      35,
+      40
+     ]
+    ]
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "2137598f41ba0c8ed282f437626c16fce45ba16533f308c71a7d8166577e94dc",
+   "screen_sha256": "7dd19d8227e978edb4a8249718280ab7dd9955eb20fc322a2035f68464afdd5a"
+  },
+  {
+   "seed": 21,
+   "built": true,
+   "model": "MeasuringCup010",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18369749125477605,
+   "cup_height_m": 0.062140182569583424,
+   "cup_under_counter_m": 0.09157433782051494,
+   "exposed_share": 0.14535147392290249,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 34
+    },
+    "nearest": [
+     0.0179,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 7
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.029,
+   "static_best_clear_m": 0.02794098599231698,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "21ffd522f943696ecd39b1b9393f5c992293c3af45e600896642679de7c515b3",
+   "screen_sha256": "06035f671b6897777e24e619ca974679b14b45957a52a5eb10fecf214f70be4e"
+  },
+  {
+   "seed": 22,
+   "built": true,
+   "model": "MeasuringCup008",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.17401481864402213,
+   "cup_height_m": 0.057639555658444586,
+   "cup_under_counter_m": 0.09591116246568188,
+   "exposed_share": 0.07247191011235955,
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "lateral:arm_clearance": 28
+    },
+    "nearest": [
+     0.018,
+     "main_group_4_door_g1"
+    ]
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.031,
+   "static_best_clear_m": 0.03061827448826626,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "9f3c34ea803254749d74bcbeef58057d6b6148d0ef99ca817ea3b536800267d7",
+   "screen_sha256": "8a25e30a29190c546ef487f2dbb1c04bfa6fbb9d516bbace36e2e5011ca2b01e"
+  },
+  {
+   "seed": 23,
+   "built": true,
+   "model": "MeasuringCup009",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.24282205076010777,
+   "cup_height_m": 0.09533615977363852,
+   "cup_under_counter_m": 0.11618727758645897,
+   "exposed_share": 0.3238498789346247,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 37,
+     "descend:contact": 3
+    },
+    "nearest": [
+     0.0179,
+     "_group_4_inner_right"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 10
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.02,
+   "static_best_clear_m": 0.007822848702453422,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "9791ae752a91dfc1293a92b862d40d26908a0b4d32223fe6f70e217cffd3101c",
+   "screen_sha256": "df3b474e2b7ab826bff4620feafecba35c3261589f24eb366f926b60ccbf4713"
+  },
+  {
+   "seed": 24,
+   "built": true,
+   "model": "MeasuringCup012",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.1866140171038518,
+   "cup_height_m": 0.0645170169343261,
+   "cup_under_counter_m": 0.07829354692148216,
+   "exposed_share": 0.12925728354534263,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 22
+    },
+    "nearest": [
+     0.0179,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 5
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.028,
+   "static_best_clear_m": 0.02688893829735728,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "34aabbeaaebfe48acfa72ff43a6888ba97d4959b71faeea3d637e76bb8b4f66e",
+   "screen_sha256": "fc21061ec6c247704cf0d5d48a381c3df0a8c2b4529f9068cead97d70464b61d"
+  },
+  {
+   "seed": 25,
+   "built": true,
+   "model": "MeasuringCup010",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18369222028476945,
+   "cup_height_m": 0.06217642242486088,
+   "cup_under_counter_m": 0.09266186503533713,
+   "exposed_share": 0.14535147392290249,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 20
+    },
+    "nearest": [
+     0.0143,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.029,
+   "static_best_clear_m": 0.027922887675285613,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "5b4293bfba4aeebc23ecca91fb7c373619010953bb33773538bfdfd104eb31a9",
+   "screen_sha256": "5da5cd6ba32ec7e2fcab4839f409ebef8fc3ea96d1c0a88bae36e04773ff132c"
+  },
+  {
+   "seed": 26,
+   "built": true,
+   "model": "MeasuringCup005",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.1431097547714252,
+   "cup_height_m": 0.05191016304039886,
+   "cup_under_counter_m": 0.1134296957914459,
+   "exposed_share": 0.07663964627855564,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 5
+    },
+    "nearest": [
+     0.0136,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.034,
+   "static_best_clear_m": 0.03315820866329078,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "1eaebc8057d560edcb99dc59d9af38c72c861ccf02f7aef3a35288b734e68ac8",
+   "screen_sha256": "c7fd51c94a209d0d82c276eeae45e3aaf7ca4bc010aec2a8c26831d607b2bba1"
+  },
+  {
+   "seed": 27,
+   "built": true,
+   "model": "MeasuringCup006",
+   "drawer": "stack_4_main_group_2",
+   "cup_length_m": 0.19084794089091592,
+   "cup_height_m": 0.06473576298950645,
+   "cup_under_counter_m": 0.10458587926684526,
+   "exposed_share": 0.06806282722513089,
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "lateral:arm_clearance": 20
+    },
+    "nearest": [
+     0.0246,
+     "main_group_2_door_g1"
+    ]
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.027,
+   "static_best_clear_m": 0.02693763817315764,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "fc132bfc98fe6b549876468831b1d2fc9dbf3bc189a3b3d03e91b8088b47375b",
+   "screen_sha256": "ed8cad62d63fcefd9b0a2e9a67d1731a24da69b8e1e7aa9b040a4f4d6a5b53bb"
+  },
+  {
+   "seed": 28,
+   "built": true,
+   "model": "MeasuringCup012",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18661212806021138,
+   "cup_height_m": 0.06451851792490915,
+   "cup_under_counter_m": 0.11392427669580163,
+   "exposed_share": 0.05375461633155519,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 8
+    },
+    "nearest": [
+     0.0124,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.028,
+   "static_best_clear_m": 0.026890335102368938,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "961541bf5dbbe4d162b2702d99d5d04011b6141d090aa87582430a604fdb3612",
+   "screen_sha256": "61d3f557c48b684bfac33398d7a90993e83c9c92019cf2d049ca28fbdc7fed44"
+  },
+  {
+   "seed": 29,
+   "built": true,
+   "model": "MeasuringCup012",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18663085285729525,
+   "cup_height_m": 0.06450465099671987,
+   "cup_under_counter_m": 0.1138263449533855,
+   "exposed_share": 0.05375461633155519,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 8
+    },
+    "nearest": [
+     0.0176,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 9
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.028,
+   "static_best_clear_m": 0.026869063561590356,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "701a86a1c0efd8f5ca018188db70b5847f1b1858c28a70cd2ea4b1c93995d4f3",
+   "screen_sha256": "4d6ad639c498f530d9d24bfd9307d3f2f2fee4c8c14fa864609148dfa13ef6cf"
+  },
+  {
+   "seed": 30,
+   "built": true,
+   "model": "MeasuringCup002",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.2092063385210413,
+   "cup_height_m": 0.07254917973695085,
+   "cup_under_counter_m": 0.11257186004511144,
+   "exposed_share": 0.10459183673469388,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 16
+    },
+    "nearest": [
+     0.0151,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 1
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.024,
+   "static_best_clear_m": 0.022895061619477304,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "0c36a7b9911ba1c5c874cecf5236b0ed18aa909240e9f691ff4d6d70a1b4ac88",
+   "screen_sha256": "44f780f22c8330c7a38883f95fab2044fac03c4a7e7f60444ef1d76d29cac3eb"
+  },
+  {
+   "seed": 31,
+   "built": true,
+   "model": "MeasuringCup010",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18369504809884898,
+   "cup_height_m": 0.06215718636414358,
+   "cup_under_counter_m": 0.10095568361894725,
+   "exposed_share": 0.14535147392290249,
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 2,
+    "first_failed": {},
+    "nearest": null
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 32
+   },
+   "outcome": "dynamic_stopped",
+   "error": null,
+   "lift_off_m": 0.029,
+   "static_best_clear_m": 0.027923727009738327,
+   "search": {
+    "grasps": 2,
+    "paths": 360,
+    "accepted_with_margin": 35,
+    "rejections": {
+     "reorient:arm_clearance": 200,
+     "withdraw_lift:arm_clearance": 64,
+     "withdraw_lift:contact": 32,
+     "below_required_margin": 29
+    },
+    "best_below_margin": [
+     [
+      0.0009,
+      0.0189,
+      "_main_group_top_left_0",
+      0.0239,
+      "_main_group_top_left_0",
+      0,
+      "roll_a",
+      0,
+      0.0,
+      20,
+      40
+     ],
+     [
+      0.0009,
+      0.0189,
+      "_main_group_top_left_0",
+      0.0239,
+      "_main_group_top_left_0",
+      0,
+      "roll_a",
+      0,
+      0.06,
+      20,
+      40
+     ]
+    ]
+   },
+   "plan": {
+    "grasp": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "family": "A"
+    },
+    "path": {
+     "yaw_deg": 0,
+     "dx_m": 0.0,
+     "theta_deg": 30,
+     "sequencing": "pitch_while_withdraw",
+     "phi_deg": 40
+    },
+    "planned": {
+     "min_arm_clear_m": 0.023870582847639647,
+     "min_cup_clear_m": 0.024572013533941502,
+     "min_joint_margin_rad": 0.6452096882945262
+    }
+   },
+   "preflight_failed": [],
+   "approach_joint_steps": {
+    "lateral": 0.039,
+    "transit": 0.025,
+    "pre_grasp": 0.021,
+    "descend": 0.035,
+    "lift_off": 0.033,
+    "reorient": 0.0,
+    "withdraw_lift": 0.023,
+    "lift": 0.04,
+    "level": 0.018
+   },
+   "dynamic": {
+    "steps": 737,
+    "stop": {
+     "reason": "pad contact lost for 3 steps (pads touching: [])",
+     "phase": "cp_raised",
+     "k": 716,
+     "t_env": 717
+    },
+    "checkpoints": {
+     "grasp": true,
+     "lift": true,
+     "yaw": true,
+     "withdraw": true
+    },
+    "failed_checkpoint_criteria": {},
+    "first_slip_event": {
+     "t_env": 516,
+     "phase": "withdraw_lift",
+     "drift_m": 0.00202,
+     "drift_rad": 0.00207
+    },
+    "max_grasp_drift_m": 0.00815,
+    "max_grasp_drift_rad": 0.02565,
+    "both_pads_maintained": false,
+    "pads_lost_steps_while_carried": 3,
+    "min_finger_gap_carried_m": 0.01318,
+    "min_carried_cup_clear_m": 0.02552,
+    "min_carried_cup_clear_phase": "withdraw_lift",
+    "min_arm_clear_m": 0.02369,
+    "max_te_mm": 10.540000000000001,
+    "max_rot_err_rad": 0.085,
+    "min_joint_margin_rad": 0.50941,
+    "max_joint_step_rad": 0.021280000000000188,
+    "robot_fixture_contact_steps": 0,
+    "cup_fixture_contact_steps_after_lift_off": 0,
+    "hold": {
+     "class": "soft",
+     "invoked": true,
+     "steps": 20,
+     "stabilised": true,
+     "terminated": null,
+     "end": "hand and joints settled at the latched pose with no hard violation",
+     "max_disp_m": 0.00047361902742249054,
+     "final_disp_m": 0.00023217292008255208,
+     "min_arm_clear_m": 0.06,
+     "cup_at_end": {
+      "pads": [],
+      "grasp_drift_m": 0.00998,
+      "cup_contacts": [],
+      "cup_clear_m": 0.05276,
+      "finger_gap_m": 0.01178
+     }
+    },
+    "drift_by_phase": {
+     "verify": [
+      0.00023,
+      0.00046
+     ],
+     "lift_off": [
+      0.00066,
+      0.00177
+     ],
+     "lift_off_settle": [
+      0.00079,
+      0.00213
+     ],
+     "cp_lift": [
+      0.00094,
+      0.00248
+     ],
+     "cp_yaw": [
+      0.0011,
+      0.00256
+     ],
+     "withdraw_lift": [
+      0.00533,
+      0.00614
+     ],
+     "cp_withdraw": [
+      0.00568,
+      0.00679
+     ],
+     "lift": [
+      0.00808,
+      0.02565
+     ],
+     "cp_raised": [
+      0.00815,
+      0.02134
+     ],
+     "latched_hold": [
+      0.00998,
+      0.02414
+     ]
+    },
+    "cleared_lip": true,
+    "pitch": {
+     "planned_peak_deg": 30.292959050539817,
+     "hand_peak_deg": 30.688628217985805,
+     "cup_peak_deg": 30.515054053518774,
+     "max_hand_minus_planned_deg": 1.9710806459674461,
+     "max_cup_minus_hand_deg": 0.4165654811889219,
+     "final_hand_deg": 30.003065408235546,
+     "final_cup_deg": 29.65067679136673
+    }
+   },
+   "result_sha256": "4b2a67b13243732b09ddd0c2b7fc24997bb6b79e79cbf53cc92b431ff16bf204",
+   "screen_sha256": "73c14a7b90c6bb35b8a3c5510aae5de0ed1c2d160c32d0d95bc1c1503df9450c"
+  },
+  {
+   "seed": 32,
+   "built": true,
+   "model": "MeasuringCup010",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18369164014772857,
+   "cup_height_m": 0.06217995046546687,
+   "cup_under_counter_m": 0.10495859216319292,
+   "exposed_share": 0.14535147392290249,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 12
+    },
+    "nearest": [
+     0.0172,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 1
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.029,
+   "static_best_clear_m": 0.027917006771497995,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "16babf1b03712591a6e122921e99bfde634db936371dd676c471c28289854a35",
+   "screen_sha256": "b5f29f631d798fdfa86afd072ce8b179e286518a26f0d7e1b404f928457ca438"
+  },
+  {
+   "seed": 33,
+   "built": true,
+   "model": "MeasuringCup003",
+   "drawer": "stack_4_main_group_2",
+   "cup_length_m": 0.15189453658139918,
+   "cup_height_m": 0.05929230226752613,
+   "cup_under_counter_m": 0.0867322017174178,
+   "exposed_share": 0.08576051779935275,
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "lateral:arm_clearance": 22
+    },
+    "nearest": [
+     0.0183,
+     "main_group_2_door_g1"
+    ]
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.034,
+   "static_best_clear_m": 0.03396475936502841,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "530894715cd38fd0310a3b07b17738440620a658e87c640801cd52b30c09fb31",
+   "screen_sha256": "5b93cea8b5c3252efc3c754b0ee5239f1530fc220a335c398116cabaa9a51bfb"
+  },
+  {
+   "seed": 34,
+   "built": true,
+   "model": "MeasuringCup012",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.18661846278696254,
+   "cup_height_m": 0.0645135672338949,
+   "cup_under_counter_m": 0.10980289618806427,
+   "exposed_share": 0.05375461633155519,
+   "A": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "descend:arm_clearance": 21
+    },
+    "nearest": [
+     0.017,
+     "ain_group_top_left_0"
+    ]
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.028,
+   "static_best_clear_m": 0.02688929816615049,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "aec024db8f6bb379bd951d2877e748663d452a40da69492ddd0e466f1e6bed10",
+   "screen_sha256": "92be6155f2382a33467ccb28dc1593d10d9aee2f2ad993186eca908f46dfd36f"
+  },
+  {
+   "seed": 35,
+   "built": true,
+   "model": "MeasuringCup002",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.20920659272001302,
+   "cup_height_m": 0.07254490962563898,
+   "cup_under_counter_m": 0.10151014029665728,
+   "exposed_share": 0.10459183673469388,
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 2,
+    "first_failed": {},
+    "nearest": null
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 12
+   },
+   "outcome": "preflight_failed_no_dynamics",
+   "error": null,
+   "lift_off_m": 0.024,
+   "static_best_clear_m": 0.022895310292532552,
+   "search": {
+    "grasps": 2,
+    "paths": 360,
+    "accepted_with_margin": 22,
+    "rejections": {
+     "reorient:arm_clearance": 120,
+     "withdraw_lift:arm_clearance": 72,
+     "below_required_margin": 71,
+     "withdraw_lift:contact": 55,
+     "reorient:contact": 20
+    },
+    "best_below_margin": [
+     [
+      0.0046,
+      0.0226,
+      "ack_1_main_group_4_top",
+      0.0246,
+      "1_main_group_4_door_g1",
+      0,
+      "roll_a",
+      0,
+      0.06,
+      35,
+      40
+     ],
+     [
+      0.0046,
+      0.0226,
+      "n_group_4_inner_bottom",
+      0.0304,
+      "_main_group_top_left_0",
+      1,
+      "roll_a",
+      0,
+      0.06,
+      40,
+      40
+     ]
+    ]
+   },
+   "plan": {
+    "grasp": {
+     "cand": 1,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "family": "A"
+    },
+    "path": {
+     "yaw_deg": 0,
+     "dx_m": 0.0,
+     "theta_deg": 40,
+     "sequencing": "pitch_while_withdraw",
+     "phi_deg": 40
+    },
+    "planned": {
+     "min_arm_clear_m": 0.030410336532516926,
+     "min_cup_clear_m": 0.022574830037463967,
+     "min_joint_margin_rad": 0.28122010965173505
+    }
+   },
+   "preflight_failed": [
+    "ik_path_continuous"
+   ],
+   "approach_joint_steps": {
+    "lateral": 0.026,
+    "transit": 0.03,
+    "pre_grasp": 0.024,
+    "descend": 0.11,
+    "lift_off": 0.083,
+    "reorient": 0.0,
+    "withdraw_lift": 0.053,
+    "lift": 0.029,
+    "level": 0.019
+   },
+   "dynamic": null,
+   "result_sha256": "73cfb585d6108aec18d4d149a053a8a623f05105508d3bea98c89d6abe70db54",
+   "screen_sha256": "424b3f9182a6062b5dcdb46dfa288e8db08483cd7ba4779c700be3f89d0fbbaf"
+  },
+  {
+   "seed": 36,
+   "built": true,
+   "model": "MeasuringCup006",
+   "drawer": "stack_4_main_group_2",
+   "cup_length_m": 0.1908479263676604,
+   "cup_height_m": 0.06473693637017586,
+   "cup_under_counter_m": 0.09431949623653535,
+   "exposed_share": 0.06806282722513089,
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "lateral:arm_clearance": 20
+    },
+    "nearest": [
+     0.0258,
+     "main_group_2_door_g1"
+    ]
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.027,
+   "static_best_clear_m": 0.02693949046648558,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "2a83f672bf37d165cc7417c98c4cbb56ae1f8b0cd3dc03ff5c33fc2a536f4924",
+   "screen_sha256": "0426ec12cd9a49a31b8704e9f483e2142c8a6452ef206f58a0086ade053aeec4"
+  },
+  {
+   "seed": 37,
+   "built": true,
+   "model": "MeasuringCup005",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.14308178727068122,
+   "cup_height_m": 0.051882722452654684,
+   "cup_under_counter_m": 0.03914143726135888,
+   "exposed_share": 0.3058216654384672,
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 2,
+    "first_failed": {},
+    "nearest": null
+   },
+   "B": {
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "dynamic_extraction_complete",
+   "error": null,
+   "lift_off_m": 0.04,
+   "static_best_clear_m": 0.04492669876148869,
+   "search": {
+    "grasps": 2,
+    "paths": 360,
+    "accepted_with_margin": 198,
+    "rejections": {
+     "reorient:arm_clearance": 120,
+     "below_required_margin": 36,
+     "withdraw_lift:contact": 6
+    },
+    "best_below_margin": [
+     [
+      0.0006,
+      0.0186,
+      "n_group_4_inner_bottom",
+      0.0214,
+      "_main_group_top_left_0",
+      2,
+      "roll_a",
+      0,
+      0.06,
+      30,
+      20
+     ],
+     [
+      0.0005,
+      0.0185,
+      "n_group_4_inner_bottom",
+      0.0214,
+      "_main_group_top_left_0",
+      2,
+      "roll_a",
+      0,
+      0.0,
+      30,
+      20
+     ]
+    ]
+   },
+   "plan": {
+    "grasp": {
+     "cand": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll": "roll_a",
+     "family": "A"
+    },
+    "path": {
+     "yaw_deg": 0,
+     "dx_m": 0.0,
+     "theta_deg": 20,
+     "sequencing": "pitch_while_withdraw",
+     "phi_deg": 50
+    },
+    "planned": {
+     "min_arm_clear_m": 0.028033766775382163,
+     "min_cup_clear_m": 0.03263424990559229,
+     "min_joint_margin_rad": 0.6337725945794048
+    }
+   },
+   "preflight_failed": [],
+   "approach_joint_steps": {
+    "lateral": 0.038,
+    "transit": 0.017,
+    "pre_grasp": 0.025,
+    "descend": 0.061,
+    "lift_off": 0.029,
+    "reorient": 0.0,
+    "withdraw_lift": 0.029,
+    "lift": 0.063,
+    "level": 0.033
+   },
+   "dynamic": {
+    "steps": 718,
+    "stop": null,
+    "checkpoints": {
+     "grasp": true,
+     "lift": true,
+     "yaw": true,
+     "withdraw": true,
+     "raised": true,
+     "extraction": true
+    },
+    "failed_checkpoint_criteria": {},
+    "first_slip_event": null,
+    "max_grasp_drift_m": 0.00136,
+    "max_grasp_drift_rad": 0.01287,
+    "both_pads_maintained": true,
+    "pads_lost_steps_while_carried": 0,
+    "min_finger_gap_carried_m": 0.01741,
+    "min_carried_cup_clear_m": 0.03299,
+    "min_carried_cup_clear_phase": "withdraw_lift",
+    "min_arm_clear_m": 0.02783,
+    "max_te_mm": 6.64,
+    "max_rot_err_rad": 0.07687,
+    "min_joint_margin_rad": 0.40445,
+    "max_joint_step_rad": 0.02139000000000002,
+    "robot_fixture_contact_steps": 0,
+    "cup_fixture_contact_steps_after_lift_off": 0,
+    "hold": null,
+    "drift_by_phase": {
+     "verify": [
+      5e-05,
+      0.00755
+     ],
+     "lift_off": [
+      0.00044,
+      0.00821
+     ],
+     "lift_off_settle": [
+      0.0005,
+      0.00953
+     ],
+     "cp_lift": [
+      0.00055,
+      0.01193
+     ],
+     "cp_yaw": [
+      0.00058,
+      0.0119
+     ],
+     "withdraw_lift": [
+      0.00088,
+      0.01215
+     ],
+     "cp_withdraw": [
+      0.00092,
+      0.01225
+     ],
+     "lift": [
+      0.00116,
+      0.01269
+     ],
+     "cp_raised": [
+      0.00113,
+      0.01271
+     ],
+     "level": [
+      0.00126,
+      0.01287
+     ],
+     "cp_extraction": [
+      0.00136,
+      0.01283
+     ]
+    },
+    "cleared_lip": true,
+    "pitch": {
+     "planned_peak_deg": 20.204428258500382,
+     "hand_peak_deg": 20.402343005516165,
+     "cup_peak_deg": 20.329545589627944,
+     "max_hand_minus_planned_deg": 2.7700746718330755,
+     "max_cup_minus_hand_deg": 0.19881845591117397,
+     "final_hand_deg": 0.392854998637467,
+     "final_cup_deg": 0.43406038198150215
+    }
+   },
+   "result_sha256": "45546e63302cd83b81f932902326030a94a0e4b9ec4be1055efef87296d41404",
+   "screen_sha256": "d92ea7c90a1157a1373bbf8538708b290d2fe1dbaa8532aab2a115153267e17a"
+  },
+  {
+   "seed": 38,
+   "built": true,
+   "model": "MeasuringCup007",
+   "drawer": "stack_1_main_group_4",
+   "cup_length_m": 0.21134588388064507,
+   "cup_height_m": 0.0745578567020988,
+   "cup_under_counter_m": 0.11530838624503026,
+   "exposed_share": 0.07652399481193256,
+   "A": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 1,
+    "first_failed": {},
+    "nearest": null
+   },
+   "B": {
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "n_L3": 5
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.022,
+   "static_best_clear_m": 0.021983811672919188,
+   "search": {
+    "grasps": 1,
+    "paths": 180,
+    "accepted_with_margin": 0,
+    "rejections": {
+     "reorient:arm_clearance": 60,
+     "reorient:joint_margin": 40,
+     "withdraw_lift:arm_clearance": 30,
+     "below_required_margin": 30,
+     "withdraw_lift:contact": 20
+    },
+    "best_below_margin": [
+     [
+      0.0003,
+      0.0199,
+      "ack_1_main_group_4_top",
+      0.0183,
+      "in_group_4_inner_right",
+      2,
+      "roll_a",
+      0,
+      0.0,
+      35,
+      40
+     ],
+     [
+      0.0003,
+      0.0215,
+      "n_group_4_inner_bottom",
+      0.0183,
+      "in_group_4_inner_right",
+      2,
+      "roll_a",
+      0,
+      0.0,
+      40,
+      40
+     ]
+    ]
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "60c9227e1ef06a9cc487c2706cb06c39c7a6b76b2fbfb1c0d4da5e2defa47bd9",
+   "screen_sha256": "11c1ddfd7e3a3fa74242538e553c050b156bb987ea01f756b1c1448abd607d33"
+  },
+  {
+   "seed": 39,
+   "built": true,
+   "model": "MeasuringCup003",
+   "drawer": "stack_4_main_group_2",
+   "cup_length_m": 0.15189449776284702,
+   "cup_height_m": 0.059292778882603314,
+   "cup_under_counter_m": 0.042438840499093855,
+   "exposed_share": 0.41181229773462785,
+   "A": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0,
+    "first_failed": {
+     "lateral:arm_clearance": 74
+    },
+    "nearest": [
+     0.0179,
+     "main_group_2_door_g1"
+    ]
+   },
+   "B": {
+    "L1": false,
+    "L2": false,
+    "L3": false,
+    "n_L3": 0
+   },
+   "outcome": "no_plan",
+   "error": null,
+   "lift_off_m": 0.04,
+   "static_best_clear_m": 0.0443858681489325,
+   "search": {
+    "grasps": 0,
+    "paths": 0,
+    "accepted_with_margin": 0,
+    "rejections": {},
+    "best_below_margin": []
+   },
+   "plan": null,
+   "preflight_failed": null,
+   "approach_joint_steps": null,
+   "dynamic": null,
+   "result_sha256": "d699041eccac9e664b9b8a2e99d41ee6a3c6165280433b66fdf3a1d7616f541b",
+   "screen_sha256": "35436191ed6ecc2d9e8a668aa656b55127be2a8902b1ec0890a8f5feb1999e28"
+  }
+ ],
+ "trace_sha256": {
+  "trace_31.json": "05aba3abd0a705a6810e0ebfe44343b1602c8d03c079166832bc3ded5206bb43",
+  "trace_37.json": "a3d2185749691c87fe205f649c3d54fd3ffff74ada36793e2f03e754573a9af8"
+ }
+}

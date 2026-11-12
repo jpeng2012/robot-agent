@@ -1,0 +1,41 @@
+{
+ "registration_sha256": "44ffb2dcc8afd6a9008c88b1db034b8254fb33e9fbb4cac8b1e0c5323aa0b2f7",
+ "raw_sha256": {
+  "candidates.json": "b153f973710695f5fd284693427b2da0f96fe43b25be7a467e15fbfcd7fa4261",
+  "control_18b_fault_arm_clearance.json": "7f7c57a8a3cc3a4a3e83467f48f556c58afada390d8860bba34ba846e186a86d",
+  "control_18b_fault_clearance.json": "d8ec14d2fbc27acc0200deeb87e3f9489e12b6686e4ef1c9247c61f193359931",
+  "control_18b_fault_tracking.json": "31733717e54fbcccad261c073ff1d3939b74992cb0c8d5c8617261f2cb17f85a",
+  "control_18b_guard.json": "543726a0015acfd89a2d76e47bf71511ca308ff6033fbdf7282af6f0e771b241",
+  "control_18b_stageA.json": "7f1b44ab601ce33f6181643bb54a5bb99a972f29a676131ba5803d9a304dd9bd",
+  "stageA_15.json": "9255390425db54c8b721f88d03e25c2a590fdf23e0ebb244413aadc03c56c08f",
+  "stageA_16.json": "1e4ad4a9a40115e14842256736619a0903c26289ecb15eb58912baa6e807c322",
+  "stageA_7.json": "692ca65601e5ba637c5bc7d57f4e944059c45275b824a72b58bec4dd12fdedec",
+  "stageB_15.json": "5b480d722466c9b934de4fd30670023c15c1704085cf4ef88e5a070468b00dce",
+  "stageB_16.json": "3505e8bbe828073f88b83c9477e0c48a368e9936da3206ccbb2540aff37f1d5b",
+  "stageB_7.json": "192a1ddddaa696f7487233d3862f3126345b799b60ca9c11c6d65b56826112ec",
+  "trace_control_18b_fault_arm_clearance.json": "c5dc314755d9076ff2ca3b542fb03b7c58bc01c5f9f505c3ba18488e0e276744",
+  "trace_control_18b_fault_clearance.json": "1aa909f1b4e664109e798548102d53c2fc2bcb0b9909366b244cda4033c2dc21",
+  "trace_control_18b_fault_tracking.json": "4a88787f93e51d4da00c27ef25ea42106dd4e735cdc44554da6104f1186b96ee",
+  "trace_control_18b_guard.json": "f0b28c751463932172344c9e489f54cc931fbd2f2500610f7ec8831772afda3a",
+  "trace_control_18b_stageA.json": "fe834c6ace983c143a41e4fa1b1df6d286eac7779b43b9dd956e574a742dbd0b",
+  "trace_stageA_15.json": "0b36ce7c1a1d7250e7c129054c7c6beb12eeae703c8432d36daf84455acc9ae2",
+  "trace_stageA_16.json": "2290634a5840c2dd1694283ebf6c8a822bb64e0d29da60edaa4ad7ab88e79e91",
+  "trace_stageA_7.json": "c4966d7fa6fcfda3ea916b7853021abb4e9ac3e364e9f10d833adc7609cd5242",
+  "trace_stageB_15.json": "b393f6ff908d70bf5791b8ffe5597051d254dbfa270fdecc24356aeed35f43f6",
+  "trace_stageB_16.json": "928c7fa3f6ea9cb2ca469fe9f4f05c93417b1e23c36c5e4337ef213a29f5ac4b",
+  "trace_stageB_7.json": "394a168932548f47185402598c3b4a9b51e84adbed2be4cb2a2e7edf5c06574f"
+ },
+ "outcomes": {
+  "control_18b_fault_arm_clearance": "dynamic_stopped",
+  "control_18b_fault_clearance": "dynamic_stopped",
+  "control_18b_fault_tracking": "dynamic_stopped",
+  "control_18b_guard": "dynamic_extraction_complete",
+  "control_18b_stageA": "stage_a_pass",
+  "stageA_15": "stage_a_pass",
+  "stageA_16": "stage_a_pass",
+  "stageA_7": "stage_a_pass",
+  "stageB_15": "dynamic_stopped",
+  "stageB_16": "dynamic_extraction_complete",
+  "stageB_7": "dynamic_stopped"
+ }
+}
