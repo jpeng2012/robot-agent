@@ -1,5 +1,31 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-12: F044 — autonomous grasp and approach planning, frozen paired evaluation (complete)
+
+- **Scope:** extraction only, scratch simulation only (no registered episode, no placement, no native task success). All
+  monitors, thresholds, physics, robot base and task definition unchanged; frozen F042/F043 files untouched.
+- **Split:** development seeds 0–39; evaluation seeds 40–59 reserved before any tuning and first built in the approved run.
+- **Posture model:** the controller's null-space term makes arm posture close to a function of hand pose. It matches
+  recorded F043 dynamic traces within 0.01–0.02 rad on average; the plain IK continuation was off by up to 1.47 rad.
+- **Planner:** grasp-first generation (floating-gripper prefilter, multi-start goal postures), pre-grasp by retreat with a
+  1 cm margin above the 3 cm free limit, route proposals verified by the unchanged checker, frozen F043 extraction and
+  executor. Selection prefers top-down or 15 mm-deep pinches.
+- **Development (seeds 0–39, scratch dynamic):** 10/40 extractions against 5/40 for F043; 22/40 scenes with a grasp and a
+  verified approach against 10 with a top-down grasp. A 10 mm tilted pinch variant was rejected (slips).
+- **Efficiency cycle (execution only):** blended route tracking plus posture-scheduled speeds. Same 10/40; within 750 steps
+  5 → 10. Cost: peak tracking error 3–6 mm → 12–21 mm (free limit 30 mm).
+- **Frozen paired evaluation (seeds 40–59, one attempt per algorithm per scene):**
+  - F044 **5/20** (46, 52, 53, 55, 59), all within 750 steps; F043 **3/20** (46, 52, 55), none within 750 steps.
+  - F044 funnel: 16 accessible → 15 grasp → 15 approach → 7 plan → 5 dynamic grasp → 5 extraction.
+  - Two F044 monitor stops, both soft with a settled hold: seed 40 (tracking error at the start of the descent, cause not
+    established) and seed 50 (tilted 5 mm pinch slipped). Telemetry in `docs/f044/eval_v1_monitor_stops.json`.
+  - No robot–fixture contact and no arm clearance below the limits in any recorded trace.
+- **Limitations:** held-out n = 20; 4/20 held-out and 12/40 development scenes are blocked at reset by the base position;
+  8/20 held-out scenes have a grasp and approach but no extraction plan; no registered transfer; no native task success.
+- **Verification:** freeze and evaluation manifests in `docs/f044/`; 448 + 93 + 104 F044 evidence files and 647 F042 /
+  569 F043 raw files match their hashes; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `f044_worker.py`, `f044.py`, `f044_eval.py`, `docs/robot_agent_f044_findings.md`, `docs/f044/`.
+
 ## Session 2026-11-12: F043 — measuring-cup extraction skill, registered transfer and fresh-scene test (complete)
 
 - **Scope:** extraction only (no placement, no native task success). Same task and setup as F042; all monitors and thresholds

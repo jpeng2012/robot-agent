@@ -1,0 +1,321 @@
+{
+ "experiment": "F044 autonomous grasp and approach planning: data split and F043 baseline (fixed before any F044 tuning)",
+ "registered_at": "2026-11-12T06:47:18",
+ "git_head": "a5eb307582d22d76bc6bde17309addfdc16c677c",
+ "development_set": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
+ ],
+ "development_note": "all 40 were already built and inspected in F043 (0-19 during development of the F043 algorithm, 20-39 in its fresh-scene test)",
+ "evaluation_set": [
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "evaluation_note": "never built or inspected; not to be touched until a frozen F044 evaluation is approved",
+ "task": "native PickPlaceDrawerToCounter, layout 1 / style 1, PandaOmron, native base placement, measuring_cup pinned; extraction only",
+ "baseline": {
+  "algorithm": "frozen F043 (f043_auto_worker.py)",
+  "sha256": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "per_scene": {
+   "0": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "1": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "2": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "3": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "4": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "5": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "6": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "7": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "dynamic_extraction_complete"
+   },
+   "8": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "9": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "preflight_failed_no_dynamics"
+   },
+   "10": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "11": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "12": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "13": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "14": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "15": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "dynamic_extraction_complete"
+   },
+   "16": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "dynamic_extraction_complete"
+   },
+   "17": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "18": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "dynamic_extraction_complete"
+   },
+   "19": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan (no top-down grasp)"
+   },
+   "20": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "no_plan"
+   },
+   "21": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "22": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "23": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "24": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "25": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "26": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "27": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "28": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "29": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "30": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "31": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "dynamic_stopped"
+   },
+   "32": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "33": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "34": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "35": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "preflight_failed_no_dynamics"
+   },
+   "36": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   },
+   "37": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "dynamic_extraction_complete"
+   },
+   "38": {
+    "top_down_pregrasp": true,
+    "top_down_grasp": true,
+    "outcome": "no_plan"
+   },
+   "39": {
+    "top_down_pregrasp": false,
+    "top_down_grasp": false,
+    "outcome": "no_plan"
+   }
+  },
+  "counts": {
+   "scenes": 40,
+   "top_down_pregrasp_reachable": 27,
+   "top_down_grasp": 10,
+   "dynamic_extraction_complete": 5,
+   "complete_seeds": [
+    7,
+    15,
+    16,
+    18,
+    37
+   ]
+  },
+  "sources": [
+   "traces/f043_p1_v1/summary.json",
+   "traces/f043_frozen_v1/summary.json",
+   "traces/f043_gen_v1/summary.json"
+  ]
+ },
+ "fixed": [
+  "simulator physics, robot geometry, task definition, native predicate",
+  "all F042/F043 monitors and thresholds (arm clearance 0.03/0.018 m, carried-cup 0.018 m, joint margin 0.05 rad, tracking, slip, contact rules)",
+  "F043 executor and extraction controller as the baseline"
+ ],
+ "frozen_f043_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6"
+ }
+}

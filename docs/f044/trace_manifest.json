@@ -1,0 +1,39 @@
+{
+ "note": "F044 trace manifest index. Raw traces are gitignored; they are pinned by the manifests listed here.",
+ "manifests": {
+  "docs/f044/freeze_v1.json": "4ab3138272ea36152d6a59f92e49ae14aaf9dd8d87dbed7d04a117893b7d2465",
+  "docs/f044/eval_v1_manifest.json": "2727e2e8ab4dca472ff4f204e7207fe4a86c716b74f80ffb9e925b41ee717610",
+  "docs/f044/baseline_v1_manifest.json": "90e9a5609638bba0510640a8efedb0842f3a007ef0da4475520953ad13f5db7b",
+  "docs/f044/eval_v1_registration.json": "5436bb000399fac4a04d8fe25a8a90988c3a2306c7236432873aa2c13fb1d774",
+  "docs/f044/eval_v1_summary.json": "0903e6792de0eeea76c523dd253cda691b2659bcc682b706493560639b0fa484",
+  "docs/f044/split_and_baseline.json": "5b68d269111476633f6509ba8558b1ac8def88db1af4c32e34e11bf100029c04",
+  "docs/f044/eval_v1_monitor_stops.json": "99d3feaa9d5dd69ece1ae39ba9a3b20cd01331d7dd49ffb45da4e048e49c1a62",
+  "docs/f044/pip_freeze.txt": "55e0960da35bd153947372b6496a74eb4441430a5b3abd8e969683fb05114b8c",
+  "docs/f044/baseline_v1_f044_worker.py.txt": "a3fda506023e1e7308e0f08451a95c18b80cf35f64307d9594efed837ef57cf4"
+ },
+ "scripts_sha256": {
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2"
+ },
+ "verified_at_closeout": {
+  "freeze_raw": [
+   448,
+   448
+  ],
+  "evaluation": [
+   93,
+   93
+  ],
+  "pre_optimization_baseline": [
+   104,
+   104
+  ]
+ },
+ "evidence_kinds": {
+  "geometric": "grasp, approach and extraction-plan stages (posture-model kinematics, swept-path checker)",
+  "scratch_dynamic": "dynamic grasp and extraction stages (re-implemented controller and gripper on a scratch copy)",
+  "registered_simulation": "none in F044",
+  "native_task_success": "none in F044"
+ }
+}

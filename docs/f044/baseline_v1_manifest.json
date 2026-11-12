@@ -1,0 +1,401 @@
+{
+ "note": "F044 pre-optimization baseline (iteration 2 settings), snapshot before the efficiency cycle",
+ "created": "2026-11-12T08:22:28",
+ "code_sha256": {
+  "f044_worker.py": "a3fda506023e1e7308e0f08451a95c18b80cf35f64307d9594efed837ef57cf4",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003"
+ },
+ "copies": "traces/f044/baseline_v1/{f044_worker.py,f044.py}",
+ "results_sha256": {
+  "traces/f044/a2/seed_0.json": "d07f8f3a095009804a62825a83afe808a421a7d2b023d9eb63845160b6dfcdd1",
+  "traces/f044/a2/seed_12.json": "d2d4643f89d6a2dbf20486b219e866a6dff84bba565d8bc5cedb3c6ce1537525",
+  "traces/f044/a2/seed_15.json": "b42dd2399de7e5d0da715d7b180f80f8880a1a5d0bf2fd96ee6bc56c9f00b66d",
+  "traces/f044/a2/seed_16.json": "0f14a6f3e323137ec7b36a50dd464fe2a394ef4ee82994c04a5cf202b3ae6df2",
+  "traces/f044/a2/seed_17.json": "0c62d12c4e2d5bac5afab6f069b2d32bdd1ee1ee1071dc4c6e75e66aef79b1fa",
+  "traces/f044/a2/seed_18.json": "a621ed1d2b9456eb194b0f1cf072100a91d3d8dffbddc9ae664379abf1cb0c79",
+  "traces/f044/a2/seed_2.json": "d8cd3d7834dc6a57f79c9e22616ef799abd3a59616a5af67b6aa08342ce9d282",
+  "traces/f044/a2/seed_20.json": "602d2a6ecd62db24c55d7cce838d808aaaf1965d2f5484add34c61d0a323c04e",
+  "traces/f044/a2/seed_21.json": "b1bfe3abc4997ef73af59d952bf3ab930a02f7a219ef6d8ea756b5d7e8a0b310",
+  "traces/f044/a2/seed_23.json": "344c7605df61bc9974119729d2a2689c7dda7308c6f46ab1db82bf607b286550",
+  "traces/f044/a2/seed_24.json": "43bd351a4c9a1fbe01722be0228405858551d4ffede2991a8cbb086089aeabe8",
+  "traces/f044/a2/seed_29.json": "31e66e4596c48b4a547f10935eabf67d4c2169c910ba27e3fbbe616f96fad32e",
+  "traces/f044/a2/seed_30.json": "a03c3537c676f3c282e7055afd0849438ee3769d3c39889a488761ae3f0f2fa3",
+  "traces/f044/a2/seed_31.json": "ac58e5e532d2eee9fe5ca86528d7678c6b5b15f0e1dbea23a809b59aff1a3d72",
+  "traces/f044/a2/seed_32.json": "65400fb668ee8c195aed4730f10648bd3064e607d6d801caadfec05792f05bc4",
+  "traces/f044/a2/seed_34.json": "aaa0eda9c92bb67275b0b1be422088504d3aa467df4ea4388a78e531e5343432",
+  "traces/f044/a2/seed_35.json": "a6cce50acdf616ee82a3e4f9180512334473f5e09eb8b8e5b102fdd70ce48ffa",
+  "traces/f044/a2/seed_37.json": "e1bc9dc5c16b89c8065f2b1a7482eb87e100b7a4969e91ccbbeb8c02d5ade34b",
+  "traces/f044/a2/seed_38.json": "7c109f1b86ef28b3f224e18d4e572789a8b869345d1e87541c0c51354f6e9c05",
+  "traces/f044/a2/seed_6.json": "6d485eb4a588ebc49d77cfa282c3e634dc4d595ba951240d8789787df48cb3cb",
+  "traces/f044/a2/seed_7.json": "cc6a6519f668c242cf1b09f04517b6fff45db1bd84f4d990d2bbd08fb0362fc3",
+  "traces/f044/a2/seed_9.json": "6e9b925a00b22188b192672b5ba793adf9cd60f8cb2c804e244829bc92f92ee1",
+  "traces/f044/a2/trace_0.json": "9c0e061961309ee5cdb9797386736b385ddc7fb1e2d1597a681c1da07dc25249",
+  "traces/f044/a2/trace_15.json": "6c8cd29ca05920d1707dd033e6489cdd86ad7e881e4046d0fbf7e38dbb2f71ca",
+  "traces/f044/a2/trace_16.json": "547c82583be40b80790f397e523f0243943170d683b3dd1de81d636cfbb52c77",
+  "traces/f044/a2/trace_18.json": "db5ee2cd4de2f66dec81b77ea55d8880d452e206a9fd820a163ad6292a7fcc95",
+  "traces/f044/a2/trace_20.json": "2f1061c58d4a0889f606577edee4848e5093a362cef3fb6e2baeddd6eabfa854",
+  "traces/f044/a2/trace_21.json": "7e67fcd84ead25712ec5eecb5aca43a8735ff4dc0f22410c93c8ee5c3b517f0d",
+  "traces/f044/a2/trace_24.json": "37222b40ce3afdf7b4e4327f6e7fc8cbacf3d82c5d55fa5051ecb6427f2da9dd",
+  "traces/f044/a2/trace_29.json": "ff0c7c4d022500acec999f13d4215149bfb334f627e859a6cf68effb5452c0e9",
+  "traces/f044/a2/trace_31.json": "d180a25b80a756f39d7480014b0e7e39a03ca41076f1adaf0adc9e7c93771ca4",
+  "traces/f044/a2/trace_35.json": "6ca6ff939e857c5a39b4d963bdba3756f2f616773bed4493e1654e5c1fbb841d",
+  "traces/f044/a2/trace_37.json": "92c3e1e25825b79b77146662def858b8636b30776fa96e059c455c12b25e1abe",
+  "traces/f044/a2/trace_38.json": "003e9f96ce21790bb7cd36c7063089faa35e0de49c6d27597672bbbfcf5500db",
+  "traces/f044/a2/trace_7.json": "3f443612fcca456b9ba3b51823fef7c9af07f4b528f2d85de6c01c88597806da",
+  "traces/f044/a2/trace_9.json": "265fbe9115553effbf00865b7b7fb228e4462e33f6d31690c8147917a7e14bcc",
+  "traces/f044/g4/seed_0.json": "ceb48129ea367a0167794e0764bd4abc6ed21c720bbcacd85947efd3f06adefd",
+  "traces/f044/g4/seed_1.json": "4a183cb23bfe1b68fc52bc010c0b5408a4454204fc4053359c8120ff6fe9ada0",
+  "traces/f044/g4/seed_10.json": "dcf3f1dbe56484bd6358a7affe895ee8fa657077d1accea4f509bae0bf005df4",
+  "traces/f044/g4/seed_11.json": "1d039467e22c89fb8a14d7a302779a0841a97ed004534956acfc823a5221900a",
+  "traces/f044/g4/seed_12.json": "98bc88bab5506f4a22234a11badab80575f46ed040bbe267b2744c467dcece63",
+  "traces/f044/g4/seed_13.json": "40cc8a2012774afccba9e8deda44c7298ac0c72461635d74dd7cfac0bd6df966",
+  "traces/f044/g4/seed_14.json": "34a0663873ccb8f09b6f00175f1ec99bd80134cad7049975440077fc134e92de",
+  "traces/f044/g4/seed_15.json": "0dbdf096dff6fd19f2a02a6a86bc56fac98afc342a4429643a8eb00630dbd837",
+  "traces/f044/g4/seed_16.json": "e11dcd5bc08b57569cda1a41d5f309a1a2b4bd8c4cb501ca9e7e6d8b780efcd5",
+  "traces/f044/g4/seed_17.json": "d22a8a5ad0072d7d1de8fc6abe3ad282ded12b6338f26373d94b06527127f16d",
+  "traces/f044/g4/seed_18.json": "3d8aa3336e3f38be7b0b0d4b910959d8a9a9e074754a34e4a55056ce5954acdc",
+  "traces/f044/g4/seed_19.json": "9c418186557fba852a3e630791fd309e7955a3424854261e9f3cbd792de934bb",
+  "traces/f044/g4/seed_2.json": "857f20b018a8797b5c055b6ae5f10bda53d9f5aa4d971daa025450fb8fb93957",
+  "traces/f044/g4/seed_20.json": "6cd8081144b8b6db58440bf8f797e3b4c222199152653e63b6427f5996103b54",
+  "traces/f044/g4/seed_21.json": "f66a7f934c4523653748522d914e2bfa0a6001701a618f7df50b455ce28caeb5",
+  "traces/f044/g4/seed_22.json": "2a24d8cedfaef1d2988193ae72b950f24275c05b6fa9854a9a788d0403d0d82f",
+  "traces/f044/g4/seed_23.json": "32c17ad046cbc9b7be139c9d0d31ce33e7543cde55d46275d8de0e7dedd8f601",
+  "traces/f044/g4/seed_24.json": "2c22b67c0ef4774cebd571c3cea29f182101a5cc0d3013e8c3cffb656d8b8640",
+  "traces/f044/g4/seed_25.json": "94f0f7eb38da61db5662cfb3c4bef1b1d4fcb74b267a8bde5b4e6bcefda05257",
+  "traces/f044/g4/seed_26.json": "b13598765bbc07a9b3000c1ffd3684d4cb17cd0949ab5bd6280e7dc0ab5657b6",
+  "traces/f044/g4/seed_27.json": "3bb674d396ed585287c4c05ff613ceab851d2440c3521d47b1e9e2630b1ba986",
+  "traces/f044/g4/seed_28.json": "e7613d46997d841a013197251289df5fddea3028b944f2ebb9af60cc2baab6ab",
+  "traces/f044/g4/seed_29.json": "7b01804a798723f6d3f26bf88102120d2d2fece2df40cc6d5285abc080d02f76",
+  "traces/f044/g4/seed_3.json": "4bbd909ab832d45ea23a56fe705f3d761712caa949cc67da014f52c403c6b1e4",
+  "traces/f044/g4/seed_30.json": "d2adef6bda786375bd079ab13b6a29a543f399c299f0a5e4766d958ab5528c6a",
+  "traces/f044/g4/seed_31.json": "b3150c4d8b9836162e6c57dc24f39baa7dfd093540e48fc5e194b5fbb617f668",
+  "traces/f044/g4/seed_32.json": "60e7b7f1451d4995387fe8231d79c34d3dbc6e338b3167e7c23415035a5a4233",
+  "traces/f044/g4/seed_33.json": "3ed613eb384e9020113e4cd1eb26e0f90dbd764c8819b20d477ea8c6ab4c2ba3",
+  "traces/f044/g4/seed_34.json": "3f7c9ff009db145be3f9696c73a0b12f7e2ee30d17ade5756e2a73b6816945f2",
+  "traces/f044/g4/seed_35.json": "6cda4e944c219271acc1f7d1298896dc5a13ae4b4b34c4ee80afb096abae23d0",
+  "traces/f044/g4/seed_36.json": "9fb9e0c63b6d628e65d02fc339e538bcb3738dee355d467332c8c73edd232236",
+  "traces/f044/g4/seed_37.json": "1f9e845b1eae13780d822aa2978591215d9cc553a106b8017c1823926ea78c32",
+  "traces/f044/g4/seed_38.json": "6118a44ec0673fde7b7e7c45565b1558ed9aaaea0b214a1f8bbb955715d8029d",
+  "traces/f044/g4/seed_39.json": "36e756a085741545ccad230ecb29683ccbbfd9080aa42fb9fbdbf0b901d0bd32",
+  "traces/f044/g4/seed_4.json": "581ba5f8b83534689c847714ddbdfc9a954fd2f292b7d1f60f139fee0382fd2d",
+  "traces/f044/g4/seed_5.json": "a0427d364c321cd82c27c120aa02700020546c41106d82e6c0f1b5eb26d2577e",
+  "traces/f044/g4/seed_6.json": "fc1666f502cb4bd97f4237260126cb4dc57b80030ad5b12feda52a26d10e186a",
+  "traces/f044/g4/seed_7.json": "ce3d19807c453dccf5dfd7c8d1db2b22d651a1343d3df2ff8a31adb2712bc9d0",
+  "traces/f044/g4/seed_8.json": "6fb32566edfffbc1c4fe79ba91fc524d2e4aa121c7ed8358fe6283b3c9c3e657",
+  "traces/f044/g4/seed_9.json": "cc48d11dd0b0fe8d70c7406e6c3f3d6097dc3ffb2cc39ad5efda32039a05b6bc",
+  "traces/f044/g5/seed_0.json": "174379b63d4d6a3bfd0377685c98990fa8fe833f4d5b6eac554053570f596038",
+  "traces/f044/g5/seed_1.json": "a83ea4740c6e184a1c52ed61d8d366094099316eaaf838a78ac8f52f16762b00",
+  "traces/f044/g5/seed_12.json": "0040661f99d22bb39506954322765692946005e7eebfe7a7a2f7fbaecf4a3fdd",
+  "traces/f044/g5/seed_14.json": "d6f31a845b8803b6b8a74c83f7a4c4f3333e7eafbee39a793e69b0e5a5ea74ba",
+  "traces/f044/g5/seed_15.json": "45d03caa3bd9ef20187f32deb6ccad5358edd4d74bec57dc4d1ce67f396f87b0",
+  "traces/f044/g5/seed_16.json": "4d3721c84b6ab917e4af733a6f0e9fad526092c612ebf8862fe7422a995f0d17",
+  "traces/f044/g5/seed_17.json": "0f781ed668656a5211108e1b040e3823f71955c172bd3e552ee543f64d52d9c1",
+  "traces/f044/g5/seed_18.json": "5b1fe94f0813cc1151cb33baf2e9673cc5f05de97b41c2b0b804d80ef716caab",
+  "traces/f044/g5/seed_19.json": "ff4edd94827fdcf9b22cbedef9fa6a0623818e8deff4d9fda894107d51e6c79e",
+  "traces/f044/g5/seed_2.json": "d13960db2478eafc4868ff15edf1f1771d5bdde97f0b5b4a730812a1fcdef1fa",
+  "traces/f044/g5/seed_20.json": "06c67ed99da072d4a6950dfb0946ae85a7b619a7db59909d7fca8dc7bc63def3",
+  "traces/f044/g5/seed_21.json": "e36c653d744286fdf95feffd011e0081286df87876f5d361e3ba958dd1dc8c0c",
+  "traces/f044/g5/seed_23.json": "f04f66da4c064d213c52182bd51d85188b41397f9fc01d25290c9eaf66e438c2",
+  "traces/f044/g5/seed_24.json": "850c9f30a2cc6b48520d2952e65161f4fcc65143c5f70defdc1545b44dcfbabd",
+  "traces/f044/g5/seed_25.json": "55c9fff7b51d41f39724e3bf3292a56a7589d502ca083f38bfffb2a6bab50ee0",
+  "traces/f044/g5/seed_26.json": "a94a5d5eeeb7c6cc7e12bef992d5fa39b95045996852edcab61e75019da959cf",
+  "traces/f044/g5/seed_28.json": "fec9ec5d24e60ca015155fd8070039fa502b0bbfe3841e2f1e94ec6e85ee9adb",
+  "traces/f044/g5/seed_29.json": "3d41afdf2eb6a6618394504e9e4492b38fb6d659b0c0143d2c8346a82953124e",
+  "traces/f044/g5/seed_30.json": "6cfbbe3b980bd2f4a79be660ee5c2c4bb230b7eecbf69aef49e4c20bdb0d59a5",
+  "traces/f044/g5/seed_31.json": "b1c055fb7d500df4f0f0d098f354d8fe44b98cb7159ccb4820e0fffea77575f2",
+  "traces/f044/g5/seed_32.json": "0edf15a523ef45532a8eb2410252ead3d9d25d0ffe1bddbb57e4f20118a0e8d6",
+  "traces/f044/g5/seed_34.json": "3e7dfea2fdce566014390c273285e1f3e0a36566192c7eea4d03edd2d8ee30e5",
+  "traces/f044/g5/seed_35.json": "0b2bc9aa8d2064fa8eba3b4a47b08fccf3157d3544acce05eb7ddd8d6ebecabc",
+  "traces/f044/g5/seed_37.json": "d6610dbcb208c04df7002cd353b7aee6cec64c2130856e5d51019d07f5a3f503",
+  "traces/f044/g5/seed_38.json": "cc12dfc73c7f37db4d21238adc506ea53f5f32893ddc5249336b9f4eff54e6d8",
+  "traces/f044/g5/seed_6.json": "bae63639ebf9595182d0bdb61221adbaf538eafc419b2792778b5ad62ca2b462",
+  "traces/f044/g5/seed_7.json": "a5f64481b77700540f5dcb6e9aea2dee82735df941871ea847b8ef247891489b",
+  "traces/f044/g5/seed_9.json": "95fe50ecd51827c191b8dae009d9dc39ff81d7ab9b1322cc1d8a401dfd5ea794"
+ },
+ "per_scene": {
+  "0": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 779
+  },
+  "12": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "15": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 708
+  },
+  "16": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 772
+  },
+  "17": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "18": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 648
+  },
+  "2": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "20": {
+   "outcome": "dynamic_stopped",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": false
+   },
+   "steps": 466
+  },
+  "21": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 785
+  },
+  "23": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "24": {
+   "outcome": "dynamic_stopped",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": false
+   },
+   "steps": 366
+  },
+  "29": {
+   "outcome": "dynamic_stopped",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": false
+   },
+   "steps": 456
+  },
+  "30": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "31": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 768
+  },
+  "32": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "34": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "35": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 702
+  },
+  "37": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 846
+  },
+  "38": {
+   "outcome": "dynamic_stopped",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": false
+   },
+   "steps": 313
+  },
+  "6": {
+   "outcome": "no_extraction_plan",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false
+   },
+   "steps": null
+  },
+  "7": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 732
+  },
+  "9": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true
+   },
+   "steps": 624
+  }
+ },
+ "complete_1050": [
+  0,
+  7,
+  9,
+  15,
+  16,
+  18,
+  21,
+  31,
+  35,
+  37
+ ],
+ "complete_750": [
+  7,
+  9,
+  15,
+  18,
+  35
+ ],
+ "not_run_in_a2": "18 scenes: 12 blocked at reset, 6 without a grasp (see g4/g5)"
+}

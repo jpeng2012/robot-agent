@@ -706,6 +706,30 @@
         "docs/f043/",
         "docs/f043/trace_manifest.json"
       ]
+    },
+    {
+      "id": "F044",
+      "title": "Autonomous grasp and approach planning: posture-model planner, efficiency cycle, frozen paired evaluation against F043 on held-out scenes (scratch extraction only)",
+      "status": "complete",
+      "acceptance": [
+        "Split fixed before tuning: development seeds 0-39 (F043 baseline 5/40 extractions), evaluation seeds 40-59 reserved and never built until the approved run",
+        "Posture model (geometric): the OSC null-space term makes arm posture close to a function of hand pose; against recorded F043 dynamic traces of seeds 18 and 7 it predicts joints within 0.02 / 0.012 rad on average (0.24 / 0.36 rad transient), where the plain IK continuation of the F042/F043 checker was off by up to 1.47 rad",
+        "Planner (geometric): grasp-first generation with a floating-gripper prefilter, multi-start goal postures, retreat-based pre-grasp with 1 cm margin above the 3 cm free limit, route proposals verified by the unchanged swept-path checker -> 22/40 development scenes with a grasp and a collision-free continuous approach (F043: 10 with a top-down grasp)",
+        "Development (scratch dynamic, 3 iterations): 10/40 extractions (0, 7, 9, 15, 16, 18, 21, 31, 35, 37) against 5/40; all five F043 scenes retained; a 10 mm tilted pinch variant was tried and rejected (7/40)",
+        "Efficiency cycle (scratch dynamic, execution only): blended route tracking and posture-scheduled descent and free-route speed -> same 10/40, within 750 steps 5 -> 10 (575-742 steps); peak path-tracking error rose from 3-6 mm to 12-21 mm (free limit 30 mm)",
+        "Frozen paired evaluation (seeds 40-59, scratch dynamic, one attempt per algorithm per scene, approved registration): F044 5/20 (46, 52, 53, 55, 59), all within 750 steps (584-693); F043 3/20 (46, 52, 55), none within 750 (876-938); recovered 53, 59; no regression",
+        "F044 held-out funnel: 16 accessible -> 15 grasp -> 15 approach -> 7 extraction plan -> 5 dynamic grasp -> 5 extraction; failures: 4 blocked at reset, 1 no grasp, 8 no extraction plan, 2 monitor stops (seed 40 tracking error at the start of the descent; seed 50 slip of a tilted 5 mm pinch), both soft stops with a settled hold",
+        "Safety on held-out runs: no robot-fixture contact and no arm clearance below the limits in any recorded trace; F044 successes: arm clearance 2.39-3.28 cm, carried-cup clearance 1.92-2.56 cm (limit 1.8 cm)"
+      ],
+      "verification": "Frozen code (f044_worker.py cd7764f5..., f044.py, f044_eval.py), the 18-file F042/F043 import chain, defaults, simulator revisions and the package list were hashed in docs/f044/freeze_v1.json and verified before and after the evaluation; registration approved by the user, with the unapproved hash recorded; no tuning, retry or substitution. Evidence hashes: docs/f044/eval_v1_manifest.json (93 files), freeze (448 files), pre-optimization baseline (104 files); all verified at closeout together with 647 F042 and 569 F043 raw files. Regression: 625 passed, 3 skipped.",
+      "notes": "Extraction only, scratch simulation only: no registered episode, no placement, no native RoboCasa task success. All thresholds, monitors, physics, robot base and task definition unchanged. Development numbers (seeds 0-39) were used for tuning; only the seeds 40-59 result is a held-out estimate (n = 20). Limits: scenes blocked at reset by the base position (link 1 inside the 3 cm rule before any motion); the F043 extraction path family has no plan from most tilted grasps; tilted shallow pinches slip; reduced tracking margin from route blending; the seed 40 stop is unexplained; runtime uses simulator cup pose and geometry.",
+      "artifacts": [
+        "f044_worker.py",
+        "f044.py",
+        "f044_eval.py",
+        "docs/robot_agent_f044_findings.md",
+        "docs/f044/"
+      ]
     }
   ],
   "backlog": [
@@ -793,7 +817,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F043 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F044 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -813,8 +837,9 @@
       "docs/robot_agent_f040_findings.md",
       "docs/robot_agent_f041_findings.md",
       "docs/robot_agent_f042_findings.md",
-      "docs/robot_agent_f043_findings.md"
+      "docs/robot_agent_f043_findings.md",
+      "docs/robot_agent_f044_findings.md"
     ],
-    "next_research_direction": "undecided. F043 shows the scripted extraction skill transfers from scratch to registered simulation on its four development-block scenes but does not generalise (1/20 on fresh scenes). The dominant losses are upstream of the skill: no top-down grasp from the fixed base on about three quarters of scenes, then joint-margin, arm-clearance, approach-continuity and pinch-retention failures. Candidate directions, none started: base placement or initial arm configuration as a planned variable; a grasp that holds heavier cups (deeper or different contact); approach-continuity in the planner; appending the F042 placement to reach native task success on the four transferred scenes."
+    "next_research_direction": "undecided. F044 raised held-out scratch extraction from 3/20 to 5/20 and brought it inside the 750-step limit, but most scenes still fail upstream or in extraction planning. Candidate directions, none started: (1) base repositioning or a safety-contract decision for scenes blocked at reset by link 1 (12/40 development, 4/20 held-out); (2) an extraction path family that works from tilted grasps (8/20 held-out have a grasp and approach but no plan); (3) a more secure grasp for tilted approaches and heavier cups; (4) registered transfer of the F044 successes and appending F042 placement for native task success; (5) diagnosing the seed 40 descent tracking stop."
   }
 }

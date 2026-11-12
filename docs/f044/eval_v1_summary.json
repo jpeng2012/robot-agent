@@ -1,0 +1,546 @@
+{
+ "scenes": 20,
+ "totals": {
+  "f043": {
+   "accessible": 16,
+   "grasp": 7,
+   "extraction_plan": 4,
+   "dynamic_grasp": 3,
+   "dynamic_extraction": 3,
+   "complete_1050": 3,
+   "complete_750": 0
+  },
+  "f044": {
+   "accessible": 16,
+   "grasp": 15,
+   "approach": 15,
+   "dynamic_grasp": 5,
+   "extraction_plan": 7,
+   "dynamic_extraction": 5,
+   "complete_1050": 5,
+   "complete_750": 5
+  }
+ },
+ "rows": {
+  "40": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": true,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "preflight_failed_no_dynamics",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": true,
+    "dynamic_extraction": false,
+    "steps": 155,
+    "outcome": "dynamic_stopped",
+    "n_grasps": 40,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "41": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 2,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "42": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 1,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "43": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 2,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "44": {
+   "f043": {
+    "accessible": false,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": false,
+    "grasp": false,
+    "approach": false,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "blocked_at_reset",
+    "n_grasps": 0,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "45": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 3,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "46": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true,
+    "steps": 915,
+    "outcome": "dynamic_extraction_complete",
+    "complete_1050": true,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true,
+    "steps": 693,
+    "outcome": "dynamic_extraction_complete",
+    "n_grasps": 81,
+    "complete_1050": true,
+    "complete_750": true
+   }
+  },
+  "47": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": false,
+    "approach": false,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_grasp_or_approach",
+    "n_grasps": 0,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "48": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 1,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "49": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 36,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "50": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": true,
+    "dynamic_extraction": false,
+    "steps": 319,
+    "outcome": "dynamic_stopped",
+    "n_grasps": 13,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "51": {
+   "f043": {
+    "accessible": false,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": false,
+    "grasp": false,
+    "approach": false,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "blocked_at_reset",
+    "n_grasps": 0,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "52": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true,
+    "steps": 938,
+    "outcome": "dynamic_extraction_complete",
+    "complete_1050": true,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true,
+    "steps": 659,
+    "outcome": "dynamic_extraction_complete",
+    "n_grasps": 84,
+    "complete_1050": true,
+    "complete_750": true
+   }
+  },
+  "53": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true,
+    "steps": 622,
+    "outcome": "dynamic_extraction_complete",
+    "n_grasps": 50,
+    "complete_1050": true,
+    "complete_750": true
+   }
+  },
+  "54": {
+   "f043": {
+    "accessible": false,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": false,
+    "grasp": false,
+    "approach": false,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "blocked_at_reset",
+    "n_grasps": 0,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "55": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true,
+    "steps": 876,
+    "outcome": "dynamic_extraction_complete",
+    "complete_1050": true,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true,
+    "steps": 657,
+    "outcome": "dynamic_extraction_complete",
+    "n_grasps": 106,
+    "complete_1050": true,
+    "complete_750": true
+   }
+  },
+  "56": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 1,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "57": {
+   "f043": {
+    "accessible": true,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_extraction_plan",
+    "n_grasps": 10,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "58": {
+   "f043": {
+    "accessible": false,
+    "grasp": false,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": false,
+    "grasp": false,
+    "approach": false,
+    "dynamic_grasp": false,
+    "extraction_plan": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "blocked_at_reset",
+    "n_grasps": 0,
+    "complete_1050": false,
+    "complete_750": false
+   }
+  },
+  "59": {
+   "f043": {
+    "accessible": true,
+    "grasp": true,
+    "extraction_plan": false,
+    "dynamic_grasp": false,
+    "dynamic_extraction": false,
+    "steps": null,
+    "outcome": "no_plan",
+    "complete_1050": false,
+    "complete_750": false
+   },
+   "f044": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "dynamic_grasp": true,
+    "extraction_plan": true,
+    "dynamic_extraction": true,
+    "steps": 584,
+    "outcome": "dynamic_extraction_complete",
+    "n_grasps": 111,
+    "complete_1050": true,
+    "complete_750": true
+   }
+  }
+ }
+}
