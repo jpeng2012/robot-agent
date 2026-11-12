@@ -1,0 +1,92 @@
+{
+ "registered": "2026-11-11 17:01:59",
+ "phase": "F042 E0c: corrected grasp geometry and native object screening (no motion; scratch MjData only)",
+ "groups": [
+  "dish_brush",
+  "measuring_cup",
+  "whisk",
+  "tongs",
+  "peeler",
+  "pizza_cutter",
+  "wooden_spoon",
+  "aluminum_foil"
+ ],
+ "group_rule": "every graspable tool/utensil category of the native PickPlaceDrawerToCounter pool that has lightwheel models on disk (ladle and rolling_pin have none; reamer, strainer, cheese_grater are natively excluded); dish_brush is the negative control",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "seed_rule": "all 20 previously registered seeds for every group; no selection; note that pinning a different group changes the RNG stream, so drawer/base placement per seed may differ from the dish-brush scenes (recorded per scene)",
+ "levels": {
+  "L1": "pre-grasp pose reachable in scratch IK (pos/rot tol, joint margin >= 0.05 rad, moving-arm clearance >= 0.03 m)",
+  "L2": "open gripper at the grasp pose: no robot contact with anything, moving-arm/gripper clearance to fixtures >= 0.018 m, fingertip >= 0.02 m above the drawer floor, joint margin >= 0.05 rad",
+  "L3": "closing sweep (40 steps): no gripper contact with any non-target geom, both pads reach the target, sweep clearance >= 0.018 m",
+  "L4": "pad contact normals aligned with the closing axis (>= 0.7), closing asymmetry <= 0.015 m, and a collision-free lift_off/slide/lift extraction with the object carried rigidly (joint margin >= 0.05, clearance >= 0.018 m, no object-fixture contact after lift-off)"
+ },
+ "thresholds_unchanged": {
+  "free_clearance_m": 0.03,
+  "near_clearance_run_m": 0.015,
+  "near_clearance_plan_m": 0.018,
+  "fingertip_above_floor_m": 0.02,
+  "width_margin_m": 0.005
+ },
+ "new_heuristics_registered_here": {
+  "retention_min_normal_alignment": 0.7,
+  "retention_max_asymmetry_m": 0.015,
+  "grasp_depths_m": [
+   0.005,
+   0.015,
+   0.03
+  ]
+ },
+ "worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+ "client_sha256": "26e97178147987754fa14f2daef967cae8c09dc8cccb47061133b6d56bba094d",
+ "smoke": "traces/f042_e0c_smoke (dish_brush 15; measuring_cup 15, 7) used to debug the screen before registration",
+ "version": "v3",
+ "v1": {
+  "dir": "traces/f042_e0c_v1 (preserved)",
+  "summary_sha256": "c68138b45aa3c749e755c2cfc19449156cd04b48daa769b9d80d5a994772c4dc",
+  "result": "0/140 scenes with a collision-free placement; candidate set missed shallow pinches on thin elevated features (cup handles) and local (between-finger) widths"
+ },
+ "v2_changes": [
+  "added grasp depth 0.005 m (pads centred on thin elevated features)",
+  "pad-height rays at dz (0.004, 0, -0.004, -0.008, 0.008)",
+  "width = local width between the open fingers (rays start 0.045 m either side of the grasp point) instead of whole-object width",
+  "stage-A candidate cap 120",
+  "no threshold or level definition changed"
+ ],
+ "v2": {
+  "dir": "traces/f042_e0c_v2 (preserved)",
+  "summary_sha256": "7a1661e5d113ea5177829aafe2a0999a01be8199ff9ba77b400f0f3ee30a7434",
+  "result": "measuring cup: placement+closure on 5/20 seeds (handle pinch), extraction path 0/20; the extraction planner used the counter fixture boundary (y=-0.60) instead of the counter-top slab lip (y=-0.65)"
+ },
+ "v3_changes": [
+  "counter edge for exposure and extraction = the counter-top slab's front lip measured from collision geometry; front panel and opening depth recorded",
+  "no threshold, level or candidate-set change"
+ ],
+ "outcome": {
+  "at": "2026-11-11 17:05:14",
+  "physical_motion": false,
+  "summary_sha256": "70f1f8d43482b2d8c2ae1b672847ec05128b480b3e4c2f7b1695f056fa1a515c",
+  "result": "no native object reaches L4 on any seed; measuring cup reaches L3 (handle pinch) on seeds 7, 9, 15, 16, 18 but every extraction path fails on hand-to-drawer-front-panel clearance/contact during the slide (or transit joint limit / descend clearance)",
+  "client_sha256": "26e97178147987754fa14f2daef967cae8c09dc8cccb47061133b6d56bba094d"
+ }
+}

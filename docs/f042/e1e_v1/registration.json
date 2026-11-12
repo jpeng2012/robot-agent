@@ -1,0 +1,303 @@
+{
+ "experiment": "F042 E1e: one conditional physical attempt, seed 18",
+ "registered_at": "2026-11-11T21:36:32",
+ "attempts_allowed": 1,
+ "worker_sha256": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+ "client_sha256": "0ac89a2cc9dbe8e913a54510c09967626ee7fa67ef18317ee13decc651bffdb4",
+ "evidence_manifest_sha256": "46be2609977b57bf4c5c00e90e39d490eb3e9db1be6441e83676c909dec2573d",
+ "reference": {
+  "e1d_registration_sha256": "214c7d9a930df0d614cc077e3d388528d8d6c28872c8811495abd36e81a9e61f",
+  "e1d_descent_sha256": "9b05db78e4d5d96a427b18820c36de61fc0cfb1f26f883ed2029e8043a2e213c",
+  "e1d_replay_sha256": "49afd76fcdf0b8dbe556f92441db26c36b53e3eeea149b287e874d9c39dac36f"
+ },
+ "executor_changes": [
+  "latched end-effector hold at a soft stop through the delta OSC interface (pose measured at the stop; delta = latched - measured each step; bounded 0.05 m / 0.5 rad)",
+  "descent fast-to-slow transition at grip-site z = 0.92 m",
+  "two-speed final lift (4 mm cap for the first 4 cm, then 15 mm)"
+ ],
+ "unchanged": [
+  "controller configuration",
+  "robot geometry",
+  "E0d grasp 0 / path",
+  "all E1a/E1c stop thresholds, budgets, checkpoints",
+  "750-step horizon"
+ ],
+ "stop_handling": {
+  "soft": "latched hold, safety-monitored every step, up to 120 steps or the horizon; stabilised only if hand AND joints settle for 10 steps with no hard violation",
+  "hard": "no further command (simulator not stepped again); also if a hard monitor trips during a hold",
+  "hard_classes": [
+   "non-target contact",
+   "robot-cup contact",
+   "joint margin",
+   "clearance",
+   "base drift",
+   "official horizon"
+  ]
+ },
+ "constants_e1e": {
+  "descent_transition_z": 0.92,
+  "fast_segments": [
+   "descend",
+   "lift"
+  ],
+  "lift_slow_zone_m": 0.04,
+  "horizon_steps": 750,
+  "hold_max_steps": 120,
+  "hold_min_steps": 20,
+  "settle_steps": 10,
+  "settle_hand_step_m": 0.0001,
+  "settle_joint_step_rad": 0.002,
+  "settle_disp_m": 0.001,
+  "cmd_max_m": 0.05,
+  "cmd_max_rad": 0.5,
+  "hard_prefixes": [
+   "non-target contact",
+   "robot-cup contact",
+   "joint margin",
+   "clearance",
+   "base drift",
+   "official horizon"
+  ],
+  "e1d": {
+   "replay": "traces/f042_e1d_v1/replay_seed_18.json",
+   "descent": "traces/f042_e1d_v1/descent_seed_18.json",
+   "candidate": "z0.92",
+   "lift": "lift_two_speed",
+   "predicted_steps": 669,
+   "predicted_reserve": 81
+  },
+  "reference_q": "traces/f042_e1c_v1/e1c_seed_18.json",
+  "replay_eef_tol_m": 0.002,
+  "replay_drift_tol_m": 0.001,
+  "fault_tests": {
+   "soft_tracking_descend_fast": [
+    [
+     "descend_fast",
+     20,
+     "te_m",
+     0.02
+    ]
+   ],
+   "soft_tracking_lift_fast": [
+    [
+     "lift_fast",
+     10,
+     "te_m",
+     0.02
+    ]
+   ],
+   "hard_clearance_descend": [
+    [
+     "descend",
+     30,
+     "arm_clear_m",
+     0.017
+    ]
+   ],
+   "hard_during_hold": [
+    [
+     "descend_fast",
+     20,
+     "te_m",
+     0.02
+    ],
+    [
+     "latched_hold",
+     5,
+     "joint_margins",
+     0.04
+    ]
+   ]
+  },
+  "fault_hold_peak_max_m": 0.005,
+  "cmd_record_tol_m": 2e-05
+ },
+ "constants_e1a": {
+  "seed": 18,
+  "record": "traces/f042_e0d_v1/seed_18.json",
+  "record_sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+  "e0d_worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "grasp_index": 0,
+  "roll": "roll_a",
+  "lift_m": 0.04,
+  "yaw_deg": 30,
+  "dx_m": -0.06,
+  "record_match_tol": 1e-06,
+  "free_clear_stop_m": 0.03,
+  "near_clear_stop_m": 0.018,
+  "joint_margin_stop_rad": 0.05,
+  "te_free_stop_m": 0.03,
+  "rot_free_stop_rad": 0.15,
+  "free_sustain_steps": 10,
+  "te_near_stop_m": 0.01,
+  "rot_near_stop_rad": 0.1,
+  "near_sustain_steps": 5,
+  "base_drift_stop_m": 0.002,
+  "stall_window_steps": 40,
+  "stall_progress_m": 0.002,
+  "slip_stop_m": 0.01,
+  "slip_rot_stop_rad": 0.15,
+  "pad_loss_sustain_steps": 3,
+  "min_finger_gap_m": 0.002,
+  "cup_disturb_stop_m": 0.005,
+  "horizon_steps": 750,
+  "near_max_step_m": 0.004,
+  "near_max_rot_rad": 0.03,
+  "close_steps": 25,
+  "verify_steps": 20,
+  "checkpoint_hold_steps": 10,
+  "stopped_hold_steps": 10,
+  "budget": {
+   "lateral": 300,
+   "transit": 300,
+   "pre_grasp": 200,
+   "descend": 200,
+   "lift_off": 60,
+   "reorient": 200,
+   "slide": 200,
+   "lift": 300
+  },
+  "cp_pos_tol_m": 0.008,
+  "cp_rot_tol_rad": 0.08,
+  "cp_lift_tol_m": 0.01,
+  "cp_yaw_tol_rad": 0.1,
+  "cp_slide_tol_m": 0.01,
+  "cp_final_z_tol_m": 0.01,
+  "max_finger_gap_m": 0.075,
+  "dry_posture_gain": 0.3,
+  "dry_ik_iters": 100,
+  "dry_finger_step_m": 0.002,
+  "assumed_output_max": [
+   0.05,
+   0.05,
+   0.05,
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "constants_e1c": {
+  "variant": "C",
+  "fast_segments": [
+   "descend",
+   "lift"
+  ],
+  "sha256": {
+   "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+   "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+   "traces/f042_e1b_v1/telemetry_analysis.json": "633cfffe489ca7cf280e943261b83c0558be463f207bf319ec41b8eaed98021f",
+   "traces/f042_e1b_v1/e1b_seed_18.json": "11edc04cf506dead68d65e7c1c659cdedc02980b787d82f1248b5e5e8bdb60d8",
+   "traces/f042_e1a_v1/e1a_seed_18.json": "21b4c8ff54a34c13a7e7a498ba1b446014c787665309df80ad1765eeec31b2c9"
+  },
+  "cup_clear_stop_m": 0.018,
+  "fast_lift_arm_clear_min_m": 0.03,
+  "coast_max_m": 0.008,
+  "target_steps": 675,
+  "horizon_steps": 750,
+  "coast_steps": 10,
+  "faults": [
+   [
+    "clearance",
+    "descend_fast",
+    20,
+    "arm_clear_m",
+    0.017,
+    1
+   ],
+   [
+    "joint_margin",
+    "descend_fast",
+    20,
+    "joint_margins",
+    0.04,
+    1
+   ],
+   [
+    "fixture_contact",
+    "descend_fast",
+    20,
+    "robot_fixture_contacts",
+    "injected",
+    1
+   ],
+   [
+    "tracking",
+    "descend_fast",
+    20,
+    "te_m",
+    0.02,
+    5
+   ],
+   [
+    "clearance_lift",
+    "lift_fast",
+    10,
+    "arm_clear_m",
+    0.017,
+    1
+   ],
+   [
+    "slip",
+    "lift_fast",
+    10,
+    "grasp_drift_m",
+    0.02,
+    1
+   ],
+   [
+    "pad_loss",
+    "lift_fast",
+    10,
+    "pads",
+    "none",
+    3
+   ],
+   [
+    "cup_clearance",
+    "lift_fast",
+    10,
+    "cup_clear_m",
+    0.01,
+    1
+   ]
+  ]
+ },
+ "preflight_rule": "evidence manifest (client) and all 31 worker checks must pass inside the run itself, otherwise no env.step is issued",
+ "predicted": {
+  "phase_steps": {
+   "lateral": 99,
+   "transit": 30,
+   "pre_grasp": 35,
+   "descend_fast": 33,
+   "descend": 126,
+   "grasp_hold": 45,
+   "lift_off": 42,
+   "cp_lift": 10,
+   "reorient": 66,
+   "cp_yaw": 10,
+   "slide": 70,
+   "cp_slide": 10,
+   "lift": 41,
+   "lift_fast": 42,
+   "cp_extraction": 10
+  },
+  "total": 669,
+  "reserve": 81,
+  "note": "arm-only dynamic rehearsal; grasp_hold 45 = close 25 + verify 20"
+ },
+ "development": {
+  "dir": "traces/f042_e1e_dev",
+  "final_preflight_sha256": "5a95e51133456fd640701cec0984212fa3451521b2cb616bb6d9c620b8268e2a",
+  "history": [
+   "first dev preflight failed three of my own new checks: (a) a KeyError in the bounded-command check for hard stops (test bug), (b) the schedule check compared rounded logged commands with a 1e-9 tolerance (now 2e-5), (c) the check required every soft stop to stabilise within 80 steps, but after a stop in the fast final lift the joints are still settling at the limit (hand held within 0.15 mm)",
+   "(c) was resolved by keeping the behaviour and reporting it honestly: hold limit 120 steps or the horizon, status 'not stabilised' if the joints have not settled; the check now requires a monitored, bounded hold with no hard violation, and stabilisation only for the descent case",
+   "no env.step in development"
+  ]
+ },
+ "success_definitions": {
+  "extraction_success": "all five checkpoints pass with no stop",
+  "native_task_success": "RoboCasa _check_success; not expected (nothing is placed)"
+ },
+ "env_steps_before_registration": 0
+}

@@ -1,0 +1,1474 @@
+{
+ "restore": {
+  "terminal_state_restored": true,
+  "max_eef_err_m": 0.0009523033839269983,
+  "max_cup_err_m": 0.0009281402023376974,
+  "max_finger_gap_err_m": 0.0016730960075422782,
+  "terminal": {
+   "eef_sim": [
+    0.48063,
+    -0.81244,
+    0.98729
+   ],
+   "eef_rec": [
+    0.48036,
+    -0.81304,
+    0.98704
+   ],
+   "eef_err_m": 0.0007060419656635444,
+   "cup_sim": [
+    0.48257,
+    -0.75089,
+    0.97079
+   ],
+   "cup_rec": [
+    0.48213,
+    -0.75068,
+    0.97064
+   ],
+   "cup_err_m": 0.0005054774813835294,
+   "cup_in_hand_err_m": 0.0007931416842525844,
+   "finger_gap_sim": 0.018797712688402416,
+   "finger_gap_rec": 0.01848,
+   "pads_sim": [
+    "pad1",
+    "pad2"
+   ],
+   "pads_rec": [
+    "pad1",
+    "pad2"
+   ],
+   "cup_low_z_sim": 0.9492225649737055,
+   "cup_low_z_rec": 0.94912,
+   "q_err_rad": 0.0019637670583654288,
+   "torque_saturated_substeps": 0
+  }
+ },
+ "candidates": [
+  {
+   "dy_m": 0.12,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.69244,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.69244,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.69244,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.88244,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.7031164452169366,
+     -0.5600116148400657
+    ],
+    "overhang_beyond_lip_m": 0.05311644521693648,
+    "cup_body_origin_behind_lip_m": 0.019114627315153898
+   },
+   "completed": true,
+   "stop": null,
+   "hold": null,
+   "faults": [],
+   "steps": 214,
+   "total_steps": 883,
+   "over_horizon_by": 133,
+   "phase_steps": {
+    "carry": 41,
+    "place_lower": 31,
+    "place_settle": 8,
+    "release": 15,
+    "clear": 26,
+    "withdraw": 73,
+    "settle": 20
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 41,
+     "max_te_mm": 2.92,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.56068,
+     "min_cup_clear_m": 0.02848,
+     "max_joint_step_rad": 0.012440000000000007,
+     "max_grasp_drift_m": 0.0002
+    },
+    "place_lower": {
+     "steps": 31,
+     "max_te_mm": 5.12,
+     "min_arm_clear_m": 0.04899,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.67078,
+     "min_cup_clear_m": 0.00461,
+     "max_joint_step_rad": 0.01092000000000004,
+     "max_grasp_drift_m": 0.0003
+    },
+    "place_settle": {
+     "steps": 8,
+     "max_te_mm": 2.85,
+     "min_arm_clear_m": 0.04691,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.66117,
+     "min_cup_clear_m": 0.00136,
+     "max_joint_step_rad": 0.00605,
+     "max_grasp_drift_m": 0.00034
+    },
+    "release": {
+     "steps": 15,
+     "max_te_mm": 0.25999999999999995,
+     "min_arm_clear_m": 0.0462,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.66012,
+     "min_cup_clear_m": -0.00031,
+     "max_joint_step_rad": 0.00476,
+     "max_grasp_drift_m": 0.00211
+    },
+    "clear": {
+     "steps": 26,
+     "max_te_mm": 0.65,
+     "min_arm_clear_m": 0.04655,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.66091,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.003190000000000026,
+     "max_grasp_drift_m": 0.02828
+    },
+    "withdraw": {
+     "steps": 73,
+     "max_te_mm": 2.87,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.67544,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.013759999999999994,
+     "max_grasp_drift_m": 0.24498
+    },
+    "settle": {
+     "steps": 20,
+     "max_te_mm": 2.97,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.74422,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.0039599999999999635,
+     "max_grasp_drift_m": 0.24866
+    }
+   },
+   "release": {
+    "before_release": {
+     "cup_low_above_counter_m": 0.0013620911941262248,
+     "cup_contacts": [],
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.00034,
+     "native": {
+      "on_counter": false,
+      "gripper_to_cup_m": 0.06369894695937182,
+      "gripper_far": false,
+      "success": false
+     }
+    },
+    "release": {
+     "pads_off_after_steps": 4,
+     "finger_gap_end_m": 0.07735,
+     "cup_moved_m": 0.00191,
+     "cup_tilt_rad": 0.00832,
+     "max_cup_moved_m": 0.00191,
+     "cup_contacts": [
+      "counter_main_main_group_top_left_0"
+     ]
+    }
+   },
+   "end": {
+    "native": {
+     "on_counter": true,
+     "gripper_to_cup_m": 0.30734238315693835,
+     "gripper_far": true,
+     "success": true
+    },
+    "native_success_all_settle_steps": true,
+    "cup_speed_m_s": 0.0007204733805421796,
+    "cup_moved_since_place_m": 0.0018862735521926821,
+    "cup_tilt_since_place_rad": 0.00882419307819289,
+    "cup_low_above_counter_m": -6.0057051963990915e-05,
+    "cup_y": [
+     -0.7042440486466907,
+     -0.5610360921252504
+    ],
+    "cup_contacts": [
+     "counter_main_main_group_top_left_0"
+    ],
+    "first_step_gripper_far": 845
+   },
+   "min_arm_clear_m": 0.0462,
+   "min_joint_margin_rad": 0.56068,
+   "min_carried_cup_clear_m": 0.02848,
+   "max_te_mm": 5.12,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  },
+  {
+   "dy_m": 0.16,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.65244,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.65244,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.65244,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.84244,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6631164452169366,
+     -0.5200116148400656
+    ],
+    "overhang_beyond_lip_m": 0.013116445216936445,
+    "cup_body_origin_behind_lip_m": 0.059114627315153934
+   },
+   "completed": true,
+   "stop": null,
+   "hold": null,
+   "faults": [],
+   "steps": 229,
+   "total_steps": 898,
+   "over_horizon_by": 148,
+   "phase_steps": {
+    "carry": 53,
+    "place_lower": 33,
+    "place_settle": 8,
+    "release": 15,
+    "clear": 27,
+    "withdraw": 73,
+    "settle": 20
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 53,
+     "max_te_mm": 2.9099999999999997,
+     "min_arm_clear_m": 0.05749,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.56033,
+     "min_cup_clear_m": 0.0283,
+     "max_joint_step_rad": 0.018419999999999992,
+     "max_grasp_drift_m": 0.00022
+    },
+    "place_lower": {
+     "steps": 33,
+     "max_te_mm": 7.23,
+     "min_arm_clear_m": 0.03426,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.74165,
+     "min_cup_clear_m": 0.00495,
+     "max_joint_step_rad": 0.015310000000000018,
+     "max_grasp_drift_m": 0.00033
+    },
+    "place_settle": {
+     "steps": 8,
+     "max_te_mm": 2.98,
+     "min_arm_clear_m": 0.03054,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.73285,
+     "min_cup_clear_m": 0.00136,
+     "max_joint_step_rad": 0.0033400000000001207,
+     "max_grasp_drift_m": 0.00036
+    },
+    "release": {
+     "steps": 15,
+     "max_te_mm": 0.4,
+     "min_arm_clear_m": 0.03017,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.73282,
+     "min_cup_clear_m": -0.00041,
+     "max_joint_step_rad": 0.00138000000000002,
+     "max_grasp_drift_m": 0.00195
+    },
+    "clear": {
+     "steps": 27,
+     "max_te_mm": 0.5900000000000001,
+     "min_arm_clear_m": 0.03069,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.73343,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.002769999999999939,
+     "max_grasp_drift_m": 0.02823
+    },
+    "withdraw": {
+     "steps": 73,
+     "max_te_mm": 2.62,
+     "min_arm_clear_m": 0.05835,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.72108,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.012480000000000047,
+     "max_grasp_drift_m": 0.24498
+    },
+    "settle": {
+     "steps": 20,
+     "max_te_mm": 2.9499999999999997,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.78302,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.0048199999999999354,
+     "max_grasp_drift_m": 0.24856
+    }
+   },
+   "release": {
+    "before_release": {
+     "cup_low_above_counter_m": 0.0013581117663711284,
+     "cup_contacts": [],
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.00036,
+     "native": {
+      "on_counter": false,
+      "gripper_to_cup_m": 0.06364534160251901,
+      "gripper_far": false,
+      "success": false
+     }
+    },
+    "release": {
+     "pads_off_after_steps": 4,
+     "finger_gap_end_m": 0.07735,
+     "cup_moved_m": 0.00189,
+     "cup_tilt_rad": 0.00736,
+     "max_cup_moved_m": 0.00189,
+     "cup_contacts": [
+      "counter_main_main_group_top_left_0"
+     ]
+    }
+   },
+   "end": {
+    "native": {
+     "on_counter": true,
+     "gripper_to_cup_m": 0.30723488956831174,
+     "gripper_far": true,
+     "success": true
+    },
+    "native_success_all_settle_steps": true,
+    "cup_speed_m_s": 0.0010005613372380336,
+    "cup_moved_since_place_m": 0.0018634719139083327,
+    "cup_tilt_since_place_rad": 0.007841774705807327,
+    "cup_low_above_counter_m": -6.084139170692282e-05,
+    "cup_y": [
+     -0.6643725860466798,
+     -0.5211626918810297
+    ],
+    "cup_contacts": [
+     "counter_main_main_group_top_left_0"
+    ],
+    "first_step_gripper_far": 860
+   },
+   "min_arm_clear_m": 0.03017,
+   "min_joint_margin_rad": 0.56033,
+   "min_carried_cup_clear_m": 0.0283,
+   "max_te_mm": 7.23,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  },
+  {
+   "dy_m": 0.195,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.61744,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.61744,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.61744,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.80744,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6281164452169365,
+     -0.48501161484006566
+    ],
+    "overhang_beyond_lip_m": 0.0,
+    "cup_body_origin_behind_lip_m": 0.09411462731515385
+   },
+   "completed": true,
+   "stop": null,
+   "hold": null,
+   "faults": [],
+   "steps": 239,
+   "total_steps": 908,
+   "over_horizon_by": 158,
+   "phase_steps": {
+    "carry": 63,
+    "place_lower": 33,
+    "place_settle": 8,
+    "release": 15,
+    "clear": 27,
+    "withdraw": 73,
+    "settle": 20
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 63,
+     "max_te_mm": 3.02,
+     "min_arm_clear_m": 0.05713,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.5602,
+     "min_cup_clear_m": 0.02825,
+     "max_joint_step_rad": 0.02012999999999998,
+     "max_grasp_drift_m": 0.00024
+    },
+    "place_lower": {
+     "steps": 33,
+     "max_te_mm": 5.46,
+     "min_arm_clear_m": 0.0334,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.81835,
+     "min_cup_clear_m": 0.00413,
+     "max_joint_step_rad": 0.0168,
+     "max_grasp_drift_m": 0.00035
+    },
+    "place_settle": {
+     "steps": 8,
+     "max_te_mm": 2.49,
+     "min_arm_clear_m": 0.03063,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.81094,
+     "min_cup_clear_m": 0.00139,
+     "max_joint_step_rad": 0.0025100000000000122,
+     "max_grasp_drift_m": 0.00039
+    },
+    "release": {
+     "steps": 15,
+     "max_te_mm": 0.37,
+     "min_arm_clear_m": 0.0304,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.81085,
+     "min_cup_clear_m": -0.0004,
+     "max_joint_step_rad": 0.00043999999999999595,
+     "max_grasp_drift_m": 0.00213
+    },
+    "clear": {
+     "steps": 27,
+     "max_te_mm": 0.45,
+     "min_arm_clear_m": 0.03089,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.81131,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.0024600000000001288,
+     "max_grasp_drift_m": 0.02799
+    },
+    "withdraw": {
+     "steps": 73,
+     "max_te_mm": 2.4099999999999997,
+     "min_arm_clear_m": 0.05812,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.76794,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.011910000000000032,
+     "max_grasp_drift_m": 0.24496
+    },
+    "settle": {
+     "steps": 20,
+     "max_te_mm": 2.9,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.80253,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.005549999999999944,
+     "max_grasp_drift_m": 0.24845
+    }
+   },
+   "release": {
+    "before_release": {
+     "cup_low_above_counter_m": 0.0013862347181359258,
+     "cup_contacts": [],
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.00039,
+     "native": {
+      "on_counter": false,
+      "gripper_to_cup_m": 0.06359813266059963,
+      "gripper_far": false,
+      "success": false
+     }
+    },
+    "release": {
+     "pads_off_after_steps": 4,
+     "finger_gap_end_m": 0.07735,
+     "cup_moved_m": 0.00195,
+     "cup_tilt_rad": 0.00883,
+     "max_cup_moved_m": 0.00195,
+     "cup_contacts": [
+      "counter_main_main_group_top_left_0"
+     ]
+    }
+   },
+   "end": {
+    "native": {
+     "on_counter": true,
+     "gripper_to_cup_m": 0.3071184718144876,
+     "gripper_far": true,
+     "success": true
+    },
+    "native_success_all_settle_steps": true,
+    "cup_speed_m_s": 0.0004015744669878689,
+    "cup_moved_since_place_m": 0.001943549924108588,
+    "cup_tilt_since_place_rad": 0.009268272358481192,
+    "cup_low_above_counter_m": -6.508206619171286e-05,
+    "cup_y": [
+     -0.6295070162964851,
+     -0.48630729670622297
+    ],
+    "cup_contacts": [
+     "counter_main_main_group_top_left_0"
+    ],
+    "first_step_gripper_far": 871
+   },
+   "min_arm_clear_m": 0.0304,
+   "min_joint_margin_rad": 0.5602,
+   "min_carried_cup_clear_m": 0.02825,
+   "max_te_mm": 5.46,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  },
+  {
+   "dy_m": 0.22,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.59244,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.59244,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.59244,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.78244,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6031164452169366,
+     -0.4600116148400657
+    ],
+    "overhang_beyond_lip_m": 0.0,
+    "cup_body_origin_behind_lip_m": 0.11911462731515388
+   },
+   "completed": true,
+   "stop": null,
+   "hold": null,
+   "faults": [],
+   "steps": 245,
+   "total_steps": 914,
+   "over_horizon_by": 164,
+   "phase_steps": {
+    "carry": 72,
+    "place_lower": 29,
+    "place_settle": 8,
+    "release": 15,
+    "clear": 28,
+    "withdraw": 73,
+    "settle": 20
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 72,
+     "max_te_mm": 2.92,
+     "min_arm_clear_m": 0.03795,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "distr_g2"
+     ],
+     "min_joint_margin_rad": 0.56068,
+     "min_cup_clear_m": 0.02823,
+     "max_joint_step_rad": 0.01901,
+     "max_grasp_drift_m": 0.00025
+    },
+    "place_lower": {
+     "steps": 29,
+     "max_te_mm": 3.15,
+     "min_arm_clear_m": 0.032,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "distr_g4"
+     ],
+     "min_joint_margin_rad": 0.87592,
+     "min_cup_clear_m": 0.00451,
+     "max_joint_step_rad": 0.013630000000000031,
+     "max_grasp_drift_m": 0.00035
+    },
+    "place_settle": {
+     "steps": 8,
+     "max_te_mm": 2.71,
+     "min_arm_clear_m": 0.03073,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.86998,
+     "min_cup_clear_m": 0.00144,
+     "max_joint_step_rad": 0.0025100000000000122,
+     "max_grasp_drift_m": 0.00039
+    },
+    "release": {
+     "steps": 15,
+     "max_te_mm": 0.37,
+     "min_arm_clear_m": 0.03044,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.86993,
+     "min_cup_clear_m": -0.00039,
+     "max_joint_step_rad": 0.00047000000000008146,
+     "max_grasp_drift_m": 0.00218
+    },
+    "clear": {
+     "steps": 28,
+     "max_te_mm": 0.5199999999999999,
+     "min_arm_clear_m": 0.03095,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.87032,
+     "min_cup_clear_m": -6e-05,
+     "max_joint_step_rad": 0.0023799999999996047,
+     "max_grasp_drift_m": 0.02867
+    },
+    "withdraw": {
+     "steps": 73,
+     "max_te_mm": 2.3600000000000003,
+     "min_arm_clear_m": 0.03838,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "distr_g2"
+     ],
+     "min_joint_margin_rad": 0.80354,
+     "min_cup_clear_m": -6e-05,
+     "max_joint_step_rad": 0.01153000000000004,
+     "max_grasp_drift_m": 0.24506
+    },
+    "settle": {
+     "steps": 20,
+     "max_te_mm": 2.9099999999999997,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.82113,
+     "min_cup_clear_m": -6e-05,
+     "max_joint_step_rad": 0.006020000000000025,
+     "max_grasp_drift_m": 0.24856
+    }
+   },
+   "release": {
+    "before_release": {
+     "cup_low_above_counter_m": 0.0014442069355199427,
+     "cup_contacts": [],
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.00039,
+     "native": {
+      "on_counter": false,
+      "gripper_to_cup_m": 0.06358790085041023,
+      "gripper_far": false,
+      "success": false
+     }
+    },
+    "release": {
+     "pads_off_after_steps": 4,
+     "finger_gap_end_m": 0.07735,
+     "cup_moved_m": 0.00203,
+     "cup_tilt_rad": 0.00904,
+     "max_cup_moved_m": 0.00204,
+     "cup_contacts": [
+      "counter_main_main_group_top_left_0"
+     ]
+    }
+   },
+   "end": {
+    "native": {
+     "on_counter": true,
+     "gripper_to_cup_m": 0.3072378915711384,
+     "gripper_far": true,
+     "success": true
+    },
+    "native_success_all_settle_steps": true,
+    "cup_speed_m_s": 0.0004543526238864392,
+    "cup_moved_since_place_m": 0.002027326004632468,
+    "cup_tilt_since_place_rad": 0.009103063671900046,
+    "cup_low_above_counter_m": -5.8319932671468955e-05,
+    "cup_y": [
+     -0.6043562200506815,
+     -0.46113754795284023
+    ],
+    "cup_contacts": [
+     "counter_main_main_group_top_left_0"
+    ],
+    "first_step_gripper_far": 876
+   },
+   "min_arm_clear_m": 0.03044,
+   "min_joint_margin_rad": 0.56068,
+   "min_carried_cup_clear_m": 0.02823,
+   "max_te_mm": 3.15,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  },
+  {
+   "dy_m": 0.195,
+   "profile": "slow",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.61744,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.61744,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.61744,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.80744,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6281164452169365,
+     -0.48501161484006566
+    ],
+    "overhang_beyond_lip_m": 0.0,
+    "cup_body_origin_behind_lip_m": 0.09411462731515385
+   },
+   "completed": false,
+   "stop": {
+    "reason": "withdraw did not converge in 200 steps",
+    "phase": "withdraw",
+    "k": 467,
+    "t": 1137
+   },
+   "hold": {
+    "class": "soft",
+    "invoked": true,
+    "steps": 20,
+    "stabilised": true,
+    "terminated": null,
+    "end": "hand and joints settled at the latched pose with no hard violation",
+    "latched_eef": [
+     0.48028,
+     -0.78822,
+     1.10572
+    ],
+    "latched_quat": [
+     0.00042,
+     0.01378,
+     0.9999,
+     0.00034
+    ],
+    "stop_phase": "withdraw",
+    "max_disp_m": 0.0005850015118451102,
+    "step_of_max": 2,
+    "final_disp_m": 0.00011850424757646912,
+    "max_cmd_m": 0.0005904370105150764,
+    "max_cmd_rad": 0.0019701313294471167,
+    "max_joint_step_rad": 0.0022900000000000142,
+    "final_joint_step_rad": 0.0002699999999999994,
+    "final_hand_step_m": 1.0000000000010001e-05,
+    "min_arm_clear_m": 0.06,
+    "min_joint_margin_rad": 0.79924,
+    "cup_at_end": {
+     "pads": [],
+     "grasp_drift_m": 0.22516,
+     "cup_contacts": [
+      "counter_main_main_group_top_left_0"
+     ],
+     "cup_clear_m": -6e-05,
+     "finger_gap_m": 0.08
+    }
+   },
+   "faults": [],
+   "steps": 468,
+   "total_steps": 1137,
+   "over_horizon_by": 387,
+   "phase_steps": {
+    "carry": 193,
+    "place_lower": 25,
+    "place_settle": 8,
+    "release": 15,
+    "clear": 27,
+    "withdraw": 200
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 193,
+     "max_te_mm": 2.0799999999999996,
+     "min_arm_clear_m": 0.05689,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.56315,
+     "min_cup_clear_m": 0.0274,
+     "max_joint_step_rad": 0.006670000000000009,
+     "max_grasp_drift_m": 0.00075
+    },
+    "place_lower": {
+     "steps": 25,
+     "max_te_mm": 0.94,
+     "min_arm_clear_m": 0.03345,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.81502,
+     "min_cup_clear_m": 0.00356,
+     "max_joint_step_rad": 0.0029600000000000043,
+     "max_grasp_drift_m": 0.00085
+    },
+    "place_settle": {
+     "steps": 8,
+     "max_te_mm": 2.4299999999999997,
+     "min_arm_clear_m": 0.03088,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.8132,
+     "min_cup_clear_m": 0.00097,
+     "max_joint_step_rad": 0.0017700000000000493,
+     "max_grasp_drift_m": 0.0009
+    },
+    "release": {
+     "steps": 15,
+     "max_te_mm": 0.55,
+     "min_arm_clear_m": 0.03064,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.81295,
+     "min_cup_clear_m": -0.0003,
+     "max_joint_step_rad": 0.0010000000000000009,
+     "max_grasp_drift_m": 0.00232
+    },
+    "clear": {
+     "steps": 27,
+     "max_te_mm": 0.49,
+     "min_arm_clear_m": 0.03114,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.8134,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.002429999999999932,
+     "max_grasp_drift_m": 0.02826
+    },
+    "withdraw": {
+     "steps": 200,
+     "max_te_mm": 1.6900000000000002,
+     "min_arm_clear_m": 0.05746,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.77647,
+     "min_cup_clear_m": -7e-05,
+     "max_joint_step_rad": 0.0043600000000000305,
+     "max_grasp_drift_m": 0.22525
+    }
+   },
+   "release": {
+    "before_release": {
+     "cup_low_above_counter_m": 0.000966273130339701,
+     "cup_contacts": [],
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.0009,
+     "native": {
+      "on_counter": false,
+      "gripper_to_cup_m": 0.06360128296738929,
+      "gripper_far": false,
+      "success": false
+     }
+    },
+    "release": {
+     "pads_off_after_steps": 4,
+     "finger_gap_end_m": 0.07735,
+     "cup_moved_m": 0.0016,
+     "cup_tilt_rad": 0.01094,
+     "max_cup_moved_m": 0.00161,
+     "cup_contacts": [
+      "counter_main_main_group_top_left_0"
+     ]
+    }
+   },
+   "end": {
+    "native": {
+     "on_counter": true,
+     "gripper_to_cup_m": 0.2837638476845709,
+     "gripper_far": true,
+     "success": true
+    },
+    "native_success_all_settle_steps": false,
+    "cup_speed_m_s": 0.000360437608946393,
+    "cup_moved_since_place_m": 0.0015862550884513708,
+    "cup_tilt_since_place_rad": 0.012363446815125304,
+    "cup_low_above_counter_m": -5.890034728939231e-05,
+    "cup_y": [
+     -0.629139545113494,
+     -0.48594873784910486
+    ],
+    "cup_contacts": [
+     "counter_main_main_group_top_left_0"
+    ],
+    "first_step_gripper_far": 1105
+   },
+   "min_arm_clear_m": 0.03064,
+   "min_joint_margin_rad": 0.56315,
+   "min_carried_cup_clear_m": 0.0274,
+   "max_te_mm": 2.4299999999999997,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  }
+ ],
+ "recommended_dy_m": 0.195,
+ "stop_tests": {
+  "soft_stop_while_carrying": {
+   "dy_m": 0.195,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.61744,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.61744,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.61744,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.80744,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6281164452169365,
+     -0.48501161484006566
+    ],
+    "overhang_beyond_lip_m": 0.0,
+    "cup_body_origin_behind_lip_m": 0.09411462731515385
+   },
+   "completed": false,
+   "stop": {
+    "reason": "tracking error > 0.01 m",
+    "phase": "carry",
+    "k": 24,
+    "t": 694
+   },
+   "hold": {
+    "class": "soft",
+    "invoked": true,
+    "steps": 33,
+    "stabilised": true,
+    "terminated": null,
+    "end": "hand and joints settled at the latched pose with no hard violation",
+    "latched_eef": [
+     0.48123,
+     -0.74002,
+     0.98689
+    ],
+    "latched_quat": [
+     -0.00238,
+     0.01368,
+     0.9999,
+     0.00128
+    ],
+    "stop_phase": "carry",
+    "max_disp_m": 0.0048869064823602384,
+    "step_of_max": 7,
+    "final_disp_m": 0.00062520066104674,
+    "max_cmd_m": 0.004890401967722275,
+    "max_cmd_rad": 0.015601492415387185,
+    "max_joint_step_rad": 0.008589999999999987,
+    "final_joint_step_rad": 0.0008999999999999009,
+    "final_hand_step_m": 6.403124237433184e-05,
+    "min_arm_clear_m": 0.06,
+    "min_joint_margin_rad": 0.62985,
+    "cup_at_end": {
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.00027,
+     "cup_contacts": [],
+     "cup_clear_m": 0.02846,
+     "finger_gap_m": 0.01879
+    }
+   },
+   "faults": [
+    [
+     "carry",
+     20,
+     "te_m",
+     0.02
+    ]
+   ],
+   "steps": 25,
+   "total_steps": 694,
+   "over_horizon_by": -56,
+   "phase_steps": {
+    "carry": 25
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 25,
+     "max_te_mm": 20.0,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.5602,
+     "min_cup_clear_m": 0.02888,
+     "max_joint_step_rad": 0.009600000000000053,
+     "max_grasp_drift_m": 0.00013
+    }
+   },
+   "release": {},
+   "end": {
+    "native": {
+     "on_counter": false,
+     "gripper_to_cup_m": 0.06371807126972279,
+     "gripper_far": false,
+     "success": false
+    },
+    "native_success_all_settle_steps": false,
+    "cup_speed_m_s": 0.0020847571527525897,
+    "cup_moved_since_place_m": null,
+    "cup_tilt_since_place_rad": null,
+    "cup_low_above_counter_m": 0.028457164467499352,
+    "cup_y": [
+     -0.7510566457328136,
+     -0.6079046706577717
+    ],
+    "cup_contacts": [],
+    "first_step_gripper_far": null
+   },
+   "min_arm_clear_m": 0.06,
+   "min_joint_margin_rad": 0.5602,
+   "min_carried_cup_clear_m": 0.02888,
+   "max_te_mm": 20.0,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  },
+  "soft_stop_while_lowering": {
+   "dy_m": 0.195,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.61744,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.61744,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.61744,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.80744,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6281164452169365,
+     -0.48501161484006566
+    ],
+    "overhang_beyond_lip_m": 0.0,
+    "cup_body_origin_behind_lip_m": 0.09411462731515385
+   },
+   "completed": false,
+   "stop": {
+    "reason": "tracking error > 0.01 m",
+    "phase": "place_lower",
+    "k": 77,
+    "t": 747
+   },
+   "hold": {
+    "class": "soft",
+    "invoked": true,
+    "steps": 21,
+    "stabilised": true,
+    "terminated": null,
+    "end": "hand and joints settled at the latched pose with no hard violation",
+    "latched_eef": [
+     0.47531,
+     -0.61588,
+     0.97963
+    ],
+    "latched_quat": [
+     0.00709,
+     0.01313,
+     0.99988,
+     -0.00456
+    ],
+    "stop_phase": "place_lower",
+    "max_disp_m": 0.0007872284611005887,
+    "step_of_max": 3,
+    "final_disp_m": 0.0005091129442355975,
+    "max_cmd_m": 0.0007902813598056306,
+    "max_cmd_rad": 0.0018999442096383167,
+    "max_joint_step_rad": 0.00653999999999999,
+    "final_joint_step_rad": 0.0005800000000000249,
+    "final_hand_step_m": 0.0,
+    "min_arm_clear_m": 0.04938,
+    "min_joint_margin_rad": 0.8604,
+    "cup_at_end": {
+     "pads": [
+      "pad1",
+      "pad2"
+     ],
+     "grasp_drift_m": 0.00037,
+     "cup_contacts": [],
+     "cup_clear_m": 0.02005,
+     "finger_gap_m": 0.01878
+    }
+   },
+   "faults": [
+    [
+     "place_lower",
+     10,
+     "te_m",
+     0.02
+    ]
+   ],
+   "steps": 78,
+   "total_steps": 747,
+   "over_horizon_by": -3,
+   "phase_steps": {
+    "carry": 63,
+    "place_lower": 15
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 63,
+     "max_te_mm": 3.02,
+     "min_arm_clear_m": 0.05713,
+     "arm_pair": [
+      "gripper0_right_finger1_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.5602,
+     "min_cup_clear_m": 0.02825,
+     "max_joint_step_rad": 0.02012999999999998,
+     "max_grasp_drift_m": 0.00024
+    },
+    "place_lower": {
+     "steps": 15,
+     "max_te_mm": 20.0,
+     "min_arm_clear_m": 0.05,
+     "arm_pair": [
+      "gripper0_right_finger2_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.86183,
+     "min_cup_clear_m": 0.02039,
+     "max_joint_step_rad": 0.0168,
+     "max_grasp_drift_m": 0.00027
+    }
+   },
+   "release": {},
+   "end": {
+    "native": {
+     "on_counter": false,
+     "gripper_to_cup_m": 0.06359922784249629,
+     "gripper_far": false,
+     "success": false
+    },
+    "native_success_all_settle_steps": false,
+    "cup_speed_m_s": 0.005833204091387417,
+    "cup_moved_since_place_m": null,
+    "cup_tilt_since_place_rad": null,
+    "cup_low_above_counter_m": 0.020045644767560544,
+    "cup_y": [
+     -0.6270618159178427,
+     -0.4842006626141411
+    ],
+    "cup_contacts": [],
+    "first_step_gripper_far": null
+   },
+   "min_arm_clear_m": 0.05,
+   "min_joint_margin_rad": 0.5602,
+   "min_carried_cup_clear_m": 0.02825,
+   "max_te_mm": 20.0,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  },
+  "hard_stop_while_carrying": {
+   "dy_m": 0.195,
+   "profile": "fast",
+   "plan": {
+    "start": [
+     0.48063,
+     -0.81244,
+     0.98729
+    ],
+    "carry": [
+     0.48063,
+     -0.61744,
+     0.98729
+    ],
+    "place": [
+     0.48063,
+     -0.61744,
+     0.95957
+    ],
+    "clear": [
+     0.48063,
+     -0.61744,
+     0.98957
+    ],
+    "withdraw": [
+     0.48063,
+     -0.80744,
+     1.11957
+    ],
+    "cup_y_after_carry": [
+     -0.6281164452169365,
+     -0.48501161484006566
+    ],
+    "overhang_beyond_lip_m": 0.0,
+    "cup_body_origin_behind_lip_m": 0.09411462731515385
+   },
+   "completed": false,
+   "stop": {
+    "reason": "clearance 0.0170 m < 0.018 (None)",
+    "phase": "carry",
+    "k": 20,
+    "t": 690
+   },
+   "hold": {
+    "class": "hard",
+    "invoked": false,
+    "steps": 0,
+    "stabilised": false,
+    "terminated": "hard violation: no further command issued",
+    "end": "hard violation: no further command issued"
+   },
+   "faults": [
+    [
+     "carry",
+     20,
+     "arm_clear_m",
+     0.017
+    ]
+   ],
+   "steps": 21,
+   "total_steps": 690,
+   "over_horizon_by": -60,
+   "phase_steps": {
+    "carry": 21
+   },
+   "phase_stats": {
+    "carry": {
+     "steps": 21,
+     "max_te_mm": 3.02,
+     "min_arm_clear_m": 0.017,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.5602,
+     "min_cup_clear_m": 0.02888,
+     "max_joint_step_rad": 0.008689999999999976,
+     "max_grasp_drift_m": 0.00011
+    }
+   },
+   "release": {},
+   "end": {
+    "native": {
+     "on_counter": false,
+     "gripper_to_cup_m": 0.06372643295104562,
+     "gripper_far": false,
+     "success": false
+    },
+    "native_success_all_settle_steps": false,
+    "cup_speed_m_s": 0.048913751506934236,
+    "cup_moved_since_place_m": null,
+    "cup_tilt_since_place_rad": null,
+    "cup_low_above_counter_m": 0.028885955785717843,
+    "cup_y": [
+     -0.763269683625641,
+     -0.6201086285722698
+    ],
+    "cup_contacts": [],
+    "first_step_gripper_far": null
+   },
+   "min_arm_clear_m": 0.017,
+   "min_joint_margin_rad": 0.5602,
+   "min_carried_cup_clear_m": 0.02888,
+   "max_te_mm": 3.02,
+   "allowances_used": [
+    "cup-counter proximity/contact from place_lower onward",
+    "gripper-cup contact until the release has finished"
+   ]
+  }
+ },
+ "env_timestep": 0,
+ "wall_s": 53.8
+}

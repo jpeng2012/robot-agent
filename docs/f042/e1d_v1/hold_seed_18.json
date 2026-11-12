@@ -1,0 +1,846 @@
+{
+ "scenarios": {
+  "e1c_k228": {
+   "label": "E1c stop (end of fast descent)",
+   "trace": "e1c",
+   "k": 228,
+   "latched_eef": [
+    0.54867,
+    -0.74895,
+    0.81457
+   ],
+   "hand_speed_at_stop_m_per_step": 0.0014431558841961364,
+   "variants": {
+    "zero": {
+     "max_disp_m": 0.018446636610305822,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.015139436094546023,
+     "final_disp_m": 0.018446636610305822,
+     "max_rot_rad": 0.06436759012865235,
+     "final_rot_rad": 0.0643264492167983,
+     "hand_settled_from_step": 20,
+     "joints_settled_from_step": 30,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.05187327267889436,
+     "total_joint_excursion_rad": 0.4861480935201161,
+     "min_arm_clear_m": 0.03569735904414762,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "min_joint_margin_rad": 0.27918906228383467,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.9,
+      4.05,
+      6.13,
+      9.72,
+      15.14,
+      17.65,
+      18.22,
+      18.45
+     ]
+    },
+    "zero_no_nullspace": {
+     "max_disp_m": 0.021093075041354437,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.015123161597865262,
+     "final_disp_m": 0.021093075041354437,
+     "max_rot_rad": 0.07375773632543538,
+     "final_rot_rad": 0.07375773632543538,
+     "hand_settled_from_step": 25,
+     "joints_settled_from_step": 61,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": true,
+     "max_joint_step_rad": 0.052185678362316364,
+     "total_joint_excursion_rad": 1.0486381031414658,
+     "min_arm_clear_m": 0.03268125682949768,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "stack_1_main_group_4_door_g1"
+     ],
+     "min_joint_margin_rad": 0.2689673863252535,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.89,
+      4.03,
+      6.07,
+      9.62,
+      15.12,
+      18.11,
+      19.81,
+      21.09
+     ]
+    },
+    "latch": {
+     "max_disp_m": 0.010277010645431163,
+     "step_of_max": 7,
+     "disp_after_10_steps_m": 0.00825577254242296,
+     "final_disp_m": 0.00048756635438636887,
+     "max_rot_rad": 0.034925611578450304,
+     "final_rot_rad": 0.0013253435364201527,
+     "hand_settled_from_step": 35,
+     "joints_settled_from_step": 34,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.05187327267889436,
+     "total_joint_excursion_rad": 0.43523175640876083,
+     "min_arm_clear_m": 0.03527376656123996,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.2689250171862807,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.9,
+      4.11,
+      6.23,
+      9.31,
+      8.26,
+      2.58,
+      0.5,
+      0.49
+     ]
+    },
+    "latch_servo": {
+     "max_disp_m": 0.012311315852439698,
+     "step_of_max": 10,
+     "disp_after_10_steps_m": 0.012311315852439698,
+     "final_disp_m": 0.0003722137894132954,
+     "max_rot_rad": 0.04035246900536606,
+     "final_rot_rad": 0.0016930311526388883,
+     "hand_settled_from_step": 31,
+     "joints_settled_from_step": 31,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.05187327267889436,
+     "total_joint_excursion_rad": 0.4353603561244579,
+     "min_arm_clear_m": 0.03585721823049911,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.27552638721567035,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.9,
+      4.03,
+      6.0,
+      9.17,
+      12.31,
+      5.45,
+      0.47,
+      0.37
+     ]
+    }
+   }
+  },
+  "e1c_k224": {
+   "label": "E1c, first step over the tracking threshold",
+   "trace": "e1c",
+   "k": 224,
+   "latched_eef": [
+    0.55035,
+    -0.74798,
+    0.82107
+   ],
+   "hand_speed_at_stop_m_per_step": 0.003938338029796267,
+   "variants": {
+    "zero": {
+     "max_disp_m": 0.020391222199474344,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.014759109240075622,
+     "final_disp_m": 0.020391222199474344,
+     "max_rot_rad": 0.07504011013967977,
+     "final_rot_rad": 0.07503556712467294,
+     "hand_settled_from_step": 21,
+     "joints_settled_from_step": 36,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.060448042372813315,
+     "total_joint_excursion_rad": 0.5174358087927423,
+     "min_arm_clear_m": 0.03549383644767168,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.27159985859262026,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.78,
+      2.84,
+      4.36,
+      7.71,
+      14.76,
+      19.83,
+      20.2,
+      20.39
+     ]
+    },
+    "zero_no_nullspace": {
+     "max_disp_m": 0.020666136811502776,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.013853837378591128,
+     "final_disp_m": 0.020666136811502776,
+     "max_rot_rad": 0.07631522764492912,
+     "final_rot_rad": 0.07631522764492912,
+     "hand_settled_from_step": 24,
+     "joints_settled_from_step": 49,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.059177226030297736,
+     "total_joint_excursion_rad": 0.40170033671371286,
+     "min_arm_clear_m": 0.03547877838436402,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.2716376384956596,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.77,
+      2.79,
+      4.27,
+      7.46,
+      13.85,
+      19.62,
+      20.46,
+      20.67
+     ]
+    },
+    "latch": {
+     "max_disp_m": 0.013165362530990305,
+     "step_of_max": 9,
+     "disp_after_10_steps_m": 0.01303971437163122,
+     "final_disp_m": 0.00028235961802125764,
+     "max_rot_rad": 0.04122044315152211,
+     "final_rot_rad": 0.0003881195609490576,
+     "hand_settled_from_step": 39,
+     "joints_settled_from_step": 37,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.060448042372813315,
+     "total_joint_excursion_rad": 0.477511954537544,
+     "min_arm_clear_m": 0.03202070216127371,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.2543585940702484,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.78,
+      2.83,
+      4.75,
+      8.97,
+      13.04,
+      1.67,
+      0.29,
+      0.28
+     ]
+    },
+    "latch_servo": {
+     "max_disp_m": 0.016752692345598705,
+     "step_of_max": 14,
+     "disp_after_10_steps_m": 0.015238928424475972,
+     "final_disp_m": 0.0002496730288809739,
+     "max_rot_rad": 0.045997805635664336,
+     "final_rot_rad": 0.0006756921152830053,
+     "hand_settled_from_step": 38,
+     "joints_settled_from_step": 36,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.060448042372813315,
+     "total_joint_excursion_rad": 0.47916680570313064,
+     "min_arm_clear_m": 0.033708013129276945,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.26963815014566217,
+     "contacts": [],
+     "torque_saturated": 2,
+     "disp_series_mm": [
+      1.78,
+      2.8,
+      4.51,
+      8.28,
+      15.24,
+      13.65,
+      0.27,
+      0.25
+     ]
+    }
+   }
+  },
+  "e1c_k215": {
+   "label": "E1c fast descent, z 0.854",
+   "trace": "e1c",
+   "k": 215,
+   "latched_eef": [
+    0.544,
+    -0.74487,
+    0.85366
+   ],
+   "hand_speed_at_stop_m_per_step": 0.003357460129419906,
+   "variants": {
+    "zero": {
+     "max_disp_m": 0.01055881708822124,
+     "step_of_max": 53,
+     "disp_after_10_steps_m": 0.007261795188310304,
+     "final_disp_m": 0.010551401958925647,
+     "max_rot_rad": 0.03836964041127371,
+     "final_rot_rad": 0.038313789395401684,
+     "hand_settled_from_step": 22,
+     "joints_settled_from_step": 57,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.018434595518072583,
+     "total_joint_excursion_rad": 0.36660310798748896,
+     "min_arm_clear_m": 0.023986977883276417,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.337389836561357,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.24,
+      1.59,
+      2.37,
+      4.16,
+      7.26,
+      9.67,
+      10.45,
+      10.55
+     ]
+    },
+    "zero_no_nullspace": {
+     "max_disp_m": 0.008762116012945114,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.007078829321614321,
+     "final_disp_m": 0.008762116012945114,
+     "max_rot_rad": 0.029607634915847014,
+     "final_rot_rad": 0.029514254043287187,
+     "hand_settled_from_step": 17,
+     "joints_settled_from_step": 20,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.01798385909822875,
+     "total_joint_excursion_rad": 0.1559767048646784,
+     "min_arm_clear_m": 0.024937929235781975,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.3374280096968034,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.23,
+      1.58,
+      2.36,
+      4.14,
+      7.08,
+      8.68,
+      8.76,
+      8.76
+     ]
+    },
+    "latch": {
+     "max_disp_m": 0.006234621067298327,
+     "step_of_max": 8,
+     "disp_after_10_steps_m": 0.005876767101353699,
+     "final_disp_m": 0.00010501392313446517,
+     "max_rot_rad": 0.0178119919181405,
+     "final_rot_rad": 0.0007206952263494971,
+     "hand_settled_from_step": 39,
+     "joints_settled_from_step": 57,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.018434595518072583,
+     "total_joint_excursion_rad": 0.3157251819272324,
+     "min_arm_clear_m": 0.026344342892212765,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.31421944779489186,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.24,
+      1.55,
+      2.68,
+      5.03,
+      5.88,
+      0.73,
+      0.27,
+      0.11
+     ]
+    },
+    "latch_servo": {
+     "max_disp_m": 0.0060284900758751005,
+     "step_of_max": 10,
+     "disp_after_10_steps_m": 0.0060284900758751005,
+     "final_disp_m": 0.0003677180503106577,
+     "max_rot_rad": 0.022191248487241518,
+     "final_rot_rad": 0.0014746041972258086,
+     "hand_settled_from_step": 30,
+     "joints_settled_from_step": 56,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.018434595518072583,
+     "total_joint_excursion_rad": 0.3161349409122667,
+     "min_arm_clear_m": 0.026335991012865212,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.3154915904878641,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.24,
+      1.54,
+      2.51,
+      4.58,
+      6.03,
+      1.73,
+      0.94,
+      0.37
+     ]
+    }
+   }
+  },
+  "e1c_k190": {
+   "label": "E1c fast descent above the counter, z 0.937",
+   "trace": "e1c",
+   "k": 190,
+   "latched_eef": [
+    0.5417,
+    -0.7431,
+    0.93669
+   ],
+   "hand_speed_at_stop_m_per_step": 0.003747350894851555,
+   "variants": {
+    "zero": {
+     "max_disp_m": 0.0018781534985553379,
+     "step_of_max": 2,
+     "disp_after_10_steps_m": 0.0017980170332198297,
+     "final_disp_m": 0.0015905420100152956,
+     "max_rot_rad": 0.011109576635810012,
+     "final_rot_rad": 0.011109576635810012,
+     "hand_settled_from_step": 6,
+     "joints_settled_from_step": 3,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005666085595269266,
+     "total_joint_excursion_rad": 0.025213982670244106,
+     "min_arm_clear_m": 0.05687548753980882,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.4221245157516198,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.65,
+      1.88,
+      1.86,
+      1.81,
+      1.8,
+      1.71,
+      1.57,
+      1.59
+     ]
+    },
+    "zero_no_nullspace": {
+     "max_disp_m": 0.0018777975935996146,
+     "step_of_max": 2,
+     "disp_after_10_steps_m": 0.0018411985234894621,
+     "final_disp_m": 0.0018425281845520223,
+     "max_rot_rad": 0.004568325745845738,
+     "final_rot_rad": 0.004568308191089656,
+     "hand_settled_from_step": 6,
+     "joints_settled_from_step": 3,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005660191382809376,
+     "total_joint_excursion_rad": 0.013525316014029287,
+     "min_arm_clear_m": 0.0568648465848535,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.422125709571763,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.65,
+      1.88,
+      1.86,
+      1.82,
+      1.84,
+      1.84,
+      1.84,
+      1.84
+     ]
+    },
+    "latch": {
+     "max_disp_m": 0.0016527242821451577,
+     "step_of_max": 1,
+     "disp_after_10_steps_m": 0.000628511705663653,
+     "final_disp_m": 0.00010886870139511916,
+     "max_rot_rad": 0.0031913225028025382,
+     "final_rot_rad": 0.0006266359970662086,
+     "hand_settled_from_step": 9,
+     "joints_settled_from_step": 4,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005666085595269266,
+     "total_joint_excursion_rad": 0.014575879818303883,
+     "min_arm_clear_m": 0.05734837592342665,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.4213056991954396,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.65,
+      1.65,
+      1.23,
+      0.77,
+      0.63,
+      0.11,
+      0.15,
+      0.11
+     ]
+    },
+    "latch_servo": {
+     "max_disp_m": 0.001698399633499968,
+     "step_of_max": 2,
+     "disp_after_10_steps_m": 0.0005719171522029261,
+     "final_disp_m": 8.64512448991037e-05,
+     "max_rot_rad": 0.0037708010520800046,
+     "final_rot_rad": 0.0012663269768120595,
+     "hand_settled_from_step": 9,
+     "joints_settled_from_step": 4,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005666085595269266,
+     "total_joint_excursion_rad": 0.014549854261060813,
+     "min_arm_clear_m": 0.057310072644349404,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.42153409629727934,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      1.65,
+      1.7,
+      1.35,
+      0.85,
+      0.57,
+      0.08,
+      0.1,
+      0.09
+     ]
+    }
+   }
+  },
+  "e1a_k320": {
+   "label": "E1a slow descent, z 0.858",
+   "trace": "e1a",
+   "k": 320,
+   "latched_eef": [
+    0.54216,
+    -0.74344,
+    0.85805
+   ],
+   "hand_speed_at_stop_m_per_step": 0.0013652765989327436,
+   "variants": {
+    "zero": {
+     "max_disp_m": 0.0029534447821142713,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.0023698715931959923,
+     "final_disp_m": 0.0029534447821142713,
+     "max_rot_rad": 0.012494014626514486,
+     "final_rot_rad": 0.012383819025139426,
+     "hand_settled_from_step": 10,
+     "joints_settled_from_step": 40,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.010871954379867266,
+     "total_joint_excursion_rad": 0.20929277878245778,
+     "min_arm_clear_m": 0.026534074607760694,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.344414159789435,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      0.52,
+      0.71,
+      0.99,
+      1.59,
+      2.37,
+      2.72,
+      2.9,
+      2.95
+     ]
+    },
+    "zero_no_nullspace": {
+     "max_disp_m": 0.0025893776293335127,
+     "step_of_max": 53,
+     "disp_after_10_steps_m": 0.002313165466236304,
+     "final_disp_m": 0.002589377009552175,
+     "max_rot_rad": 0.010746748936400216,
+     "final_rot_rad": 0.010634497161560329,
+     "hand_settled_from_step": 10,
+     "joints_settled_from_step": 33,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.010684027932241158,
+     "total_joint_excursion_rad": 0.13846212541265712,
+     "min_arm_clear_m": 0.026706734263463264,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.34442566293270893,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      0.52,
+      0.71,
+      0.99,
+      1.58,
+      2.31,
+      2.54,
+      2.54,
+      2.59
+     ]
+    },
+    "latch": {
+     "max_disp_m": 0.0021214309331074066,
+     "step_of_max": 8,
+     "disp_after_10_steps_m": 0.0019042232323210843,
+     "final_disp_m": 0.00021348971492217707,
+     "max_rot_rad": 0.006125123422422398,
+     "final_rot_rad": 0.0007095955279024696,
+     "hand_settled_from_step": 22,
+     "joints_settled_from_step": 37,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.010871954379867266,
+     "total_joint_excursion_rad": 0.195235155105283,
+     "min_arm_clear_m": 0.026800548872806473,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.3347536139315599,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      0.52,
+      0.69,
+      1.07,
+      1.84,
+      1.9,
+      0.56,
+      0.36,
+      0.21
+     ]
+    },
+    "latch_servo": {
+     "max_disp_m": 0.0019628615485893595,
+     "step_of_max": 8,
+     "disp_after_10_steps_m": 0.0018755947496807595,
+     "final_disp_m": 0.0002953996411012374,
+     "max_rot_rad": 0.007584411113612522,
+     "final_rot_rad": 0.001449275954938458,
+     "hand_settled_from_step": 24,
+     "joints_settled_from_step": 36,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.010871954379867266,
+     "total_joint_excursion_rad": 0.1954596288058862,
+     "min_arm_clear_m": 0.026873261335165877,
+     "arm_pair": [
+      "gripper0_right_hand_collision",
+      "counter_main_main_group_top_left_0"
+     ],
+     "min_joint_margin_rad": 0.3354302149751627,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      0.52,
+      0.68,
+      1.01,
+      1.67,
+      1.88,
+      0.17,
+      0.4,
+      0.3
+     ]
+    }
+   }
+  },
+  "e1a_k60": {
+   "label": "E1a lateral at the free cap",
+   "trace": "e1a",
+   "k": 60,
+   "latched_eef": [
+    0.66905,
+    -0.71398,
+    1.18507
+   ],
+   "hand_speed_at_stop_m_per_step": 0.004217681869075667,
+   "variants": {
+    "zero": {
+     "max_disp_m": 0.0035580318155382777,
+     "step_of_max": 60,
+     "disp_after_10_steps_m": 0.002912360907285827,
+     "final_disp_m": 0.0035580318155382777,
+     "max_rot_rad": 0.0034925720542071832,
+     "final_rot_rad": 0.002142790884703957,
+     "hand_settled_from_step": 4,
+     "joints_settled_from_step": 3,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005017969598691718,
+     "total_joint_excursion_rad": 0.008384151242480042,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.5439164492335022,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      2.01,
+      2.54,
+      2.71,
+      2.8,
+      2.91,
+      3.11,
+      3.39,
+      3.56
+     ]
+    },
+    "zero_no_nullspace": {
+     "max_disp_m": 0.0027745645838290426,
+     "step_of_max": 7,
+     "disp_after_10_steps_m": 0.0027745641467636284,
+     "final_disp_m": 0.0027745564140924713,
+     "max_rot_rad": 0.003491352194300111,
+     "final_rot_rad": 0.0034576050434717417,
+     "hand_settled_from_step": 4,
+     "joints_settled_from_step": 3,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005026752698361392,
+     "total_joint_excursion_rad": 0.007890019351574296,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.5439174177163251,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      2.01,
+      2.54,
+      2.71,
+      2.77,
+      2.77,
+      2.77,
+      2.77,
+      2.77
+     ]
+    },
+    "latch": {
+     "max_disp_m": 0.0022965544299018126,
+     "step_of_max": 2,
+     "disp_after_10_steps_m": 0.00029976654553677014,
+     "final_disp_m": 0.00016167151297962132,
+     "max_rot_rad": 0.003198682918685583,
+     "final_rot_rad": 0.00029165801136419873,
+     "hand_settled_from_step": 10,
+     "joints_settled_from_step": 3,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005017969598691718,
+     "total_joint_excursion_rad": 0.0036486111893673998,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.5439164492335022,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      2.01,
+      2.3,
+      2.04,
+      1.25,
+      0.3,
+      0.21,
+      0.18,
+      0.16
+     ]
+    },
+    "latch_servo": {
+     "max_disp_m": 0.0023384968159451394,
+     "step_of_max": 2,
+     "disp_after_10_steps_m": 0.000540531395502695,
+     "final_disp_m": 0.0002615183137777659,
+     "max_rot_rad": 0.003439909685765574,
+     "final_rot_rad": 0.0013562007881197467,
+     "hand_settled_from_step": 11,
+     "joints_settled_from_step": 3,
+     "hand_still_moving_at_end": false,
+     "joints_still_moving_at_end": false,
+     "max_joint_step_rad": 0.005017969598691718,
+     "total_joint_excursion_rad": 0.004687866112492944,
+     "min_arm_clear_m": 0.06,
+     "arm_pair": null,
+     "min_joint_margin_rad": 0.5439164492335022,
+     "contacts": [],
+     "torque_saturated": 0,
+     "disp_series_mm": [
+      2.01,
+      2.34,
+      2.16,
+      1.5,
+      0.54,
+      0.31,
+      0.29,
+      0.26
+     ]
+    }
+   }
+  }
+ },
+ "variants": {
+  "zero": "E1c behaviour: zero delta every step (goal re-latched to the measured pose each step)",
+  "zero_no_nullspace": "diagnostic only: zero delta with the null-space posture torque removed",
+  "latch": "pose measured at the stop is latched; every step commands delta = latched pose - measured pose (full gain, controller clipping only)",
+  "latch_servo": "latched pose with the executor's existing hold(): 0.8 gain, 4 mm / 0.03 rad per-step cap"
+ },
+ "env_timestep": 0,
+ "wall_s": 58.1
+}

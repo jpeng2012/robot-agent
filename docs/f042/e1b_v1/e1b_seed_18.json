@@ -1,0 +1,1444 @@
+{
+ "seed": 18,
+ "constants": {
+  "e1a_worker_sha256": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "analysis": "traces/f042_e1b_v1/telemetry_analysis.json",
+  "fast_step_m": 0.015,
+  "slow_zone_m": 0.04,
+  "target_steps": 675,
+  "horizon_steps": 750,
+  "variants": {
+   "A": [],
+   "B": [
+    "descend"
+   ],
+   "C": [
+    "descend",
+    "lift"
+   ]
+  },
+  "physical_reference": {
+   "lateral": 99,
+   "transit": 30,
+   "pre_grasp": 35,
+   "descend_steps_run": 200,
+   "descend_z_after_200_steps": 0.8118
+  }
+ },
+ "response_model": {
+  "a": 0.5864329819234987,
+  "b": 0.10748626957386706,
+  "ar": 0.46230299137165876,
+  "br": 0.12653640427995363
+ },
+ "analysis_sha256": "633cfffe489ca7cf280e943261b83c0558be463f207bf319ec41b8eaed98021f",
+ "e1a_worker_sha256": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+ "worker_sha256": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+ "variants": {
+  "A": {
+   "fast_segments": [],
+   "gate_checks": {
+    "P1_evidence_hashes_match": true,
+    "P2_registered_candidate_is_recorded_best": true,
+    "P2_grasp_matches_record": true,
+    "P2_approach_L1_L3_and_retention": true,
+    "P2_extraction_checker_reproduces_record": true,
+    "P2_recorded_clearance_and_margin_meet_requirements": true,
+    "P3_controller_is_delta_osc_with_assumed_scaling": true,
+    "P3_no_motion_so_far": true,
+    "P4_dry_run_posture_equilibrium_completes_all_checkpoints": false,
+    "P4_dry_run_no_posture_completes_all_checkpoints": false,
+    "P4_dry_runs_within_horizon": true,
+    "P3_live_state_untouched_by_preflight": true,
+    "E1b_within_target_steps": true
+   },
+   "passes_registered_preflight": false,
+   "passes_with_target": false,
+   "steps": 363,
+   "reserve_to_horizon": 387,
+   "runs": {
+    "posture_equilibrium": {
+     "completed": false,
+     "stop": {
+      "reason": "descend did not converge in 200 steps",
+      "phase": "descend",
+      "k": 362
+     },
+     "error": null,
+     "steps": 363,
+     "phase_steps": {
+      "lateral": 99,
+      "transit": 30,
+      "pre_grasp": 34,
+      "descend": 200
+     },
+     "checkpoints": {},
+     "min_arm_clear_m": 0.02743,
+     "min_arm_clear_by_phase": {
+      "lateral": [
+       0.06,
+       null
+      ],
+      "transit": [
+       0.06,
+       null
+      ],
+      "pre_grasp": [
+       0.06,
+       null
+      ],
+      "descend": [
+       0.02743,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ]
+     },
+     "min_joint_margin_rad": 0.33288,
+     "min_joint_margin_by_phase": {
+      "lateral": [
+       0.54277,
+       "robot0_joint4"
+      ],
+      "transit": [
+       0.60055,
+       "robot0_joint4"
+      ],
+      "pre_grasp": [
+       0.54739,
+       "robot0_joint4"
+      ],
+      "descend": [
+       0.33288,
+       "robot0_joint4"
+      ]
+     },
+     "min_cup_clear_carried_m": null,
+     "max_te_m": 0.00177,
+     "max_step_m_by_phase": {
+      "lateral": 0.003917728933961659,
+      "transit": 0.0015901572249308973,
+      "pre_grasp": 0.003260015337387274,
+      "descend": 0.0013100763336538045
+     },
+     "speed_change": null
+    },
+    "no_posture": {
+     "completed": false,
+     "stop": {
+      "reason": "descend did not converge in 200 steps",
+      "phase": "descend",
+      "k": 362
+     },
+     "error": null,
+     "steps": 363,
+     "phase_steps": {
+      "lateral": 99,
+      "transit": 30,
+      "pre_grasp": 34,
+      "descend": 200
+     },
+     "checkpoints": {},
+     "min_arm_clear_m": 0.0276,
+     "min_arm_clear_by_phase": {
+      "lateral": [
+       0.06,
+       null
+      ],
+      "transit": [
+       0.06,
+       null
+      ],
+      "pre_grasp": [
+       0.06,
+       null
+      ],
+      "descend": [
+       0.0276,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ]
+     },
+     "min_joint_margin_rad": 0.35993,
+     "min_joint_margin_by_phase": {
+      "lateral": [
+       0.54396,
+       "robot0_joint4"
+      ],
+      "transit": [
+       0.60274,
+       "robot0_joint4"
+      ],
+      "pre_grasp": [
+       0.54989,
+       "robot0_joint4"
+      ],
+      "descend": [
+       0.35993,
+       "robot0_joint4"
+      ]
+     },
+     "min_cup_clear_carried_m": null,
+     "max_te_m": 0.00177,
+     "max_step_m_by_phase": {
+      "lateral": 0.003917652358236955,
+      "transit": 0.0015801582199260074,
+      "pre_grasp": 0.003260030674702351,
+      "descend": 0.001320037878244397
+     },
+     "speed_change": null
+    }
+   }
+  },
+  "B": {
+   "fast_segments": [
+    "descend"
+   ],
+   "gate_checks": {
+    "P1_evidence_hashes_match": true,
+    "P2_registered_candidate_is_recorded_best": true,
+    "P2_grasp_matches_record": true,
+    "P2_approach_L1_L3_and_retention": true,
+    "P2_extraction_checker_reproduces_record": true,
+    "P2_recorded_clearance_and_margin_meet_requirements": true,
+    "P3_controller_is_delta_osc_with_assumed_scaling": true,
+    "P3_no_motion_so_far": true,
+    "P4_dry_run_posture_equilibrium_completes_all_checkpoints": true,
+    "P4_dry_run_no_posture_completes_all_checkpoints": true,
+    "P4_dry_runs_within_horizon": true,
+    "P3_live_state_untouched_by_preflight": true,
+    "E1b_within_target_steps": true
+   },
+   "passes_registered_preflight": true,
+   "passes_with_target": true,
+   "steps": 674,
+   "reserve_to_horizon": 76,
+   "runs": {
+    "posture_equilibrium": {
+     "completed": true,
+     "stop": null,
+     "error": null,
+     "steps": 674,
+     "phase_steps": {
+      "lateral": 99,
+      "transit": 30,
+      "pre_grasp": 34,
+      "descend_fast": 64,
+      "descend": 31,
+      "close": 25,
+      "verify": 20,
+      "lift_off": 37,
+      "cp_lift": 10,
+      "reorient": 68,
+      "cp_yaw": 10,
+      "slide": 65,
+      "cp_slide": 10,
+      "lift": 161,
+      "cp_extraction": 10
+     },
+     "checkpoints": {
+      "grasp": {
+       "passed": true,
+       "t": 303,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_shift_during_close_within_slip_limit": true
+       }
+      },
+      "lift": {
+       "passed": true,
+       "t": 350,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true
+       }
+      },
+      "yaw": {
+       "passed": true,
+       "t": 428,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true
+       }
+      },
+      "slide": {
+       "passed": true,
+       "t": 503,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true
+       }
+      },
+      "extraction": {
+       "passed": true,
+       "t": 674,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true,
+        "cup_above_counter_and_front_panel": true
+       }
+      }
+     },
+     "min_arm_clear_m": 0.02747,
+     "min_arm_clear_by_phase": {
+      "lateral": [
+       0.06,
+       null
+      ],
+      "transit": [
+       0.06,
+       null
+      ],
+      "pre_grasp": [
+       0.06,
+       null
+      ],
+      "descend_fast": [
+       0.02747,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "descend": [
+       0.02897,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "close": [
+       0.02786,
+       [
+        "gripper0_right_finger1_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "verify": [
+       0.02786,
+       [
+        "gripper0_right_finger1_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "lift_off": [
+       0.02829,
+       [
+        "gripper0_right_finger1_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "cp_lift": [
+       0.02852,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "reorient": [
+       0.02879,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "cp_yaw": [
+       0.04953,
+       [
+        "robot0_link7_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "slide": [
+       0.03292,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_slide": [
+       0.02903,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "lift": [
+       0.02912,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_extraction": [
+       0.06,
+       null
+      ]
+     },
+     "min_joint_margin_rad": 0.31846,
+     "min_joint_margin_by_phase": {
+      "lateral": [
+       0.54277,
+       "robot0_joint4"
+      ],
+      "transit": [
+       0.60055,
+       "robot0_joint4"
+      ],
+      "pre_grasp": [
+       0.54739,
+       "robot0_joint4"
+      ],
+      "descend_fast": [
+       0.33282,
+       "robot0_joint4"
+      ],
+      "descend": [
+       0.33452,
+       "robot0_joint4"
+      ],
+      "close": [
+       0.31846,
+       "robot0_joint7"
+      ],
+      "verify": [
+       0.31846,
+       "robot0_joint7"
+      ],
+      "lift_off": [
+       0.32139,
+       "robot0_joint7"
+      ],
+      "cp_lift": [
+       0.33373,
+       "robot0_joint4"
+      ],
+      "reorient": [
+       0.33488,
+       "robot0_joint4"
+      ],
+      "cp_yaw": [
+       0.50312,
+       "robot0_joint4"
+      ],
+      "slide": [
+       0.41086,
+       "robot0_joint4"
+      ],
+      "cp_slide": [
+       0.40631,
+       "robot0_joint4"
+      ],
+      "lift": [
+       0.40294,
+       "robot0_joint4"
+      ],
+      "cp_extraction": [
+       0.57186,
+       "robot0_joint4"
+      ]
+     },
+     "min_cup_clear_carried_m": 0.03002,
+     "max_te_m": 0.00304,
+     "max_step_m_by_phase": {
+      "lateral": 0.003917728933961659,
+      "transit": 0.0015901572249308973,
+      "pre_grasp": 0.003260015337387274,
+      "descend_fast": 0.003410073312994811,
+      "descend": 0.0022100000000000453,
+      "close": 0.0009199999999999209,
+      "verify": 0.0,
+      "lift_off": 0.0010400480758119245,
+      "cp_lift": 0.0008400000000000629,
+      "reorient": 0.0010400480758119234,
+      "cp_yaw": 0.00019000000000002348,
+      "slide": 0.0010400480758119245,
+      "cp_slide": 0.0009500526301210956,
+      "lift": 0.0010499999999999954,
+      "cp_extraction": 0.0008599999999999719
+     },
+     "speed_change": {
+      "k": 227,
+      "site_above_grasp_m": 0.036605,
+      "fingertip_above_cup_top_m": 0.010495998995190603,
+      "step_mm_after_change": [
+       2.21,
+       1.73,
+       1.44,
+       1.28,
+       1.18,
+       1.12,
+       1.08,
+       1.07,
+       1.06,
+       1.05
+      ],
+      "site_z_when_fingertip_reaches_cup_top": 0.8042240010048094
+     }
+    },
+    "no_posture": {
+     "completed": true,
+     "stop": null,
+     "error": null,
+     "steps": 674,
+     "phase_steps": {
+      "lateral": 99,
+      "transit": 30,
+      "pre_grasp": 34,
+      "descend_fast": 65,
+      "descend": 30,
+      "close": 25,
+      "verify": 20,
+      "lift_off": 38,
+      "cp_lift": 10,
+      "reorient": 68,
+      "cp_yaw": 10,
+      "slide": 65,
+      "cp_slide": 10,
+      "lift": 160,
+      "cp_extraction": 10
+     },
+     "checkpoints": {
+      "grasp": {
+       "passed": true,
+       "t": 303,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_shift_during_close_within_slip_limit": true
+       }
+      },
+      "lift": {
+       "passed": true,
+       "t": 351,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true
+       }
+      },
+      "yaw": {
+       "passed": true,
+       "t": 429,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true
+       }
+      },
+      "slide": {
+       "passed": true,
+       "t": 504,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true
+       }
+      },
+      "extraction": {
+       "passed": true,
+       "t": 674,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true,
+        "cup_above_counter_and_front_panel": true
+       }
+      }
+     },
+     "min_arm_clear_m": 0.02776,
+     "min_arm_clear_by_phase": {
+      "lateral": [
+       0.06,
+       null
+      ],
+      "transit": [
+       0.06,
+       null
+      ],
+      "pre_grasp": [
+       0.06,
+       null
+      ],
+      "descend_fast": [
+       0.02776,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "descend": [
+       0.02904,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "close": [
+       0.02791,
+       [
+        "gripper0_right_finger2_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "verify": [
+       0.02791,
+       [
+        "gripper0_right_finger2_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "lift_off": [
+       0.02834,
+       [
+        "gripper0_right_finger2_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "cp_lift": [
+       0.02853,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "reorient": [
+       0.02881,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "cp_yaw": [
+       0.04953,
+       [
+        "robot0_link7_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "slide": [
+       0.03268,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_slide": [
+       0.02901,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "lift": [
+       0.02909,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_extraction": [
+       0.06,
+       null
+      ]
+     },
+     "min_joint_margin_rad": 0.35831,
+     "min_joint_margin_by_phase": {
+      "lateral": [
+       0.54396,
+       "robot0_joint4"
+      ],
+      "transit": [
+       0.60274,
+       "robot0_joint4"
+      ],
+      "pre_grasp": [
+       0.54989,
+       "robot0_joint4"
+      ],
+      "descend_fast": [
+       0.35831,
+       "robot0_joint4"
+      ],
+      "descend": [
+       0.36465,
+       "robot0_joint4"
+      ],
+      "close": [
+       0.4158,
+       "robot0_joint4"
+      ],
+      "verify": [
+       0.42052,
+       "robot0_joint4"
+      ],
+      "lift_off": [
+       0.36329,
+       "robot0_joint4"
+      ],
+      "cp_lift": [
+       0.36024,
+       "robot0_joint4"
+      ],
+      "reorient": [
+       0.36144,
+       "robot0_joint4"
+      ],
+      "cp_yaw": [
+       0.53797,
+       "robot0_joint4"
+      ],
+      "slide": [
+       0.42742,
+       "robot0_joint4"
+      ],
+      "cp_slide": [
+       0.42202,
+       "robot0_joint4"
+      ],
+      "lift": [
+       0.40194,
+       "robot0_joint4"
+      ],
+      "cp_extraction": [
+       0.43094,
+       "robot0_joint7"
+      ]
+     },
+     "min_cup_clear_carried_m": 0.02982,
+     "max_te_m": 0.00297,
+     "max_step_m_by_phase": {
+      "lateral": 0.003917652358236955,
+      "transit": 0.0015801582199260074,
+      "pre_grasp": 0.003260030674702351,
+      "descend_fast": 0.0034104691759345098,
+      "descend": 0.0022300448425985274,
+      "close": 0.0009104394543296894,
+      "verify": 0.0,
+      "lift_off": 0.0010200980345045484,
+      "cp_lift": 0.0008001249902359224,
+      "reorient": 0.0010400480758119245,
+      "cp_yaw": 0.00019026297590442554,
+      "slide": 0.0010500476179678665,
+      "cp_slide": 0.0009300537618869002,
+      "lift": 0.0010915585188161368,
+      "cp_extraction": 0.0009500526301209845
+     },
+     "speed_change": {
+      "k": 228,
+      "site_above_grasp_m": 0.03656499999999996,
+      "fingertip_above_cup_top_m": 0.010455998995190563,
+      "step_mm_after_change": [
+       2.23,
+       1.8,
+       1.52,
+       1.36,
+       1.25,
+       1.18,
+       1.15,
+       1.12,
+       1.11,
+       1.1
+      ],
+      "site_z_when_fingertip_reaches_cup_top": 0.8042240010048094
+     }
+    }
+   }
+  },
+  "C": {
+   "fast_segments": [
+    "descend",
+    "lift"
+   ],
+   "gate_checks": {
+    "P1_evidence_hashes_match": true,
+    "P2_registered_candidate_is_recorded_best": true,
+    "P2_grasp_matches_record": true,
+    "P2_approach_L1_L3_and_retention": true,
+    "P2_extraction_checker_reproduces_record": true,
+    "P2_recorded_clearance_and_margin_meet_requirements": true,
+    "P3_controller_is_delta_osc_with_assumed_scaling": true,
+    "P3_no_motion_so_far": true,
+    "P4_dry_run_posture_equilibrium_completes_all_checkpoints": true,
+    "P4_dry_run_no_posture_completes_all_checkpoints": true,
+    "P4_dry_runs_within_horizon": true,
+    "P3_live_state_untouched_by_preflight": true,
+    "E1b_within_target_steps": true
+   },
+   "passes_registered_preflight": true,
+   "passes_with_target": true,
+   "steps": 595,
+   "reserve_to_horizon": 155,
+   "runs": {
+    "posture_equilibrium": {
+     "completed": true,
+     "stop": null,
+     "error": null,
+     "steps": 593,
+     "phase_steps": {
+      "lateral": 99,
+      "transit": 30,
+      "pre_grasp": 34,
+      "descend_fast": 64,
+      "descend": 31,
+      "close": 25,
+      "verify": 20,
+      "lift_off": 37,
+      "cp_lift": 10,
+      "reorient": 68,
+      "cp_yaw": 10,
+      "slide": 65,
+      "cp_slide": 10,
+      "lift": 40,
+      "lift_fast": 40,
+      "cp_extraction": 10
+     },
+     "checkpoints": {
+      "grasp": {
+       "passed": true,
+       "t": 303,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_shift_during_close_within_slip_limit": true
+       }
+      },
+      "lift": {
+       "passed": true,
+       "t": 350,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true
+       }
+      },
+      "yaw": {
+       "passed": true,
+       "t": 428,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true
+       }
+      },
+      "slide": {
+       "passed": true,
+       "t": 503,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true
+       }
+      },
+      "extraction": {
+       "passed": true,
+       "t": 593,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true,
+        "cup_above_counter_and_front_panel": true
+       }
+      }
+     },
+     "min_arm_clear_m": 0.02747,
+     "min_arm_clear_by_phase": {
+      "lateral": [
+       0.06,
+       null
+      ],
+      "transit": [
+       0.06,
+       null
+      ],
+      "pre_grasp": [
+       0.06,
+       null
+      ],
+      "descend_fast": [
+       0.02747,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "descend": [
+       0.02897,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "close": [
+       0.02786,
+       [
+        "gripper0_right_finger1_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "verify": [
+       0.02786,
+       [
+        "gripper0_right_finger1_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "lift_off": [
+       0.02829,
+       [
+        "gripper0_right_finger1_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "cp_lift": [
+       0.02852,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "reorient": [
+       0.02879,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "cp_yaw": [
+       0.04953,
+       [
+        "robot0_link7_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "slide": [
+       0.03292,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_slide": [
+       0.02903,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "lift": [
+       0.02912,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "lift_fast": [
+       0.03778,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_extraction": [
+       0.06,
+       null
+      ]
+     },
+     "min_joint_margin_rad": 0.31846,
+     "min_joint_margin_by_phase": {
+      "lateral": [
+       0.54277,
+       "robot0_joint4"
+      ],
+      "transit": [
+       0.60055,
+       "robot0_joint4"
+      ],
+      "pre_grasp": [
+       0.54739,
+       "robot0_joint4"
+      ],
+      "descend_fast": [
+       0.33282,
+       "robot0_joint4"
+      ],
+      "descend": [
+       0.33452,
+       "robot0_joint4"
+      ],
+      "close": [
+       0.31846,
+       "robot0_joint7"
+      ],
+      "verify": [
+       0.31846,
+       "robot0_joint7"
+      ],
+      "lift_off": [
+       0.32139,
+       "robot0_joint7"
+      ],
+      "cp_lift": [
+       0.33373,
+       "robot0_joint4"
+      ],
+      "reorient": [
+       0.33488,
+       "robot0_joint4"
+      ],
+      "cp_yaw": [
+       0.50312,
+       "robot0_joint4"
+      ],
+      "slide": [
+       0.41086,
+       "robot0_joint4"
+      ],
+      "cp_slide": [
+       0.40631,
+       "robot0_joint4"
+      ],
+      "lift": [
+       0.40294,
+       "robot0_joint4"
+      ],
+      "lift_fast": [
+       0.41017,
+       "robot0_joint4"
+      ],
+      "cp_extraction": [
+       0.57264,
+       "robot0_joint4"
+      ]
+     },
+     "min_cup_clear_carried_m": 0.03002,
+     "max_te_m": 0.00304,
+     "max_step_m_by_phase": {
+      "lateral": 0.003917728933961659,
+      "transit": 0.0015901572249308973,
+      "pre_grasp": 0.003260015337387274,
+      "descend_fast": 0.003410073312994811,
+      "descend": 0.0022100000000000453,
+      "close": 0.0009199999999999209,
+      "verify": 0.0,
+      "lift_off": 0.0010400480758119245,
+      "cp_lift": 0.0008400000000000629,
+      "reorient": 0.0010400480758119234,
+      "cp_yaw": 0.00019000000000002348,
+      "slide": 0.0010400480758119245,
+      "cp_slide": 0.0009500526301210956,
+      "lift": 0.001040000000000041,
+      "lift_fast": 0.0034400726736510605,
+      "cp_extraction": 0.0012700393694686262
+     },
+     "speed_change": {
+      "k": 227,
+      "site_above_grasp_m": 0.036605,
+      "fingertip_above_cup_top_m": 0.010495998995190603,
+      "step_mm_after_change": [
+       2.21,
+       1.73,
+       1.44,
+       1.28,
+       1.18,
+       1.12,
+       1.08,
+       1.07,
+       1.06,
+       1.05
+      ],
+      "site_z_when_fingertip_reaches_cup_top": 0.8042240010048094
+     }
+    },
+    "no_posture": {
+     "completed": true,
+     "stop": null,
+     "error": null,
+     "steps": 595,
+     "phase_steps": {
+      "lateral": 99,
+      "transit": 30,
+      "pre_grasp": 34,
+      "descend_fast": 65,
+      "descend": 30,
+      "close": 25,
+      "verify": 20,
+      "lift_off": 38,
+      "cp_lift": 10,
+      "reorient": 68,
+      "cp_yaw": 10,
+      "slide": 65,
+      "cp_slide": 10,
+      "lift": 41,
+      "lift_fast": 40,
+      "cp_extraction": 10
+     },
+     "checkpoints": {
+      "grasp": {
+       "passed": true,
+       "t": 303,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_shift_during_close_within_slip_limit": true
+       }
+      },
+      "lift": {
+       "passed": true,
+       "t": 351,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true
+       }
+      },
+      "yaw": {
+       "passed": true,
+       "t": 429,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true
+       }
+      },
+      "slide": {
+       "passed": true,
+       "t": 504,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true
+       }
+      },
+      "extraction": {
+       "passed": true,
+       "t": 595,
+       "criteria": {
+        "position_within_tol": true,
+        "orientation_within_tol": true,
+        "both_pads_on_cup": true,
+        "finger_gap_plausible": true,
+        "cup_touches_only_the_gripper": true,
+        "cup_lifted": true,
+        "cup_yaw_as_commanded": true,
+        "cup_in_front_of_counter_lip": true,
+        "cup_above_counter_and_front_panel": true
+       }
+      }
+     },
+     "min_arm_clear_m": 0.02776,
+     "min_arm_clear_by_phase": {
+      "lateral": [
+       0.06,
+       null
+      ],
+      "transit": [
+       0.06,
+       null
+      ],
+      "pre_grasp": [
+       0.06,
+       null
+      ],
+      "descend_fast": [
+       0.02776,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "descend": [
+       0.02904,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "close": [
+       0.02791,
+       [
+        "gripper0_right_finger2_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "verify": [
+       0.02791,
+       [
+        "gripper0_right_finger2_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "lift_off": [
+       0.02834,
+       [
+        "gripper0_right_finger2_collision",
+        "stack_1_main_group_4_inner_bottom"
+       ]
+      ],
+      "cp_lift": [
+       0.02853,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "reorient": [
+       0.02881,
+       [
+        "gripper0_right_hand_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "cp_yaw": [
+       0.04953,
+       [
+        "robot0_link7_collision",
+        "counter_main_main_group_top_left_0"
+       ]
+      ],
+      "slide": [
+       0.03268,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_slide": [
+       0.02901,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "lift": [
+       0.02909,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "lift_fast": [
+       0.03838,
+       [
+        "gripper0_right_hand_collision",
+        "stack_1_main_group_4_door_g1"
+       ]
+      ],
+      "cp_extraction": [
+       0.06,
+       null
+      ]
+     },
+     "min_joint_margin_rad": 0.35831,
+     "min_joint_margin_by_phase": {
+      "lateral": [
+       0.54396,
+       "robot0_joint4"
+      ],
+      "transit": [
+       0.60274,
+       "robot0_joint4"
+      ],
+      "pre_grasp": [
+       0.54989,
+       "robot0_joint4"
+      ],
+      "descend_fast": [
+       0.35831,
+       "robot0_joint4"
+      ],
+      "descend": [
+       0.36465,
+       "robot0_joint4"
+      ],
+      "close": [
+       0.4158,
+       "robot0_joint4"
+      ],
+      "verify": [
+       0.42052,
+       "robot0_joint4"
+      ],
+      "lift_off": [
+       0.36329,
+       "robot0_joint4"
+      ],
+      "cp_lift": [
+       0.36024,
+       "robot0_joint4"
+      ],
+      "reorient": [
+       0.36144,
+       "robot0_joint4"
+      ],
+      "cp_yaw": [
+       0.53797,
+       "robot0_joint4"
+      ],
+      "slide": [
+       0.42742,
+       "robot0_joint4"
+      ],
+      "cp_slide": [
+       0.42202,
+       "robot0_joint4"
+      ],
+      "lift": [
+       0.40194,
+       "robot0_joint4"
+      ],
+      "lift_fast": [
+       0.4186,
+       "robot0_joint4"
+      ],
+      "cp_extraction": [
+       0.43052,
+       "robot0_joint7"
+      ]
+     },
+     "min_cup_clear_carried_m": 0.02945,
+     "max_te_m": 0.00283,
+     "max_step_m_by_phase": {
+      "lateral": 0.003917652358236955,
+      "transit": 0.0015801582199260074,
+      "pre_grasp": 0.003260030674702351,
+      "descend_fast": 0.0034104691759345098,
+      "descend": 0.0022300448425985274,
+      "close": 0.0009104394543296894,
+      "verify": 0.0,
+      "lift_off": 0.0010200980345045484,
+      "cp_lift": 0.0008001249902359224,
+      "reorient": 0.0010400480758119245,
+      "cp_yaw": 0.00019026297590442554,
+      "slide": 0.0010500476179678665,
+      "cp_slide": 0.0009300537618869002,
+      "lift": 0.0010915585188161368,
+      "lift_fast": 0.0034905730188609374,
+      "cp_extraction": 0.0012404031602668724
+     },
+     "speed_change": {
+      "k": 228,
+      "site_above_grasp_m": 0.03656499999999996,
+      "fingertip_above_cup_top_m": 0.010455998995190563,
+      "step_mm_after_change": [
+       2.23,
+       1.8,
+       1.52,
+       1.36,
+       1.25,
+       1.18,
+       1.15,
+       1.12,
+       1.11,
+       1.1
+      ],
+      "site_z_when_fingertip_reaches_cup_top": 0.8042240010048094
+     }
+    }
+   }
+  }
+ },
+ "e1a_worker_unchanged": true,
+ "model_validation_vs_physical": {
+  "predicted_phase_steps": {
+   "lateral": 99,
+   "transit": 30,
+   "pre_grasp": 34,
+   "descend": 200
+  },
+  "physical": {
+   "lateral": 99,
+   "transit": 30,
+   "pre_grasp": 35,
+   "descend_steps_run": 200,
+   "descend_z_after_200_steps": 0.8118
+  },
+  "predicted_total_original_executor": 363,
+  "original_stop": {
+   "reason": "descend did not converge in 200 steps",
+   "phase": "descend",
+   "k": 362
+  }
+ },
+ "env_timestep": 0,
+ "wall_s": 11.7
+}

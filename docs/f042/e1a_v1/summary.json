@@ -1,0 +1,233 @@
+{
+ "result_sha256": "21b4c8ff54a34c13a7e7a498ba1b446014c787665309df80ad1765eeec31b2c9",
+ "registration_sha256": "0172f483da128728e977c4cbd94ffceb7269dd59108a39cc3e2bce5dcbb27256",
+ "worker_sha256": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+ "client_sha256": "eb128ed905ba1c02eef3cebe9709d7d2d8c3e21e91db6f9b4161c7d9d92ec658",
+ "e0d_worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+ "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+ "e0d_record_sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+ "preflight_passed": true,
+ "outcome": "stopped",
+ "attempts": 1,
+ "retries": 0,
+ "first_failure": {
+  "reason": "descend did not converge in 200 steps",
+  "phase": "descend",
+  "k": 363,
+  "t_env": 364,
+  "commanded": {
+   "pos": [
+    0.54021,
+    -0.74306,
+    0.79772
+   ],
+   "quat": [
+    -6e-05,
+    0.27039,
+    0.96275,
+    0.00013
+   ],
+   "action_dpos": [
+    -0.00012,
+    5e-05,
+    -0.004
+   ],
+   "action_drot": [
+    0.00036,
+    8e-05,
+    -0.00054
+   ],
+   "grip": -1.0
+  },
+  "observed": {
+   "eef": [
+    0.54071,
+    -0.74324,
+    0.81179
+   ],
+   "eef_quat": [
+    9e-05,
+    0.26987,
+    0.9629,
+    -0.00023
+   ],
+   "pos_err_m": 0.01408,
+   "te_m": 0.0005,
+   "rot_err_rad": 0.00132,
+   "q": [
+    0.21144,
+    0.05791,
+    0.75472,
+    -2.73778,
+    -0.11059,
+    2.77764,
+    2.40157
+   ],
+   "joint_margins": [
+    2.68586,
+    1.70489,
+    2.14258,
+    0.33402,
+    2.78671,
+    0.97486,
+    0.49573
+   ],
+   "arm_clear_m": 0.02945,
+   "arm_pair": [
+    "gripper0_right_hand_collision",
+    "counter_main_main_group_top_left_0"
+   ],
+   "cup_shift_m": 0.00061,
+   "finger_gap_m": 0.08,
+   "robot_fixture_contacts": [],
+   "robot_cup_contacts": [],
+   "cup_contacts": [
+    "stack_1_main_group_4_inner_bottom"
+   ]
+  },
+  "descend_target": {
+   "pos": [
+    0.540169,
+    -0.743042,
+    0.778115
+   ],
+   "quat": [
+    0.0,
+    0.270628,
+    0.962684,
+    0.0
+   ]
+  },
+  "remaining_to_grasp_m": 0.0337,
+  "descend_observed_speed_m_per_step": 0.00106,
+  "descend_commanded_step_m": 0.004
+ },
+ "checkpoints_reached": [],
+ "phases": [
+  {
+   "phase": "lateral",
+   "steps": 99,
+   "converged": true
+  },
+  {
+   "phase": "transit",
+   "steps": 30,
+   "converged": true
+  },
+  {
+   "phase": "pre_grasp",
+   "steps": 35,
+   "converged": true
+  },
+  {
+   "phase": "descend",
+   "steps": 200,
+   "converged": false
+  }
+ ],
+ "phase_stats": {
+  "lateral": {
+   "steps": 99,
+   "t_env_first": 1,
+   "max_te_m": 0.00223,
+   "max_rot_err_rad": 0.0087,
+   "max_pos_err_m": 0.05809,
+   "min_joint_margin_rad": 0.54205,
+   "min_joint": "robot0_joint4",
+   "min_arm_clear_m": 0.06,
+   "arm_pair": null,
+   "min_cup_clear_m": -7e-05,
+   "cup_pair": [
+    "obj_g7",
+    "stack_1_main_group_4_inner_bottom"
+   ],
+   "max_grasp_drift_m": null,
+   "max_grasp_drift_rad": null,
+   "t_env_last": 99
+  },
+  "transit": {
+   "steps": 30,
+   "t_env_first": 100,
+   "max_te_m": 0.0027,
+   "max_rot_err_rad": 0.08839,
+   "max_pos_err_m": 0.00824,
+   "min_joint_margin_rad": 0.59733,
+   "min_joint": "robot0_joint4",
+   "min_arm_clear_m": 0.06,
+   "arm_pair": null,
+   "min_cup_clear_m": -7e-05,
+   "cup_pair": [
+    "obj_g7",
+    "stack_1_main_group_4_inner_bottom"
+   ],
+   "max_grasp_drift_m": null,
+   "max_grasp_drift_rad": null,
+   "t_env_last": 129
+  },
+  "pre_grasp": {
+   "steps": 35,
+   "t_env_first": 130,
+   "max_te_m": 0.00156,
+   "max_rot_err_rad": 0.01199,
+   "max_pos_err_m": 0.0169,
+   "min_joint_margin_rad": 0.54677,
+   "min_joint": "robot0_joint4",
+   "min_arm_clear_m": 0.06,
+   "arm_pair": null,
+   "min_cup_clear_m": -7e-05,
+   "cup_pair": [
+    "obj_g7",
+    "stack_1_main_group_4_inner_bottom"
+   ],
+   "max_grasp_drift_m": null,
+   "max_grasp_drift_rad": null,
+   "t_env_last": 164
+  },
+  "descend": {
+   "steps": 200,
+   "t_env_first": 165,
+   "max_te_m": 0.00173,
+   "max_rot_err_rad": 0.00371,
+   "max_pos_err_m": 0.01877,
+   "min_joint_margin_rad": 0.33266,
+   "min_joint": "robot0_joint4",
+   "min_arm_clear_m": 0.02814,
+   "arm_pair": [
+    "gripper0_right_hand_collision",
+    "counter_main_main_group_top_left_0"
+   ],
+   "min_cup_clear_m": -7e-05,
+   "cup_pair": [
+    "obj_g7",
+    "stack_1_main_group_4_inner_bottom"
+   ],
+   "max_grasp_drift_m": null,
+   "max_grasp_drift_rad": null,
+   "t_env_last": 364
+  },
+  "stopped_hold": {
+   "steps": 10,
+   "t_env_first": 365,
+   "max_te_m": 0.00064,
+   "max_rot_err_rad": 0.00124,
+   "max_pos_err_m": 0.00064,
+   "min_joint_margin_rad": 0.33412,
+   "min_joint": "robot0_joint4",
+   "min_arm_clear_m": 0.02968,
+   "arm_pair": [
+    "gripper0_right_hand_collision",
+    "counter_main_main_group_top_left_0"
+   ],
+   "min_cup_clear_m": -7e-05,
+   "cup_pair": [
+    "obj_g7",
+    "stack_1_main_group_4_inner_bottom"
+   ],
+   "max_grasp_drift_m": null,
+   "max_grasp_drift_rad": null,
+   "t_env_last": 374
+  }
+ },
+ "native_task_success": false,
+ "diagnosis": "step-budget stop, not a safety stop: the real OSC moved ~1 mm per policy step under the registered 4 mm per-step near-phase command cap, so the 0.242 m descent needed ~230 steps against a 200-step budget. The preflight controller model assumed each commanded delta is reached within one step (61 steps) and did not predict the lag."
+}

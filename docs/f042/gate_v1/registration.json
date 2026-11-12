@@ -1,0 +1,107 @@
+{
+ "registered": "2026-11-11 14:54:49",
+ "phase": "F042 Phase 1A (E0 no motion, E0b monitored free-space pre-grasp reach)",
+ "e0_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "e0_rule": "all 20 seeds reported; no seed selection",
+ "worker_sha256": "47716c441fb7a22fa8179d286ee7bcbbfb90941442de0026f19a32f043d0d89a",
+ "client_sha256": "6d61dfcbd9695a5ce16dab01faa8b9a545aa149691cd70105e6c2624099f022d",
+ "f041_v2_sha256": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+ "e0b_thresholds": {
+  "joint_margin_stop_rad": 0.02,
+  "joint_margin_warn_rad": 0.05,
+  "te_stop_m": 0.03,
+  "rot_err_stop_rad": 0.15,
+  "sustain_steps": 10,
+  "clearance_stop_m": 0.03,
+  "base_drift_stop_m": 0.002,
+  "stall_window_steps": 40,
+  "stall_progress_m": 0.002,
+  "any_unexpected_contact_stops": true
+ },
+ "e0b_subset_rule": "registered after E0, before E0b, from E0 data: span feasible and difficult configurations (to be appended)",
+ "amendments": [
+  {
+   "at": "2026-11-11 14:57:49",
+   "after": "E0 seed 0 with plan v1 (preserved in e0_plan_v1/): centroid grasp collided with the counter top (object 2.9 cm in front of the counter edge, 65% exposed); straight-up retreat hit the wall cabinet; robot0_link0 (static) 1.4 cm and the mobile base 2.7 mm from the opened drawer front",
+   "changes": [
+    "grasp at the long-axis candidate farthest from the counter edge (>= 0.03 m from the ends)",
+    "retreat 0.25 m along (0, -0.6, 0.8)",
+    "moving-arm clearance excludes static robot geoms (mobilebase0_*, robot0_link0); static robot-to-drawer distance reported separately; any contact still stops E0b",
+    "E0b thresholds otherwise unchanged"
+   ],
+   "worker_sha256": "df4c1520a7aaba8a61b9f3420ef68488c0b4e5d2ddc74cc7420c4dc35e87e23a",
+   "client_sha256": "264ddad5030475a8064028c2403f7de125736ff5bb6c822d565443f19341f99c"
+  },
+  {
+   "at": "2026-11-11 15:03:51",
+   "after": "E0b attempt 1 (preserved in e0b_attempt1/): seeds 15, 14, 0 stopped 10 steps into transit on 'orientation error > 0.15 rad' because the monitor compared against the segment's FINAL orientation while the planned orientation is slerped; seed 3 stopped validly at step 1 (robot0_link1 2.39 cm from the drawer front); seed 7 reached the pre-grasp",
+   "change": "orientation error measured against the reached path point's interpolated orientation (as the position deviation already is); thresholds, motion, path and subset unchanged; the same five registered runs are repeated once",
+   "worker_sha256": "a97e911722447f2fb5ad1b3c6b1651f6881543261c8c52040867f1f30daacf6a",
+   "attempt1_records_sha256": {
+    "seed_0_roll_a.json": "a0037b4e7a30267ba6575ef33cd4fa0fb2d2b235fcf1bb7c465150337709f73b",
+    "seed_14_roll_b.json": "a6c4fddbd6216e50a716ed98d2e8d149f567443085b76e83d39179f47451576c",
+    "seed_15_roll_a.json": "1b805baf0e56fef327dedc70219412d1be01831521d3b6d4b2a3546ebe80d55c",
+    "seed_3_roll_a.json": "8fa57168a4e629c522427982da20ac665c8b75ba98741957f4accc0e2f5f1aab",
+    "seed_7_roll_a.json": "564b8a36cc37d4ab915bc2373c71ba37f252af25f26717cba6daf51657975dfc"
+   }
+  }
+ ],
+ "e0b_subset": {
+  "registered": "2026-11-11 15:02:31",
+  "rule": "from E0 (plan v2): the two to-lift-feasible seeds with the highest and the two with the lowest minimum scratch joint margin (lateral..lift), each with its highest-margin roll; plus the lowest-numbered to-lift-infeasible seed with its highest pre-grasp-margin roll",
+  "runs": [
+   "15:roll_a",
+   "7:roll_a",
+   "3:roll_a",
+   "14:roll_b",
+   "0:roll_a"
+  ],
+  "e0_summary_sha256": "71a3a968023f1812beebe6e362a6bab3da9438558ff82058fc7e50eba0886590",
+  "worker_sha256": "df4c1520a7aaba8a61b9f3420ef68488c0b4e5d2ddc74cc7420c4dc35e87e23a"
+ },
+ "e1a": {
+  "plan_amendments": [
+   {
+    "at": "2026-11-11 15:40:49",
+    "after": "E1a plan attempt 1 (no motion; preserved): the most exposed point (handle end) has its local top 2.0 cm above the drawer bottom; a 1.5 cm deep grasp puts fingertips 6 mm below the bottom; also the check wrongly rejected the brush's resting contact with the drawer bottom before grasp",
+    "changes": [
+     "grasp point = most exposed long-axis candidate satisfying fingertip >= 2 cm above bottom, local width + 2x0.005 <= 0.08 m, in front of the counter edge (else no motion)",
+     "object resting contacts present at the start are allowed until lift_off; any object-fixture contact after that is disallowed"
+    ],
+    "worker_sha256": "3101ebdf2647599c90ea22fba342616cf9df4f1d8d458acd74b846f55b8a7d19"
+   }
+  ],
+  "outcome": {
+   "at": "2026-11-11 15:41:36",
+   "physical_motion": false,
+   "result": "stopped before physical execution: no grasp candidate on seeds 15 or 7 satisfies fingertip >= 2 cm above the drawer bottom with a 1.5 cm deep pinch, local width + margins <= 0.08 m and exposure in front of the counter edge",
+   "plan_records_sha256": {
+    "seed_15.json": "e6e8fc27952f713d5cd8aa69f8293daec2dba98cc70d5e5373bf21e3d978af40",
+    "seed_7.json": "7af00bac4b7c9b929a6a44d1cd1277e61e82cff160bcdd6d5dc767a5cdfe8048"
+   },
+   "worker_sha256": "3101ebdf2647599c90ea22fba342616cf9df4f1d8d458acd74b846f55b8a7d19",
+   "client_sha256": "00f6810937b9b63c972dde29e8d9c883ad0f657b0508adc6cf54ad7ae604dfee"
+  }
+ }
+}

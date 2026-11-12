@@ -1,0 +1,552 @@
+{
+ "schedule": {
+  "descent_transition_z": 0.92,
+  "lift_two_speed": true
+ },
+ "schedule_stop": null,
+ "schedule_steps": 669,
+ "points": {
+  "descend_fast:last": {
+   "k": 196,
+   "phase": "descend_fast",
+   "eef": [
+    0.54121,
+    -0.74382,
+    0.9171
+   ],
+   "hand_speed_m_per_step": 0.003560856638507097,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.0016443695015187858,
+     "step_of_max": 1,
+     "final_disp_m": 8.004017797205334e-05,
+     "hand_settled_from_step": 19,
+     "joints_settled_from_step": 5,
+     "min_arm_clear_m": 0.04317281970883743,
+     "arm_clear_at_stop_m": 0.04457,
+     "min_joint_margin_rad": 0.4001172601268519,
+     "contacts": [],
+     "disp_series_mm": [
+      1.64,
+      1.6,
+      1.2,
+      1.18,
+      1.13,
+      0.12,
+      0.2,
+      0.08
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.001852030400425478,
+     "step_of_max": 11,
+     "final_disp_m": 0.0015895018409360186,
+     "hand_settled_from_step": 8,
+     "joints_settled_from_step": 6,
+     "min_arm_clear_m": 0.04246207637898365,
+     "arm_clear_at_stop_m": 0.04457,
+     "min_joint_margin_rad": 0.40265770888635855,
+     "contacts": [],
+     "disp_series_mm": [
+      1.64,
+      1.83,
+      1.79,
+      1.77,
+      1.85,
+      1.81,
+      1.68,
+      1.59
+     ]
+    }
+   }
+  },
+  "descend:first+8": {
+   "k": 205,
+   "phase": "descend",
+   "eef": [
+    0.54054,
+    -0.74311,
+    0.90673
+   ],
+   "hand_speed_m_per_step": 0.0010024968827881714,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.000706673509364926,
+     "step_of_max": 7,
+     "final_disp_m": 5.9548472505820535e-05,
+     "hand_settled_from_step": 16,
+     "joints_settled_from_step": 4,
+     "min_arm_clear_m": 0.036850044433903786,
+     "arm_clear_at_stop_m": 0.03733,
+     "min_joint_margin_rad": 0.39470693323381756,
+     "contacts": [],
+     "disp_series_mm": [
+      0.47,
+      0.47,
+      0.47,
+      0.65,
+      0.57,
+      0.27,
+      0.07,
+      0.06
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.0008509457818331816,
+     "step_of_max": 60,
+     "final_disp_m": 0.0008509457818331816,
+     "hand_settled_from_step": 5,
+     "joints_settled_from_step": 5,
+     "min_arm_clear_m": 0.036547498103981585,
+     "arm_clear_at_stop_m": 0.03733,
+     "min_joint_margin_rad": 0.39934950148298354,
+     "contacts": [],
+     "disp_series_mm": [
+      0.47,
+      0.52,
+      0.56,
+      0.65,
+      0.73,
+      0.77,
+      0.77,
+      0.85
+     ]
+    }
+   }
+  },
+  "descend:z0.86": {
+   "k": 247,
+   "phase": "descend",
+   "eef": [
+    0.54187,
+    -0.74418,
+    0.86037
+   ],
+   "hand_speed_m_per_step": 0.001120178557195246,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.002137528974485231,
+     "step_of_max": 8,
+     "final_disp_m": 9.636274340568985e-05,
+     "hand_settled_from_step": 23,
+     "joints_settled_from_step": 43,
+     "min_arm_clear_m": 0.027636381670002486,
+     "arm_clear_at_stop_m": 0.02874,
+     "min_joint_margin_rad": 0.3364317298597035,
+     "contacts": [],
+     "disp_series_mm": [
+      0.52,
+      0.66,
+      1.04,
+      1.82,
+      1.95,
+      0.49,
+      0.29,
+      0.1
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.00321221662655932,
+     "step_of_max": 60,
+     "final_disp_m": 0.00321221662655932,
+     "hand_settled_from_step": 11,
+     "joints_settled_from_step": 45,
+     "min_arm_clear_m": 0.027207905649132117,
+     "arm_clear_at_stop_m": 0.02874,
+     "min_joint_margin_rad": 0.34755029142720417,
+     "contacts": [],
+     "disp_series_mm": [
+      0.52,
+      0.69,
+      0.96,
+      1.55,
+      2.38,
+      2.88,
+      3.18,
+      3.21
+     ]
+    }
+   }
+  },
+  "descend:z0.83": {
+   "k": 275,
+   "phase": "descend",
+   "eef": [
+    0.54031,
+    -0.74342,
+    0.82993
+   ],
+   "hand_speed_m_per_step": 0.0010712142642814433,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.0017060325857404897,
+     "step_of_max": 6,
+     "final_disp_m": 0.0003024693290960165,
+     "hand_settled_from_step": 17,
+     "joints_settled_from_step": 21,
+     "min_arm_clear_m": 0.02796488783734173,
+     "arm_clear_at_stop_m": 0.02831,
+     "min_joint_margin_rad": 0.33367896257682084,
+     "contacts": [],
+     "disp_series_mm": [
+      0.59,
+      0.88,
+      1.2,
+      1.64,
+      1.34,
+      0.31,
+      0.32,
+      0.3
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.002480148283956135,
+     "step_of_max": 60,
+     "final_disp_m": 0.002480148283956135,
+     "hand_settled_from_step": 8,
+     "joints_settled_from_step": 22,
+     "min_arm_clear_m": 0.028458682819261765,
+     "arm_clear_at_stop_m": 0.02831,
+     "min_joint_margin_rad": 0.33367896257682084,
+     "contacts": [],
+     "disp_series_mm": [
+      0.59,
+      0.91,
+      1.23,
+      1.72,
+      2.14,
+      2.17,
+      2.31,
+      2.48
+     ]
+    }
+   }
+  },
+  "lift_off:mid": {
+   "k": 389,
+   "phase": "lift_off",
+   "eef": [
+    0.54142,
+    -0.74572,
+    0.79477
+   ],
+   "hand_speed_m_per_step": 0.0009445104552094006,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.001675313521230203,
+     "step_of_max": 6,
+     "final_disp_m": 0.00039076410457230886,
+     "hand_settled_from_step": 16,
+     "joints_settled_from_step": 13,
+     "min_arm_clear_m": 0.03238671933856324,
+     "arm_clear_at_stop_m": 0.03399,
+     "min_joint_margin_rad": 0.33284439161463375,
+     "contacts": [],
+     "disp_series_mm": [
+      0.6,
+      1.0,
+      1.33,
+      1.67,
+      1.22,
+      0.4,
+      0.4,
+      0.39
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.002832939435888528,
+     "step_of_max": 60,
+     "final_disp_m": 0.002832939435888528,
+     "hand_settled_from_step": 7,
+     "joints_settled_from_step": 6,
+     "min_arm_clear_m": 0.03111772017751797,
+     "arm_clear_at_stop_m": 0.03399,
+     "min_joint_margin_rad": 0.33284439161463375,
+     "contacts": [],
+     "disp_series_mm": [
+      0.6,
+      1.02,
+      1.38,
+      1.87,
+      2.25,
+      2.52,
+      2.72,
+      2.83
+     ]
+    }
+   }
+  },
+  "reorient:mid": {
+   "k": 453,
+   "phase": "reorient",
+   "eef": [
+    0.50924,
+    -0.7439,
+    0.81763
+   ],
+   "hand_speed_m_per_step": 0.0009704122835166776,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.0008579189002601904,
+     "step_of_max": 4,
+     "final_disp_m": 0.0004817301957491154,
+     "hand_settled_from_step": 4,
+     "joints_settled_from_step": 2,
+     "min_arm_clear_m": 0.04881678936857989,
+     "arm_clear_at_stop_m": 0.04898,
+     "min_joint_margin_rad": 0.4177678747992877,
+     "contacts": [],
+     "disp_series_mm": [
+      0.51,
+      0.73,
+      0.84,
+      0.84,
+      0.62,
+      0.5,
+      0.49,
+      0.48
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.001366431837299483,
+     "step_of_max": 60,
+     "final_disp_m": 0.001366431837299483,
+     "hand_settled_from_step": 5,
+     "joints_settled_from_step": 2,
+     "min_arm_clear_m": 0.04896809618929315,
+     "arm_clear_at_stop_m": 0.04898,
+     "min_joint_margin_rad": 0.4178478993753387,
+     "contacts": [],
+     "disp_series_mm": [
+      0.51,
+      0.77,
+      0.95,
+      1.11,
+      1.09,
+      1.11,
+      1.25,
+      1.37
+     ]
+    }
+   }
+  },
+  "slide:mid": {
+   "k": 531,
+   "phase": "slide",
+   "eef": [
+    0.47924,
+    -0.77709,
+    0.81889
+   ],
+   "hand_speed_m_per_step": 0.0009701030873055889,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.0005224204845799278,
+     "step_of_max": 2,
+     "final_disp_m": 0.00023708567947047145,
+     "hand_settled_from_step": 2,
+     "joints_settled_from_step": 1,
+     "min_arm_clear_m": 0.06,
+     "arm_clear_at_stop_m": 0.06,
+     "min_joint_margin_rad": 0.45564738151705253,
+     "contacts": [],
+     "disp_series_mm": [
+      0.47,
+      0.52,
+      0.46,
+      0.36,
+      0.29,
+      0.27,
+      0.25,
+      0.24
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.0005950081966224764,
+     "step_of_max": 3,
+     "final_disp_m": 0.0003555548278168019,
+     "hand_settled_from_step": 3,
+     "joints_settled_from_step": 1,
+     "min_arm_clear_m": 0.06,
+     "arm_clear_at_stop_m": 0.06,
+     "min_joint_margin_rad": 0.4555094575705758,
+     "contacts": [],
+     "disp_series_mm": [
+      0.47,
+      0.58,
+      0.6,
+      0.57,
+      0.51,
+      0.45,
+      0.38,
+      0.36
+     ]
+    }
+   }
+  },
+  "lift:mid": {
+   "k": 596,
+   "phase": "lift",
+   "eef": [
+    0.47902,
+    -0.81351,
+    0.83875
+   ],
+   "hand_speed_m_per_step": 0.0010424970023938155,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.001163052058245051,
+     "step_of_max": 5,
+     "final_disp_m": 0.0004932065808296158,
+     "hand_settled_from_step": 13,
+     "joints_settled_from_step": 11,
+     "min_arm_clear_m": 0.03260895371593196,
+     "arm_clear_at_stop_m": 0.03272,
+     "min_joint_margin_rad": 0.40349623427189485,
+     "contacts": [],
+     "disp_series_mm": [
+      0.57,
+      0.81,
+      0.99,
+      1.16,
+      0.86,
+      0.51,
+      0.5,
+      0.49
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.0020489221522598795,
+     "step_of_max": 60,
+     "final_disp_m": 0.0020489221522598795,
+     "hand_settled_from_step": 6,
+     "joints_settled_from_step": 11,
+     "min_arm_clear_m": 0.03298963805858622,
+     "arm_clear_at_stop_m": 0.03272,
+     "min_joint_margin_rad": 0.4041994187099318,
+     "contacts": [],
+     "disp_series_mm": [
+      0.57,
+      0.84,
+      1.07,
+      1.36,
+      1.54,
+      1.66,
+      1.87,
+      2.05
+     ]
+    }
+   }
+  },
+  "lift_fast:mid": {
+   "k": 638,
+   "phase": "lift_fast",
+   "eef": [
+    0.48156,
+    -0.81371,
+    0.92946
+   ],
+   "hand_speed_m_per_step": 0.0022494666034417097,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.0021194535854698457,
+     "step_of_max": 7,
+     "final_disp_m": 7.122493880075998e-05,
+     "hand_settled_from_step": 34,
+     "joints_settled_from_step": 61,
+     "min_arm_clear_m": 0.05668180726210885,
+     "arm_clear_at_stop_m": 0.058,
+     "min_joint_margin_rad": 0.4594772515030572,
+     "contacts": [],
+     "disp_series_mm": [
+      0.9,
+      0.98,
+      1.21,
+      1.89,
+      1.63,
+      0.9,
+      0.32,
+      0.07
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.002709709107480314,
+     "step_of_max": 60,
+     "final_disp_m": 0.002709709107480314,
+     "hand_settled_from_step": 11,
+     "joints_settled_from_step": 61,
+     "min_arm_clear_m": 0.056727708820444936,
+     "arm_clear_at_stop_m": 0.058,
+     "min_joint_margin_rad": 0.4593168543187405,
+     "contacts": [],
+     "disp_series_mm": [
+      0.9,
+      1.06,
+      1.25,
+      1.72,
+      2.41,
+      2.63,
+      2.47,
+      2.71
+     ]
+    }
+   }
+  },
+  "lift_fast:last": {
+   "k": 658,
+   "phase": "lift_fast",
+   "eef": [
+    0.48061,
+    -0.81344,
+    0.98415
+   ],
+   "hand_speed_m_per_step": 0.0009808669634562863,
+   "variants": {
+    "latch": {
+     "max_disp_m": 0.0004439725660652821,
+     "step_of_max": 2,
+     "final_disp_m": 0.00011932868437510226,
+     "hand_settled_from_step": 5,
+     "joints_settled_from_step": 26,
+     "min_arm_clear_m": 0.06,
+     "arm_clear_at_stop_m": 0.06,
+     "min_joint_margin_rad": 0.5510543734383062,
+     "contacts": [],
+     "disp_series_mm": [
+      0.43,
+      0.44,
+      0.34,
+      0.15,
+      0.09,
+      0.09,
+      0.12,
+      0.12
+     ]
+    },
+    "zero": {
+     "max_disp_m": 0.0013285879991722582,
+     "step_of_max": 60,
+     "final_disp_m": 0.0013285879991722582,
+     "hand_settled_from_step": 2,
+     "joints_settled_from_step": 26,
+     "min_arm_clear_m": 0.06,
+     "arm_clear_at_stop_m": 0.06,
+     "min_joint_margin_rad": 0.5510543734383062,
+     "contacts": [],
+     "disp_series_mm": [
+      0.43,
+      0.5,
+      0.5,
+      0.49,
+      0.49,
+      0.6,
+      0.97,
+      1.33
+     ]
+    }
+   }
+  }
+ },
+ "env_timestep": 0,
+ "wall_s": 43.2
+}

@@ -1,0 +1,36 @@
+{
+ "experiment": "F042 E2 Phase 0: counter placement feasibility (read-only + scratch simulation; registered env never stepped; worker has no run operation)",
+ "registered_at": "2026-11-11T21:53:58",
+ "worker_sha256": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+ "client_sha256": "55405298da173939a8b7cf72865a45b5e74eefe21f2f9839bc7a72849084b4d1",
+ "inherited_sha256": {
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "traces/f042_e1e_v1/e1e_seed_18.json": "d63494176e26f5abc2dc6f5c5f6c9de0580b0f8dd09bcd150eef0c5924f9ce32",
+  "traces/f042_e1e_v1/registration.json": "ce12daa0d51ac887827885f1a40498e085d1e45e1a155df16bf7885bb6583230"
+ },
+ "ops": {
+  "survey": "read-only geometry, success conditions and E1e terminal state",
+  "restore": "open-loop replay of the E1e actions incl. the gripper on the scratch dynamic simulation, compared with E1e telemetry",
+  "place": "placement continuations from the restored terminal state (dy candidates 0.12/0.16/0.195/0.22 m), a slow profile and three stop tests"
+ },
+ "allowances_needed_for_placement": [
+  "cup may approach/touch counter geoms from place_lower onward",
+  "gripper-cup contact until the release has finished"
+ ],
+ "development": {
+  "dir": "traces/f042_e2p0_dev",
+  "sha256": {
+   "traces/f042_e2p0_dev/place_seed_18.json": "9f3ddaf5c73cf3d909b3b51d8618bada25bfb357e1c973ae045cef487633a80e",
+   "traces/f042_e2p0_dev/restore_seed_18.json": "36514f3043dca31615a6560f7fc301b0f311d4ba07fa1cfb7ea52658833f9ff1",
+   "traces/f042_e2p0_dev/survey_seed_18.json": "e181f2928eb5aad997ccf446475588d536385ff66982a9605616b0ca5e5b4c74"
+  },
+  "note": "candidate list and thresholds were fixed before the dev place run; stop tests were added after it"
+ },
+ "env_steps": 0
+}

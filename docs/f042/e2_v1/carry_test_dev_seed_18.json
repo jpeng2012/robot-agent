@@ -1,0 +1,66 @@
+{
+ "extraction_success": true,
+ "extraction_steps": 670,
+ "rule": "adopt the smallest tested hold whose place_lower peak tracking error is >= 1 mm below the no-hold case, provided min arm clearance is not more than 1 mm lower, max grasp drift not more than 0.5 mm higher and max joint step not more than 0.002 rad higher than the no-hold case; otherwise no hold",
+ "tests": {
+  "0": {
+   "completed": true,
+   "stop": null,
+   "steps": 909,
+   "place_lower_peak_te_mm": 5.6,
+   "carry_peak_te_mm": 3.02,
+   "carry_settle_peak_te_mm": 0.0,
+   "place_lower_steps": 33,
+   "min_arm_clear_m": 0.03023,
+   "min_joint_margin_rad": 0.55924,
+   "max_grasp_drift_m": 0.00148,
+   "max_joint_step_rad": 0.020300000000000012,
+   "min_carried_cup_clear_m": 0.02815,
+   "native_all_settle": true
+  },
+  "8": {
+   "completed": true,
+   "stop": null,
+   "steps": 911,
+   "place_lower_peak_te_mm": 0.33,
+   "carry_peak_te_mm": 3.02,
+   "carry_settle_peak_te_mm": 5.159999999999999,
+   "place_lower_steps": 27,
+   "min_arm_clear_m": 0.03025,
+   "min_joint_margin_rad": 0.55924,
+   "max_grasp_drift_m": 0.00148,
+   "max_joint_step_rad": 0.020300000000000012,
+   "min_carried_cup_clear_m": 0.02815,
+   "native_all_settle": true
+  },
+  "10": {
+   "completed": true,
+   "stop": null,
+   "steps": 912,
+   "place_lower_peak_te_mm": 0.46,
+   "carry_peak_te_mm": 3.02,
+   "carry_settle_peak_te_mm": 5.159999999999999,
+   "place_lower_steps": 26,
+   "min_arm_clear_m": 0.0303,
+   "min_joint_margin_rad": 0.55924,
+   "max_grasp_drift_m": 0.00148,
+   "max_joint_step_rad": 0.020300000000000012,
+   "min_carried_cup_clear_m": 0.02815,
+   "native_all_settle": true
+  }
+ },
+ "decision_carry_settle_steps": 8,
+ "env_timestep": 0,
+ "client_evidence_check": {
+  "files_checked": 81,
+  "mismatched": [],
+  "git_head": "a8c7fdc2d06fe0675a4bcd16bc2862f5945431eb",
+  "git_head_expected": "a8c7fdc2d06fe0675a4bcd16bc2862f5945431eb",
+  "tracked_changes": "",
+  "simulator_sources_match": {
+   "robocasa": true,
+   "robosuite": true
+  },
+  "ok": true
+ }
+}

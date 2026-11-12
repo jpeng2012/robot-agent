@@ -1,0 +1,89 @@
+{
+ "registered": "2026-11-11 17:21:45",
+ "phase": "F042 E0d: measuring-cup grasp and extraction feasibility search (Option 2; scratch simulation only, no robot motion)",
+ "seeds": [
+  7,
+  9,
+  15,
+  16,
+  18
+ ],
+ "group": "measuring_cup",
+ "geometry": "E0c v3 (collision-mesh geometry, measured counter lip and front panel)",
+ "stage1": {
+  "grasps": "every E0c-v3 L3 handle grasp of the scene (2-3 per seed), both wrist rolls, grasp unchanged",
+  "extraction_grid": {
+   "lift_m": [
+    0.02,
+    0.04,
+    0.06,
+    0.08
+   ],
+   "yaw_deg": [
+    0,
+    30,
+    -30,
+    60,
+    -60,
+    90,
+    -90
+   ],
+   "dx_m": [
+    0.0,
+    0.06,
+    -0.06,
+    0.12,
+    -0.12
+   ]
+  },
+  "path": "lift_off -> reorient (yaw about the vertical through the grip site + lateral shift) -> slide until the cup is 0.03 m in front of the counter lip -> lift"
+ },
+ "stage2": {
+  "when": "only for a seed with no stage-1 solution",
+  "grasp_points": "first two L3 grasp points",
+  "tilt_deg_toward_robot": [
+   15,
+   30,
+   45
+  ],
+  "extraction_grid": {
+   "lift_m": [
+    0.02,
+    0.04,
+    0.06,
+    0.08
+   ],
+   "yaw_deg": [
+    0,
+    45,
+    -45,
+    90,
+    -90
+   ],
+   "dx_m": [
+    0.0,
+    0.08,
+    -0.08
+   ]
+  }
+ },
+ "constraints_unchanged": {
+  "joint_margin_rad": 0.05,
+  "free_clearance_m": 0.03,
+  "near_clearance_m": 0.018,
+  "fingertip_above_floor_m": 0.02,
+  "retention_alignment": 0.7,
+  "retention_asymmetry_m": 0.015,
+  "no_contact_except_gripper_cup_after_grasp": true
+ },
+ "checker_stricter_than_e0c": [
+  "clearance over ALL moving arm/gripper geoms (no hand-radius filter)",
+  "cup contact with non-gripper robot geoms fails",
+  "lift pruned if a part of the cup under the lip would come within 0.018 m of the lip underside"
+ ],
+ "reported_not_thresholded": "carried-cup clearance to fixtures/robot (from the reorient segment onward)",
+ "worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+ "client_sha256": "4be6bf0f167a7b98d60f897faa5f4c97b89c85fbaf71f164bd103c4a948dc8a5",
+ "gate_worker_sha256_unchanged": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+ "smoke": "traces/f042_e0d_smoke/seed_18.json (debug run before registration; cup-clearance reporting refined afterwards)"
+}

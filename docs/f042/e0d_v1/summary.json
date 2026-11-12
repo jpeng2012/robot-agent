@@ -1,0 +1,71 @@
+{
+ "registration_sha256": "6bc9c9c2c5fc65c4186dc419f0de356519f5e55a6dee4b43d33cfba20b791326",
+ "worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+ "client_sha256": "4be6bf0f167a7b98d60f897faa5f4c97b89c85fbaf71f164bd103c4a948dc8a5",
+ "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+ "seeds": {
+  "7": {
+   "sha256": "53001a86ea4e3c80c0894b2751497c498aeca9d568fdc2f7fdbc20788dc67097",
+   "model": "MeasuringCup007/model.xml",
+   "l3_grasps": 2,
+   "stage1_solution": false,
+   "stage2_solution": false,
+   "complete_solution_exists": false,
+   "stage1_records": 4,
+   "stage2_records": 12,
+   "paths_tested": 920,
+   "solutions": 0
+  },
+  "9": {
+   "sha256": "c0c1c6019e530acaefb6f9015651f8b250ae2279585852e9a660b1d5eeef14fd",
+   "model": "MeasuringCup008/model.xml",
+   "l3_grasps": 2,
+   "stage1_solution": false,
+   "stage2_solution": false,
+   "complete_solution_exists": false,
+   "stage1_records": 4,
+   "stage2_records": 12,
+   "paths_tested": 340,
+   "solutions": 0
+  },
+  "15": {
+   "sha256": "15073399b7253946b06efc05827e59f3ca341751f536953d81c0af64c1f9b015",
+   "model": "MeasuringCup007/model.xml",
+   "l3_grasps": 2,
+   "stage1_solution": false,
+   "stage2_solution": false,
+   "complete_solution_exists": false,
+   "stage1_records": 4,
+   "stage2_records": 12,
+   "paths_tested": 400,
+   "solutions": 0
+  },
+  "16": {
+   "sha256": "2fe034a7d37bdc4e9021f09951ed03a0ab8b1403b1795331c76f5b100627f80b",
+   "model": "MeasuringCup002/model.xml",
+   "l3_grasps": 3,
+   "stage1_solution": false,
+   "stage2_solution": false,
+   "complete_solution_exists": false,
+   "stage1_records": 6,
+   "stage2_records": 12,
+   "paths_tested": 1080,
+   "solutions": 0
+  },
+  "18": {
+   "sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+   "model": "MeasuringCup005/model.xml",
+   "l3_grasps": 3,
+   "stage1_solution": true,
+   "stage2_solution": false,
+   "complete_solution_exists": true,
+   "stage1_records": 6,
+   "stage2_records": 0,
+   "paths_tested": 420,
+   "solutions": 30
+  }
+ },
+ "complete_seeds": [
+  18
+ ]
+}

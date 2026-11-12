@@ -1,0 +1,293 @@
+{
+ "experiment": "F042 E1c: one monitored physical attempt, seed 18, E1b Variant C executor (two-speed descent and final lift)",
+ "registered_at": "2026-11-11T20:37:33",
+ "attempts_allowed": 1,
+ "worker_sha256": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+ "client_sha256": "45cab7dac60ca53be45d217278cb7b4facce2ede80b709581abc771461fcb9f9",
+ "inherited_sha256": {
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "traces/f042_e0d_v1/seed_18.json": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+  "traces/f042_e1a_v1/e1a_seed_18.json": "21b4c8ff54a34c13a7e7a498ba1b446014c787665309df80ad1765eeec31b2c9",
+  "traces/f042_e1b_v1/e1b_seed_18.json": "11edc04cf506dead68d65e7c1c659cdedc02980b787d82f1248b5e5e8bdb60d8",
+  "traces/f042_e1b_v1/telemetry_analysis.json": "633cfffe489ca7cf280e943261b83c0558be463f207bf319ec41b8eaed98021f"
+ },
+ "candidate": "E0d grasp 0 roll_a; lift 0.04 m, yaw +30 deg, lateral -0.06 m, slide ~0.07 m, final lift (unchanged)",
+ "executor_changes_vs_e1a": [
+  "descend: 15 mm command cap until 4 cm above the grasp, then the registered 4 mm cap",
+  "final lift: 4 mm cap for the first 4 cm, then 15 mm",
+  "added run-time stop: carried-cup clearance < 0.018 m from the lift checkpoint hold onward",
+  "cup extents logged per step"
+ ],
+ "unchanged": [
+  "all E1a stop rules, budgets and checkpoint criteria (constants below)",
+  "waypoints",
+  "controller",
+  "base placement"
+ ],
+ "constants_e1a": {
+  "seed": 18,
+  "record": "traces/f042_e0d_v1/seed_18.json",
+  "record_sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+  "e0d_worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "grasp_index": 0,
+  "roll": "roll_a",
+  "lift_m": 0.04,
+  "yaw_deg": 30,
+  "dx_m": -0.06,
+  "record_match_tol": 1e-06,
+  "free_clear_stop_m": 0.03,
+  "near_clear_stop_m": 0.018,
+  "joint_margin_stop_rad": 0.05,
+  "te_free_stop_m": 0.03,
+  "rot_free_stop_rad": 0.15,
+  "free_sustain_steps": 10,
+  "te_near_stop_m": 0.01,
+  "rot_near_stop_rad": 0.1,
+  "near_sustain_steps": 5,
+  "base_drift_stop_m": 0.002,
+  "stall_window_steps": 40,
+  "stall_progress_m": 0.002,
+  "slip_stop_m": 0.01,
+  "slip_rot_stop_rad": 0.15,
+  "pad_loss_sustain_steps": 3,
+  "min_finger_gap_m": 0.002,
+  "cup_disturb_stop_m": 0.005,
+  "horizon_steps": 750,
+  "near_max_step_m": 0.004,
+  "near_max_rot_rad": 0.03,
+  "close_steps": 25,
+  "verify_steps": 20,
+  "checkpoint_hold_steps": 10,
+  "stopped_hold_steps": 10,
+  "budget": {
+   "lateral": 300,
+   "transit": 300,
+   "pre_grasp": 200,
+   "descend": 200,
+   "lift_off": 60,
+   "reorient": 200,
+   "slide": 200,
+   "lift": 300
+  },
+  "cp_pos_tol_m": 0.008,
+  "cp_rot_tol_rad": 0.08,
+  "cp_lift_tol_m": 0.01,
+  "cp_yaw_tol_rad": 0.1,
+  "cp_slide_tol_m": 0.01,
+  "cp_final_z_tol_m": 0.01,
+  "max_finger_gap_m": 0.075,
+  "dry_posture_gain": 0.3,
+  "dry_ik_iters": 100,
+  "dry_finger_step_m": 0.002,
+  "assumed_output_max": [
+   0.05,
+   0.05,
+   0.05,
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "constants_e1c": {
+  "variant": "C",
+  "fast_segments": [
+   "descend",
+   "lift"
+  ],
+  "sha256": {
+   "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+   "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+   "traces/f042_e1b_v1/telemetry_analysis.json": "633cfffe489ca7cf280e943261b83c0558be463f207bf319ec41b8eaed98021f",
+   "traces/f042_e1b_v1/e1b_seed_18.json": "11edc04cf506dead68d65e7c1c659cdedc02980b787d82f1248b5e5e8bdb60d8",
+   "traces/f042_e1a_v1/e1a_seed_18.json": "21b4c8ff54a34c13a7e7a498ba1b446014c787665309df80ad1765eeec31b2c9"
+  },
+  "cup_clear_stop_m": 0.018,
+  "fast_lift_arm_clear_min_m": 0.03,
+  "coast_max_m": 0.008,
+  "target_steps": 675,
+  "horizon_steps": 750,
+  "coast_steps": 10,
+  "faults": [
+   [
+    "clearance",
+    "descend_fast",
+    20,
+    "arm_clear_m",
+    0.017,
+    1
+   ],
+   [
+    "joint_margin",
+    "descend_fast",
+    20,
+    "joint_margins",
+    0.04,
+    1
+   ],
+   [
+    "fixture_contact",
+    "descend_fast",
+    20,
+    "robot_fixture_contacts",
+    "injected",
+    1
+   ],
+   [
+    "tracking",
+    "descend_fast",
+    20,
+    "te_m",
+    0.02,
+    5
+   ],
+   [
+    "clearance_lift",
+    "lift_fast",
+    10,
+    "arm_clear_m",
+    0.017,
+    1
+   ],
+   [
+    "slip",
+    "lift_fast",
+    10,
+    "grasp_drift_m",
+    0.02,
+    1
+   ],
+   [
+    "pad_loss",
+    "lift_fast",
+    10,
+    "pads",
+    "none",
+    3
+   ],
+   [
+    "cup_clearance",
+    "lift_fast",
+    10,
+    "cup_clear_m",
+    0.01,
+    1
+   ]
+  ]
+ },
+ "response_model": {
+  "a": 0.5864329819234987,
+  "b": 0.10748626957386706,
+  "ar": 0.46230299137165876,
+  "br": 0.12653640427995363
+ },
+ "preflight_rule": "P1-P4 and C1-C4 must all pass inside the run itself, otherwise no env.step is issued",
+ "dev_preflight": {
+  "file": "traces/f042_e1c_dev/preflight_seed_18.json",
+  "sha256": "f5f9e8799d2eea96e1628d289853e29adcafa4e66644ddb1d62e1e3b0b1a7a6f",
+  "passed": true,
+  "prediction": {
+   "posture_equilibrium": {
+    "lift_fast_steps": 40,
+    "lift_fast_min_arm_clear_m": 0.03778,
+    "lift_fast_arm_pair": [
+     "gripper0_right_hand_collision",
+     "stack_1_main_group_4_door_g1"
+    ],
+    "lift_fast_min_cup_clear_m": 0.03002,
+    "lift_fast_cup_pair": [
+     "obj_g9",
+     "counter_main_main_group_top_left_0"
+    ],
+    "lift_fast_starts_cup_low_z": 0.82312,
+    "lift_fast_starts_site_z": 0.86059,
+    "whole_lift_cup_max_y": -0.68001,
+    "lip_limit_y": -0.6700000000000002,
+    "whole_lift_min_cup_clear_m": 0.03002,
+    "whole_lift_min_arm_clear_m": 0.02912,
+    "max_step_at_fast_cap_m": 0.0034400726736510605,
+    "steps": 593,
+    "phase_steps": {
+     "lateral": 99,
+     "transit": 30,
+     "pre_grasp": 34,
+     "descend_fast": 64,
+     "descend": 31,
+     "close": 25,
+     "verify": 20,
+     "lift_off": 37,
+     "cp_lift": 10,
+     "reorient": 68,
+     "cp_yaw": 10,
+     "slide": 65,
+     "cp_slide": 10,
+     "lift": 40,
+     "lift_fast": 40,
+     "cp_extraction": 10
+    }
+   },
+   "no_posture": {
+    "lift_fast_steps": 40,
+    "lift_fast_min_arm_clear_m": 0.03838,
+    "lift_fast_arm_pair": [
+     "gripper0_right_hand_collision",
+     "stack_1_main_group_4_door_g1"
+    ],
+    "lift_fast_min_cup_clear_m": 0.02945,
+    "lift_fast_cup_pair": [
+     "obj_g9",
+     "counter_main_main_group_top_left_0"
+    ],
+    "lift_fast_starts_cup_low_z": 0.82356,
+    "lift_fast_starts_site_z": 0.86087,
+    "whole_lift_cup_max_y": -0.67932,
+    "lip_limit_y": -0.6700000000000002,
+    "whole_lift_min_cup_clear_m": 0.02945,
+    "whole_lift_min_arm_clear_m": 0.02909,
+    "max_step_at_fast_cap_m": 0.0034905730188609374,
+    "steps": 595,
+    "phase_steps": {
+     "lateral": 99,
+     "transit": 30,
+     "pre_grasp": 34,
+     "descend_fast": 65,
+     "descend": 30,
+     "close": 25,
+     "verify": 20,
+     "lift_off": 38,
+     "cp_lift": 10,
+     "reorient": 68,
+     "cp_yaw": 10,
+     "slide": 65,
+     "cp_slide": 10,
+     "lift": 41,
+     "lift_fast": 40,
+     "cp_extraction": 10
+    }
+   }
+  },
+  "horizon": {
+   "predicted_steps": 595,
+   "stopped_hold_overhead": 10,
+   "predicted_with_overhead": 605,
+   "horizon": 750,
+   "target": 675,
+   "hard_stop": "the executor refuses to step at env step 750"
+  },
+  "stop_distance": {
+   "max_step_at_fast_cap_m": 0.0034905730188609374,
+   "max_coast_m": 0.004635568811881823,
+   "sum_m": 0.00812614183074276,
+   "clearance_stop_m": 0.018
+  }
+ },
+ "success_definitions": {
+  "extraction_success": "all five checkpoints pass with no stop",
+  "native_task_success": "RoboCasa _check_success (cup on the counter, gripper away); not expected, nothing is placed"
+ },
+ "after_stop": "hold position for 10 logged steps; no retreat, retry or replan",
+ "env_steps_before_registration": 0
+}

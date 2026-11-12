@@ -618,6 +618,46 @@
         "docs/f041/",
         "docs/f041/trace_manifest.json"
       ]
+    },
+    {
+      "id": "F042",
+      "title": "Native RoboCasa cup retrieval (PickPlaceDrawerToCounter, measuring cup, seed 18): scripted, monitored extraction and placement; first native task success under a 1,050-step experimental horizon",
+      "status": "complete",
+      "acceptance": [
+        "Native PickPlaceDrawerToCounter, layout 1 / style 1, PandaOmron, native base placement, delta OSC arm with base held; only the object group is pinned; drawer already 0.30 m open (fraction 0.909); native success predicate unchanged (source hashes and simulator commits verified)",
+        "E0-E0d (scratch; E0b registered free-space reach 4/5): the bounding-box feasibility figure (13/20) was withdrawn; mesh-based screening (E0c v3) gives gripper placement on 0/20 seeds for dish brush, whisk, tongs, peeler, pizza cutter, wooden spoon and on 5/20 for the measuring cup with no straight-slide extraction; E0d finds complete L1-L4 solutions only on seed 18 (30/420 paths, all with a +30 deg yaw)",
+        "E1a (registered): stopped at step 363, descent step budget exhausted 3.4 cm above the grasp; cause: the controller moves ~26% of each commanded delta per step (E1b analysis). E1c (registered): stopped at step 228 on tracking error (11 mm) at the end of a fast descent through an arm reconfiguration zone; the zero-command stop drifted a further 15.4 mm",
+        "E1d (scratch dynamic simulation): OSC re-implementation validated by replay (hand within 0.85/1.64 mm; drift 15.1 vs 15.4 mm; both physical stops reproduced at the exact step); drift cause = goal re-latched to the measured pose every step; latched hold returns the hand within 0.5 mm (peak <= 2.1 mm along the adopted schedule); descent transition z = 0.92 m adopted",
+        "E1e (registered, one attempt): extraction success, five checkpoints passed at step 669 of 750, no stop",
+        "E2 Phase 0 (scratch): E1e reproduced including the grasp (hand and cup within 1 mm); +19.5 cm placement reaches native success in scratch; needs ~240 more steps than the 750 limit allows",
+        "E2 (registered, one attempt, 1,050-step executor horizon): native task success at step 911; predicate first true at step 873 and on all 20 verification steps; cup on the counter at step 779, pads off at 780; no stop, no hold, no robot-fixture contact"
+      ],
+      "verification": "Every registered episode ran only after its in-run preflight passed (E2: 81-file evidence manifest plus 39 worker checks, including scratch replay of E1e, a closed-loop scratch run of the full task, eight injected invalid-contact tests and evaluator hashes). E2 measurements: min arm clearance 2.73 cm (limit 1.8), min carried-cup clearance 2.82 cm, min joint margin 0.303 rad (limit 0.05), peak tracking error 5.2 mm (limit 10), peak orientation error 0.099 rad (limit 0.10), grasp drift <= 1.4 mm, cup moved 2.0 mm / 0.007 rad after placement; scratch-predicted 911 steps vs 911 actual. Full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set (uv run python -m pytest -q): 625 passed, 3 skipped",
+      "notes": "Native success is claimed only under the 1,050-step horizon (the override is executor-only; env construction, control rate, physics and termination semantics are unchanged); it is not a success under the original 750-step limit. Limits: one seed, one fixed scene, one engineered path; drawer already open (F041 opening not combined); simulation only with privileged simulator state; no reusable skill or generalisation shown; no learned policy; the latched stop passed scratch preflight tests but was never exercised in a registered run; yaw orientation error peaked at 0.099 rad against a 0.10 rad threshold; scratch dynamic simulation validated on this seed only; two preflight checks were revised after their first development run (recorded in the registrations). Placement used two explicit allowances (cup may touch only the target counter-top geom while lowering/releasing; gripper-cup contact until the release ends). No production code changes.",
+      "artifacts": [
+        "f042_e0d.py",
+        "f042_e0d_worker.py",
+        "f042_e1a.py",
+        "f042_e1a_worker.py",
+        "f042_e1b.py",
+        "f042_e1b_analysis.py",
+        "f042_e1b_worker.py",
+        "f042_e1c.py",
+        "f042_e1c_worker.py",
+        "f042_e1d.py",
+        "f042_e1d_worker.py",
+        "f042_e1e.py",
+        "f042_e1e_worker.py",
+        "f042_e2.py",
+        "f042_e2_worker.py",
+        "f042_e2p0.py",
+        "f042_e2p0_worker.py",
+        "f042_gate.py",
+        "f042_gate_worker.py",
+        "docs/robot_agent_f042_findings.md",
+        "docs/f042/",
+        "docs/f042/trace_manifest.json"
+      ]
     }
   ],
   "backlog": [
@@ -705,7 +745,7 @@
   "meta": {
     "last_updated": "2026-11-11",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F041 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F042 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -723,8 +763,9 @@
       "docs/robot_agent_f038_findings.md",
       "docs/robot_agent_f039_findings.md",
       "docs/robot_agent_f040_findings.md",
-      "docs/robot_agent_f041_findings.md"
+      "docs/robot_agent_f041_findings.md",
+      "docs/robot_agent_f042_findings.md"
     ],
-    "next_research_direction": "undecided; F041 gives a scripted OpenDrawer skill under the existing open(container_id) contract that meets the official 750-step horizon (v2/v3) on six seeds, but joint 2 saturates at its lower limit during the grasp and the scratch-IK reach check is optimistic. Before cup retrieval or other drawers: a controller-aware reach prediction or posture-target change (separately versioned and validated); options also include integrating the drawer skill into an agent task, or a LeRobot-runner confirmation (needs an install/bridge approval)."
+    "next_research_direction": "proposed F043 (not started): how far does the F042 method reach beyond its one engineered case? As a no-motion study first: with the same executor, monitors and scratch-validated preflight and no per-seed hand tuning, on how many of the 20 registered measuring-cup scenes can a complete native-task plan be found and verified in scratch, what limits the rest (cup length, lip clearance, reach), and can any verified plan fit the original 750-step limit. Alternatives: composing F041 drawer opening with retrieval; a physical test of the latched stop; re-timing the seed-18 path to 750 steps."
   }
 }

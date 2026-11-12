@@ -1,0 +1,547 @@
+{
+ "dish_brush": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "DishBrush008": 5,
+   "DishBrush004": 11,
+   "DishBrush002": 4
+  },
+  "height_above_floor_m": [
+   0.041,
+   0.048
+  ],
+  "width_m": [
+   0.044,
+   0.063
+  ],
+  "exposed_share": [
+   0.27,
+   0.9
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 17,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 0,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "no_surface": 1600,
+   "fingertip_floor_clearance": 1520
+  },
+  "drawers": {
+   "stack_1_main_group_4": 11,
+   "stack_4_main_group_2": 9
+  },
+  "retention_plausible_L3": 0
+ },
+ "measuring_cup": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "MeasuringCup010": 2,
+   "MeasuringCup012": 2,
+   "MeasuringCup003": 2,
+   "MeasuringCup004": 4,
+   "MeasuringCup007": 4,
+   "MeasuringCup005": 2,
+   "MeasuringCup008": 2,
+   "MeasuringCup002": 2
+  },
+  "height_above_floor_m": [
+   0.052,
+   0.1
+  ],
+  "width_m": [
+   0.05,
+   0.104
+  ],
+  "exposed_share": [
+   0.08,
+   1.0
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    9,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 15,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 20,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "fingertip_floor_clearance": 1238,
+   "no_surface": 1200,
+   "too_wide": 225,
+   "no_object_between_pads": 150,
+   "under_counter": 120,
+   "placement_contact": 120,
+   "pre_grasp_unreachable": 61,
+   "open_gripper_hits_object": 6
+  },
+  "drawers": {
+   "stack_1_main_group_4": 13,
+   "stack_4_main_group_2": 7
+  },
+  "retention_plausible_L3": 0
+ },
+ "whisk": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "Whisk005": 1,
+   "Whisk006": 7,
+   "Whisk003": 7,
+   "Whisk001": 5
+  },
+  "height_above_floor_m": [
+   0.045,
+   0.063
+  ],
+  "width_m": [
+   0.046,
+   0.062
+  ],
+  "exposed_share": [
+   0.32,
+   0.56
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 16,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 9,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "fingertip_floor_clearance": 1530,
+   "no_surface": 1452,
+   "too_wide": 69,
+   "under_counter": 57,
+   "placement_contact": 10,
+   "pre_grasp_unreachable": 2
+  },
+  "drawers": {
+   "stack_1_main_group_4": 10,
+   "stack_4_main_group_2": 10
+  },
+  "retention_plausible_L3": 0
+ },
+ "tongs": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "Tongs009": 1,
+   "Tongs010": 5,
+   "Tongs008": 4,
+   "Tongs007": 5,
+   "Tongs006": 2,
+   "Tongs001": 3
+  },
+  "height_above_floor_m": [
+   0.018,
+   0.059
+  ],
+  "width_m": [
+   0.029,
+   0.051
+  ],
+  "exposed_share": [
+   0.15,
+   0.75
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 17,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 2,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "fingertip_floor_clearance": 2612,
+   "no_surface": 472,
+   "under_counter": 21,
+   "too_wide": 13,
+   "placement_contact": 2
+  },
+  "drawers": {
+   "stack_1_main_group_4": 9,
+   "stack_4_main_group_2": 11
+  },
+  "retention_plausible_L3": 0
+ },
+ "peeler": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "Peeler005": 1,
+   "Peeler006": 5,
+   "Peeler002": 6,
+   "Peeler004": 3,
+   "Peeler003": 2,
+   "Peeler001": 3
+  },
+  "height_above_floor_m": [
+   0.009,
+   0.027
+  ],
+  "width_m": [
+   0.043,
+   0.104
+  ],
+  "exposed_share": [
+   0.29,
+   0.81
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 16,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 0,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "no_surface": 1728,
+   "fingertip_floor_clearance": 1392
+  },
+  "drawers": {
+   "stack_1_main_group_4": 13,
+   "stack_4_main_group_2": 7
+  },
+  "retention_plausible_L3": 0
+ },
+ "pizza_cutter": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "PizzaCutter005": 1,
+   "PizzaCutter006": 4,
+   "PizzaCutter002": 4,
+   "PizzaCutter004": 4,
+   "PizzaCutter003": 3,
+   "PizzaCutter001": 4
+  },
+  "height_above_floor_m": [
+   0.03,
+   0.1
+  ],
+  "width_m": [
+   0.032,
+   0.095
+  ],
+  "exposed_share": [
+   0.18,
+   0.83
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 18,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 8,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "fingertip_floor_clearance": 1688,
+   "no_surface": 1232,
+   "too_wide": 100,
+   "placement_contact": 54,
+   "under_counter": 46
+  },
+  "drawers": {
+   "stack_1_main_group_4": 9,
+   "stack_4_main_group_2": 11
+  },
+  "retention_plausible_L3": 0
+ },
+ "wooden_spoon": {
+  "n": 20,
+  "errors": [],
+  "models": {
+   "WoodenSpoon004": 5,
+   "WoodenSpoon012": 2,
+   "WoodenSpoon003": 4,
+   "WoodenSpoon007": 4,
+   "WoodenSpoon005": 3,
+   "WoodenSpoon008": 2
+  },
+  "height_above_floor_m": [
+   0.002,
+   0.043
+  ],
+  "width_m": [
+   0.035,
+   0.054
+  ],
+  "exposed_share": [
+   0.21,
+   0.68
+  ],
+  "levels_seeds": {
+   "L1_pre_grasp": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "L2_placement": [],
+   "L3_closure": [],
+   "extraction_path_exists": [],
+   "L4_retention_and_extraction": []
+  },
+  "levels_count": {
+   "L1_pre_grasp": 15,
+   "L2_placement": 0,
+   "L3_closure": 0,
+   "extraction_path_exists": 0,
+   "L4_retention_and_extraction": 0
+  },
+  "prefilter_pass_scenes": 0,
+  "min_finger_to_floor_L2_m": null,
+  "min_clear_env_L2_m": null,
+  "min_width_margin_L3_m": null,
+  "min_joint_margin_L2_rad": null,
+  "stage_b_min_joint_margin": null,
+  "stage_b_min_clear": null,
+  "stage_b_fail": {},
+  "reasons": {
+   "fingertip_floor_clearance": 1784,
+   "no_surface": 1336
+  },
+  "drawers": {
+   "stack_4_main_group_2": 7,
+   "stack_1_main_group_4": 13
+  },
+  "retention_plausible_L3": 0
+ },
+ "aluminum_foil": {
+  "n": 0,
+  "errors": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "note": "task could not be initialised on any seed"
+ }
+}

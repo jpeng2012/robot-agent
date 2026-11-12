@@ -1,5 +1,50 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-11: F042 — native RoboCasa cup retrieval, first native task success (complete)
+
+- **Task:** native `PickPlaceDrawerToCounter`, measuring cup, seed 18, layout 1 / style 1, PandaOmron with RoboCasa's placement,
+  delta OSC arm with the base held. The drawer starts 0.30 m open. Scripted, monitored executor; no model or policy.
+- **Result:** one registered episode reached **native task success at step 911 of a 1,050-step experimental horizon**.
+  - The original task limit is 750 steps; no success is claimed under it.
+  - The native predicate first became true at step 873 and held on all 20 verification steps.
+- **Screening (scratch; E0b registered):**
+  - The first feasibility figure (13/20) was withdrawn (loose bounding box).
+  - Mesh-based screening: six native tool groups allow gripper placement on 0/20 seeds; the measuring cup on 5/20, with no
+    straight-slide extraction.
+  - E0d: complete grasp-and-extraction solutions only on seed 18 (30/420 paths, all with a +30° yaw).
+- **Two registered attempts stopped before the grasp:**
+  - E1a at step 363: descent budget exhausted. The controller moves about 26% of each commanded delta per step.
+  - E1c at step 228: tracking error (11 mm) at the end of a fast descent through an arm reconfiguration zone. The
+    zero-command stop then drifted 15.4 mm.
+- **E1d (scratch dynamic simulation):** the delta OSC was re-implemented and validated by replaying E1a and E1c (hand within
+  0.85 / 1.64 mm; both stops reproduced at the exact step).
+  - Drift cause: the goal is re-latched to the measured pose every step, so a zero command holds nothing.
+  - Fix: a latched hold through the delta interface (hand back within 0.5 mm), and a fast-to-slow descent transition at
+    z = 0.92 m.
+- **E1e (registered):** extraction success, five checkpoints passed at step 669 of 750.
+- **E2 Phase 0 (scratch):** E1e reproduced including the grasp (within 1 mm); a +19.5 cm placement reaches native success but
+  needs about 240 more steps.
+- **E2 (registered):** extraction identical to E1e, then carry, lower, release, withdraw.
+  - Cup on the counter at step 779, pads off at 780, no stop, no hold, no robot–fixture contact.
+  - Min arm clearance 2.73 cm (limit 1.8), min joint margin 0.303 rad (limit 0.05), peak tracking error 5.2 mm (limit 10),
+    peak orientation error 0.099 rad (limit 0.10).
+  - Scratch predicted 911 steps; the registered run took 911.
+- **Limitations:**
+  - one seed, one fixed scene, one engineered path; drawer already open; simulation only, with privileged state;
+  - no reusable skill, no generalisation, no learned policy;
+  - the latched stop passed scratch tests but was never exercised in a registered run;
+  - yaw orientation error peaked at 0.099 rad against a 0.10 rad threshold;
+  - success only under the 1,050-step horizon.
+- **Verification:** each registered run passed its in-run preflight (E2: 81-file evidence manifest and 39 checks).
+  625 passed, 3 skipped. No production changes.
+- **Committed:**
+  - the 19 F042 scripts (each worker imports the previous one unchanged);
+  - the findings;
+  - `docs/f042/` (registrations, summaries, evidence manifests, small scratch results);
+  - `docs/f042/trace_manifest.json` (647 raw files). Raw traces stay gitignored.
+- **Proposed next (F043, not started):** how many of the 20 measuring-cup scenes the same method can solve in scratch without
+  per-seed tuning, what limits the rest, and whether any plan fits 750 steps.
+
 ## Session 2026-11-11: F041 — scripted RoboCasa OpenDrawer skill, official horizon and joint-limit monitor (complete)
 
 - **Task:** native `OpenDrawer`, layout 1 / style 1, PandaOmron with RoboCasa's placement, OSC arm with the base held.

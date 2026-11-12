@@ -1,0 +1,3749 @@
+{
+ "0": {
+  "model": "DishBrush008/model.xml",
+  "frac": 0.9090871214858378,
+  "exposed_depth": 0.2699987500903265,
+  "exposed_share": 0.6462585034013606,
+  "inside_share": 1.0,
+  "width": 0.04558358663449932,
+  "length": 0.21402454786394365,
+  "height": 0.14000279175396835,
+  "yaw": 61.925627783042934,
+  "grasp_to_edge": 0.09702161748733706,
+  "grasp_offset": 0.07701227393197178,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.8558257856544977,
+   -0.9094668164114518,
+   0.0
+  ],
+  "static_robot_drawer": 0.00269990426869587,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3780572883386646,
+     "min_clearance_m": {
+      "env": -0.01423752935557506,
+      "drawer": 0.05271311818942575,
+      "counter": -0.01423752935557506,
+      "target": 0.0360100422415863
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008640754246840765
+    },
+    "pre_grasp_margin": 0.5297265938387321,
+    "grasp_margin": 0.3780572883386646,
+    "min_margin_to_lift": 0.3780572883386646,
+    "grasp_clear": {
+     "env": -0.01423752935557506,
+     "drawer": 0.05271311818942575,
+     "counter": -0.01423752935557506,
+     "target": 0.0360100422415863
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.11667264603647531
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3780572883386646,
+     "min_clearance_m": {
+      "env": -0.01423752935557506,
+      "drawer": 0.05271311818942575,
+      "counter": -0.01423752935557506,
+      "target": 0.0360100422415863
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008640754246840765
+    },
+    "pre_grasp_margin": 0.5297265938387321,
+    "grasp_margin": 0.3780572883386646,
+    "min_margin_to_lift": 0.3780572883386646,
+    "grasp_clear": {
+     "env": -0.01423752935557506,
+     "drawer": 0.05271311818942575,
+     "counter": -0.01423752935557506,
+     "target": 0.0360100422415863
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.1521352701869203
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3780572883386646,
+     "min_clearance_m": {
+      "env": -0.01423752935557506,
+      "drawer": 0.05271311818942575,
+      "counter": -0.01423752935557506,
+      "target": 0.0360100422415863
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008640754246840765
+    },
+    "pre_grasp_margin": 0.5297265938387321,
+    "grasp_margin": 0.3780572883386646,
+    "min_margin_to_lift": 0.3780572883386646,
+    "grasp_clear": {
+     "env": -0.01423752935557506,
+     "drawer": 0.05271311818942575,
+     "counter": -0.01423752935557506,
+     "target": 0.0360100422415863
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.39708660835709614
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.29815549151532217,
+     "min_clearance_m": {
+      "env": -0.01683523803996456,
+      "drawer": 0.0527244917702254,
+      "counter": -0.01683523803996456,
+      "target": 0.036398595865129696
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0007432827175906765
+    },
+    "pre_grasp_margin": 0.4798676153765995,
+    "grasp_margin": 0.29815549151532217,
+    "min_margin_to_lift": 0.29815549151532217,
+    "grasp_clear": {
+     "env": -0.01683523803996456,
+     "drawer": 0.0527244917702254,
+     "counter": -0.01683523803996456,
+     "target": 0.036398595865129696
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.11667264603647531
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.29815549151532217,
+     "min_clearance_m": {
+      "env": -0.01683523803996456,
+      "drawer": 0.0527244917702254,
+      "counter": -0.01683523803996456,
+      "target": 0.036398595865129696
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0007432827175906765
+    },
+    "pre_grasp_margin": 0.4798676153765995,
+    "grasp_margin": 0.29815549151532217,
+    "min_margin_to_lift": 0.29815549151532217,
+    "grasp_clear": {
+     "env": -0.01683523803996456,
+     "drawer": 0.0527244917702254,
+     "counter": -0.01683523803996456,
+     "target": 0.036398595865129696
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.1521352701869203
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.29815549151532217,
+     "min_clearance_m": {
+      "env": -0.01683523803996456,
+      "drawer": 0.0527244917702254,
+      "counter": -0.01683523803996456,
+      "target": 0.036398595865129696
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0007432827175906765
+    },
+    "pre_grasp_margin": 0.4798676153765995,
+    "grasp_margin": 0.29815549151532217,
+    "min_margin_to_lift": 0.29815549151532217,
+    "grasp_clear": {
+     "env": -0.01683523803996456,
+     "drawer": 0.0527244917702254,
+     "counter": -0.01683523803996456,
+     "target": 0.036398595865129696
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.39708660835709614
+   }
+  }
+ },
+ "1": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090851200399538,
+  "exposed_depth": 0.2699980896131846,
+  "exposed_share": 0.7437641723356009,
+  "inside_share": 1.0,
+  "width": 0.0653052769335551,
+  "length": 0.21667958802097662,
+  "height": 0.1432161490596826,
+  "yaw": 58.9217233110802,
+  "grasp_to_edge": 0.11467890039819084,
+  "grasp_offset": 0.07833979401048832,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.9283479667931817,
+   -0.8721339133573232,
+   0.0
+  ],
+  "static_robot_drawer": 0.061205093290481974,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6182850243783227,
+     "min_clearance_m": {
+      "env": -0.0004735186013423709,
+      "drawer": 0.058192913817291955,
+      "counter": -0.0004735186013423709,
+      "target": 0.03921293218394908
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0005282360369349523
+    },
+    "pre_grasp_margin": 0.7489755447489781,
+    "grasp_margin": 0.6182850243783227,
+    "min_margin_to_lift": 0.6182850243783227,
+    "grasp_clear": {
+     "env": -0.0004735186013423709,
+     "drawer": 0.058192913817291955,
+     "counter": -0.0004735186013423709,
+     "target": 0.03921293218394908
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.05836229742610838
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6182850243783227,
+     "min_clearance_m": {
+      "env": -0.0004735186013423709,
+      "drawer": 0.058192913817291955,
+      "counter": -0.0004735186013423709,
+      "target": 0.03921293218394908
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0005282360369349523
+    },
+    "pre_grasp_margin": 0.7489755447489781,
+    "grasp_margin": 0.6182850243783227,
+    "min_margin_to_lift": 0.6182850243783227,
+    "grasp_clear": {
+     "env": -0.0004735186013423709,
+     "drawer": 0.058192913817291955,
+     "counter": -0.0004735186013423709,
+     "target": 0.03921293218394908
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.19833176933374486
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6182850243783227,
+     "min_clearance_m": {
+      "env": -0.0004735186013423709,
+      "drawer": 0.058192913817291955,
+      "counter": -0.0004735186013423709,
+      "target": 0.03921293218394908
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0005282360369349523
+    },
+    "pre_grasp_margin": 0.7489755447489781,
+    "grasp_margin": 0.6182850243783227,
+    "min_margin_to_lift": 0.6182850243783227,
+    "grasp_clear": {
+     "env": -0.0004735186013423709,
+     "drawer": 0.058192913817291955,
+     "counter": -0.0004735186013423709,
+     "target": 0.03921293218394908
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.4475095794430037
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5481308694660556,
+     "min_clearance_m": {
+      "env": -0.004163312060955153,
+      "drawer": 0.05829529765239704,
+      "counter": -0.004163312060955153,
+      "target": 0.039285669476082585
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0006755861108360732
+    },
+    "pre_grasp_margin": 0.705333902764059,
+    "grasp_margin": 0.5481308694660556,
+    "min_margin_to_lift": 0.5481308694660556,
+    "grasp_clear": {
+     "env": -0.004163312060955153,
+     "drawer": 0.05829529765239704,
+     "counter": -0.004163312060955153,
+     "target": 0.039285669476082585
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.05836229742610838
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5481308694660556,
+     "min_clearance_m": {
+      "env": -0.004163312060955153,
+      "drawer": 0.05829529765239704,
+      "counter": -0.004163312060955153,
+      "target": 0.039285669476082585
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0006755861108360732
+    },
+    "pre_grasp_margin": 0.705333902764059,
+    "grasp_margin": 0.5481308694660556,
+    "min_margin_to_lift": 0.5481308694660556,
+    "grasp_clear": {
+     "env": -0.004163312060955153,
+     "drawer": 0.05829529765239704,
+     "counter": -0.004163312060955153,
+     "target": 0.039285669476082585
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.19833176933374486
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5481308694660556,
+     "min_clearance_m": {
+      "env": -0.004163312060955153,
+      "drawer": 0.05829529765239704,
+      "counter": -0.004163312060955153,
+      "target": 0.039285669476082585
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0006755861108360732
+    },
+    "pre_grasp_margin": 0.705333902764059,
+    "grasp_margin": 0.5481308694660556,
+    "min_margin_to_lift": 0.5481308694660556,
+    "grasp_clear": {
+     "env": -0.004163312060955153,
+     "drawer": 0.05829529765239704,
+     "counter": -0.004163312060955153,
+     "target": 0.039285669476082585
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.4475095794430037
+   }
+  }
+ },
+ "2": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090857162610992,
+  "exposed_depth": 0.26999828636616274,
+  "exposed_share": 0.8163265306122449,
+  "inside_share": 1.0,
+  "width": 0.06529698267693218,
+  "length": 0.21667734190822602,
+  "height": 0.1432035345166761,
+  "yaw": 115.96587245324902,
+  "grasp_to_edge": 0.1347657891007471,
+  "grasp_offset": 0.07833867095411302,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.3069904074665636,
+   -0.9932166952024748,
+   0.0
+  ],
+  "static_robot_drawer": 0.02165132513481305,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5380742287061531,
+     "min_clearance_m": {
+      "env": -0.0014423481834418173,
+      "drawer": 0.029276278592525868,
+      "counter": 0.15497335264473527,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0004194452090502461
+    },
+    "pre_grasp_margin": 0.43539389651123983,
+    "grasp_margin": 0.22847636802186555,
+    "min_margin_to_lift": 0.22847636802186555,
+    "grasp_clear": {
+     "env": 0.020862877917891265,
+     "drawer": 0.027665783627625486,
+     "counter": 0.020862877917891265,
+     "target": 0.03975339268520629
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.43335591966181913
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5532156476657555,
+     "min_clearance_m": {
+      "env": -0.0027960199524040517,
+      "drawer": 0.03053698785505416,
+      "counter": 0.15513073888509873,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_finger2_collision~coffee_machine_main_group_g5",
+      "gripper0_right_finger2_pad_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0007829555173201288
+    },
+    "pre_grasp_margin": 0.43539389651123983,
+    "grasp_margin": 0.22847636802186555,
+    "min_margin_to_lift": 0.22847636802186555,
+    "grasp_clear": {
+     "env": 0.020862877917891265,
+     "drawer": 0.027665783627625486,
+     "counter": 0.020862877917891265,
+     "target": 0.03975339268520629
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.18893073790077033
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5191152310122071,
+     "min_clearance_m": {
+      "env": -0.008965770268149242,
+      "drawer": 0.030396418422325346,
+      "counter": 0.1550731592995402,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link5_collision~cab_1_main_group_door_g1",
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.0008468663346823189
+    },
+    "pre_grasp_margin": 0.43539389651123983,
+    "grasp_margin": 0.22847636802186555,
+    "min_margin_to_lift": 0.22847636802186555,
+    "grasp_clear": {
+     "env": 0.020862877917891265,
+     "drawer": 0.027665783627625486,
+     "counter": 0.020862877917891265,
+     "target": 0.03975339268520629
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.09269462951820943
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": -0.010075760119776943,
+      "drawer": 0.0381977531182518,
+      "counter": 0.1549937607851345,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link4_collision~wall_left_room_g0"
+     ],
+     "max_pos_err_m": 0.00017701484358926823
+    },
+    "pre_grasp_margin": 0.21102199200594063,
+    "grasp_margin": 0.19559016061605172,
+    "min_margin_to_lift": 0.19559016061605172,
+    "grasp_clear": {
+     "env": 0.026321333250965084,
+     "drawer": 0.03821327158700479,
+     "counter": 0.026321333250965084,
+     "target": 0.03942029134099741
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.43335591966181913
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": -0.002662200474942574,
+      "drawer": 0.038201735494721833,
+      "counter": 0.15509829520386362,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_finger1_collision~coffee_machine_main_group_g5",
+      "gripper0_right_finger1_pad_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0003952060604709789
+    },
+    "pre_grasp_margin": 0.21102199200594063,
+    "grasp_margin": 0.19559016061605172,
+    "min_margin_to_lift": 0.19559016061605172,
+    "grasp_clear": {
+     "env": 0.026321333250965084,
+     "drawer": 0.03821327158700479,
+     "counter": 0.026321333250965084,
+     "target": 0.03942029134099741
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.18893073790077033
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.08817802501683714,
+     "min_clearance_m": {
+      "env": -0.00798615297709416,
+      "drawer": 0.0382124526228188,
+      "counter": 0.15494285794318152,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.0008396656669943049
+    },
+    "pre_grasp_margin": 0.21102199200594063,
+    "grasp_margin": 0.19559016061605172,
+    "min_margin_to_lift": 0.19559016061605172,
+    "grasp_clear": {
+     "env": 0.026321333250965084,
+     "drawer": 0.03821327158700479,
+     "counter": 0.026321333250965084,
+     "target": 0.03942029134099741
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.09269462951820943
+   }
+  }
+ },
+ "3": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.909085655100603,
+  "exposed_depth": 0.269998266183199,
+  "exposed_share": 0.7936507936507936,
+  "inside_share": 1.0,
+  "width": 0.0652719152854922,
+  "length": 0.21667122360107868,
+  "height": 0.14315270362047305,
+  "yaw": 114.7150622322609,
+  "grasp_to_edge": 0.13182376191083134,
+  "grasp_offset": 0.07833561180053938,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.7900118426232232,
+   -0.9671278153948704,
+   0.0
+  ],
+  "static_robot_drawer": 0.004268034756051192,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.39713616551526776,
+     "min_clearance_m": {
+      "env": 0.023702092696531483,
+      "drawer": 0.023905281297311738,
+      "counter": 0.15404976510056534,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.04548939245210036
+    },
+    "pre_grasp_margin": 0.28463637509623174,
+    "grasp_margin": 0.06728204582350417,
+    "min_margin_to_lift": 0.06728204582350417,
+    "grasp_clear": {
+     "env": 0.011227366689063552,
+     "drawer": 0.011227366689063552,
+     "counter": 0.019065045610600077,
+     "target": 0.039172472788684555
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.42384745961224674
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.42036493048284074,
+     "min_clearance_m": {
+      "env": -0.008450683549543899,
+      "drawer": 0.02390605641549391,
+      "counter": 0.1542444234456122,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_finger1_collision~coffee_machine_main_group_g5",
+      "gripper0_right_finger1_pad_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0007552220684270698
+    },
+    "pre_grasp_margin": 0.28463637509623174,
+    "grasp_margin": 0.06728204582350417,
+    "min_margin_to_lift": 0.06728204582350417,
+    "grasp_clear": {
+     "env": 0.011227366689063552,
+     "drawer": 0.011227366689063552,
+     "counter": 0.019065045610600077,
+     "target": 0.039172472788684555
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.17991439173369145
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.4088227980024062,
+     "min_clearance_m": {
+      "env": -0.0064350282867355725,
+      "drawer": 0.023908823270692922,
+      "counter": 0.15426375174078608,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.0003898769672816017
+    },
+    "pre_grasp_margin": 0.28463637509623174,
+    "grasp_margin": 0.06728204582350417,
+    "min_margin_to_lift": 0.06728204582350417,
+    "grasp_clear": {
+     "env": 0.011227366689063552,
+     "drawer": 0.011227366689063552,
+     "counter": 0.019065045610600077,
+     "target": 0.039172472788684555
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.10045749193590918
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.02390490738289867,
+      "drawer": 0.02390490738289867,
+      "counter": 0.1991423020196484,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.005572144058379621
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.0021831376235879056,
+     "drawer": 0.020233094465995187,
+     "counter": -0.0021831376235879056,
+     "target": 0.039110040052993914
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.42384745961224674
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.02390490738289867,
+      "drawer": 0.02390490738289867,
+      "counter": 0.1991423020196484,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.005572144058379621
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.0021831376235879056,
+     "drawer": 0.020233094465995187,
+     "counter": -0.0021831376235879056,
+     "target": 0.039110040052993914
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.17991439173369145
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.02390490738289867,
+      "drawer": 0.02390490738289867,
+      "counter": 0.1991423020196484,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.005572144058379621
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.0021831376235879056,
+     "drawer": 0.020233094465995187,
+     "counter": -0.0021831376235879056,
+     "target": 0.039110040052993914
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.10045749193590918
+   }
+  }
+ },
+ "4": {
+  "model": "DishBrush008/model.xml",
+  "frac": 0.9090868964093965,
+  "exposed_depth": 0.26999867581510073,
+  "exposed_share": 0.7755102040816326,
+  "inside_share": 1.0,
+  "width": 0.045584220372177395,
+  "length": 0.2140246481188977,
+  "height": 0.14000367865399455,
+  "yaw": 64.2100849566908,
+  "grasp_to_edge": 0.12542698750812398,
+  "grasp_offset": 0.07701232405944877,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.53158502235885,
+   -0.9824210111419639,
+   0.0
+  ],
+  "static_robot_drawer": 0.010855251583702263,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.6036543134091303,
+    "grasp_margin": 0.4275586124530544,
+    "min_margin_to_lift": 0.4275586124530544,
+    "grasp_clear": {
+     "env": 0.017274930339203687,
+     "drawer": 0.026918407399247255,
+     "counter": 0.017274930339203687,
+     "target": 0.03612785790426973
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.23675771279852717
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.2860345095189056,
+     "min_clearance_m": {
+      "env": -0.01723038406133655,
+      "drawer": 0.1508606537925654,
+      "counter": 0.12086065379256525,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_finger1_collision~distr_g13",
+      "gripper0_right_finger1_collision~distr_g30",
+      "gripper0_right_finger1_collision~distr_g6",
+      "gripper0_right_finger1_collision~distr_pitcher_handle_0",
+      "gripper0_right_finger1_pad_collision~distr_g13",
+      "gripper0_right_finger1_pad_collision~distr_g30",
+      "gripper0_right_finger1_pad_collision~distr_g6",
+      "gripper0_right_hand_collision~distr_g13"
+     ],
+     "max_pos_err_m": 0.00025238390235585975
+    },
+    "pre_grasp_margin": 0.6036543134091303,
+    "grasp_margin": 0.4275586124530544,
+    "min_margin_to_lift": 0.4275586124530544,
+    "grasp_clear": {
+     "env": 0.017274930339203687,
+     "drawer": 0.026918407399247255,
+     "counter": 0.017274930339203687,
+     "target": 0.03612785790426973
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.028821849375109506
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3964245454615929,
+     "min_clearance_m": {
+      "env": 0.02703281235573905,
+      "drawer": 0.02703281235573905,
+      "counter": 0.15200341028773778,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.08028321736005839
+    },
+    "pre_grasp_margin": 0.6036543134091303,
+    "grasp_margin": 0.4275586124530544,
+    "min_margin_to_lift": 0.4275586124530544,
+    "grasp_clear": {
+     "env": 0.017274930339203687,
+     "drawer": 0.026918407399247255,
+     "counter": 0.017274930339203687,
+     "target": 0.03612785790426973
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.2657201223716655
+   },
+   "roll_b@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.6050352121532021,
+    "grasp_margin": 0.5483611587657968,
+    "min_margin_to_lift": 0.5483611587657968,
+    "grasp_clear": {
+     "env": 0.011411475961906435,
+     "drawer": 0.015019701090350975,
+     "counter": 0.011411475961906435,
+     "target": 0.03596518713682182
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.23675771279852717
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.8499092077732562,
+     "min_clearance_m": {
+      "env": -0.017245462279801716,
+      "drawer": 0.1508497134332656,
+      "counter": 0.12084971343326542,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_finger2_collision~distr_g13",
+      "gripper0_right_finger2_collision~distr_g30",
+      "gripper0_right_finger2_collision~distr_g6",
+      "gripper0_right_finger2_collision~distr_pitcher_handle_0",
+      "gripper0_right_finger2_pad_collision~distr_g13",
+      "gripper0_right_finger2_pad_collision~distr_g30",
+      "gripper0_right_finger2_pad_collision~distr_g6",
+      "gripper0_right_hand_collision~distr_g13"
+     ],
+     "max_pos_err_m": 0.0002988693274499864
+    },
+    "pre_grasp_margin": 0.6050352121532021,
+    "grasp_margin": 0.5483611587657968,
+    "min_margin_to_lift": 0.5483611587657968,
+    "grasp_clear": {
+     "env": 0.011411475961906435,
+     "drawer": 0.015019701090350975,
+     "counter": 0.011411475961906435,
+     "target": 0.03596518713682182
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.028821849375109506
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.010134203220700189,
+      "drawer": 0.010134203220700189,
+      "counter": 0.15202070337928997,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.08663003210006204
+    },
+    "pre_grasp_margin": 0.6050352121532021,
+    "grasp_margin": 0.5483611587657968,
+    "min_margin_to_lift": 0.5483611587657968,
+    "grasp_clear": {
+     "env": 0.011411475961906435,
+     "drawer": 0.015019701090350975,
+     "counter": 0.011411475961906435,
+     "target": 0.03596518713682182
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.2657201223716655
+   }
+  }
+ },
+ "5": {
+  "model": "DishBrush002/model.xml",
+  "frac": 0.9090841312794562,
+  "exposed_depth": 0.2699977633222206,
+  "exposed_share": 0.7346938775510204,
+  "inside_share": 1.0,
+  "width": 0.06466045316072096,
+  "length": 0.22841385668426173,
+  "height": 0.1557205491984579,
+  "yaw": 77.69237372717433,
+  "grasp_to_edge": 0.1372694261098627,
+  "grasp_offset": 0.08420692834213082,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.7612643346898978,
+   -0.9999352663570137,
+   0.0
+  ],
+  "static_robot_drawer": 0.02917787487376057,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.39704701711204915,
+     "min_clearance_m": {
+      "env": 0.03801373566696331,
+      "drawer": 0.0457283860770105,
+      "counter": 0.15937349384590882,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.05347443159132763
+    },
+    "pre_grasp_margin": 0.3932752917260802,
+    "grasp_margin": 0.18925796156474917,
+    "min_margin_to_lift": 0.18925796156474917,
+    "grasp_clear": {
+     "env": 0.04382710719732078,
+     "drawer": 0.045733413431962744,
+     "counter": 0.04382710719732078,
+     "target": 0.04604168903615897
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.41694146053211084
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.2978714429132778,
+     "min_clearance_m": {
+      "env": -0.010975172879592932,
+      "drawer": 0.16658492912427758,
+      "counter": 0.13658492912427744,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link7_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0002667168858510985
+    },
+    "pre_grasp_margin": 0.3932752917260802,
+    "grasp_margin": 0.18925796156474917,
+    "min_margin_to_lift": 0.18925796156474917,
+    "grasp_clear": {
+     "env": 0.04382710719732078,
+     "drawer": 0.045733413431962744,
+     "counter": 0.04382710719732078,
+     "target": 0.04604168903615897
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.18161153123082313
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5056886879898848,
+     "min_clearance_m": {
+      "env": -0.009956447886689822,
+      "drawer": 0.04572673521580549,
+      "counter": 0.15937343351283062,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.0004906659420999441
+    },
+    "pre_grasp_margin": 0.3932752917260802,
+    "grasp_margin": 0.18925796156474917,
+    "min_margin_to_lift": 0.18925796156474917,
+    "grasp_clear": {
+     "env": 0.04382710719732078,
+     "drawer": 0.045733413431962744,
+     "counter": 0.04382710719732078,
+     "target": 0.04604168903615897
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1308637269886455
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3972011566593233,
+     "min_clearance_m": {
+      "env": 0.03374117433476807,
+      "drawer": 0.03374117433476807,
+      "counter": 0.15924956682230645,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.05297882468923455
+    },
+    "pre_grasp_margin": 0.36692555757644074,
+    "grasp_margin": 0.16952235921040737,
+    "min_margin_to_lift": 0.16952235921040737,
+    "grasp_clear": {
+     "env": 0.033969593362309015,
+     "drawer": 0.033969593362309015,
+     "counter": 0.04006469334359438,
+     "target": 0.0459421099342274
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.41694146053211084
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.1652198543439651,
+     "min_clearance_m": {
+      "env": -0.02108220082209389,
+      "drawer": 0.16658257749343464,
+      "counter": 0.13658257749343453,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link7_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.00021330527023388532
+    },
+    "pre_grasp_margin": 0.36692555757644074,
+    "grasp_margin": 0.16952235921040737,
+    "min_margin_to_lift": 0.16952235921040737,
+    "grasp_clear": {
+     "env": 0.033969593362309015,
+     "drawer": 0.033969593362309015,
+     "counter": 0.04006469334359438,
+     "target": 0.0459421099342274
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.18161153123082313
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.483107369762509,
+     "min_clearance_m": {
+      "env": -0.010204416750926667,
+      "drawer": 0.03447832441088058,
+      "counter": 0.1593693928014453,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.0005353294874980459
+    },
+    "pre_grasp_margin": 0.36692555757644074,
+    "grasp_margin": 0.16952235921040737,
+    "min_margin_to_lift": 0.16952235921040737,
+    "grasp_clear": {
+     "env": 0.033969593362309015,
+     "drawer": 0.033969593362309015,
+     "counter": 0.04006469334359438,
+     "target": 0.0459421099342274
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1308637269886455
+   }
+  }
+ },
+ "6": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090856992895247,
+  "exposed_depth": 0.269998280765543,
+  "exposed_share": 0.8956916099773242,
+  "inside_share": 1.0,
+  "width": 0.06529920427598618,
+  "length": 0.21667854005736953,
+  "height": 0.14319559380872693,
+  "yaw": 46.74298677580279,
+  "grasp_to_edge": 0.12344495312799997,
+  "grasp_offset": 0.07833927002868478,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.9143313214230009,
+   -0.7952384450086988,
+   0.0
+  ],
+  "static_robot_drawer": 0.047669569582474446,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5523683664814647,
+     "min_clearance_m": {
+      "env": -0.006553219283909062,
+      "drawer": 0.04066532655997161,
+      "counter": -0.006553219283909062,
+      "target": 0.039119199086065856
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0002795353263281234
+    },
+    "pre_grasp_margin": 0.5052071125589133,
+    "grasp_margin": 0.5523683664814647,
+    "min_margin_to_lift": 0.5011305481400177,
+    "grasp_clear": {
+     "env": -0.006553219283909062,
+     "drawer": 0.04066532655997161,
+     "counter": -0.006553219283909062,
+     "target": 0.039119199086065856
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.37110443842357305
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5523683664814647,
+     "min_clearance_m": {
+      "env": -0.006553219283909062,
+      "drawer": 0.04066532655997161,
+      "counter": -0.006553219283909062,
+      "target": 0.039119199086065856
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0002795353263281234
+    },
+    "pre_grasp_margin": 0.5052071125589133,
+    "grasp_margin": 0.5523683664814647,
+    "min_margin_to_lift": 0.5011305481400177,
+    "grasp_clear": {
+     "env": -0.006553219283909062,
+     "drawer": 0.04066532655997161,
+     "counter": -0.006553219283909062,
+     "target": 0.039119199086065856
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.13466745343027994
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5523683664814647,
+     "min_clearance_m": {
+      "env": -0.006553219283909062,
+      "drawer": 0.04066532655997161,
+      "counter": -0.006553219283909062,
+      "target": 0.039119199086065856
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0002795353263281234
+    },
+    "pre_grasp_margin": 0.5052071125589133,
+    "grasp_margin": 0.5523683664814647,
+    "min_margin_to_lift": 0.5011305481400177,
+    "grasp_clear": {
+     "env": -0.006553219283909062,
+     "drawer": 0.04066532655997161,
+     "counter": -0.006553219283909062,
+     "target": 0.039119199086065856
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.15346707076476604
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6506445206073499,
+     "min_clearance_m": {
+      "env": -0.007857710857751998,
+      "drawer": 0.04052668458453162,
+      "counter": -0.007857710857751998,
+      "target": 0.039177615081339
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008985552296008235
+    },
+    "pre_grasp_margin": 0.7948235089941464,
+    "grasp_margin": 0.6506445206073499,
+    "min_margin_to_lift": 0.6506445206073499,
+    "grasp_clear": {
+     "env": -0.007857710857751998,
+     "drawer": 0.04052668458453162,
+     "counter": -0.007857710857751998,
+     "target": 0.039177615081339
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.37110443842357305
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6506445206073499,
+     "min_clearance_m": {
+      "env": -0.007857710857751998,
+      "drawer": 0.04052668458453162,
+      "counter": -0.007857710857751998,
+      "target": 0.039177615081339
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008985552296008235
+    },
+    "pre_grasp_margin": 0.7948235089941464,
+    "grasp_margin": 0.6506445206073499,
+    "min_margin_to_lift": 0.6506445206073499,
+    "grasp_clear": {
+     "env": -0.007857710857751998,
+     "drawer": 0.04052668458453162,
+     "counter": -0.007857710857751998,
+     "target": 0.039177615081339
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.13466745343027994
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6506445206073499,
+     "min_clearance_m": {
+      "env": -0.007857710857751998,
+      "drawer": 0.04052668458453162,
+      "counter": -0.007857710857751998,
+      "target": 0.039177615081339
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008985552296008235
+    },
+    "pre_grasp_margin": 0.7948235089941464,
+    "grasp_margin": 0.6506445206073499,
+    "min_margin_to_lift": 0.6506445206073499,
+    "grasp_clear": {
+     "env": -0.007857710857751998,
+     "drawer": 0.04052668458453162,
+     "counter": -0.007857710857751998,
+     "target": 0.039177615081339
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.15346707076476604
+   }
+  }
+ },
+ "7": {
+  "model": "DishBrush008/model.xml",
+  "frac": 0.9090860223077474,
+  "exposed_depth": 0.26999838736155657,
+  "exposed_share": 0.7142857142857143,
+  "inside_share": 1.0,
+  "width": 0.04547650117467786,
+  "length": 0.21400340074239416,
+  "height": 0.13995148058031615,
+  "yaw": 101.4892826828071,
+  "grasp_to_edge": 0.12214876322025936,
+  "grasp_offset": 0.07700170037119704,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.41851816255093,
+   -0.9859053548634287,
+   0.0
+  ],
+  "static_robot_drawer": 0.04734731439105608,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.9227985827487917,
+    "grasp_margin": 0.6660215412703501,
+    "min_margin_to_lift": 0.6660215412703501,
+    "grasp_clear": {
+     "env": 0.025353341734558898,
+     "drawer": 0.05123578449703173,
+     "counter": 0.025353341734558898,
+     "target": 0.03585083944890517
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.16519269400254016
+   },
+   "roll_a@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.9227985827487917,
+    "grasp_margin": 0.6660215412703501,
+    "min_margin_to_lift": 0.6660215412703501,
+    "grasp_clear": {
+     "env": 0.025353341734558898,
+     "drawer": 0.05123578449703173,
+     "counter": 0.025353341734558898,
+     "target": 0.03585083944890517
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.08583598614367972
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.05127576334411649,
+      "drawer": 0.05127576334411649,
+      "counter": 0.15348416834910328,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.1586503339731937
+    },
+    "pre_grasp_margin": 0.9227985827487917,
+    "grasp_margin": 0.6660215412703501,
+    "min_margin_to_lift": 0.6660215412703501,
+    "grasp_clear": {
+     "env": 0.025353341734558898,
+     "drawer": 0.05123578449703173,
+     "counter": 0.025353341734558898,
+     "target": 0.03585083944890517
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.3353311898447545
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": -0.04562558766172251,
+      "drawer": 0.06529119818307945,
+      "counter": 0.1533998500934897,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link5_collision~cab_3_main_group_level0_shelf",
+      "robot0_link5_collision~microwave_main_group_g5",
+      "robot0_link5_collision~microwave_main_group_g7",
+      "robot0_link5_collision~microwave_main_group_g9"
+     ],
+     "max_pos_err_m": 0.00010872986863501116
+    },
+    "pre_grasp_margin": 0.1534157976258803,
+    "grasp_margin": 0.194919486561703,
+    "min_margin_to_lift": 0.15248161766663015,
+    "grasp_clear": {
+     "env": 0.02827342251516962,
+     "drawer": 0.05419899974425457,
+     "counter": 0.02827342251516962,
+     "target": 0.035873330465944965
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.16519269400254016
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": -0.003022917770528655,
+      "drawer": 0.06527206776416324,
+      "counter": 0.15351864580387978,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link5_collision~cab_3_main_group_level0_shelf"
+     ],
+     "max_pos_err_m": 0.0008615594177524858
+    },
+    "pre_grasp_margin": 0.1534157976258803,
+    "grasp_margin": 0.194919486561703,
+    "min_margin_to_lift": 0.15248161766663015,
+    "grasp_clear": {
+     "env": 0.02827342251516962,
+     "drawer": 0.05419899974425457,
+     "counter": 0.02827342251516962,
+     "target": 0.035873330465944965
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.08583598614367972
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.08507352599704943,
+     "min_clearance_m": {
+      "env": 0.06642536192712882,
+      "drawer": 0.06642536192712882,
+      "counter": 0.15327895419174128,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.15869038682486902
+    },
+    "pre_grasp_margin": 0.1534157976258803,
+    "grasp_margin": 0.194919486561703,
+    "min_margin_to_lift": 0.15248161766663015,
+    "grasp_clear": {
+     "env": 0.02827342251516962,
+     "drawer": 0.05419899974425457,
+     "counter": 0.02827342251516962,
+     "target": 0.035873330465944965
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.3353311898447545
+   }
+  }
+ },
+ "8": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.909084734107838,
+  "exposed_depth": 0.2699979622555866,
+  "exposed_share": 0.746031746031746,
+  "inside_share": 1.0,
+  "width": 0.06529386606852686,
+  "length": 0.2166760106517115,
+  "height": 0.14320797910357164,
+  "yaw": 77.17650439534881,
+  "grasp_to_edge": 0.13175216907831233,
+  "grasp_offset": 0.0783380053258558,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.8164914861989455,
+   -0.9527837518669198,
+   0.0
+  ],
+  "static_robot_drawer": 0.003238564942377307,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.031061863725824347,
+      "drawer": 0.031061863725824347,
+      "counter": 0.1569153799987435,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.05442156971132591
+    },
+    "pre_grasp_margin": 0.6652920514362899,
+    "grasp_margin": 0.5071081370339057,
+    "min_margin_to_lift": 0.5070642395400347,
+    "grasp_clear": {
+     "env": 0.030698708530640807,
+     "drawer": 0.030698708530640807,
+     "counter": 0.03795108577950246,
+     "target": 0.0391803677158133
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.37973462182443546
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.1814844687995019,
+     "min_clearance_m": {
+      "env": -0.01838039302730937,
+      "drawer": 0.09304336034486536,
+      "counter": 0.1240706338560916,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link6_collision~coffee_machine_main_group_g5",
+      "robot0_link7_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0002473836464133604
+    },
+    "pre_grasp_margin": 0.6652920514362899,
+    "grasp_margin": 0.5071081370339057,
+    "min_margin_to_lift": 0.5070642395400347,
+    "grasp_clear": {
+     "env": 0.030698708530640807,
+     "drawer": 0.030698708530640807,
+     "counter": 0.03795108577950246,
+     "target": 0.0391803677158133
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.13465280642904773
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.7432388967917909,
+     "min_clearance_m": {
+      "env": -0.010434905207961993,
+      "drawer": 0.03105570576555594,
+      "counter": 0.15673844120038014,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.00030315834895533705
+    },
+    "pre_grasp_margin": 0.6652920514362899,
+    "grasp_margin": 0.5071081370339057,
+    "min_margin_to_lift": 0.5070642395400347,
+    "grasp_clear": {
+     "env": 0.030698708530640807,
+     "drawer": 0.030698708530640807,
+     "counter": 0.03795108577950246,
+     "target": 0.0391803677158133
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.13063067613041807
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.39718475862305547,
+     "min_clearance_m": {
+      "env": 0.031055534420352117,
+      "drawer": 0.031055534420352117,
+      "counter": 0.1566802827666663,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.053138156600459625
+    },
+    "pre_grasp_margin": 0.6340899315889899,
+    "grasp_margin": 0.4717703542293217,
+    "min_margin_to_lift": 0.4717703542293217,
+    "grasp_clear": {
+     "env": 0.030902485312682238,
+     "drawer": 0.030902485312682238,
+     "counter": 0.03336546249624385,
+     "target": 0.03931954425922718
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.37973462182443546
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.2114976611726342,
+     "min_clearance_m": {
+      "env": -0.023364482596310465,
+      "drawer": 0.15406932726834402,
+      "counter": 0.12406932726834385,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link6_collision~coffee_machine_main_group_g5",
+      "robot0_link7_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.0001648203330864383
+    },
+    "pre_grasp_margin": 0.6340899315889899,
+    "grasp_margin": 0.4717703542293217,
+    "min_margin_to_lift": 0.4717703542293217,
+    "grasp_clear": {
+     "env": 0.030902485312682238,
+     "drawer": 0.030902485312682238,
+     "counter": 0.03336546249624385,
+     "target": 0.03931954425922718
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.13465280642904773
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.7186889519441526,
+     "min_clearance_m": {
+      "env": -0.0102359461444691,
+      "drawer": 0.031054491287903267,
+      "counter": 0.15676982805550332,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.00027477080128017435
+    },
+    "pre_grasp_margin": 0.6340899315889899,
+    "grasp_margin": 0.4717703542293217,
+    "min_margin_to_lift": 0.4717703542293217,
+    "grasp_clear": {
+     "env": 0.030902485312682238,
+     "drawer": 0.030902485312682238,
+     "counter": 0.03336546249624385,
+     "target": 0.03931954425922718
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.13063067613041807
+   }
+  }
+ },
+ "9": {
+  "model": "DishBrush002/model.xml",
+  "frac": 0.9090845888334333,
+  "exposed_depth": 0.26999791431503306,
+  "exposed_share": 0.7687074829931972,
+  "inside_share": 1.0,
+  "width": 0.06466028202411936,
+  "length": 0.2284138224638104,
+  "height": 0.15572039824109096,
+  "yaw": 65.98505284235063,
+  "grasp_to_edge": 0.1362236985979901,
+  "grasp_offset": 0.08420691123190524,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.5415974894557194,
+   -0.998654803539476,
+   0.0
+  ],
+  "static_robot_drawer": 0.02708980549606166,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.0791562769649221,
+     "min_clearance_m": {
+      "env": -0.004177769452403041,
+      "drawer": 0.04334204414338789,
+      "counter": 0.13658835567313657,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~distr_g5"
+     ],
+     "max_pos_err_m": 0.00015044028091475273
+    },
+    "pre_grasp_margin": 0.3608684235679873,
+    "grasp_margin": 0.15673056780778172,
+    "min_margin_to_lift": 0.15673056780778172,
+    "grasp_clear": {
+     "env": 0.03086008358120895,
+     "drawer": 0.04364052862696467,
+     "counter": 0.03086008358120895,
+     "target": 0.04585939344528634
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1060749179920986
+   },
+   "roll_a@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.3608684235679873,
+    "grasp_margin": 0.15673056780778172,
+    "min_margin_to_lift": 0.15673056780778172,
+    "grasp_clear": {
+     "env": 0.03086008358120895,
+     "drawer": 0.04364052862696467,
+     "counter": 0.03086008358120895,
+     "target": 0.04585939344528634
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1444580272689282
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.39708689663729,
+     "min_clearance_m": {
+      "env": 0.04096539974381459,
+      "drawer": 0.04364027742454812,
+      "counter": 0.15620485735231673,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.09225809944071843
+    },
+    "pre_grasp_margin": 0.3608684235679873,
+    "grasp_margin": 0.15673056780778172,
+    "min_margin_to_lift": 0.15673056780778172,
+    "grasp_clear": {
+     "env": 0.03086008358120895,
+     "drawer": 0.04364052862696467,
+     "counter": 0.03086008358120895,
+     "target": 0.04585939344528634
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.39431504543680557
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.1119287703852025,
+     "min_clearance_m": {
+      "env": -0.00192716363057744,
+      "drawer": 0.02220485778362791,
+      "counter": 0.13658682531445565,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~distr_g5"
+     ],
+     "max_pos_err_m": 0.00024066342800655054
+    },
+    "pre_grasp_margin": 0.443509661864558,
+    "grasp_margin": 0.27948219750501924,
+    "min_margin_to_lift": 0.27948219750501924,
+    "grasp_clear": {
+     "env": 0.02564644658950317,
+     "drawer": 0.031488054471543535,
+     "counter": 0.02564644658950317,
+     "target": 0.046003586891810326
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1060749179920986
+   },
+   "roll_b@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.443509661864558,
+    "grasp_margin": 0.27948219750501924,
+    "min_margin_to_lift": 0.27948219750501924,
+    "grasp_clear": {
+     "env": 0.02564644658950317,
+     "drawer": 0.031488054471543535,
+     "counter": 0.02564644658950317,
+     "target": 0.046003586891810326
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1444580272689282
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.024283319662183916,
+      "drawer": 0.024283319662183916,
+      "counter": 0.15624341476497416,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.0907882363771312
+    },
+    "pre_grasp_margin": 0.443509661864558,
+    "grasp_margin": 0.27948219750501924,
+    "min_margin_to_lift": 0.27948219750501924,
+    "grasp_clear": {
+     "env": 0.02564644658950317,
+     "drawer": 0.031488054471543535,
+     "counter": 0.02564644658950317,
+     "target": 0.046003586891810326
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.39431504543680557
+   }
+  }
+ },
+ "10": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090847882303428,
+  "exposed_depth": 0.26999798011601306,
+  "exposed_share": 0.7981859410430839,
+  "inside_share": 1.0,
+  "width": 0.06525806134272333,
+  "length": 0.21666718613120436,
+  "height": 0.14313696836820844,
+  "yaw": 82.75481320878869,
+  "grasp_to_edge": 0.14442454156876094,
+  "grasp_offset": 0.07833359306560223,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.4600897425557164,
+   -0.9804432825324412,
+   0.0
+  ],
+  "static_robot_drawer": 0.021986349411759153,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.5408726035399787,
+    "grasp_margin": 0.3486327793903832,
+    "min_margin_to_lift": 0.3486327793903832,
+    "grasp_clear": {
+     "env": 0.028585382701511935,
+     "drawer": 0.028585382701511935,
+     "counter": 0.0506928605050086,
+     "target": 0.039778474835037866
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.452422279953876
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6597713141262873,
+     "min_clearance_m": {
+      "env": -0.0016719258723739139,
+      "drawer": 0.03036491417653925,
+      "counter": 0.16314233694210659,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link5_collision~cab_3_main_group_level0_shelf"
+     ],
+     "max_pos_err_m": 0.0008828191871082038
+    },
+    "pre_grasp_margin": 0.5408726035399787,
+    "grasp_margin": 0.3486327793903832,
+    "min_margin_to_lift": 0.3486327793903832,
+    "grasp_clear": {
+     "env": 0.028585382701511935,
+     "drawer": 0.028585382701511935,
+     "counter": 0.0506928605050086,
+     "target": 0.039778474835037866
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.21000670636526994
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.39676253150185825,
+     "min_clearance_m": {
+      "env": 0.030686047189911705,
+      "drawer": 0.030686047189911705,
+      "counter": 0.16321244828775663,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.1273900147447051
+    },
+    "pre_grasp_margin": 0.5408726035399787,
+    "grasp_margin": 0.3486327793903832,
+    "min_margin_to_lift": 0.3486327793903832,
+    "grasp_clear": {
+     "env": 0.028585382701511935,
+     "drawer": 0.028585382701511935,
+     "counter": 0.0506928605050086,
+     "target": 0.039778474835037866
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.0923022970359569
+   },
+   "roll_b@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.4633527237097048,
+    "grasp_margin": 0.4142265975731867,
+    "min_margin_to_lift": 0.4142265975731867,
+    "grasp_clear": {
+     "env": 0.024079180510803818,
+     "drawer": 0.024079180510803818,
+     "counter": 0.0506295155812067,
+     "target": 0.03923417437093054
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.452422279953876
+   },
+   "roll_b@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.4633527237097048,
+    "grasp_margin": 0.4142265975731867,
+    "min_margin_to_lift": 0.4142265975731867,
+    "grasp_clear": {
+     "env": 0.024079180510803818,
+     "drawer": 0.024079180510803818,
+     "counter": 0.0506295155812067,
+     "target": 0.03923417437093054
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.21000670636526994
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.021660591366976713,
+      "drawer": 0.021660591366976713,
+      "counter": 0.1631807006892542,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.12953950644269618
+    },
+    "pre_grasp_margin": 0.4633527237097048,
+    "grasp_margin": 0.4142265975731867,
+    "min_margin_to_lift": 0.4142265975731867,
+    "grasp_clear": {
+     "env": 0.024079180510803818,
+     "drawer": 0.024079180510803818,
+     "counter": 0.0506295155812067,
+     "target": 0.03923417437093054
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.0923022970359569
+   }
+  }
+ },
+ "11": {
+  "model": "DishBrush002/model.xml",
+  "frac": 0.9090835392016335,
+  "exposed_depth": 0.26999756793653895,
+  "exposed_share": 0.6848072562358276,
+  "inside_share": 1.0,
+  "width": 0.0646607534568925,
+  "length": 0.22841392105025665,
+  "height": 0.15572080145257183,
+  "yaw": 103.42721762369165,
+  "grasp_to_edge": 0.12470606797193828,
+  "grasp_offset": 0.08420696052512833,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.6203666097328226,
+   -0.9914559731171296,
+   0.0
+  ],
+  "static_robot_drawer": 0.01989132150064188,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.31704419677572426,
+    "grasp_margin": 0.10507750036790853,
+    "min_margin_to_lift": 0.10507750036790853,
+    "grasp_clear": {
+     "env": 0.026433591524378366,
+     "drawer": 0.0351936190587925,
+     "counter": 0.026433591524378366,
+     "target": 0.0458711067358816
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.09301811856272789
+   },
+   "roll_a@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.31704419677572426,
+    "grasp_margin": 0.10507750036790853,
+    "min_margin_to_lift": 0.10507750036790853,
+    "grasp_clear": {
+     "env": 0.026433591524378366,
+     "drawer": 0.0351936190587925,
+     "counter": 0.026433591524378366,
+     "target": 0.0458711067358816
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1572700756299428
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3954154648006283,
+     "min_clearance_m": {
+      "env": 0.014569279963360549,
+      "drawer": 0.034006597097890424,
+      "counter": 0.1540689693298102,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.04206805756296473
+    },
+    "pre_grasp_margin": 0.31704419677572426,
+    "grasp_margin": 0.10507750036790853,
+    "min_margin_to_lift": 0.10507750036790853,
+    "grasp_clear": {
+     "env": 0.026433591524378366,
+     "drawer": 0.0351936190587925,
+     "counter": 0.026433591524378366,
+     "target": 0.0458711067358816
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.4072043504143169
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.03643581363036986,
+      "drawer": 0.03643581363036986,
+      "counter": 1.7976931348623157e+308,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 7.319304304733749e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.030981481894389,
+     "drawer": 0.03643840253416264,
+     "counter": 0.030981481894389,
+     "target": 0.04581185500348444
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.09301811856272789
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.03643581363036986,
+      "drawer": 0.03643581363036986,
+      "counter": 1.7976931348623157e+308,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 7.319304304733749e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.030981481894389,
+     "drawer": 0.03643840253416264,
+     "counter": 0.030981481894389,
+     "target": 0.04581185500348444
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.1572700756299428
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.03643581363036986,
+      "drawer": 0.03643581363036986,
+      "counter": 1.7976931348623157e+308,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 7.319304304733749e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.030981481894389,
+     "drawer": 0.03643840253416264,
+     "counter": 0.030981481894389,
+     "target": 0.04581185500348444
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.4072043504143169
+   }
+  }
+ },
+ "12": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.909085488136853,
+  "exposed_depth": 0.26999821108516153,
+  "exposed_share": 0.7256235827664399,
+  "inside_share": 1.0,
+  "width": 0.06529953317379092,
+  "length": 0.21667864522405667,
+  "height": 0.1431958571566042,
+  "yaw": 48.16842554065907,
+  "grasp_to_edge": 0.09650997863191335,
+  "grasp_offset": 0.07833932261202826,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.505184008512353,
+   -0.9908570354287481,
+   0.0
+  ],
+  "static_robot_drawer": 0.020065847191149802,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.43491105489525017,
+     "min_clearance_m": {
+      "env": -0.03145497246999984,
+      "drawer": 0.03635820440998064,
+      "counter": -0.03145497246999984,
+      "target": 0.039211345916934155
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_right_main_group_top_0"
+     ],
+     "max_pos_err_m": 0.0008947077810293461
+    },
+    "pre_grasp_margin": 0.6059006764061747,
+    "grasp_margin": 0.43491105489525017,
+    "min_margin_to_lift": 0.43491105489525017,
+    "grasp_clear": {
+     "env": -0.03145497246999984,
+     "drawer": 0.03635820440998064,
+     "counter": -0.03145497246999984,
+     "target": 0.039211345916934155
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.1531060345687251
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.43491105489525017,
+     "min_clearance_m": {
+      "env": -0.03145497246999984,
+      "drawer": 0.03635820440998064,
+      "counter": -0.03145497246999984,
+      "target": 0.039211345916934155
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_right_main_group_top_0"
+     ],
+     "max_pos_err_m": 0.0008947077810293461
+    },
+    "pre_grasp_margin": 0.6059006764061747,
+    "grasp_margin": 0.43491105489525017,
+    "min_margin_to_lift": 0.43491105489525017,
+    "grasp_clear": {
+     "env": -0.03145497246999984,
+     "drawer": 0.03635820440998064,
+     "counter": -0.03145497246999984,
+     "target": 0.039211345916934155
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.10523108806342438
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.43491105489525017,
+     "min_clearance_m": {
+      "env": -0.03145497246999984,
+      "drawer": 0.03635820440998064,
+      "counter": -0.03145497246999984,
+      "target": 0.039211345916934155
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_right_main_group_top_0"
+     ],
+     "max_pos_err_m": 0.0008947077810293461
+    },
+    "pre_grasp_margin": 0.6059006764061747,
+    "grasp_margin": 0.43491105489525017,
+    "min_margin_to_lift": 0.43491105489525017,
+    "grasp_clear": {
+     "env": -0.03145497246999984,
+     "drawer": 0.03635820440998064,
+     "counter": -0.03145497246999984,
+     "target": 0.039211345916934155
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.3517182195574525
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5470727122828523,
+     "min_clearance_m": {
+      "env": -0.033229432372197,
+      "drawer": 0.02111977868513861,
+      "counter": -0.033229432372197,
+      "target": 0.039267909270693784
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_right_main_group_top_0",
+      "robot0_link7_collision~counter_right_main_group_top_0"
+     ],
+     "max_pos_err_m": 0.00030119035079673715
+    },
+    "pre_grasp_margin": 0.6772243672778395,
+    "grasp_margin": 0.5470727122828523,
+    "min_margin_to_lift": 0.5470727122828523,
+    "grasp_clear": {
+     "env": -0.033229432372197,
+     "drawer": 0.02111977868513861,
+     "counter": -0.033229432372197,
+     "target": 0.039267909270693784
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.1531060345687251
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5470727122828523,
+     "min_clearance_m": {
+      "env": -0.033229432372197,
+      "drawer": 0.02111977868513861,
+      "counter": -0.033229432372197,
+      "target": 0.039267909270693784
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_right_main_group_top_0",
+      "robot0_link7_collision~counter_right_main_group_top_0"
+     ],
+     "max_pos_err_m": 0.00030119035079673715
+    },
+    "pre_grasp_margin": 0.6772243672778395,
+    "grasp_margin": 0.5470727122828523,
+    "min_margin_to_lift": 0.5470727122828523,
+    "grasp_clear": {
+     "env": -0.033229432372197,
+     "drawer": 0.02111977868513861,
+     "counter": -0.033229432372197,
+     "target": 0.039267909270693784
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.10523108806342438
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.5470727122828523,
+     "min_clearance_m": {
+      "env": -0.033229432372197,
+      "drawer": 0.02111977868513861,
+      "counter": -0.033229432372197,
+      "target": 0.039267909270693784
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_right_main_group_top_0",
+      "robot0_link7_collision~counter_right_main_group_top_0"
+     ],
+     "max_pos_err_m": 0.00030119035079673715
+    },
+    "pre_grasp_margin": 0.6772243672778395,
+    "grasp_margin": 0.5470727122828523,
+    "min_margin_to_lift": 0.5470727122828523,
+    "grasp_clear": {
+     "env": -0.033229432372197,
+     "drawer": 0.02111977868513861,
+     "counter": -0.033229432372197,
+     "target": 0.039267909270693784
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.3517182195574525
+   }
+  }
+ },
+ "13": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090852668916778,
+  "exposed_depth": 0.26999813807425355,
+  "exposed_share": 0.6984126984126984,
+  "inside_share": 1.0,
+  "width": 0.06529578121658394,
+  "length": 0.21667791709210385,
+  "height": 0.14318471653547704,
+  "yaw": 108.55199277001735,
+  "grasp_to_edge": 0.11676349654707063,
+  "grasp_offset": 0.07833895854605195,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.665284060698915,
+   -0.9995530724106233,
+   0.0
+  ],
+  "static_robot_drawer": 0.027987850579054056,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.013149607215507952,
+     "min_clearance_m": {
+      "env": 0.01152054146655866,
+      "drawer": 0.01412180588098042,
+      "counter": 0.01152054146655866,
+      "target": 0.03962630881037312
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.0006472182515544623
+    },
+    "pre_grasp_margin": 0.2436925768901692,
+    "grasp_margin": 0.013149607215507952,
+    "min_margin_to_lift": 0.013149607215507952,
+    "grasp_clear": {
+     "env": 0.01152054146655866,
+     "drawer": 0.01412180588098042,
+     "counter": 0.01152054146655866,
+     "target": 0.03962630881037312
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.09578164569522193
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.013149607215507952,
+     "min_clearance_m": {
+      "env": 0.01152054146655866,
+      "drawer": 0.01412180588098042,
+      "counter": 0.01152054146655866,
+      "target": 0.03962630881037312
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.0006472182515544623
+    },
+    "pre_grasp_margin": 0.2436925768901692,
+    "grasp_margin": 0.013149607215507952,
+    "min_margin_to_lift": 0.013149607215507952,
+    "grasp_clear": {
+     "env": 0.01152054146655866,
+     "drawer": 0.01412180588098042,
+     "counter": 0.01152054146655866,
+     "target": 0.03962630881037312
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.16974770656082397
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.013149607215507952,
+     "min_clearance_m": {
+      "env": 0.01152054146655866,
+      "drawer": 0.01412180588098042,
+      "counter": 0.01152054146655866,
+      "target": 0.03962630881037312
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.0006472182515544623
+    },
+    "pre_grasp_margin": 0.2436925768901692,
+    "grasp_margin": 0.013149607215507952,
+    "min_margin_to_lift": 0.013149607215507952,
+    "grasp_clear": {
+     "env": 0.01152054146655866,
+     "drawer": 0.01412180588098042,
+     "counter": 0.01152054146655866,
+     "target": 0.03962630881037312
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.41647862383708745
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.043931068137974434,
+      "drawer": 0.043931068137974434,
+      "counter": 0.1969966046854654,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 6.662320231906653e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.012745062373177237,
+     "drawer": 0.014518775688541607,
+     "counter": 0.012745062373177237,
+     "target": 0.0392073086694977
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.09578164569522193
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.043931068137974434,
+      "drawer": 0.043931068137974434,
+      "counter": 0.1969966046854654,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 6.662320231906653e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.012745062373177237,
+     "drawer": 0.014518775688541607,
+     "counter": 0.012745062373177237,
+     "target": 0.0392073086694977
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.16974770656082397
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.043931068137974434,
+      "drawer": 0.043931068137974434,
+      "counter": 0.1969966046854654,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 6.662320231906653e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.012745062373177237,
+     "drawer": 0.014518775688541607,
+     "counter": 0.012745062373177237,
+     "target": 0.0392073086694977
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.41647862383708745
+   }
+  }
+ },
+ "14": {
+  "model": "DishBrush008/model.xml",
+  "frac": 0.9090870205539586,
+  "exposed_depth": 0.2699987167828064,
+  "exposed_share": 0.8662131519274376,
+  "inside_share": 1.0,
+  "width": 0.045581670435791366,
+  "length": 0.21402423856479902,
+  "height": 0.14000055802784928,
+  "yaw": 62.09515657173091,
+  "grasp_to_edge": 0.14104061514506105,
+  "grasp_offset": 0.07701211928239952,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.711900136346517,
+   -0.9893336047419354,
+   0.0
+  ],
+  "static_robot_drawer": 0.017767804192599823,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.02353209962428715,
+      "drawer": 0.03283637531390826,
+      "counter": 0.02353209962428715,
+      "target": 0.036086644089306744
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.010962570275859916
+    },
+    "pre_grasp_margin": 0.21609654041195236,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.02353209962428715,
+     "drawer": 0.03283637531390826,
+     "counter": 0.02353209962428715,
+     "target": 0.036086644089306744
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.3141046203084234
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.02353209962428715,
+      "drawer": 0.03283637531390826,
+      "counter": 0.02353209962428715,
+      "target": 0.036086644089306744
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.010962570275859916
+    },
+    "pre_grasp_margin": 0.21609654041195236,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.02353209962428715,
+     "drawer": 0.03283637531390826,
+     "counter": 0.02353209962428715,
+     "target": 0.036086644089306744
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.0925164789898089
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.02353209962428715,
+      "drawer": 0.03283637531390826,
+      "counter": 0.02353209962428715,
+      "target": 0.036086644089306744
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.010962570275859916
+    },
+    "pre_grasp_margin": 0.21609654041195236,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": 0.02353209962428715,
+     "drawer": 0.03283637531390826,
+     "counter": 0.02353209962428715,
+     "target": 0.036086644089306744
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.20846315086903133
+   },
+   "roll_b@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.29219854012726243,
+    "grasp_margin": 0.0953635042387102,
+    "min_margin_to_lift": 0.0953635042387102,
+    "grasp_clear": {
+     "env": 0.022181397513508293,
+     "drawer": 0.022181397513508293,
+     "counter": 0.025073135575227674,
+     "target": 0.03639975901930066
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.3141046203084234
+   },
+   "roll_b@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.29219854012726243,
+    "grasp_margin": 0.0953635042387102,
+    "min_margin_to_lift": 0.0953635042387102,
+    "grasp_clear": {
+     "env": 0.022181397513508293,
+     "drawer": 0.022181397513508293,
+     "counter": 0.025073135575227674,
+     "target": 0.03639975901930066
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.0925164789898089
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.7539038252292762,
+     "min_clearance_m": {
+      "env": -0.00045109989558229745,
+      "drawer": 0.15085681251208416,
+      "counter": 0.12085681251208405,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~toaster_main_group_lever_handle"
+     ],
+     "max_pos_err_m": 0.0005846736617987506
+    },
+    "pre_grasp_margin": 0.29219854012726243,
+    "grasp_margin": 0.0953635042387102,
+    "min_margin_to_lift": 0.0953635042387102,
+    "grasp_clear": {
+     "env": 0.022181397513508293,
+     "drawer": 0.022181397513508293,
+     "counter": 0.025073135575227674,
+     "target": 0.03639975901930066
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.20846315086903133
+   }
+  }
+ },
+ "15": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090846364982249,
+  "exposed_depth": 0.2699979300444142,
+  "exposed_share": 0.7505668934240363,
+  "inside_share": 1.0,
+  "width": 0.06529353916461796,
+  "length": 0.21667832860015762,
+  "height": 0.14316188603223357,
+  "yaw": 68.4193577987386,
+  "grasp_to_edge": 0.1255252059479468,
+  "grasp_offset": 0.07833916430007891,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   3.428298793909945,
+   -0.9751595932738216,
+   0.0
+  ],
+  "static_robot_drawer": 0.032923101880484654,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.9036574252129359,
+    "grasp_margin": 0.7831017407400589,
+    "min_margin_to_lift": 0.6882056810515267,
+    "grasp_clear": {
+     "env": 0.023550582081543477,
+     "drawer": 0.040278186339914875,
+     "counter": 0.023550582081543477,
+     "target": 0.03925495999325814
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.2021162230435049
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.8188224713402646,
+     "min_clearance_m": {
+      "env": -0.01193011188944415,
+      "drawer": 0.03994210726217751,
+      "counter": 0.15312080375892087,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "robot0_link5_collision~cab_3_main_group_level0_shelf"
+     ],
+     "max_pos_err_m": 0.0008978830751319664
+    },
+    "pre_grasp_margin": 0.9036574252129359,
+    "grasp_margin": 0.7831017407400589,
+    "min_margin_to_lift": 0.6882056810515267,
+    "grasp_clear": {
+     "env": 0.023550582081543477,
+     "drawer": 0.040278186339914875,
+     "counter": 0.023550582081543477,
+     "target": 0.03925495999325814
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.05326536441813497
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3965198674321003,
+     "min_clearance_m": {
+      "env": 0.03972486583098099,
+      "drawer": 0.03972486583098099,
+      "counter": 0.1529231783293957,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.14505176278577514
+    },
+    "pre_grasp_margin": 0.9036574252129359,
+    "grasp_margin": 0.7831017407400589,
+    "min_margin_to_lift": 0.6882056810515267,
+    "grasp_clear": {
+     "env": 0.023550582081543477,
+     "drawer": 0.040278186339914875,
+     "counter": 0.023550582081543477,
+     "target": 0.03925495999325814
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.29970557298091965
+   },
+   "roll_b@-0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.5001658066017423,
+    "grasp_margin": 0.5491227574134587,
+    "min_margin_to_lift": 0.49554362914239913,
+    "grasp_clear": {
+     "env": 0.01633866598969679,
+     "drawer": 0.03788945449779656,
+     "counter": 0.01633866598969679,
+     "target": 0.03917760871810948
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.2021162230435049
+   },
+   "roll_b@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.5001658066017423,
+    "grasp_margin": 0.5491227574134587,
+    "min_margin_to_lift": 0.49554362914239913,
+    "grasp_clear": {
+     "env": 0.01633866598969679,
+     "drawer": 0.03788945449779656,
+     "counter": 0.01633866598969679,
+     "target": 0.03917760871810948
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.05326536441813497
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.037902400835845576,
+      "drawer": 0.037902400835845576,
+      "counter": 0.1528949797104856,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.15001148769018086
+    },
+    "pre_grasp_margin": 0.5001658066017423,
+    "grasp_margin": 0.5491227574134587,
+    "min_margin_to_lift": 0.49554362914239913,
+    "grasp_clear": {
+     "env": 0.01633866598969679,
+     "drawer": 0.03788945449779656,
+     "counter": 0.01633866598969679,
+     "target": 0.03917760871810948
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.29970557298091965
+   }
+  }
+ },
+ "16": {
+  "model": "DishBrush002/model.xml",
+  "frac": 0.9090846517441149,
+  "exposed_depth": 0.2699979350755579,
+  "exposed_share": 0.7868480725623582,
+  "inside_share": 1.0,
+  "width": 0.06466042903272598,
+  "length": 0.22841385119067387,
+  "height": 0.1557204682777259,
+  "yaw": 126.98904232637615,
+  "grasp_to_edge": 0.12242774205448959,
+  "grasp_offset": 0.08420692559533695,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.8603076953103391,
+   -0.9471144056313752,
+   0.0
+  ],
+  "static_robot_drawer": 0.028096436764509593,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.37523843214937713,
+     "min_clearance_m": {
+      "env": -0.002133109018500057,
+      "drawer": 0.06630896949226854,
+      "counter": -0.002133109018500057,
+      "target": 0.04596515793523886
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008726065892027346
+    },
+    "pre_grasp_margin": 0.5646319311591741,
+    "grasp_margin": 0.37523843214937713,
+    "min_margin_to_lift": 0.37523843214937713,
+    "grasp_clear": {
+     "env": -0.002133109018500057,
+     "drawer": 0.06630896949226854,
+     "counter": -0.002133109018500057,
+     "target": 0.04596515793523886
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.44102123505769836
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.37523843214937713,
+     "min_clearance_m": {
+      "env": -0.002133109018500057,
+      "drawer": 0.06630896949226854,
+      "counter": -0.002133109018500057,
+      "target": 0.04596515793523886
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008726065892027346
+    },
+    "pre_grasp_margin": 0.5646319311591741,
+    "grasp_margin": 0.37523843214937713,
+    "min_margin_to_lift": 0.37523843214937713,
+    "grasp_clear": {
+     "env": -0.002133109018500057,
+     "drawer": 0.06630896949226854,
+     "counter": -0.002133109018500057,
+     "target": 0.04596515793523886
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.2015424559662607
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.37523843214937713,
+     "min_clearance_m": {
+      "env": -0.002133109018500057,
+      "drawer": 0.06630896949226854,
+      "counter": -0.002133109018500057,
+      "target": 0.04596515793523886
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008726065892027346
+    },
+    "pre_grasp_margin": 0.5646319311591741,
+    "grasp_margin": 0.37523843214937713,
+    "min_margin_to_lift": 0.37523843214937713,
+    "grasp_clear": {
+     "env": -0.002133109018500057,
+     "drawer": 0.06630896949226854,
+     "counter": -0.002133109018500057,
+     "target": 0.04596515793523886
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.10834663512083176
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.06629515550172461,
+      "drawer": 0.06629515550172461,
+      "counter": 0.19517108360232363,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.02873107754598637
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.02502144232458814,
+     "drawer": 0.05112099737275621,
+     "counter": -0.02502144232458814,
+     "target": 0.04461248367778955
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.44102123505769836
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.06629515550172461,
+      "drawer": 0.06629515550172461,
+      "counter": 0.19517108360232363,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.02873107754598637
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.02502144232458814,
+     "drawer": 0.05112099737275621,
+     "counter": -0.02502144232458814,
+     "target": 0.04461248367778955
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.2015424559662607
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.06629515550172461,
+      "drawer": 0.06629515550172461,
+      "counter": 0.19517108360232363,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.02873107754598637
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.009999999999999787,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.02502144232458814,
+     "drawer": 0.05112099737275621,
+     "counter": -0.02502144232458814,
+     "target": 0.04461248367778955
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.10834663512083176
+   }
+  }
+ },
+ "17": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.909084615876669,
+  "exposed_depth": 0.26999792323930083,
+  "exposed_share": 0.7596371882086168,
+  "inside_share": 1.0,
+  "width": 0.06530466266131674,
+  "length": 0.21667982555022242,
+  "height": 0.14320762231977802,
+  "yaw": 66.52482745590088,
+  "grasp_to_edge": 0.12606215361417772,
+  "grasp_offset": 0.07833991277511114,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   4.076457479175738,
+   -0.9976186446919335,
+   0.0
+  ],
+  "static_robot_drawer": 0.02605363773522817,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_4_main_group_2_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3927247224603684,
+     "min_clearance_m": {
+      "env": 0.01370895633559144,
+      "drawer": 0.04260004838558728,
+      "counter": 0.15260994583310006,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.011177975751756624
+    },
+    "pre_grasp_margin": 0.367463431777701,
+    "grasp_margin": 0.158225949742417,
+    "min_margin_to_lift": 0.158225949742417,
+    "grasp_clear": {
+     "env": 0.021188692824983257,
+     "drawer": 0.0426013243981284,
+     "counter": 0.021188692824983257,
+     "target": 0.03949775129091979
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.17915744265788455
+   },
+   "roll_a@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.367463431777701,
+    "grasp_margin": 0.158225949742417,
+    "min_margin_to_lift": 0.158225949742417,
+    "grasp_clear": {
+     "env": 0.021188692824983257,
+     "drawer": 0.0426013243981284,
+     "counter": 0.021188692824983257,
+     "target": 0.03949775129091979
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.10055404539346907
+   },
+   "roll_a@0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.367463431777701,
+    "grasp_margin": 0.158225949742417,
+    "min_margin_to_lift": 0.158225949742417,
+    "grasp_clear": {
+     "env": 0.021188692824983257,
+     "drawer": 0.0426013243981284,
+     "counter": 0.021188692824983257,
+     "target": 0.03949775129091979
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.33634036753008134
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3970055587907717,
+     "min_clearance_m": {
+      "env": 0.01370507193215976,
+      "drawer": 0.026319006245491536,
+      "counter": 0.1524994147340736,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.011177291734936647
+    },
+    "pre_grasp_margin": 0.34482649227739737,
+    "grasp_margin": 0.1418731374562423,
+    "min_margin_to_lift": 0.1418731374562423,
+    "grasp_clear": {
+     "env": 0.014914014936610985,
+     "drawer": 0.026546628899713022,
+     "counter": 0.014914014936610985,
+     "target": 0.03936207733161167
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.17915744265788455
+   },
+   "roll_b@0.0": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.34482649227739737,
+    "grasp_margin": 0.1418731374562423,
+    "min_margin_to_lift": 0.1418731374562423,
+    "grasp_clear": {
+     "env": 0.014914014936610985,
+     "drawer": 0.026546628899713022,
+     "counter": 0.014914014936610985,
+     "target": 0.03936207733161167
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.10055404539346907
+   },
+   "roll_b@0.25": {
+    "ok": true,
+    "first_fail": null,
+    "fail_detail": null,
+    "pre_grasp_margin": 0.34482649227739737,
+    "grasp_margin": 0.1418731374562423,
+    "min_margin_to_lift": 0.1418731374562423,
+    "grasp_clear": {
+     "env": 0.014914014936610985,
+     "drawer": 0.026546628899713022,
+     "counter": 0.014914014936610985,
+     "target": 0.03936207733161167
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.33634036753008134
+   }
+  }
+ },
+ "18": {
+  "model": "DishBrush008/model.xml",
+  "frac": 0.9090875531271303,
+  "exposed_depth": 0.26999889253195297,
+  "exposed_share": 0.9365079365079365,
+  "inside_share": 1.0,
+  "width": 0.04562966288738811,
+  "length": 0.21403353770647088,
+  "height": 0.14002695805624044,
+  "yaw": 53.16562073553285,
+  "grasp_to_edge": 0.14031130529710678,
+  "grasp_offset": 0.07701676885323547,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.8880834086574554,
+   -0.8574694010813915,
+   0.0
+  ],
+  "static_robot_drawer": 0.019783182603359935,
+  "static_pair": [
+   "mobilebase0_g0_col",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.03402364562814587,
+      "drawer": 0.08510707418366356,
+      "counter": 0.13856142032886887,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.05244882118492611
+    },
+    "pre_grasp_margin": 0.6227088302498891,
+    "grasp_margin": 0.4884121134014858,
+    "min_margin_to_lift": 0.4884121134014858,
+    "grasp_clear": {
+     "env": 0.017802534457713737,
+     "drawer": 0.05437111045184606,
+     "counter": 0.017802534457713737,
+     "target": 0.03611686414876151
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1503141295206026
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.9087332240129036,
+     "min_clearance_m": {
+      "env": -0.029710922411329218,
+      "drawer": 0.13121565765479287,
+      "counter": 0.12091850195418928,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link6_collision~coffee_machine_main_group_g5",
+      "robot0_link7_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.00042705527699827964
+    },
+    "pre_grasp_margin": 0.6227088302498891,
+    "grasp_margin": 0.4884121134014858,
+    "min_margin_to_lift": 0.4884121134014858,
+    "grasp_clear": {
+     "env": 0.017802534457713737,
+     "drawer": 0.05437111045184606,
+     "counter": 0.017802534457713737,
+     "target": 0.03611686414876151
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.17491349971364284
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6812051367082645,
+     "min_clearance_m": {
+      "env": -0.0077551601214977724,
+      "drawer": 0.0851083459085116,
+      "counter": 0.15242500800230263,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.00023567157179361442
+    },
+    "pre_grasp_margin": 0.6227088302498891,
+    "grasp_margin": 0.4884121134014858,
+    "min_margin_to_lift": 0.4884121134014858,
+    "grasp_clear": {
+     "env": 0.017802534457713737,
+     "drawer": 0.05437111045184606,
+     "counter": 0.017802534457713737,
+     "target": 0.03611686414876151
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.40446894470479755
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.3970831388414292,
+     "min_clearance_m": {
+      "env": 0.03004639238235982,
+      "drawer": 0.08513036549001853,
+      "counter": 0.13012413796986316,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 0.05132188107344744
+    },
+    "pre_grasp_margin": 0.563924651027905,
+    "grasp_margin": 0.3868820573485334,
+    "min_margin_to_lift": 0.3868820573485334,
+    "grasp_clear": {
+     "env": 0.01545724079900387,
+     "drawer": 0.05440685218882036,
+     "counter": 0.01545724079900387,
+     "target": 0.03616407082486956
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.1503141295206026
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "place",
+    "fail_detail": {
+     "min_joint_margin_rad": 1.0849343684693427,
+     "min_clearance_m": {
+      "env": -0.027511662139475514,
+      "drawer": 0.10530126340424423,
+      "counter": 0.12089329620427691,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link6_collision~coffee_machine_main_group_g5",
+      "robot0_link7_collision~coffee_machine_main_group_g5"
+     ],
+     "max_pos_err_m": 0.00014685051477958053
+    },
+    "pre_grasp_margin": 0.563924651027905,
+    "grasp_margin": 0.3868820573485334,
+    "min_margin_to_lift": 0.3868820573485334,
+    "grasp_clear": {
+     "env": 0.01545724079900387,
+     "drawer": 0.05440685218882036,
+     "counter": 0.01545724079900387,
+     "target": 0.03616407082486956
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.17491349971364284
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "place_transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.6392871263788251,
+     "min_clearance_m": {
+      "env": -0.007634139095822509,
+      "drawer": 0.08512378851341386,
+      "counter": 0.1297256799474918,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~coffee_machine_main_group_g5",
+      "robot0_link6_collision~cab_1_main_group_door_handle_g1"
+     ],
+     "max_pos_err_m": 0.00021605850854714657
+    },
+    "pre_grasp_margin": 0.563924651027905,
+    "grasp_margin": 0.3868820573485334,
+    "min_margin_to_lift": 0.3868820573485334,
+    "grasp_clear": {
+     "env": 0.01545724079900387,
+     "drawer": 0.05440685218882036,
+     "counter": 0.01545724079900387,
+     "target": 0.03616407082486956
+    },
+    "grasp_ok": true,
+    "to_lift_ok": true,
+    "place_to_distractor_m": 0.40446894470479755
+   }
+  }
+ },
+ "19": {
+  "model": "DishBrush004/model.xml",
+  "frac": 0.9090862129677822,
+  "exposed_depth": 0.2699984502793682,
+  "exposed_share": 0.671201814058957,
+  "inside_share": 1.0,
+  "width": 0.06527664604491903,
+  "length": 0.2166725299536512,
+  "height": 0.1431594192512855,
+  "yaw": 126.12975882985658,
+  "grasp_to_edge": 0.09494069374469638,
+  "grasp_offset": 0.07833626497682557,
+  "graspable_width": true,
+  "inside_native": true,
+  "base": [
+   0.7135741100054561,
+   -0.981637119228309,
+   0.0
+  ],
+  "static_robot_drawer": 0.010071585205720376,
+  "static_pair": [
+   "robot0_link0_collision",
+   "stack_1_main_group_4_door_g1"
+  ],
+  "per": {
+   "roll_a@-0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.10156685782201924,
+     "min_clearance_m": {
+      "env": -0.028334455406293202,
+      "drawer": 0.024032182595750493,
+      "counter": -0.028334455406293202,
+      "target": 0.039798775933054406
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008120197019086372
+    },
+    "pre_grasp_margin": 0.31305488661961256,
+    "grasp_margin": 0.10156685782201924,
+    "min_margin_to_lift": 0.10156685782201924,
+    "grasp_clear": {
+     "env": -0.028334455406293202,
+     "drawer": 0.024032182595750493,
+     "counter": -0.028334455406293202,
+     "target": 0.039798775933054406
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.3953074350340253
+   },
+   "roll_a@0.0": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.10156685782201924,
+     "min_clearance_m": {
+      "env": -0.028334455406293202,
+      "drawer": 0.024032182595750493,
+      "counter": -0.028334455406293202,
+      "target": 0.039798775933054406
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008120197019086372
+    },
+    "pre_grasp_margin": 0.31305488661961256,
+    "grasp_margin": 0.10156685782201924,
+    "min_margin_to_lift": 0.10156685782201924,
+    "grasp_clear": {
+     "env": -0.028334455406293202,
+     "drawer": 0.024032182595750493,
+     "counter": -0.028334455406293202,
+     "target": 0.039798775933054406
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.19800991534187684
+   },
+   "roll_a@0.25": {
+    "ok": false,
+    "first_fail": "grasp",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.10156685782201924,
+     "min_clearance_m": {
+      "env": -0.028334455406293202,
+      "drawer": 0.024032182595750493,
+      "counter": -0.028334455406293202,
+      "target": 0.039798775933054406
+     },
+     "contacts": [
+      "gripper0_right_hand_collision~counter_main_main_group_top_left_0",
+      "robot0_link7_collision~counter_main_main_group_top_left_0"
+     ],
+     "max_pos_err_m": 0.0008120197019086372
+    },
+    "pre_grasp_margin": 0.31305488661961256,
+    "grasp_margin": 0.10156685782201924,
+    "min_margin_to_lift": 0.10156685782201924,
+    "grasp_clear": {
+     "env": -0.028334455406293202,
+     "drawer": 0.024032182595750493,
+     "counter": -0.028334455406293202,
+     "target": 0.039798775933054406
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.21713563722755028
+   },
+   "roll_b@-0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.025951480205640816,
+      "drawer": 0.025951480205640816,
+      "counter": 0.19179157724914273,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 6.643945627388741e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.01737205680734455,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.026735052445143844,
+     "drawer": 0.0266262223517878,
+     "counter": -0.026735052445143844,
+     "target": 0.03932582101206069
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.3953074350340253
+   },
+   "roll_b@0.0": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.025951480205640816,
+      "drawer": 0.025951480205640816,
+      "counter": 0.19179157724914273,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 6.643945627388741e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.01737205680734455,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.026735052445143844,
+     "drawer": 0.0266262223517878,
+     "counter": -0.026735052445143844,
+     "target": 0.03932582101206069
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.19800991534187684
+   },
+   "roll_b@0.25": {
+    "ok": false,
+    "first_fail": "transit",
+    "fail_detail": {
+     "min_joint_margin_rad": 0.009999999999999787,
+     "min_clearance_m": {
+      "env": 0.025951480205640816,
+      "drawer": 0.025951480205640816,
+      "counter": 0.19179157724914273,
+      "target": 1.7976931348623157e+308
+     },
+     "contacts": [],
+     "max_pos_err_m": 6.643945627388741e-05
+    },
+    "pre_grasp_margin": 0.009999999999999787,
+    "grasp_margin": 0.01737205680734455,
+    "min_margin_to_lift": 0.009999999999999787,
+    "grasp_clear": {
+     "env": -0.026735052445143844,
+     "drawer": 0.0266262223517878,
+     "counter": -0.026735052445143844,
+     "target": 0.03932582101206069
+    },
+    "grasp_ok": false,
+    "to_lift_ok": false,
+    "place_to_distractor_m": 0.21713563722755028
+   }
+  }
+ }
+}

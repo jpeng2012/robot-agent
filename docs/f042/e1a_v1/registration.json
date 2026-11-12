@@ -1,0 +1,150 @@
+{
+ "experiment": "F042 E1a: monitored measuring-cup grasp and extraction, seed 18 only, one attempt",
+ "registered_at": "2026-11-11T20:11:52",
+ "scope": [
+  "seed 18 only",
+  "registered E0d candidate: grasp 0 roll_a, lift 0.04 m, yaw +30 deg, lateral -0.06 m, slide ~0.07 m, final lift",
+  "no search, no retry, no replanning, no placement, no retreat",
+  "no Swift, training, downloads, base-placement change, commits; F040/F041/E0d evidence untouched"
+ ],
+ "worker_sha256": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+ "client_sha256": "eb128ed905ba1c02eef3cebe9709d7d2d8c3e21e91db6f9b4161c7d9d92ec658",
+ "e0d_worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+ "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+ "e0d_record_sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+ "e0d_summary_sha256": "04db431eb3ed310494b4a9216421d770afa2834535c8c6cbe42d84255a2a599f",
+ "e0d_registration_sha256": "6bc9c9c2c5fc65c4186dc419f0de356519f5e55a6dee4b43d33cfba20b791326",
+ "constants": {
+  "seed": 18,
+  "record": "traces/f042_e0d_v1/seed_18.json",
+  "record_sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+  "e0d_worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "grasp_index": 0,
+  "roll": "roll_a",
+  "lift_m": 0.04,
+  "yaw_deg": 30,
+  "dx_m": -0.06,
+  "record_match_tol": 1e-06,
+  "free_clear_stop_m": 0.03,
+  "near_clear_stop_m": 0.018,
+  "joint_margin_stop_rad": 0.05,
+  "te_free_stop_m": 0.03,
+  "rot_free_stop_rad": 0.15,
+  "free_sustain_steps": 10,
+  "te_near_stop_m": 0.01,
+  "rot_near_stop_rad": 0.1,
+  "near_sustain_steps": 5,
+  "base_drift_stop_m": 0.002,
+  "stall_window_steps": 40,
+  "stall_progress_m": 0.002,
+  "slip_stop_m": 0.01,
+  "slip_rot_stop_rad": 0.15,
+  "pad_loss_sustain_steps": 3,
+  "min_finger_gap_m": 0.002,
+  "cup_disturb_stop_m": 0.005,
+  "horizon_steps": 750,
+  "near_max_step_m": 0.004,
+  "near_max_rot_rad": 0.03,
+  "close_steps": 25,
+  "verify_steps": 20,
+  "checkpoint_hold_steps": 10,
+  "stopped_hold_steps": 10,
+  "budget": {
+   "lateral": 300,
+   "transit": 300,
+   "pre_grasp": 200,
+   "descend": 200,
+   "lift_off": 60,
+   "reorient": 200,
+   "slide": 200,
+   "lift": 300
+  },
+  "cp_pos_tol_m": 0.008,
+  "cp_rot_tol_rad": 0.08,
+  "cp_lift_tol_m": 0.01,
+  "cp_yaw_tol_rad": 0.1,
+  "cp_slide_tol_m": 0.01,
+  "cp_final_z_tol_m": 0.01,
+  "max_finger_gap_m": 0.075,
+  "dry_posture_gain": 0.3,
+  "dry_ik_iters": 100,
+  "dry_finger_step_m": 0.002,
+  "assumed_output_max": [
+   0.05,
+   0.05,
+   0.05,
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "preflight": {
+  "rule": "all checks must pass inside the run itself, otherwise no env.step is issued",
+  "method": "P1 evidence hashes; P2 candidate rebuilt from the live scene equals the E0d record and the E0d checker reproduces it; P3 controller is the assumed delta OSC; P4 the same executor/monitors/checkpoints driven against a kinematic model of the OSC (mass-weighted pseudo-inverse; null-space posture at equilibrium, and without posture)",
+  "limitation": "P4 is a kinematic model of the controller's redundancy resolution, not a dynamic simulation: tracking lag, gripper dynamics and contact physics are not predicted and are covered only by the run-time monitors",
+  "dev_result": {
+   "file": "traces/f042_e1a_dev/preflight_seed_18.json",
+   "sha256": "e11973023fb1ff57c3fe216190638151e1608dae565469d15d5bfad0f74426dc",
+   "passed": true,
+   "dry_posture_equilibrium": {
+    "completed": true,
+    "stop": null,
+    "error": null,
+    "steps": 273,
+    "min_arm_clear_m": 0.02735,
+    "min_near_arm_clear_m": 0.02735,
+    "min_joint_margin_rad": 0.31858,
+    "min_cup_clear_carried_m": 0.02999
+   },
+   "dry_no_posture": {
+    "completed": true,
+    "stop": null,
+    "error": null,
+    "steps": 273,
+    "min_arm_clear_m": 0.02737,
+    "min_near_arm_clear_m": 0.02737,
+    "min_joint_margin_rad": 0.36578,
+    "min_cup_clear_carried_m": 0.02983
+   }
+  }
+ },
+ "run_time_stops": {
+  "requirements_retained": "arm clearance >= 0.03 m free / >= 0.018 m near and carried phases; joint margin >= 0.05 rad (both immediate stops; stricter than the 0.015 m / 0.02 rad run-time values registered for earlier phases)",
+  "immediate": [
+   "any robot contact with a non-target geom",
+   "robot-cup contact that is not gripper-cup during/after the close",
+   "cup contact with anything it did not rest on, or any cup contact after the lift checkpoint phase begins",
+   "joint margin",
+   "clearance",
+   "base drift > 0.002 m",
+   "cup moved > 0.005 m before the grasp",
+   "grasp drift > 0.01 m or > 0.15 rad in the hand",
+   "finger gap < 0.002 m",
+   "checkpoint criterion failed",
+   "stall",
+   "phase budget",
+   "750-step horizon"
+  ],
+  "sustained": [
+   "tracking error > 0.03 m / orientation > 0.15 rad for 10 steps (free)",
+   "tracking error > 0.01 m / orientation > 0.10 rad for 5 steps (near, carried, holds)",
+   "fewer than two pads on the cup for 3 steps (after the grasp checkpoint)"
+  ],
+  "after_stop": "hold position for 10 logged steps; no retreat, no retry"
+ },
+ "new_thresholds_this_stage": [
+  "near_sustain_steps 5",
+  "slip_rot_stop_rad 0.15",
+  "pad_loss_sustain_steps 3",
+  "cup_disturb_stop_m 0.005",
+  "checkpoint tolerances cp_*",
+  "reorient budget 200"
+ ],
+ "success_definition": "all five checkpoints (grasp, lift, yaw, slide, extraction) pass with no stop. This is extraction success only, not task success (nothing is placed).",
+ "development_before_registration": [
+  "one worker crash before the preflight computed anything (method name clash with E0d.run; renamed to run_e1a)",
+  "one preflight-only run (no env.step): traces/f042_e1a_dev/"
+ ],
+ "env_steps_before_registration": 0
+}

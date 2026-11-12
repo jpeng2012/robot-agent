@@ -1,0 +1,29 @@
+{
+ "experiment": "F042 E1b: controller-speed and horizon feasibility (scratch preflight only; no env.step; worker has no motion operation)",
+ "registered_at": "2026-11-11T20:24:13",
+ "worker_sha256": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+ "client_sha256": "0f20a0384c116df56a1c2471f8e9d56e58fb7c8188123c315608a378f7470c96",
+ "analysis_script_sha256": "4477c5b3e9766dde076106500a33d07b34b5120dc5e84814494a0cdb86d90a7a",
+ "telemetry_analysis_sha256": "633cfffe489ca7cf280e943261b83c0558be463f207bf319ec41b8eaed98021f",
+ "e1a_worker_sha256": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+ "e1a_result_sha256": "21b4c8ff54a34c13a7e7a498ba1b446014c787665309df80ad1765eeec31b2c9",
+ "e0d_worker_sha256": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+ "gate_worker_sha256": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+ "e0d_record_sha256": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+ "variants": {
+  "A": "original E1a executor (model validation)",
+  "B": "descend two-speed: 15 mm command cap until 4 cm above the grasp, then the registered 4 mm cap",
+  "C": "B + final lift two-speed: 4 mm cap for the first 4 cm, then 15 mm"
+ },
+ "unchanged": [
+  "E0d grasp and path",
+  "waypoints",
+  "all E1a stop rules and checkpoint criteria (1.8 cm near clearance, 0.05 rad joint margin)",
+  "budgets",
+  "base placement",
+  "object"
+ ],
+ "gate": "registered E1a preflight checks (P1-P4) with the measured response model in the dry-run, plus total steps <= 675",
+ "development": "one development run of the same code: traces/f042_e1b_dev/e1b_seed_18.json (sha256 607072bd5338371e3d74f854b868b857c12d7691b44ea789ed548796351683f5)",
+ "env_steps": 0
+}

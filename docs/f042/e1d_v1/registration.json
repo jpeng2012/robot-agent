@@ -1,0 +1,44 @@
+{
+ "experiment": "F042 E1d: stop-and-hold and descent-schedule investigation (scratch simulation only; the registered env is never stepped; the worker has no run operation)",
+ "registered_at": "2026-11-11T21:15:30",
+ "worker_sha256": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+ "client_sha256": "e58cc7bc87bb34d04aa471051c43b55aba4b1a295568361cd4f2555e7d6c5fb8",
+ "inherited_sha256": {
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "traces/f042_e0d_v1/seed_18.json": "fbe1cf13d6b3eb700acaa42c0468e2303d2b919c8fc9fffd6b217e19ce9cbcd6",
+  "traces/f042_e1a_v1/e1a_seed_18.json": "21b4c8ff54a34c13a7e7a498ba1b446014c787665309df80ad1765eeec31b2c9",
+  "traces/f042_e1c_v1/e1c_seed_18.json": "f4ed8c18f2ed0bd6dec70f451b3c7f9dfe7e619270eb5f9993e3ad1c7c1b1480",
+  "traces/f042_e1b_v1/e1b_seed_18.json": "11edc04cf506dead68d65e7c1c659cdedc02980b787d82f1248b5e5e8bdb60d8"
+ },
+ "method": "controller-level dynamic simulation on a scratch MjData copy with the delta OSC re-implemented from the installed robosuite source; accepted as evidence only through open-loop replay of the recorded E1a/E1c actions against the recorded telemetry",
+ "ops": {
+  "replay": "validation against E1a/E1c telemetry",
+  "hold": "hold variants from six recorded stop states",
+  "descent": "closed-loop executor for the descent candidates + arm-only rehearsal of the remaining phases (cup parked; no grasp simulated)",
+  "hold_schedule": "latched hold along the recommended schedule"
+ },
+ "unchanged": [
+  "E0d grasp/path/geometry",
+  "safety thresholds",
+  "controller configuration",
+  "base placement"
+ ],
+ "development": {
+  "dir": "traces/f042_e1d_dev",
+  "sha256": {
+   "traces/f042_e1d_dev/descent_seed_18.json": "751e9f7b7f577bdcd0d66d6673178c7ea079305d089a23acbb8d19d19a8adf72",
+   "traces/f042_e1d_dev/hold_schedule_seed_18.json": "e4aa2a88c35f9a120890fe9b875609374e7f0f378c574a243bfd35cc4c548e97",
+   "traces/f042_e1d_dev/hold_seed_18.json": "728ac89f7c34979bcbb257c0bc99bf4faf9b3d97d4abb2a54150d5951cad8774",
+   "traces/f042_e1d_dev/replay_seed_18.json": "49afd76fcdf0b8dbe556f92441db26c36b53e3eeea149b287e874d9c39dac36f"
+  },
+  "notes": [
+   "two worker fixes before any result (state-copy API; scratch-state restore kept in the same MjData object)",
+   "the dev results were produced by the same simulation code; hold_schedule was added after the hold and descent results were seen"
+  ]
+ },
+ "env_steps": 0
+}
