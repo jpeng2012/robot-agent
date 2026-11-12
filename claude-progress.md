@@ -1,5 +1,31 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-12: F046 — contact-aware manipulation, frozen paired evaluation (complete; no demonstrated held-out improvement)
+
+- **Scope:** extraction only, scratch simulation only (no registered episode, no placement, no native task success). All
+  monitors, thresholds, physics, robot base and task definition unchanged; frozen F042–F045 files untouched.
+- **Split:** development seeds 0–79 (all previously seen); evaluation seeds 80–99 registered before tuning and first built
+  in the approved run. One object category (the only one graspable under the fingertip-to-floor rule), 10 cup models.
+- **Analysis:** the late in-hand rotation is a roll about the handle's long axis. Sideways gripper tilt, gravity torque
+  about that axis and a static friction model do not explain it. A contact measure at lift-off does not predict it.
+- **Method:** a predictive scratch-dynamics rollout of the carried phase for each candidate grasp and plan (at most 8 per
+  scene); the first candidate within 80% of the slip limits is executed, otherwise the scene is declined.
+- **Development (seeds 0–79):** 26/80 extractions against 24/80 for frozen F045 (61, 64 recovered, none lost); execution
+  monitor stops 9 → 1; 6 scenes declined in planning.
+- **Frozen paired evaluation (seeds 80–99, one attempt per algorithm per scene):**
+  - Both **2/20**, identical trajectories on seeds 90 and 99. No demonstrated held-out success improvement.
+  - Execution monitor stops: F045 2, F046 0; F046 declined both (83, 86) in planning.
+  - The late pitched-carry slip did not occur on these scenes; its mitigation is unvalidated out of sample.
+  - 16 of 20 scenes failed upstream: 8 blocked at reset, 2 no grasp or approach, 6 no extraction plan.
+- **Reading the result:**
+  - Rollouts and execution share one simulator; prediction agreement is not independent physics validation.
+  - Fewer monitor stops is an observed benefit in this simulator, not a demonstrated improvement in physical safety.
+- **Not adopted:** a faster carry (same 26/80, one unpredicted pad loss); the static friction-utilisation model.
+- **Next priority:** upstream feasibility — reset accessibility, grasp generation, collision-free extraction planning.
+- **Verification:** freeze and evaluation manifests in `docs/f046/`; 526 + 90 F046 evidence files and all F042–F045
+  evidence match their hashes; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `f046_worker.py`, `f046.py`, `f046_eval.py`, `docs/robot_agent_f046_findings.md`, `docs/f046/`.
+
 ## Session 2026-11-12: F045 — joint grasp-and-manipulation planning, frozen paired evaluation (complete)
 
 - **Scope:** extraction only, scratch simulation only (no registered episode, no placement, no native task success). All

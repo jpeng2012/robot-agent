@@ -1,0 +1,59 @@
+{
+ "note": "F046 trace manifest index. Raw traces are gitignored; they are pinned by the manifests listed here.",
+ "manifests": {
+  "docs/f046/freeze_v1.json": "e95731711f0e526ef69a05c6eea91e4cf1bc321900c29df0b3d7af92520b879e",
+  "docs/f046/eval_v1_manifest.json": "8b4aa94d6be90bdc8257c0a12c9aba791a452b2c684f4b1d8820cbdc3559caac",
+  "docs/f046/eval_v1_registration.json": "7003a356341bb392b7baaf83c408e1e502a90e09779e592223b546e029451145",
+  "docs/f046/eval_v1_summary.json": "726335b5ae53c53364d0e05b5cb14d3259ccb0abc1e8e4a914c8134f49f268a1",
+  "docs/f046/eval_v1_stops_and_declines.json": "8038e1d2fb0028fc916e0870912e190263f14a56db73b9f57bc561b6735e7e65",
+  "docs/f046/split_and_baseline.json": "2268f26da46fc3d5b01479abde578238b9145e2f65368dfafae78d67007e3e70",
+  "docs/f046/pip_freeze.txt": "55e0960da35bd153947372b6496a74eb4441430a5b3abd8e969683fb05114b8c"
+ },
+ "scripts_sha256": {
+  "f046_worker.py": "6562f4a72cee6b11ec65b83927311ff853a50e6e21b07bd7a0a8f3bc3f431657",
+  "f046.py": "82ae7d007606c850cebe66e00d487d1d6386ca756b6938043de4800c9c486787",
+  "f046_eval.py": "89ec434f0e8563a0d7cae48c1976d9e0ec3739f2433b6df4a421b262a02efcb3"
+ },
+ "verified_at_closeout": {
+  "f046_freeze": [
+   526,
+   526
+  ],
+  "f046_evaluation": [
+   90,
+   90
+  ],
+  "f045_freeze": [
+   539,
+   539
+  ],
+  "f045_evaluation": [
+   113,
+   113
+  ],
+  "f044_freeze": [
+   448,
+   448
+  ],
+  "f044_evaluation": [
+   93,
+   93
+  ],
+  "f042": [
+   647,
+   647
+  ],
+  "f043": [
+   569,
+   569
+  ],
+  "frozen_code_and_import_chain": true
+ },
+ "classification": "evaluated; no demonstrated held-out success improvement",
+ "evidence_kinds": {
+  "geometric": "grasp, approach and extraction-plan stages",
+  "scratch_dynamic": "contact probes, rollouts, dynamic grasp and extraction; all success counts",
+  "registered_simulation": "none in F046",
+  "native_task_success": "none in F046"
+ }
+}

@@ -1,0 +1,549 @@
+{
+ "experiment": "F046 contact-aware manipulation: scenes, conditions, baseline, criteria (fixed before any F046 tuning)",
+ "registered_at": "2026-11-12T13:25:19",
+ "git_head": "78550c2059d72214cf237fd5824dee692db2407e",
+ "development_set": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79
+ ],
+ "development_note": "all previously built and inspected: 0-39 (F043-F045 development), 40-59 (F044 evaluation; F045 baseline run here first, before tuning), 60-79 (F045 evaluation)",
+ "evaluation_set": [
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99
+ ],
+ "evaluation_note": "never built or inspected; not to be touched until the F046 algorithm is frozen and the run is approved",
+ "objects": {
+  "category": "measuring_cup (native group), distinct cup models as geometries",
+  "models_seen": {
+   "MeasuringCup002": 6,
+   "MeasuringCup006": 3,
+   "MeasuringCup003": 6,
+   "MeasuringCup010": 11,
+   "MeasuringCup012": 9,
+   "MeasuringCup005": 7,
+   "MeasuringCup007": 6,
+   "MeasuringCup009": 2,
+   "MeasuringCup004": 5,
+   "MeasuringCup008": 5
+  },
+  "why_one_category": "F042 E0c screened the 8 native object groups of this task: dish brush, whisk, tongs, peeler, pizza cutter, wooden spoon had no valid open-gripper placement on 0/20 scenes under the unchanged fingertip-to-floor rule, aluminum foil cannot be initialised"
+ },
+ "conditions": {
+  "A_pitched_extraction": "the existing skill: grasp, lift-off, pitch while withdrawing, lift, level (native PickPlaceDrawerToCounter scene, extraction only)",
+  "B_carried_attitude_probe": "after grasp and lift-off, hold the cup while the hand attitude is varied (pitch about the closing axis, roll about the handle axis), no extraction: measures in-hand translation and rotation under a known gravity load"
+ },
+ "baseline": {
+  "algorithm": "frozen F045 (docs/f045/freeze_v1.json)",
+  "code_sha256": {
+   "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+   "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+   "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5"
+  },
+  "per_scene_0_39_and_60_79": {
+   "0": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 714,
+    "stop": null,
+    "max_grasp_drift_rad": 0.03305
+   },
+   "1": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "2": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "3": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "4": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "5": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "6": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "7": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 681,
+    "stop": null,
+    "max_grasp_drift_rad": 0.04569
+   },
+   "8": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "9": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 547,
+    "stop": null,
+    "max_grasp_drift_rad": 0.00856
+   },
+   "10": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "11": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "12": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "13": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "14": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "15": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 690,
+    "stop": null,
+    "max_grasp_drift_rad": 0.04218
+   },
+   "16": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 613,
+    "stop": null,
+    "max_grasp_drift_rad": 0.00263
+   },
+   "17": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "18": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 573,
+    "stop": null,
+    "max_grasp_drift_rad": 0.01383
+   },
+   "19": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "20": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 552,
+    "stop": null,
+    "max_grasp_drift_rad": 0.00695
+   },
+   "21": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 750,
+    "stop": null,
+    "max_grasp_drift_rad": 0.05025
+   },
+   "22": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "23": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "24": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 570,
+    "stop": null,
+    "max_grasp_drift_rad": 0.03393
+   },
+   "25": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "26": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "27": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "28": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "29": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 622,
+    "stop": null,
+    "max_grasp_drift_rad": 0.02579
+   },
+   "30": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "31": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 611,
+    "stop": null,
+    "max_grasp_drift_rad": 0.01169
+   },
+   "32": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "33": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "34": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "35": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 662,
+    "stop": null,
+    "max_grasp_drift_rad": 0.0061
+   },
+   "36": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "37": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 704,
+    "stop": null,
+    "max_grasp_drift_rad": 0.01168
+   },
+   "38": {
+    "outcome": "dynamic_stopped",
+    "steps": 246,
+    "stop": "grasp slip: cup moved 0.0035 m / 0.151 rad in the hand",
+    "max_grasp_drift_rad": 0.15082
+   },
+   "39": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "60": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 637,
+    "stop": null,
+    "max_grasp_drift_rad": 0.00291
+   },
+   "61": {
+    "outcome": "dynamic_stopped",
+    "steps": 590,
+    "stop": "grasp slip: cup moved 0.0030 m / 0.150 rad in the hand",
+    "max_grasp_drift_rad": 0.15033
+   },
+   "62": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 596,
+    "stop": null,
+    "max_grasp_drift_rad": 0.03454
+   },
+   "63": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "64": {
+    "outcome": "dynamic_stopped",
+    "steps": 591,
+    "stop": "grasp slip: cup moved 0.0031 m / 0.150 rad in the hand",
+    "max_grasp_drift_rad": 0.15031
+   },
+   "65": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "66": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "67": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "68": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 607,
+    "stop": null,
+    "max_grasp_drift_rad": 0.12758
+   },
+   "69": {
+    "outcome": "no_extraction_plan",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "70": {
+    "outcome": "dynamic_stopped",
+    "steps": 487,
+    "stop": "grasp slip: cup moved 0.0040 m / 0.152 rad in the hand",
+    "max_grasp_drift_rad": 0.15167
+   },
+   "71": {
+    "outcome": "dynamic_stopped",
+    "steps": 371,
+    "stop": "grasp slip: cup moved 0.0035 m / 0.152 rad in the hand",
+    "max_grasp_drift_rad": 0.15246
+   },
+   "72": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 632,
+    "stop": null,
+    "max_grasp_drift_rad": 0.00545
+   },
+   "73": {
+    "outcome": "no_grasp_or_approach",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "74": {
+    "outcome": "dynamic_stopped",
+    "steps": 129,
+    "stop": "clearance 0.0300 m < 0.03 (['gripper0_right_hand_collision', 'stack_4_main_group_2_door_g1'])",
+    "max_grasp_drift_rad": null
+   },
+   "75": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 655,
+    "stop": null,
+    "max_grasp_drift_rad": 0.02079
+   },
+   "76": {
+    "outcome": "dynamic_extraction_complete",
+    "steps": 730,
+    "stop": null,
+    "max_grasp_drift_rad": 0.00931
+   },
+   "77": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "78": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   },
+   "79": {
+    "outcome": "blocked_at_reset",
+    "steps": null,
+    "stop": null,
+    "max_grasp_drift_rad": null
+   }
+  },
+  "seeds_40_59": "to be run once with the frozen F045 worker before tuning (traces/f046/b45_*)",
+  "complete": {
+   "0-39": 13,
+   "60-79": 6
+  }
+ },
+ "success_criteria": [
+  "condition A: dynamic extraction complete under all unchanged monitors, within 750 and 1,050 steps; unconditional over all scenes and conditional on a valid grasp",
+  "retention: in-hand rotation and translation over the carried phases (monitor limits 0.15 rad / 0.01 m unchanged), both pads in contact",
+  "condition B: in-hand motion per attitude, prediction error of the contact model"
+ ],
+ "safety_limits_unchanged": [
+  "arm clearance 0.03 m free / 0.018 m near",
+  "carried-cup clearance 0.018 m",
+  "joint margin 0.05 rad",
+  "tracking 0.03 m / 0.15 rad free, 0.01 m / 0.10 rad near",
+  "slip 0.01 m / 0.15 rad",
+  "pad loss 3 steps",
+  "base drift 0.002 m",
+  "fingertip >= 0.02 m above the drawer floor",
+  "phase budgets"
+ ],
+ "evidence_kinds": "geometric and scratch dynamic only during development; no registered episode; no native task success",
+ "frozen_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2",
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5"
+ }
+}

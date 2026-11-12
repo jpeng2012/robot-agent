@@ -754,6 +754,28 @@
         "docs/robot_agent_f045_findings.md",
         "docs/f045/"
       ]
+    },
+    {
+      "id": "F046",
+      "title": "Contact-aware manipulation: pinch contact analysis, predictive carried rollouts for grasp and plan selection, frozen paired evaluation against F045 (scratch extraction only) — evaluated, no demonstrated held-out success improvement",
+      "status": "complete",
+      "acceptance": [
+        "Registered before tuning: development seeds 0-79 (all previously seen), untouched evaluation seeds 80-99, frozen F045 baseline (24/80 on development after running it once on seeds 40-59), unchanged safety limits; one object category (the measuring cup is the only native group graspable under the fingertip-to-floor rule), 10 cup models, two conditions",
+        "Analysis (scratch dynamic, recorded traces): the late in-hand rotation is a roll about the handle's long axis; sideways gripper tilt (r = 0.05 over 40 runs) and gravity torque about that axis (about 0.1 mNm) do not explain it; a static friction-utilisation model could not explain it; a 5-second grasp micro-rollout separates flagrant slips but not late pitched-carry slips",
+        "Method: before a grasp and plan is accepted, a scratch-dynamics rollout from the planned pre-grasp posture through close, lift-off and the whole extraction with all monitors active; the first candidate in F045's order within 80% of the slip limits is executed; at most 8 rollouts per scene; otherwise the scene is declined",
+        "Development (seeds 0-79, scratch dynamic): 26/80 extractions against 24/80; recovered 61, 64; no regression; execution monitor stops 9 -> 1; 6 scenes declined in planning; rollout completion prediction correct on 26/26, in-hand rotation error within 0.012 rad on 25/26 (worst 0.057 rad)",
+        "Frozen paired evaluation (seeds 80-99, one attempt per algorithm per scene, approved registration, verified freeze): both 2/20 with identical trajectories on seeds 90 and 99; execution monitor stops F045 2, F046 0; F046 declined both failed candidates (83, 86) in planning; no false positive among 2 accepted candidates; false negatives unobservable",
+        "Held-out block dominated by upstream failures: 8 blocked at reset, 2 no grasp or approach, 6 no extraction plan; the late pitched-carry slip did not occur there, so its mitigation is unvalidated out of sample"
+      ],
+      "verification": "Frozen code (f046_worker.py 6562f4a7..., f046.py, f046_eval.py), the 24-file F042-F045 import chain, defaults, simulator revisions and package list were hashed in docs/f046/freeze_v1.json and verified before and after the evaluation; the frozen worker hash equals the 80 development results; each execution starts from an independently reset state and its outcome is not taken from a rollout (25/25 identical to F045 where the same plan was executed); both algorithms used the same grasp files; one attempt per scene per algorithm, no tuning, retry or substitution. Evidence: docs/f046/eval_v1_manifest.json (90 files), freeze (526 files); all verified at closeout with F042-F045 evidence. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: evaluated, no demonstrated held-out extraction-success improvement. Extraction only, scratch simulation only: no registered episode, no placement, no native RoboCasa task success. Planning rollouts and execution share the same scratch simulator, so prediction agreement is not independent physics validation. Fewer execution monitor stops is an observed benefit in this simulator, not a demonstrated improvement in physical safety. The late-slip mitigation rests on two development scenes and is unvalidated out of sample. The rollout cannot predict approach faults. Not adopted: a faster carry (same 26/80, one unpredicted pad loss). Planning cost up to about 550 s per scene.",
+      "artifacts": [
+        "f046_worker.py",
+        "f046.py",
+        "f046_eval.py",
+        "docs/robot_agent_f046_findings.md",
+        "docs/f046/"
+      ]
     }
   ],
   "backlog": [
@@ -841,7 +863,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F045 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F046 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -863,8 +885,9 @@
       "docs/robot_agent_f042_findings.md",
       "docs/robot_agent_f043_findings.md",
       "docs/robot_agent_f044_findings.md",
-      "docs/robot_agent_f045_findings.md"
+      "docs/robot_agent_f045_findings.md",
+      "docs/robot_agent_f046_findings.md"
     ],
-    "next_research_direction": "undecided. F045 raised held-out scratch extraction from 4/20 to 6/20 by removing skew-driven slip at lift-off. Candidate directions, none started: (1) progressive in-hand rotation while the cup is carried pitched, now the main retention failure (held-out seeds 61, 64, 70, 71); (2) base repositioning or a safety-contract decision for scenes blocked at reset by link 1 (12/40 development, 4/20 held-out); (3) scenes with a grasp and approach but no extraction path; (4) registered transfer of the F044/F045 successes and appending F042 placement for native task success; (5) robustness of the 0.10 rad planning joint-margin fallback, unexercised on held-out scenes."
+    "next_research_direction": "Upstream feasibility is the next priority; nothing started. On the F046 held-out block 16 of 20 scenes failed before contact stability mattered, and 47 of 80 on development: (1) reset accessibility — scenes blocked at reset because link 1 starts inside the 3 cm free-space rule (8/20 held-out, 20/80 development); needs base repositioning or a safety-contract decision; (2) grasp generation — scenes with no grasp or approach (2/20, 9/80); (3) collision-free extraction planning — scenes with a grasp and approach but no extraction plan (6/20, 18/80). Lower priority, also not started: out-of-sample validation of the late pitched-carry slip mitigation; registered transfer and a native task attempt."
   }
 }
