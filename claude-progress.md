@@ -1,5 +1,33 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-12: F045 — joint grasp-and-manipulation planning, frozen paired evaluation (complete)
+
+- **Scope:** extraction only, scratch simulation only (no registered episode, no placement, no native task success). All
+  monitors, thresholds, physics, robot base and task definition unchanged; frozen F042–F044 files untouched.
+- **Split:** development seeds 0–39; seeds 40–59 historical and unused; evaluation seeds 60–79 registered before development
+  and first built in the approved run.
+- **Finding:** a close-and-lift probe showed that in-hand rotation at lift-off follows the skew between the pad faces and
+  the handle's side faces, not tilt angle, pinch depth, torque or mass. Tilts along the handle's own axis hold like top-down.
+- **Planner:** handle-aligned tilted grasps, skew-based stability tiers, F043 path family per grasp at a 0.20 rad then
+  0.10 rad planning joint margin, joint ranking of grasp and plan, preflight inside planning.
+- **What did not work:** a lattice A* extraction search (built first) led to no completed extraction and caused tracking
+  stops on scenes that already worked; it is disabled by default. Small tilts (5°, 10°) across the handle slipped.
+- **Development (seeds 0–39):** 13/40 extractions against 10/40 for frozen F044, all within 750 steps; no F044 success lost.
+- **Frozen paired evaluation (seeds 60–79, one attempt per algorithm per scene):**
+  - F045 **6/20** (60, 62, 68, 72, 75, 76); F044 **4/20** (61, 62, 68, 72); all within 750 steps.
+  - Recovered 60, 75, 76; regressed 61.
+  - Lift-off slips: F044 2, F045 0. A second slip mode, progressive rotation while the cup is carried pitched, stopped
+    F045 on 61, 64, 70, 71 and is not addressed.
+  - The 0.10 rad fallback was never executed on held-out scenes.
+  - Seed 68 completed at 26.3 mm tracking error (limit 30 mm) and 0.128 rad in-hand rotation (limit 0.15).
+  - No robot–fixture contact; one hard clearance stop per algorithm on seed 74 (3.00 cm, pre-grasp); other stops soft.
+  - Cost: 4,967 s summed worker time for F045 against 3,853 s for F044.
+- **Limitations:** held-out n = 20, net +2; one object category; most scenes still fail upstream (blocked at reset, no
+  grasp) or for lack of an extraction path; no registered transfer; no native task success.
+- **Verification:** freeze and evaluation manifests in `docs/f045/`; 539 + 113 F045 evidence files and all F042–F044
+  evidence match their hashes; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `f045_worker.py`, `f045.py`, `f045_eval.py`, `docs/robot_agent_f045_findings.md`, `docs/f045/`.
+
 ## Session 2026-11-12: F044 — autonomous grasp and approach planning, frozen paired evaluation (complete)
 
 - **Scope:** extraction only, scratch simulation only (no registered episode, no placement, no native task success). All

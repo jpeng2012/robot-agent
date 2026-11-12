@@ -1,0 +1,708 @@
+{
+ "experiment": "F045 joint grasp-and-manipulation planning: scene split and frozen F044 baseline (fixed before any F045 development)",
+ "registered_at": "2026-11-12T10:08:20",
+ "git_head": "e4e18fa43e79900a084e8fde06328d85c3981a92",
+ "development_set": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
+ ],
+ "historical_set": [
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "historical_note": "seeds 40-59 were evaluated once in F044 and inspected in its report; not a fresh test set; not used for F045 tuning",
+ "evaluation_set": [
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79
+ ],
+ "evaluation_note": "never built or inspected; not to be touched until the final F045 algorithm is frozen and the run is approved",
+ "task": "native PickPlaceDrawerToCounter, layout 1 / style 1, PandaOmron, native base placement, measuring_cup pinned; extraction only",
+ "baseline": {
+  "algorithm": "frozen F044 (docs/f044/freeze_v1.json)",
+  "code_sha256": {
+   "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+   "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+   "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2"
+  },
+  "development_per_scene": {
+   "0": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 742,
+    "stop": null
+   },
+   "1": {
+    "outcome": "no_grasp_or_approach",
+    "stages": {
+     "accessible": true,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "2": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "3": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "4": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "5": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "6": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "7": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 661,
+    "stop": null
+   },
+   "8": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "9": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 575,
+    "stop": null
+   },
+   "10": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "11": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "12": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "13": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "14": {
+    "outcome": "no_grasp_or_approach",
+    "stages": {
+     "accessible": true,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "15": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 620,
+    "stop": null
+   },
+   "16": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 714,
+    "stop": null
+   },
+   "17": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "18": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 600,
+    "stop": null
+   },
+   "19": {
+    "outcome": "no_grasp_or_approach",
+    "stages": {
+     "accessible": true,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "20": {
+    "outcome": "dynamic_stopped",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": false
+    },
+    "steps": 378,
+    "stop": "grasp slip: cup moved 0.0069 m / 0.152 rad in the hand"
+   },
+   "21": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 719,
+    "stop": null
+   },
+   "22": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "23": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "24": {
+    "outcome": "dynamic_stopped",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": false
+    },
+    "steps": 279,
+    "stop": "grasp slip: cup moved 0.0031 m / 0.152 rad in the hand"
+   },
+   "25": {
+    "outcome": "no_grasp_or_approach",
+    "stages": {
+     "accessible": true,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "26": {
+    "outcome": "no_grasp_or_approach",
+    "stages": {
+     "accessible": true,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "27": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "28": {
+    "outcome": "no_grasp_or_approach",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "29": {
+    "outcome": "dynamic_stopped",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": false
+    },
+    "steps": 372,
+    "stop": "grasp slip: cup moved 0.0039 m / 0.151 rad in the hand"
+   },
+   "30": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "31": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 651,
+    "stop": null
+   },
+   "32": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "33": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "34": {
+    "outcome": "no_extraction_plan",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "35": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 619,
+    "stop": null
+   },
+   "36": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   },
+   "37": {
+    "outcome": "dynamic_extraction_complete",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": true
+    },
+    "steps": 718,
+    "stop": null
+   },
+   "38": {
+    "outcome": "dynamic_stopped",
+    "stages": {
+     "accessible": true,
+     "grasp": true,
+     "approach": true,
+     "dynamic_grasp": true,
+     "extraction_plan": true,
+     "dynamic_extraction": false
+    },
+    "steps": 246,
+    "stop": "grasp slip: cup moved 0.0035 m / 0.151 rad in the hand"
+   },
+   "39": {
+    "outcome": "blocked_at_reset",
+    "stages": {
+     "accessible": false,
+     "grasp": false,
+     "approach": false,
+     "dynamic_grasp": false,
+     "extraction_plan": false,
+     "dynamic_extraction": false
+    },
+    "steps": null,
+    "stop": null
+   }
+  },
+  "development_outcomes": {
+   "dynamic_extraction_complete": 10,
+   "no_grasp_or_approach": 6,
+   "no_extraction_plan": 8,
+   "blocked_at_reset": 12,
+   "dynamic_stopped": 4
+  },
+  "development_complete_1050": [
+   0,
+   7,
+   9,
+   15,
+   16,
+   18,
+   21,
+   31,
+   35,
+   37
+  ],
+  "development_complete_750": [
+   0,
+   7,
+   9,
+   15,
+   16,
+   18,
+   21,
+   31,
+   35,
+   37
+  ],
+  "historical_totals": {
+   "f043": {
+    "accessible": 16,
+    "grasp": 7,
+    "extraction_plan": 4,
+    "dynamic_grasp": 3,
+    "dynamic_extraction": 3,
+    "complete_1050": 3,
+    "complete_750": 0
+   },
+   "f044": {
+    "accessible": 16,
+    "grasp": 15,
+    "approach": 15,
+    "dynamic_grasp": 5,
+    "extraction_plan": 7,
+    "dynamic_extraction": 5,
+    "complete_1050": 5,
+    "complete_750": 5
+   }
+  },
+  "sources": [
+   "traces/f044/final_v2",
+   "docs/f044/eval_v1_summary.json"
+  ]
+ },
+ "fixed": [
+  "simulator physics, robot geometry and base, task definition, native predicate",
+  "all F042-F044 monitors and thresholds",
+  "frozen F042-F044 code and evidence"
+ ],
+ "frozen_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2"
+ }
+}

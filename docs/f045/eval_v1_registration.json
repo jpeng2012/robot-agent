@@ -1,0 +1,86 @@
+{
+ "experiment": "F045 paired frozen evaluation on reserved scenes: frozen F044 vs frozen F045, scratch dynamic simulation",
+ "registered_at": "2026-11-12T11:46:54",
+ "approved": true,
+ "approval_note": "set to true only after explicit user approval; f045_eval.py run refuses otherwise",
+ "scenes": [
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79
+ ],
+ "out_dir": "f045_eval_v1",
+ "tag": "eval_v1",
+ "protocol": [
+  "one attempt per scene per algorithm, no retries, no changes after the first run",
+  "F044: frozen f044_worker.py grasps then auto44, default settings",
+  "F045: f045_worker.py grasps then auto45, default settings (only the folder of the scene's grasp file differs)",
+  "horizon 1,050 steps for both; completions within 750 steps reported separately",
+  "reported per algorithm: accessible, grasp, approach, extraction plan, dynamic grasp, dynamic extraction; monitor stops; minimum arm / carried-cup clearance, joint margin, peak tracking error, in-hand rotation; planning and execution cost; unconditional success over all 20 scenes",
+  "scenes 60-79 have never been built or inspected; seeds 40-59 are historical and are not part of this evaluation",
+  "extraction only: no registered episode, no placement, no native task success"
+ ],
+ "source_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2",
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5"
+ },
+ "f045_defaults": "{\"grasp_dir\": \"traces/f045/g2\", \"grasp_cfg\": {\"tilt_deg\": [15, 30, 45, 60], \"aligned_tilt_deg\": [10, 20, 30, 45, 60]}, \"skew_ok_deg\": 1.5, \"skew_max_deg\": 3.5, \"use_family\": True, \"use_search\": False, \"joint_margin_levels_rad\": [0.20, 0.10], \"max_grasps\": 12, \"secure_depth_m\": 0.015, \"max_preflight\": 40, \"lift_dy_m\": [0.0, 0.01, 0.02, 0.03], \"lift_h_m\": [0.02, 0.03, 0.04], \"max_lifts\": 3, \"max_lift_len_m\": 0.045, \"probe\": 0, \"probe_max_tilt_deg\": 60, \"step_m\": 0.01, \"step_pitch_deg\": 5.0, \"step_yaw_deg\": 15.0, \"step_dx_m\": 0.03, \"max_pitch_deg\": 40.0, \"max_yaw_deg\": 45.0, \"max_dx_m\": 0.09, \"max_withdraw_m\": 0.34, \"max_rise_m\": 0.30, \"min_rise_m\": -0.01, \"max_nodes\": 5000, \"heuristic_weight\": 1.5, \"rot_cost\": 0.7, \"margin_target_m\": 0.006, \"margin_cost\": 2.0, \"time_budget_s\": 600, \"margin_levels_m\": [0.008, 0.005, 0.002], \"arm_margin_max_m\": 0.005}",
+ "simulator_sources": {
+  "robocasa": {
+   "path": "/home/jonathan/workspace/robot_policy/robocasa_src/robocasa",
+   "head": "3443cdf3dd20f9ae8ed41adba442059b506891d0"
+  },
+  "robosuite": {
+   "path": "/home/jonathan/workspace/robot_policy/robocasa_src/robosuite",
+   "head": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c"
+  }
+ },
+ "git_head": "e4e18fa43e79900a084e8fde06328d85c3981a92",
+ "python": "3.11 conda env robocasa",
+ "pip_freeze_sha256": "55e0960da35bd153947372b6496a74eb4441430a5b3abd8e969683fb05114b8c",
+ "approved_at": "2026-11-12T12:12:15",
+ "approval": {
+  "by": "user message 'F045 \u2014 Approve Frozen Paired Evaluation'",
+  "unapproved_registration_sha256": "2bb3f33ac5030fb0a5891140186c1a48eec47823e2dd806dd199b5d9117e2bb5",
+  "pre_run_verification": "freeze, 21-file import chain, defaults, package list, simulator revisions, historical evidence (F042 647, F043 569, F044 448+93, F045 539 files), regression 625 passed / 3 skipped, client check on development seed 18 (traces/f045_evaldry2)",
+  "only_change": "approved flag, approved_at and this approval record"
+ }
+}

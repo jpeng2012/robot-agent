@@ -730,6 +730,30 @@
         "docs/robot_agent_f044_findings.md",
         "docs/f044/"
       ]
+    },
+    {
+      "id": "F045",
+      "title": "Joint grasp-and-manipulation planning: grasp stability from pad-to-handle skew, joint grasp/extraction ranking, frozen paired evaluation against F044 on held-out scenes (scratch extraction only)",
+      "status": "complete",
+      "acceptance": [
+        "Split fixed before development: development seeds 0-39, historical seeds 40-59 (not used), untouched evaluation seeds 60-79; frozen F044 as baseline (10/40 on development)",
+        "Grasp-holding probe (scratch dynamic, about 40 close-and-lift probes on 5 scenes): in-hand rotation after lift-off follows the skew between the pad faces and the handle's side faces (0.001-0.004 rad at zero skew incl. tilts of 10-45 deg along the handle; beyond the 0.15 rad slip limit at 7-10 deg), not tilt angle, pinch depth, torque or mass",
+        "Planner: handle-aligned tilted grasp frames, skew-based stability tiers (<=1.5 deg, <=3.5 deg, last resort), F043 path family per grasp at planning joint margin 0.20 rad then 0.10 rad (monitor 0.05 rad unchanged), joint ranking of grasp + plan, whole-path preflight inside planning; a lattice A* extraction search was built, did not lead to any completed extraction, and is disabled by default",
+        "Development (seeds 0-39, 9 iterations, scratch dynamic): 13/40 extractions against 10/40, all within 750 steps; every F044 success retained; 20, 24, 29 added; monitor stops 4 -> 1",
+        "Frozen paired evaluation (seeds 60-79, one attempt per algorithm per scene, approved registration, verified freeze): F045 6/20 (60, 62, 68, 72, 75, 76), F044 4/20 (61, 62, 68, 72), all within 750 steps; recovered 60, 75, 76; regressed 61",
+        "Held-out funnel F045: 16 accessible -> 14 grasp and approach -> 11 extraction plan -> 10 dynamic grasp -> 6 extraction; F044: 16 -> 14 -> 9 -> 8 -> 4; 5 monitor stops each",
+        "Retention on held-out scenes: lift-off slips F044 2, F045 0; a second mode, progressive in-hand rotation during pitched carrying, stopped F045 on 61, 64, 71 (zero skew) and 70 (2.6 deg) and is not addressed",
+        "Safety on held-out runs: no robot-fixture contact; one hard clearance stop per algorithm on the same scene (seed 74, 3.00 cm in the pre-grasp phase); all other stops soft with a settled hold; F045 completions: arm clearance 2.19-3.79 cm, carried-cup clearance 2.26-3.25 cm, joint margin 0.20-0.75 rad"
+      ],
+      "verification": "Frozen code (f045_worker.py 2d8085d5..., f045.py, f045_eval.py), the 21-file F042-F044 import chain, defaults, simulator revisions and package list were hashed in docs/f045/freeze_v1.json and verified before and after the evaluation, together with a client check on development seed 18 that reproduced both algorithms exactly; one attempt per scene per algorithm, no tuning, retry or substitution. Evidence: docs/f045/eval_v1_manifest.json (113 files), freeze (539 files), ten monitor-stop records with telemetry; all verified at closeout with F042 (647), F043 (569) and F044 (448 + 93) files. Regression: 625 passed, 3 skipped.",
+      "notes": "Extraction only, scratch simulation only: no registered episode, no placement, no native RoboCasa task success. Held-out gain is +2 scenes of 20 and not statistically established. The 0.10 rad planning joint-margin fallback gave two development successes but was never executed on held-out scenes. Seed 68 completed with 26.3 mm peak tracking error (free limit 30 mm) and 0.128 rad in-hand rotation (limit 0.15). F045 costs about 29% more worker time than F044 on the held-out scenes (4,967 s vs 3,853 s). Skew tiers rest on one object category. Runtime uses simulator cup pose and geometry.",
+      "artifacts": [
+        "f045_worker.py",
+        "f045.py",
+        "f045_eval.py",
+        "docs/robot_agent_f045_findings.md",
+        "docs/f045/"
+      ]
     }
   ],
   "backlog": [
@@ -817,7 +841,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F044 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F045 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -838,8 +862,9 @@
       "docs/robot_agent_f041_findings.md",
       "docs/robot_agent_f042_findings.md",
       "docs/robot_agent_f043_findings.md",
-      "docs/robot_agent_f044_findings.md"
+      "docs/robot_agent_f044_findings.md",
+      "docs/robot_agent_f045_findings.md"
     ],
-    "next_research_direction": "undecided. F044 raised held-out scratch extraction from 3/20 to 5/20 and brought it inside the 750-step limit, but most scenes still fail upstream or in extraction planning. Candidate directions, none started: (1) base repositioning or a safety-contract decision for scenes blocked at reset by link 1 (12/40 development, 4/20 held-out); (2) an extraction path family that works from tilted grasps (8/20 held-out have a grasp and approach but no plan); (3) a more secure grasp for tilted approaches and heavier cups; (4) registered transfer of the F044 successes and appending F042 placement for native task success; (5) diagnosing the seed 40 descent tracking stop."
+    "next_research_direction": "undecided. F045 raised held-out scratch extraction from 4/20 to 6/20 by removing skew-driven slip at lift-off. Candidate directions, none started: (1) progressive in-hand rotation while the cup is carried pitched, now the main retention failure (held-out seeds 61, 64, 70, 71); (2) base repositioning or a safety-contract decision for scenes blocked at reset by link 1 (12/40 development, 4/20 held-out); (3) scenes with a grasp and approach but no extraction path; (4) registered transfer of the F044/F045 successes and appending F042 placement for native task success; (5) robustness of the 0.10 rad planning joint-margin fallback, unexercised on held-out scenes."
   }
 }

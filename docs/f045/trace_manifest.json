@@ -1,0 +1,50 @@
+{
+ "note": "F045 trace manifest index. Raw traces are gitignored; they are pinned by the manifests listed here.",
+ "manifests": {
+  "docs/f045/freeze_v1.json": "dae292befae35afcc79b62a59d33b0786a6f5a4c3e763d2d72472cd77613db36",
+  "docs/f045/eval_v1_manifest.json": "c2d2406bad63973a198bbd751a4d81783c41c0a8036de3df3ed755bc431e7f0f",
+  "docs/f045/eval_v1_registration.json": "dd999a9110e7b6ebb676660349c3f973446c3690429487e493a600b9e8d9c7c4",
+  "docs/f045/eval_v1_summary.json": "2055f53edd20c839d88a567d19e975d56016fe3f61c592b9ec9d2ff6c32f3bc6",
+  "docs/f045/eval_v1_monitor_stops.json": "00a542a619a9c4b4d853cf5510c296ab9fe47e38f7eb8834aff4814d5078df16",
+  "docs/f045/split_and_baseline.json": "6d7948d0d497864aebfebb9280f3dfb33fe52e05c82cbb79339ffa72b811d6df",
+  "docs/f045/pip_freeze.txt": "55e0960da35bd153947372b6496a74eb4441430a5b3abd8e969683fb05114b8c"
+ },
+ "scripts_sha256": {
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5"
+ },
+ "verified_at_closeout": {
+  "f045_freeze": [
+   539,
+   539
+  ],
+  "f045_evaluation": [
+   113,
+   113
+  ],
+  "f044_freeze": [
+   448,
+   448
+  ],
+  "f044_evaluation": [
+   93,
+   93
+  ],
+  "f042": [
+   647,
+   647
+  ],
+  "f043": [
+   569,
+   569
+  ],
+  "frozen_code": true
+ },
+ "evidence_kinds": {
+  "geometric": "grasp, approach and extraction-plan stages",
+  "scratch_dynamic": "grasp-holding probes, dynamic grasp and extraction; all success counts",
+  "registered_simulation": "none in F045",
+  "native_task_success": "none in F045"
+ }
+}
