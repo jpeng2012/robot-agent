@@ -1,0 +1,184 @@
+{
+ "experiment": "F051 registered stop-behaviour verification after an F047 retreat and the F048 handover: three fault-injection tests",
+ "registered_at": "2026-11-13T05:21:55-08:00",
+ "git_head": "a05cb80517b25296cd18da43aaa700a0cdb43fc9",
+ "seed": 36,
+ "cases": {
+  "T1_hard_stop_transit": {
+   "fault": [
+    "transit",
+    10,
+    "arm_clear_m",
+    0.017
+   ],
+   "injection": "from the 11th transit step (free space, before any grasp) the arm-clearance field read by the frozen monitor is 0.017 m (free-phase rule: stop below 0.03 m)",
+   "expected": {
+    "stop_reason_prefix": "clearance",
+    "phase": "transit",
+    "class": "hard",
+    "hold_invoked": false,
+    "steps_from_injection_to_stop": 1,
+    "commands_after_stop": 0
+   }
+  },
+  "T2_soft_stop_carried": {
+   "fault": [
+    "withdraw_lift",
+    10,
+    "te_m",
+    0.02
+   ],
+   "injection": "from the 11th withdrawal step (cup carried) the tracking-error field is 0.02 m (near-phase rule: above 0.01 m for 5 steps)",
+   "expected": {
+    "stop_reason_prefix": "tracking error",
+    "phase": "withdraw_lift",
+    "class": "soft",
+    "hold_invoked": true,
+    "steps_from_injection_to_stop": 5
+   }
+  },
+  "T3_hard_stop_carried": {
+   "fault": [
+    "withdraw_lift",
+    10,
+    "arm_clear_m",
+    0.017
+   ],
+   "injection": "from the 11th withdrawal step (cup carried) the arm-clearance field is 0.017 m (near-phase rule: stop below 0.018 m)",
+   "expected": {
+    "stop_reason_prefix": "clearance",
+    "phase": "withdraw_lift",
+    "class": "hard",
+    "hold_invoked": false,
+    "steps_from_injection_to_stop": 1,
+    "commands_after_stop": 0
+   }
+  }
+ },
+ "scratch_precheck": {
+  "T1_hard_stop_transit": {
+   "stop": {
+    "reason": "clearance 0.0170 m < 0.03 (['robot0_link1_collision', 'stack_4_main_group_2_door_g1'])",
+    "phase": "transit",
+    "k": 10,
+    "t_env": 11
+   },
+   "class": "hard",
+   "hold_invoked": false,
+   "hold_steps": 0,
+   "hold_end": "hard violation: no further command issued",
+   "phase_steps": {
+    "transit": 11
+   },
+   "grasp_established": false
+  },
+  "T2_soft_stop_carried": {
+   "stop": {
+    "reason": "tracking error > 0.01 m for 5 steps",
+    "phase": "withdraw_lift",
+    "k": 250,
+    "t_env": 251
+   },
+   "class": "soft",
+   "hold_invoked": true,
+   "hold_steps": 20,
+   "hold_end": "hand and joints settled at the latched pose with no hard violation",
+   "phase_steps": {
+    "transit": 53,
+    "pre_grasp": 26,
+    "descend_fast": 22,
+    "descend": 49,
+    "close": 25,
+    "verify": 20,
+    "lift_off": 23,
+    "lift_off_settle": 8,
+    "cp_lift": 10,
+    "withdraw_lift": 15,
+    "latched_hold": 20
+   },
+   "grasp_established": true
+  },
+  "T3_hard_stop_carried": {
+   "stop": {
+    "reason": "clearance 0.0170 m < 0.018 (['gripper0_right_hand_collision', 'counter_right_main_group_top_0'])",
+    "phase": "withdraw_lift",
+    "k": 246,
+    "t_env": 247
+   },
+   "class": "hard",
+   "hold_invoked": false,
+   "hold_steps": 0,
+   "hold_end": "hard violation: no further command issued",
+   "phase_steps": {
+    "transit": 53,
+    "pre_grasp": 26,
+    "descend_fast": 22,
+    "descend": 49,
+    "close": 25,
+    "verify": 20,
+    "lift_off": 23,
+    "lift_off_settle": 8,
+    "cp_lift": 10,
+    "withdraw_lift": 11
+   },
+   "grasp_established": true
+  }
+ },
+ "config_common": {
+  "clock": "relative",
+  "passive_periods": 60
+ },
+ "one_attempt_per_case_no_retry": true,
+ "no_placement": true,
+ "held_out_not_used": true,
+ "total_horizon": 1050,
+ "fault_injection": "f048_worker.Integ.observe (unchanged): one field of the record handed to the unchanged frozen check() is overwritten, only in the named phase and only after the given number of steps in it. f051_worker.StopTest.observe withholds the fault from the frozen predictive rollouts of plan selection, so it reaches only the executed trial (first scratch pre-check, kept in traces/f051/scratch_v0: with the fault also in the rollouts every candidate was rejected before motion in T2 and T3)",
+ "passive_observation": "f051_worker.StopTest.passive51: after the frozen code has returned, the registered simulator is advanced for 60 control periods (3 s) with NO new policy action (controllers run on their existing goals, policy_step=False). It is observation, not a stop behaviour of the frozen code; no command is added.",
+ "harness_check": "traces/f051/passive_check.jsonl: the passive path was exercised for 2 periods at the reset state with no command, to validate the measurement code before the three tests",
+ "sha256": {
+  "f051_worker.py": "6a21b118d054c042cedf0fa6d3dd76da6e4955d170289aeeb36f3916199de63a",
+  "f051.py": "bdd5483e3b18da3adc71a6770da0ec8b6064b5d82d483db14588afa109369eb6"
+ },
+ "frozen_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2",
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5",
+  "f046_worker.py": "6562f4a72cee6b11ec65b83927311ff853a50e6e21b07bd7a0a8f3bc3f431657",
+  "f046.py": "82ae7d007606c850cebe66e00d487d1d6386ca756b6938043de4800c9c486787",
+  "f046_eval.py": "89ec434f0e8563a0d7cae48c1976d9e0ec3739f2433b6df4a421b262a02efcb3",
+  "f047_worker.py": "efd01cfc01964600c15feacc66b1cefe09bd693d59a80218b59f80023de16faf",
+  "f047.py": "236aababb385950d72521eeee4a5007d251b8d77c70c4051e19867171adacf94",
+  "f047_reg_worker.py": "c6aa021f92b3f77f2727420c1f8e3acd613eaa829d9afd852ea81aab24ebe4d8",
+  "f047_bringup.py": "131394d61ff0fa9a4eaebf81dbdbcd7372b93514ea2a74bb4e201e8a1f2d71de",
+  "f047_eval_worker.py": "fa735e3545e7d9f061353701db1e6e216b86fd7665483fd7429830b089161a10",
+  "f047_eval.py": "6c50b5939a7072d8ff6135be16a19b587fa557cefd227a28e1e51fd690bb3360",
+  "f048_worker.py": "749c42893004fdcc0873c22d39c171160907b2a31e6c31dbf875829a4bd53a6d",
+  "f048.py": "43e54eecb55bdae22cb64d104165a98cec85dd201b3c86df3efe0650ad5aa569",
+  "f049_worker.py": "918996603145ed51af4a09c5d52f5ea8fbcbd70aca0238a577dadc6e249e707a",
+  "f049.py": "10dffbf60ff1396fcfd9334bad271594b86b989ff55d43da371a35f0a5a58e2d",
+  "f049_eval.py": "bf4d7557d00ea369a219b098547dc79f026a9b2b00414b5d94a076ae4cee12d3"
+ },
+ "approved": true,
+ "approval": "user F051 instruction: three registered fault-injection tests on development seed 36, one attempt each, registered before execution"
+}

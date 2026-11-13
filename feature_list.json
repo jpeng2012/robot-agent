@@ -860,6 +860,27 @@
         "docs/robot_agent_f050_findings.md",
         "docs/f050/"
       ]
+    },
+    {
+      "id": "F051",
+      "title": "Registered stop-behaviour verification after a retreat: accepted — registered simulator stop semantics verified; hard-stop physical-stabilization limitation identified",
+      "status": "complete",
+      "acceptance": [
+        "Three registered fault-injection tests on development seed 36, one attempt each, registered before execution, after the frozen F047 retreat (93 steps) and the F048 handover; true total horizon 1,050 steps including retreat",
+        "Fault detection: all three faults classified correctly by the unchanged frozen monitors. T1 arm-clearance fault in transit: hard stop 1 step after injection. T2 tracking-error fault during withdrawal with the cup carried: soft stop 5 steps after injection. T3 arm-clearance fault during withdrawal with the cup carried: hard stop 1 step after injection. No injection outside the intended phase",
+        "Command termination: both hard stops issued 0 further commands; the soft stop issued 20 latched-hold commands only; no retry, replanning, resumption or placement; backstop horizon guard never fired",
+        "Physical stabilization: the soft stop settled in its latched hold (0.58 mm peak hand displacement, arm at 0.003 rad/s, both pads on the cup). The hard stops returned with nonzero arm velocity (0.171 rad/s transit, 0.140 rad/s carried); in 3 s of passive observation (registered simulator advanced with no new command) the hand travelled a further 16.9 mm (transit) and 3.0 mm (carried) before resting; the cup stayed held in the carried hard stop (both pads on all 1,500 substeps, in-hand rotation 0.0010 rad)",
+        "No robot-fixture contact in any run, per control step or per physics substep (extraction and passive observation)",
+        "The frozen hard-stop path does not verify a settled terminal state: it stops issuing commands and returns"
+      ],
+      "verification": "Frozen F042-F049 files (38) verified against docs/f049/freeze_v1.json before registration, after the runs and at closeout; F048 and F049 trace manifests intact; worker and client equal the registration hashes. docs/f051/trace_manifest.json pins all 40 raw files under traces/f051. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: accepted, registered simulator stop semantics verified; hard-stop physical-stabilization limitation identified. Confirmed simulator safety limitation: a hard stop is a termination of commands, not a stop of the arm; the controller's last goal stays active and the arm travels on (3-17 mm here), which with a real violation would continue in the direction that caused it. Correct fault detection, correct command termination and verified physical stabilization are reported separately; only the soft stop has the third. Passive observation is the wrapper's diagnostic mechanism, not frozen behaviour. Disclosed: the F048 injection point also fires in plan-selection rollouts, so f051_worker.py withholds the fault there (original pre-checks kept in docs/f051/scratch_prechecks_v0); a 2-period passive harness check at reset preceded registration. No hard-stop correction was implemented; the protective-stop alternative (cancel trajectory, capture achieved pose or braking target, keep gripper command, bounded deceleration or controlled hold, monitor until rest is verified, distinct settled and unsettled terminal states) is documented as an unapproved future design, and a pose-hold command is not claimed to ensure a safe stop. Limits: one scene, one attempt per case; two fault types and two phases; injected, not real, violations; simulator-internal; no placement, native task success, held-out scene or physical validation. Next engineering priority: protective-stop controller verification.",
+      "artifacts": [
+        "docs/robot_agent_f051_findings.md",
+        "docs/f051/",
+        "f051_worker.py",
+        "f051.py"
+      ]
     }
   ],
   "backlog": [
@@ -945,9 +966,9 @@
     }
   ],
   "meta": {
-    "last_updated": "2026-11-12",
+    "last_updated": "2026-11-13",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F050 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F051 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -974,8 +995,9 @@
       "docs/robot_agent_f047_findings.md",
       "docs/robot_agent_f048_findings.md",
       "docs/robot_agent_f049_findings.md",
-      "docs/robot_agent_f050_findings.md"
+      "docs/robot_agent_f050_findings.md",
+      "docs/robot_agent_f051_findings.md"
     ],
-    "next_research_direction": "Nothing started. Next engineering priority: integrated registered verification of hard stops and carried-phase stops after an F047 retreat (open from F048), then a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F050."
+    "next_research_direction": "Nothing started. Next engineering priority: protective-stop controller verification. F051 confirmed a simulator safety limitation: frozen hard stops terminate commands with the arm still moving (16.9 mm residual hand travel in transit, 3.0 mm carrying the cup on seed 36) and do not verify a settled terminal state. A protective stop changes the safety contract and needs approval. After that: a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F051."
   }
 }

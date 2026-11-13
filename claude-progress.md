@@ -1,5 +1,33 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-13: F051 — registered stop-behaviour verification after a retreat (complete; accepted: registered simulator stop semantics verified; hard-stop physical-stabilization limitation identified)
+
+- **Scope:** three registered fault-injection tests on development seed 36, one attempt each, registered before execution,
+  after the frozen F047 retreat and F048 handover. Frozen F042–F049 untouched; no threshold, monitor, controller or safety
+  contract changed; no held-out seed, placement or native task evaluation. No hard-stop correction implemented.
+- **Fault detection:** all three classified correctly by the frozen monitors. T1 clearance fault in transit: hard stop, 1
+  step. T2 tracking fault while carrying the cup: soft stop, 5 steps. T3 clearance fault while carrying the cup: hard stop,
+  1 step.
+- **Command termination:** hard stops issued no further command; the soft stop issued 20 latched-hold commands only. No
+  retry, replanning or resumption.
+- **Physical stabilization:** the soft stop settled in its hold (0.58 mm peak hand displacement, cup held). The hard stops
+  returned with the arm moving (0.171 and 0.140 rad/s); in 3 s of passive observation the hand travelled a further 16.9 mm
+  (transit) and 3.0 mm (carried, cup retained) before resting.
+- **Contacts:** no robot–fixture contact in any run, per step or per substep.
+- **Confirmed simulator safety limitation:** a frozen hard stop terminates commands but does not stop the arm and does not
+  verify a settled terminal state; with a real violation the residual travel would continue toward it.
+- **Disclosures:** passive observation (simulator advanced with no new command) is the wrapper's diagnostic, not frozen
+  behaviour. The F048 injection point also fires in plan-selection rollouts, so `f051_worker.py` withholds the fault there;
+  the original pre-checks are kept. A 2-period passive harness check at reset preceded registration.
+- **Protective stop:** documented as an unapproved future design (cancel trajectory, capture achieved pose or braking
+  target, keep gripper command, bounded deceleration or controlled hold, monitor until rest is verified, distinct settled
+  and unsettled terminal states). A pose-hold command is not claimed to ensure a safe stop.
+- **Limits:** one scene, one attempt per case; two fault types, two phases; injected violations; simulator-internal.
+- **Next engineering priority:** protective-stop controller verification (changes the safety contract; needs approval).
+- **Verification:** frozen F042–F049 unchanged against `docs/f049/freeze_v1.json` before registration, after the runs and at
+  closeout; F048 and F049 manifests intact; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `f051_worker.py`, `f051.py`, `docs/robot_agent_f051_findings.md`, `docs/f051/`.
+
 ## Session 2026-11-13: F050 — grasp generation and extraction-aware grasp selection (diagnosis complete; closed — no justified implementation under current constraints)
 
 - **Scope:** diagnosis only, development seeds 0–79, scratch only. Nothing implemented; frozen F042–F049 untouched; no
