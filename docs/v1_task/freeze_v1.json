@@ -1,0 +1,183 @@
+{
+ "note": "V1 complete-task integration candidate, frozen after scratch iteration 1 (seed 36) and the seed-18 regression control. Not executed in the registered environment.",
+ "frozen_at": "2026-11-13T09:28:19-08:00",
+ "candidate_sha256": {
+  "v1_task_worker.py": "6fe9074a9b863e7940ad9aec65435ba3abd13cd4fcf017aea66cccf3bfa12493",
+  "v1_task.py": "3854209425d0ddc1663a7739d6783c0eabb2a260be9ec05ab0720fef6a059547"
+ },
+ "registration": {
+  "file": "traces/v1_task/reg_registration.json",
+  "sha256": "3bc9904dee5b7f17173ac96e8dfc609c791395e599257ae60dea0acae9bc6f9e",
+  "approved": false
+ },
+ "configuration": {
+  "config_common": {
+   "placement_reserve_steps": 260,
+   "total_horizon": 1050
+  },
+  "clearance_aware_placement": {
+   "lateral_offsets_m": [
+    0.0,
+    0.02,
+    -0.02,
+    0.04,
+    -0.04,
+    0.06,
+    -0.06,
+    0.08,
+    -0.08,
+    0.1,
+    -0.1,
+    0.12,
+    -0.12
+   ],
+   "selection": "smallest |offset| whose whole predicted placement trajectory passes",
+   "predicted_requirements": {
+    "carried_cup_clearance_m": 0.023,
+    "arm_clearance_m": 0.02,
+    "joint_margin_rad": 0.1,
+    "joint_step_per_checker_substep_rad": 0.1,
+    "gripper_to_cup_after_release_m": 0.002
+   },
+   "trajectory_checked": [
+    "lateral carry",
+    "forward carry",
+    "lowering",
+    "release (fingers open)",
+    "clear",
+    "withdraw"
+   ],
+   "execution_thresholds": "frozen, unchanged (carried-cup clearance 0.018 m, arm 0.018 m, joint margin 0.05 rad, tracking, slip, pads, contact rules)"
+  },
+  "cameras": {
+   "dir": "traces/v1_task/registered/video",
+   "views": [
+    {
+     "id": "overview",
+     "lookat": [
+      3.75,
+      -0.75,
+      0.95
+     ],
+     "distance": 2.4,
+     "azimuth": 50,
+     "elevation": -25
+    },
+    {
+     "id": "closeup",
+     "lookat": [
+      3.8,
+      -0.68,
+      0.92
+     ],
+     "distance": 1.05,
+     "azimuth": 120,
+     "elevation": -42
+    },
+    {
+     "id": "wrist",
+     "name_in_model": "robot0_eye_in_hand"
+    }
+   ],
+   "width": 1280,
+   "height": 720,
+   "fps": 20
+  }
+ },
+ "scratch_gate": {
+  "18": {
+   "outcome": "task_complete_native_success",
+   "steps": {
+    "retreat_and_settle": 0,
+    "extraction": 573,
+    "placement": 236,
+    "latched_hold": 0,
+    "total": 809,
+    "total_horizon": 1050,
+    "within_total_horizon": true,
+    "within_official_750": false,
+    "by_phase": {
+     "transit": 89,
+     "pre_grasp": 5,
+     "descend": 132,
+     "close": 25,
+     "verify": 20,
+     "lift_off": 42,
+     "lift_off_settle": 8,
+     "cp_lift": 10,
+     "withdraw_lift": 58,
+     "lift": 130,
+     "level": 44,
+     "cp_extraction": 10,
+     "carry": 59,
+     "carry_settle": 8,
+     "place_lower": 26,
+     "place_settle": 8,
+     "release": 15,
+     "clear": 27,
+     "withdraw": 73,
+     "settle": 20
+    }
+   },
+   "skills": {
+    "retreat": "not_needed",
+    "grasp": true,
+    "lift": true,
+    "extraction": true,
+    "placement_handover": "started",
+    "placement": true,
+    "release": true,
+    "verification": true
+   },
+   "chosen_lateral_offset_m": 0.0
+  },
+  "36": {
+   "outcome": "task_complete_native_success",
+   "steps": {
+    "retreat_and_settle": 93,
+    "extraction": 543,
+    "placement": 294,
+    "latched_hold": 0,
+    "total": 930,
+    "total_horizon": 1050,
+    "within_total_horizon": true,
+    "within_official_750": false,
+    "by_phase": {
+     "transit": 53,
+     "pre_grasp": 26,
+     "descend_fast": 22,
+     "descend": 49,
+     "close": 25,
+     "verify": 20,
+     "lift_off": 23,
+     "lift_off_settle": 8,
+     "cp_lift": 10,
+     "withdraw_lift": 152,
+     "lift": 77,
+     "level": 68,
+     "cp_extraction": 10,
+     "carry": 118,
+     "carry_settle": 8,
+     "place_lower": 25,
+     "place_settle": 8,
+     "release": 15,
+     "clear": 27,
+     "withdraw": 73,
+     "settle": 20
+    }
+   },
+   "skills": {
+    "retreat": "recovered",
+    "grasp": true,
+    "lift": true,
+    "extraction": true,
+    "placement_handover": "started",
+    "placement": true,
+    "release": true,
+    "verification": true
+   },
+   "chosen_lateral_offset_m": 0.12
+  }
+ },
+ "worker_equals_scratch_gate_runs": true
+}

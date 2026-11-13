@@ -1,5 +1,30 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-13: V1 complete task — registered retreat → extraction → placement → native success on seed 36 (complete; accepted: successful development-scene demonstration)
+
+- **Scope:** V1 publication track. Development seeds 36 and 18 only; frozen F042–F052 untouched; no monitor, threshold or
+  controller change; no held-out seed. F053 (real-obstacle protective stop) is deferred.
+- **Adapter (`v1_task_worker.py`):** frozen extraction chain, then the frozen F042 placement and its monitors. Adds only
+  the handover: start condition, frozen placement rule on the measured cup, a clearance-aware lateral offset (0, ±2 … ±12
+  cm, smallest feasible, whole trajectory predicted with the frozen IK and clearance functions; 2.3 cm predicted cup
+  clearance) executed as a lateral carry leg under the frozen carry monitors, and a step-budget gate.
+- **Scratch history:** iteration 0 (straight carry): seed 18 complete; seed 36 monitored soft stop in the carry, cup 1.71
+  cm from a counter-top distractor. Iteration 1 (clearance-aware): seed 36 complete in 930 steps with +12 cm; seed 18
+  complete in 809 steps with offset 0 and an unchanged trajectory.
+- **Registered run, seed 36, one attempt:** complete in 928 of 1,050 steps (outside the official 750). Native
+  `_check_success()` true on all 20 verification steps and at the end. Zero robot–fixture contacts, zero monitor stops.
+  Carried-cup clearance at least 2.49 cm, arm at least 2.02 cm, joint margin at least 0.125 rad.
+- **Cameras:** three synchronized 1280×720 views at 20 fps, rendered from a separate model copy; retreat and extraction
+  identical to the camera-free F048 run. Videos in `traces/v1_task/registered/video/` (gitignored, pinned).
+- **Status:** accepted as a development-scene demonstration, not a complete-task generalization result.
+- **Limits:** one scene, one attempt; extended horizon only; placement tuned on seeds 36 and 18 and at the edge of the
+  offset grid; F049 fallback not in the registered chain; arm still settling at the end (0.008 rad/s); frozen hard-stop
+  behaviour in use, F052 hold not used; privileged simulator state; no physical validation.
+- **Next:** V1 publication workflow (report, release packaging, video); not started.
+- **Verification:** frozen F042–F052 (44 files) unchanged; F048, F049, F051, F052 manifests intact; candidate equals its
+  freeze and registration; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `v1_task_worker.py`, `v1_task.py`, `docs/robot_agent_v1_complete_task_findings.md`, `docs/v1_task/`.
+
 ## Session 2026-11-13: F052 — experimental achieved-pose protective hold after a hard stop (complete; accepted: simulator-verified protective-hold improvement for the tested transit and carried hard-stop conditions)
 
 - **Scope:** development seed 36 only. Two scratch runs (passive and hold branches from the same stop boundary), then two

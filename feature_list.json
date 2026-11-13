@@ -904,6 +904,28 @@
         "f052_reg_worker.py",
         "f052_reg.py"
       ]
+    },
+    {
+      "id": "V1-TASK",
+      "title": "V1 complete task: registered retreat -> extraction -> placement -> native success on development seed 36 — accepted as a successful development-scene demonstration",
+      "status": "complete",
+      "acceptance": [
+        "One registered RoboCasa attempt on development seed 36, no retry: base retreat, grasp, lift, extraction, lateral carry, forward carry, lowering, release, withdrawal and 20 verification steps completed in 928 total control steps against the extended 1,050-step horizon (outside the official 750)",
+        "Native success: the environment's own _check_success() true on all 20 verification steps and on the final state; it agrees with the frozen re-implementation on all 293 placement and verification steps",
+        "Zero robot-fixture contacts (0 control steps, 0 of 20,875 physics substeps) and zero execution monitor stops",
+        "Margins (registered): carried-cup clearance at least 2.49 cm in extraction and 2.79 cm in placement, arm clearance at least 2.02 cm and 3.62 cm (limits 1.8 cm); joint margin at least 0.125 rad (limit 0.05); peak tracking error 7.1 mm; cup moved 2.7 mm and tilted 0.009 rad after placement; gripper at least 0.317 m from the cup (threshold 0.25 m)",
+        "Placement target: +12 cm lateral offset and 24 cm shift onto counter_right_main_group_top_0, selected by the clearance-aware planner of the V1 adapter (the only feasible offset of 13)",
+        "Scratch predicted the registered run: 930 against 928 steps, clearances within 0.1 mm; seed 18 control completes in scratch in 809 steps with offset 0 and an unchanged joint trajectory",
+        "Camera recording (three synchronized 1280x720 views, 20 fps, 929 frames each) rendered from a separate copy of the model; retreat and extraction are identical in every recorded quantity to the camera-free F048 run of the same seed"
+      ],
+      "verification": "Frozen F042-F052 files (44) verified before the scratch runs, before and after the registered run and at closeout; F048, F049, F051 and F052 trace manifests intact; worker and client equal the candidate freeze and the approved registration, which differs from the unapproved copy in the approval fields only. docs/v1_task/trace_manifest.json pins every file under traces/v1_task, including the full registered trace and the three videos. No held-out seed used. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: accepted as a successful development-scene demonstration, not a measured complete-task generalization result. The V1 adapter (v1_task_worker.py) imports the frozen chain unchanged and adds only the placement handover: start condition, frozen placement rule on the measured cup, clearance-aware lateral offset with a lateral carry leg under the frozen carry monitors, and a step-budget gate. No frozen file, monitor or threshold changed. Limitations: one development scene and one attempt; outside the official 750-step horizon; placement target tuned on seeds 36 and 18; the placement solution is at the edge of the offset grid; the F049 lattice fallback is not in the registered chain and was not exercised; end-of-run arm joint speed up to 0.008 rad/s; frozen hard-stop behaviour remains in use and the F052 experimental protective hold was not used; stop handling during placement not exercised in the registered environment; privileged simulator geometry and object state; retreat depends on simulated friction regularisation; no physical robot validation. Videos: traces/v1_task/registered/video (gitignored).",
+      "artifacts": [
+        "docs/robot_agent_v1_complete_task_findings.md",
+        "docs/v1_task/",
+        "v1_task_worker.py",
+        "v1_task.py"
+      ]
     }
   ],
   "backlog": [
@@ -991,7 +1013,7 @@
   "meta": {
     "last_updated": "2026-11-13",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F052 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (V1 complete-task close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -1020,8 +1042,9 @@
       "docs/robot_agent_f049_findings.md",
       "docs/robot_agent_f050_findings.md",
       "docs/robot_agent_f051_findings.md",
-      "docs/robot_agent_f052_findings.md"
+      "docs/robot_agent_f052_findings.md",
+      "docs/robot_agent_v1_complete_task_findings.md"
     ],
-    "next_research_direction": "Nothing started. F051 confirmed that frozen hard stops terminate commands with the arm still moving; F052 verified in the simulator (seed 36, transit and carried clearance stops) that an experimental achieved-pose protective hold cuts hazard-directed hand travel by about 81% and reaches a verified settled state. The hold is experimental, not a general replacement for the frozen hard-stop behaviour, and the frozen safety contract is unchanged. Unresolved safety work, not approved: (a) a policy for secondary safety violations during a protective hold; (b) stop verification against a real obstacle (a physical clearance or contact violation, not an injected monitor value); also untested: other hard-stop types and phases, faster motion, heavier payloads, more scenes. After that: a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F052."
+    "next_research_direction": "V1 publication is the current priority (technical report, GitHub release, demonstration video); not started. The V1 complete-task engineering demonstration is accepted: one registered native success on development seed 36 (928 of 1,050 steps), a development-scene demonstration and not a success-rate result. F053 real-obstacle protective-stop research is deferred; its unresolved questions stay in the report's limitations. F051 confirmed that frozen hard stops terminate commands with the arm still moving; F052 verified in the simulator (seed 36, transit and carried clearance stops) that an experimental achieved-pose protective hold cuts hazard-directed hand travel by about 81% and reaches a verified settled state. The hold is experimental, not a general replacement for the frozen hard-stop behaviour, and the frozen safety contract is unchanged. Unresolved safety work, not approved: (a) a policy for secondary safety violations during a protective hold; (b) stop verification against a real obstacle (a physical clearance or contact violation, not an injected monitor value); also untested: other hard-stop types and phases, faster motion, heavier payloads, more scenes. After that: a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F052 or the V1 complete task."
   }
 }
