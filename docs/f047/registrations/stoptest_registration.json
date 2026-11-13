@@ -1,0 +1,50 @@
+{
+ "experiment": "F047 registered-environment protective-stop test: retreat only, forced stop at step 15 (cruise speed)",
+ "registered_at": "2026-11-12T20:50:44-08:00",
+ "case": 54,
+ "config": {
+  "retreat": {
+   "inject_stop_at_step": 15
+  }
+ },
+ "one_attempt_no_retry": true,
+ "no_extraction": true,
+ "candidate": "f047_worker.py as frozen in traces/f047/registration.json (revision 2), unchanged",
+ "sha256": {
+  "f047_worker.py": "efd01cfc01964600c15feacc66b1cefe09bd693d59a80218b59f80023de16faf",
+  "f047_reg_worker.py": "c6aa021f92b3f77f2727420c1f8e3acd613eaa829d9afd852ea81aab24ebe4d8"
+ },
+ "frozen_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2",
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5",
+  "f046_worker.py": "6562f4a72cee6b11ec65b83927311ff853a50e6e21b07bd7a0a8f3bc3f431657",
+  "f046.py": "82ae7d007606c850cebe66e00d487d1d6386ca756b6938043de4800c9c486787",
+  "f046_eval.py": "89ec434f0e8563a0d7cae48c1976d9e0ec3739f2433b6df4a421b262a02efcb3"
+ },
+ "measurement_worker_note": "f047_reg_worker.py differs from the bring-up registration only by extra substep measurements (speed, base joint position, finger position, yaw) and the stopped-state record",
+ "scratch_reference": "traces/f047/r2_stop15/seed_54.json",
+ "approved": true,
+ "approval": "user review decision: 'approve one additional registered-environment protective-stop test' (development seed 54, one attempt)"
+}

@@ -776,6 +776,31 @@
         "docs/robot_agent_f046_findings.md",
         "docs/f046/"
       ]
+    },
+    {
+      "id": "F047",
+      "title": "Base-retreat recovery for reset-blocked scenes: bounded pre-manipulation base retreat, registered retreat-only bring-up, frozen paired evaluation against F046 (scratch extraction only) — accepted: demonstrated held-out scratch extraction improvement",
+      "status": "complete",
+      "acceptance": [
+        "Diagnosis (development seeds 0-79): 20/80 scenes blocked at reset by the 3 cm free-space arm rule with link 1 at 1.75-2.99 cm from the open drawer front, none in contact; every one has a straight base translation of at most 2.7 cm along which no robot part approaches a fixture",
+        "Implementation (f047_worker.py, imports F046 unchanged): kinematic preflight (no contact, link 1 deficit, fixed robot parts at least 0.5 mm from fixtures, planned travel at most 2.8 cm), bounded velocity-feedback base motion at 4 mm/s inside the simulator's sub-saturation friction regime, per-step monitors with contact checks at every physics substep, stop-and-hold with no retry, completion only at measured arm clearance of at least 3.5 cm; extraction starts from the observed settled state",
+        "Development (scratch, registration revision 2): 19/20 blocked scenes recovered, seed 51 declined by the fixed-part floor, no contact, no monitor stop; measured acceleration 0.037 m/s^2 at physics-substep resolution against the 0.04 limit; unaffected by drive-direction errors of +-5/+-10 degrees and by +-10% base friction or command gain; forced stop at cruise leaves 0.04 mm residual travel; 60 accessible scenes are a zero-step no-op; F047 33/80 against F046 26/80 extractions within 1,050 total steps (29/80 against 26/80 within 750)",
+        "Registered retreat bring-up (env.step, retreat only, development seeds 36, 54, 22, 51): action interface verified without motion; three retreats recovered with no contact in 10,225 sampled physics substeps and seed 51 declined with zero steps; position within 0.012 mm of the scratch prediction at every step; the unchanged frozen monitored step ran from the settled pose with 0.000 mm base drift",
+        "Protective-stop verification (registered, seed 54, forced stop at cruise): peak deceleration 0.376 m/s^2 at substep resolution, residual travel 0.045 mm, no contact, every clearance above its reset value, at rest within two steps, no handover or retry",
+        "Frozen paired evaluation (seeds 100-179, never used before, one attempt per algorithm per scene, approved registration, freeze verified before and after): F047 22/80 against F046 16/80 completed scratch extractions within 1,050 total steps and 19/80 against 16/80 within 750, counting retreat and settle steps; six paired gains at 1,050 (115, 117, 122, 167, 171, 178) and three at 750 (115, 117, 178); zero regressions; 22 blocked scenes: 19 recovered, 3 declined at preflight (148 beyond the 2.8 cm planning cap; 153 and 164 a deficit on a different arm part); no robot-fixture contact and no monitor stop"
+      ],
+      "verification": "Candidate (f047_worker.py efd01cfc...), evaluation harness and the 27-file F042-F046 import chain hashed in docs/f047/freeze_v1.json and verified before and after the held-out run; only the approval fields of the evaluation registration changed. Evidence: docs/f047/ (registrations, development summary, bring-up and stop-test results, evaluation summary, manifest and seed-level gain records, provenance, superseded sources); docs/f047/trace_manifest.json pins all 1,902 raw files, all verified at closeout together with the F042-F046 manifests and freeze verifiers. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: accepted, demonstrated held-out scratch extraction improvement. All performance results are scratch extraction results: no placement, no native RoboCasa task success, no registered extraction. Retreat, planning rollouts and execution share one simulator model, so agreement is simulator consistency and not independent physical validation; the low-speed base motion depends on the simulator's friction regularisation; no physical safety validation is claimed and the additive recovery clause is simulator-specific and provisional. Admission recovery is not task success: 13 of the 19 held-out scenes admitted by the retreat went no further. Scope is a link 1 deficit only; planned travel is capped at 2.8 cm (monitor stop at 3 cm). Open verification item: a registered extraction following a registered retreat (the frozen begin handover with a real plan) has not been run.",
+      "artifacts": [
+        "f047_worker.py",
+        "f047.py",
+        "f047_reg_worker.py",
+        "f047_bringup.py",
+        "f047_eval_worker.py",
+        "f047_eval.py",
+        "docs/robot_agent_f047_findings.md",
+        "docs/f047/"
+      ]
     }
   ],
   "backlog": [
@@ -863,7 +888,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F046 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F047 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -886,8 +911,9 @@
       "docs/robot_agent_f043_findings.md",
       "docs/robot_agent_f044_findings.md",
       "docs/robot_agent_f045_findings.md",
-      "docs/robot_agent_f046_findings.md"
+      "docs/robot_agent_f046_findings.md",
+      "docs/robot_agent_f047_findings.md"
     ],
-    "next_research_direction": "Upstream feasibility is the next priority; nothing started. On the F046 held-out block 16 of 20 scenes failed before contact stability mattered, and 47 of 80 on development: (1) reset accessibility — scenes blocked at reset because link 1 starts inside the 3 cm free-space rule (8/20 held-out, 20/80 development); needs base repositioning or a safety-contract decision; (2) grasp generation — scenes with no grasp or approach (2/20, 9/80); (3) collision-free extraction planning — scenes with a grasp and approach but no extraction plan (6/20, 18/80). Lower priority, also not started: out-of-sample validation of the late pitched-carry slip mitigation; registered transfer and a native task attempt."
+    "next_research_direction": "Nothing started. Open verification item from F047: registered retreat-to-extraction handover (a registered extraction following a registered base retreat, through the frozen begin) is untested. Remaining upstream feasibility on the F047 held-out block (80 scenes, F047 arm): 29 scenes with a grasp and approach but no extraction plan, 17 with no grasp or approach, 9 declined as predicted unstable, 3 retreat declines (one beyond the 2.8 cm planning cap, two with a clearance deficit on an arm part other than link 1). Also not started: out-of-sample validation of the F046 late pitched-carry slip mitigation; registered transfer and a native task attempt. No physical validation exists for any of F042-F047."
   }
 }

@@ -1,0 +1,298 @@
+{
+ "seed": 36,
+ "action_dim": 12,
+ "action_split": {
+  "right": [
+   0,
+   6
+  ],
+  "right_gripper": [
+   6,
+   7
+  ],
+  "base": [
+   7,
+   10
+  ],
+  "torso": [
+   10,
+   11
+  ]
+ },
+ "part_controllers": {
+  "right": "OperationalSpaceController",
+  "right_gripper": "SimpleGripController",
+  "base": "LegacyMobileBaseJointVelocityController",
+  "torso": "JointPositionController"
+ },
+ "actuators": {
+  "right": [
+   "robot0_torq_j1",
+   "robot0_torq_j2",
+   "robot0_torq_j3",
+   "robot0_torq_j4",
+   "robot0_torq_j5",
+   "robot0_torq_j6",
+   "robot0_torq_j7"
+  ],
+  "right_gripper": [
+   "gripper0_right_gripper_finger_joint1",
+   "gripper0_right_gripper_finger_joint2"
+  ],
+  "base": [
+   "mobilebase0_actuator_mobile_forward",
+   "mobilebase0_actuator_mobile_side",
+   "mobilebase0_actuator_mobile_yaw"
+  ],
+  "torso": [
+   "mobilebase0_actuator_torso_height"
+  ]
+ },
+ "substeps_per_step": 25,
+ "lite_physics": true,
+ "base": {
+  "forward_joint_reversed": false,
+  "actuator_min": [
+   -1.0,
+   -1.0,
+   -1.5
+  ],
+  "actuator_max": [
+   1.0,
+   1.0,
+   1.5
+  ],
+  "cases": [
+   {
+    "base_action": [
+     0.1,
+     0,
+     0
+    ],
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.1,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "base_actuator_output": [
+     0.1,
+     1.1920928955078126e-08,
+     0.0
+    ],
+    "arm_goal_mode": "desired",
+    "gripper_output": [
+     0.024,
+     -0.024
+    ],
+    "torso_output": [
+     342.607307691042
+    ]
+   },
+   {
+    "base_action": [
+     0,
+     0.1,
+     0
+    ],
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.1,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "base_actuator_output": [
+     -1.1920928955078126e-08,
+     0.1,
+     0.0
+    ],
+    "arm_goal_mode": "desired",
+    "gripper_output": [
+     0.028,
+     -0.028
+    ],
+    "torso_output": [
+     342.607307691042
+    ]
+   },
+   {
+    "base_action": [
+     0,
+     0,
+     0.1
+    ],
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.1,
+     0.0,
+     1.0
+    ],
+    "base_actuator_output": [
+     0.0,
+     0.0,
+     0.15000000000000002
+    ],
+    "arm_goal_mode": "desired",
+    "gripper_output": [
+     0.032,
+     -0.032
+    ],
+    "torso_output": [
+     342.607307691042
+    ]
+   },
+   {
+    "base_action": [
+     -0.15,
+     0.05,
+     0.0
+    ],
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     -0.15,
+     0.05,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "base_actuator_output": [
+     -0.15000000596046448,
+     0.04999998211860657,
+     0.0
+    ],
+    "arm_goal_mode": "desired",
+    "gripper_output": [
+     0.036000000000000004,
+     -0.036000000000000004
+    ],
+    "torso_output": [
+     342.607307691042
+    ]
+   },
+   {
+    "base_action": [
+     0,
+     0,
+     0
+    ],
+    "action": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "base_actuator_output": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "arm_goal_mode": "desired",
+    "gripper_output": [
+     0.04,
+     -0.04
+    ],
+    "torso_output": [
+     342.607307691042
+    ]
+   }
+  ]
+ },
+ "gripper": {
+  "controller_output_for_minus1": [
+   0.04,
+   -0.04
+  ],
+  "scratch_ctrl_for_minus1": [
+   0.04,
+   -0.04
+  ],
+  "current_action_at_reset": [
+   1.0,
+   -1.0
+  ],
+  "finger_q": [
+   0.020563518088290576,
+   -0.020503042634287795
+  ]
+ },
+ "torso": {
+  "controller": "JointPositionController",
+  "q": 2.272295502816732e-08,
+  "goal_qpos": [
+   2.272295502816732e-08
+  ],
+  "output_for_zero_action": [
+   342.607307691042
+  ],
+  "joint_frictionloss": 1000.0,
+  "scratch_model": "held fixed"
+ },
+ "arm_hold": {
+  "origin_site": "robot0_right_center",
+  "input_ref_frame": "base",
+  "goal_mode_in_base_mode": "desired",
+  "torque_minus_bias_at_reset_max": 0.10132978662298209,
+  "torque_minus_bias_after_kinematic_base_shift_max": 0.10132978662298209,
+  "torque_change_max": 2.7755575615628914e-17,
+  "goal_in_base_frame_unchanged": true,
+  "world_fixed_goal_would_add_N": 1.6770509831248424
+ },
+ "base_drift_monitor": {
+  "stop_m": 0.002,
+  "reference": "self.base0, set to the current base position by begin(); observe() reports |base_xy - base0_xy| every step",
+  "step_defined_in": "f042_e1a_worker.py"
+ },
+ "unchanged": {
+  "env_timestep": [
+   0,
+   0
+  ],
+  "sim_time": [
+   0.5000000000000003,
+   0.5000000000000003
+  ],
+  "qpos_sha_equal": true
+ },
+ "worker_sha256": {
+  "f047_reg_worker.py": "2fe010f6c52215cadedf6cffbe0163d828162a212c04fc979543ff6793beafb4",
+  "f047_worker.py": "efd01cfc01964600c15feacc66b1cefe09bd693d59a80218b59f80023de16faf"
+ }
+}

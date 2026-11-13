@@ -1,0 +1,101 @@
+{
+ "seed": 51,
+ "retreat": {
+  "seed": 51,
+  "config": {
+   "scan_dirs_deg": 15,
+   "scan_step_m": 0.005,
+   "scan_reach_clear_m": 0.035,
+   "refine_step_m": 0.001,
+   "target_clear_m": 0.036,
+   "max_target_m": 0.028,
+   "fixed_gap_floor_m": 0.0005,
+   "v_max_mps": 0.004,
+   "a_max_mps2": 0.04,
+   "accel_use_frac": 0.2,
+   "k_approach_per_s": 1.5,
+   "k_lateral_per_s": 4.0,
+   "v_lateral_max_mps": 0.002,
+   "fb_gain": 0.8,
+   "plant_gain_init": 0.05,
+   "plant_gain_min_step": 0.001,
+   "plant_gain_min": 0.015,
+   "plant_gain_max": 1.5,
+   "cmd_step_max": 0.06,
+   "cmd_max": 0.22,
+   "max_travel_m": 0.03,
+   "speed_stop_mps": 0.008,
+   "overspeed_tol_mps": 0.002,
+   "overspeed_steps": 2,
+   "lateral_stop_m": 0.002,
+   "yaw_stop_rad": 0.0087,
+   "arm_joint_dev_stop_rad": 0.02,
+   "link1_degrade_stop_m": 0.001,
+   "part_degrade_stop_m": 0.0005,
+   "part_degrade_frac": 0.5,
+   "stall_steps": 20,
+   "stall_progress_m": 0.0002,
+   "max_steps": 220,
+   "arrive_tol_m": 0.0005,
+   "arrive_speed_mps": 0.002,
+   "arrive_steps": 5,
+   "final_clear_m": 0.035,
+   "hold_steps": 20,
+   "inject_dir_offset_deg": null,
+   "inject_stop_at_step": null,
+   "inject_friction_scale": null,
+   "inject_cmd_scale": null
+  },
+  "preflight": {
+   "reset_clear_m": {
+    "link1": 0.029683362115232547,
+    "arm_other": 0.06,
+    "link0": 2.4581425891669147e-05,
+    "mobile_base": 0.014693897384403739,
+    "floor": 0.0019999999999999983,
+    "cup": 0.06
+   },
+   "reset_pairs": {
+    "link1": [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ],
+    "arm_other": null,
+    "link0": [
+     "robot0_link0_collision",
+     "stack_4_main_group_2_door_handle_g1"
+    ],
+    "mobile_base": [
+     "mobilebase0_g0_col",
+     "stack_4_main_group_2_door_g1"
+    ],
+    "floor": [
+     "mobilebase0_pedestal_feet_col",
+     "floor_room_g0"
+    ],
+    "cup": null
+   },
+   "reset_contacts": [],
+   "arm_clear_m": 0.029683362115232547,
+   "free_rule_m": 0.03,
+   "status": "declined",
+   "reason": "fixed_part_gap_below_floor"
+  },
+  "state_sha_before": "593430d22f51f30277c98e867b2f8d8383080446e9179a48b2aeef3cea5d00d6",
+  "outcome": "declined:fixed_part_gap_below_floor",
+  "steps": 0,
+  "state_sha_after": "593430d22f51f30277c98e867b2f8d8383080446e9179a48b2aeef3cea5d00d6",
+  "wall_s": 0.0,
+  "backend": "registered environment",
+  "env_timestep": [
+   0,
+   0
+  ],
+  "qpos_sha_unchanged": true
+ },
+ "handover": null,
+ "worker_sha256": {
+  "f047_reg_worker.py": "2fe010f6c52215cadedf6cffbe0163d828162a212c04fc979543ff6793beafb4",
+  "f047_worker.py": "efd01cfc01964600c15feacc66b1cefe09bd693d59a80218b59f80023de16faf"
+ }
+}

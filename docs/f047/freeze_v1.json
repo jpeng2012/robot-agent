@@ -1,0 +1,167 @@
+{
+ "feature": "F047 base-retreat recovery for reset-blocked scenes (candidate, NOT committed, NOT evaluated on held-out scenes)",
+ "git_head": "1f338d5cd77979a04d0e7f28136dec0b1ca02008",
+ "candidate_sha256": {
+  "f047_worker.py": "efd01cfc01964600c15feacc66b1cefe09bd693d59a80218b59f80023de16faf",
+  "f047.py": "236aababb385950d72521eeee4a5007d251b8d77c70c4051e19867171adacf94",
+  "f047_reg_worker.py": "c6aa021f92b3f77f2727420c1f8e3acd613eaa829d9afd852ea81aab24ebe4d8",
+  "f047_bringup.py": "131394d61ff0fa9a4eaebf81dbdbcd7372b93514ea2a74bb4e201e8a1f2d71de",
+  "f047_eval_worker.py": "fa735e3545e7d9f061353701db1e6e216b86fd7665483fd7429830b089161a10",
+  "f047_eval.py": "6c50b5939a7072d8ff6135be16a19b587fa557cefd227a28e1e51fd690bb3360"
+ },
+ "candidate_controller": "f047_worker.py (revision 2); identical to traces/f047/registration.json worker_sha256: True",
+ "R47_source": "{\n    # preflight\n    \"scan_dirs_deg\": 15, \"scan_step_m\": 0.005, \"scan_reach_clear_m\": 0.035, \"refine_step_m\": 0.001,\n    \"target_clear_m\": 0.036, \"max_target_m\": 0.028,\n    \"fixed_gap_floor_m\": 0.0005,\n    # motion (policy rate 20 Hz): velocity feedback on the base joint commands, no friction offset\n    \"v_max_mps\": 0.004, \"a_max_mps2\": 0.04, \"accel_use_frac\": 0.2, \"k_approach_per_s\": 1.5, \"k_lateral_per_s\": 4.0, \"v_lateral_max_mps\": 0.002,\n    \"fb_gain\": 0.8, \"plant_gain_init\": 0.05, \"plant_gain_min_step\": 0.001, \"plant_gain_min\": 0.015, \"plant_gain_max\": 1.5, \"cmd_step_max\": 0.06, \"cmd_max\": 0.22,\n    # recovery conditions (stop and hold)\n    \"max_travel_m\": 0.03, \"speed_stop_mps\": 0.008, \"overspeed_tol_mps\": 0.002, \"overspeed_steps\": 2, \"lateral_stop_m\": 0.002, \"yaw_stop_rad\": 0.0087,\n    \"arm_joint_dev_stop_rad\": 0.02, \"link1_degrade_stop_m\": 0.001, \"part_degrade_stop_m\": 0.0005, \"part_degrade_frac\": 0.5,\n    \"stall_steps\": 20, \"stall_progress_m\": 0.0002, \"max_steps\": 220,\n    # completion\n    \"arrive_tol_m\": 0.0005, \"arrive_speed_mps\": 0.002, \"arrive_steps\": 5, \"final_clear_m\": 0.035, \"hold_steps\": 20,\n    # verification-only injections (None = nominal skill)\n    \"inject_dir_offset_deg\": None, \"inject_stop_at_step\": None, \"inject_friction_scale\": None, \"inject_cmd_scale\": None,\n}",
+ "frozen_f042_f046_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2",
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5",
+  "f046_worker.py": "6562f4a72cee6b11ec65b83927311ff853a50e6e21b07bd7a0a8f3bc3f431657",
+  "f046.py": "82ae7d007606c850cebe66e00d487d1d6386ca756b6938043de4800c9c486787",
+  "f046_eval.py": "89ec434f0e8563a0d7cae48c1976d9e0ec3739f2433b6df4a421b262a02efcb3"
+ },
+ "registrations_sha256": {
+  "traces/f047/registration_v1.json": "c5c0552bc684e8d8b8816615b51accce838e2dc0a70377c1bbd2a4dfcf630daa",
+  "traces/f047/registration.json": "bb63b92f32c854c7e8af7e1fbf4583bf6cf00137fb2491eb26b55e314a61f4b4",
+  "traces/f047/bringup_registration.json": "6b1576433f38105717d52df4ceaf24d1296759ff255e36f8e7b34f5568e0cba9",
+  "traces/f047/stoptest_registration.json": "6473c05ebd3819395aba505507db2f663a27c33fa78f06a07a1e25aebbe16050"
+ },
+ "evidence": {
+  "traces/f047/bringup": {
+   "files": 6,
+   "sha256": "ca48ff5a4fbae7f33a6f09cf1852667d52dcdb01fe0a1a7b34bfce79d95f181b"
+  },
+  "traces/f047/r2_cmd_090": {
+   "files": 20,
+   "sha256": "fffad795b79f9f23bb6ace152635f473e232a655e7c847d6c660a983c2b535ca"
+  },
+  "traces/f047/r2_cmd_110": {
+   "files": 20,
+   "sha256": "cd7451b841a048797ae7ddb3bed01a2781f755dfa07fac8e0457f346183443ad"
+  },
+  "traces/f047/r2_dir_m10": {
+   "files": 20,
+   "sha256": "b42d7a46ecb64fad08e64e77f9498a7fd930b54e73ebbd051a4e65cf7c54992e"
+  },
+  "traces/f047/r2_dir_m5": {
+   "files": 20,
+   "sha256": "675353a1b556c386f0bfab6d256eeb448f55f5adfcafe882ee5431730051926d"
+  },
+  "traces/f047/r2_dir_p10": {
+   "files": 20,
+   "sha256": "3060b86fbaab7d717ea5576545d0f90346ed2c98ef90b7d14a0ef40763dbe75d"
+  },
+  "traces/f047/r2_dir_p5": {
+   "files": 20,
+   "sha256": "766c960f1f76bf3ca316ec7ee956fe369f2c6db2ea4b5f0626b0b791935b5a3b"
+  },
+  "traces/f047/r2_fric_060": {
+   "files": 20,
+   "sha256": "1bac05e4eb84cfb2d1efc6289a088aedcd0d9ababf1a00507cbc57bb29922975"
+  },
+  "traces/f047/r2_fric_090": {
+   "files": 20,
+   "sha256": "d2a07ec39ad981e2471f2f33d90e1fe7b70563e4ced8072a8e77b42d4683cfa4"
+  },
+  "traces/f047/r2_fric_110": {
+   "files": 20,
+   "sha256": "41dbe2b79fb306fa2bde5a767a8216e5fe90b0727b94bd465e0cbf49de0b0548"
+  },
+  "traces/f047/r2_nominal": {
+   "files": 20,
+   "sha256": "d28fe0acd9c3f6f8c90948c218f37c7014796fb27348bbd03aa53ef84edc7d26"
+  },
+  "traces/f047/r2_stop15": {
+   "files": 20,
+   "sha256": "34a57f174173fc90139ca852b8801091109c1e5d04203e97d3bb435a5b30e151"
+  },
+  "traces/f047/r3_accessible": {
+   "files": 60,
+   "sha256": "2cce4432efac19608f0952747a5ba387c160d592590accdf227d3615b85ba73a"
+  },
+  "traces/f047/r3_downstream": {
+   "files": 20,
+   "sha256": "45d244495eddc5b78075bdfd320e8202c6eab075c3b5b14d40a35550f84322cb"
+  },
+  "traces/f047/r3_downstream_grasps": {
+   "files": 19,
+   "sha256": "fb25e101027a373f22060c7a2cc1eda961483d155d1f6aa02b359a21ba77b19e"
+  },
+  "traces/f047/s2_dir_m10": {
+   "files": 20,
+   "sha256": "3709be238f6df596e4b4e272d22e55e533770536604d899d94539aa0d24f7551"
+  },
+  "traces/f047/s2_dir_m5": {
+   "files": 20,
+   "sha256": "c6f791893b951d179664c2d9ed53a2bc4cbd221eb7d69d174689a85ccd99995f"
+  },
+  "traces/f047/s2_dir_p10": {
+   "files": 20,
+   "sha256": "94fd71934c3de63ffe26afbfef69bbea64c042100c0690ace951f1d7b69db745"
+  },
+  "traces/f047/s2_dir_p5": {
+   "files": 20,
+   "sha256": "a9ed75d19a47ddeaa49c690df117a9752176444dbc33b9e20ab8f94f0afc8220"
+  },
+  "traces/f047/s2_ff_090": {
+   "files": 20,
+   "sha256": "10d84f25632adb200a8e550d33a3e1009ed5c73e56704767e433d0682f46a551"
+  },
+  "traces/f047/s2_ff_110": {
+   "files": 20,
+   "sha256": "456628e7cf7f402d4cba1dd33b9550205c0d26b89dca96e0d4aa63cc19130785"
+  },
+  "traces/f047/s2_nominal": {
+   "files": 20,
+   "sha256": "a25a246ab785336206e38f6bfa01465fd199925760a8de13f7c60f429d3bac60"
+  },
+  "traces/f047/s2_stop12": {
+   "files": 20,
+   "sha256": "2351079cddc74faaca844a7ee4ff568de1f4027627e9aeeefc1aba92fb523252"
+  },
+  "traces/f047/s3_accessible": {
+   "files": 60,
+   "sha256": "a96f27e27e5b62c15833e596f1f6906c01e7fb0fe4125512f584d83fe7bc4e8d"
+  },
+  "traces/f047/s3_downstream": {
+   "files": 20,
+   "sha256": "6e6fc257080241adb47a792c88bd74fefd87ab31497f9e76ae78372c0aa1d644"
+  },
+  "traces/f047/s3_downstream_grasps": {
+   "files": 20,
+   "sha256": "773a1dcae82b54234c72ab3b73d99f9de638295abbf30115b48e202fa47f37b8"
+  },
+  "traces/f047_eval_dry": {
+   "files": 2,
+   "sha256": "a4117c8979d21d0f1992f0d7219084fefd8afae61b62b091bb74f1e051a3a69a"
+  }
+ },
+ "evidence_note": "raw traces are gitignored; each entry is the sha256 of the concatenated per-file sha256 of its result files (sorted)",
+ "evidence_kinds": {
+  "s2_*, s3_*": "scratch, first controller (sign-based friction offset), superseded",
+  "r2_*, r3_*": "scratch, revision 2, development seeds",
+  "bringup": "registered environment, retreat only, development seeds 36/54/22/51 + forced stop on 54",
+  "f047_eval_dry": "harness dry run on development seeds 0 and 36"
+ },
+ "not_claimed": "no held-out result; no independent physical validation; no statement about a physical base"
+}

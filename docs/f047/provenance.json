@@ -1,0 +1,48 @@
+{
+ "simulator_sources": {
+  "robocasa": {
+   "path": "/home/jonathan/workspace/robot_policy/robocasa_src/robocasa",
+   "head": "3443cdf3dd20f9ae8ed41adba442059b506891d0"
+  },
+  "robosuite": {
+   "path": "/home/jonathan/workspace/robot_policy/robocasa_src/robosuite",
+   "head": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c"
+  }
+ },
+ "mujoco": "3.3.1",
+ "robosuite": "1.5.2",
+ "python": "3.11.18",
+ "conda_env": "robocasa",
+ "pip_freeze_sha256": "55e0960da35bd153947372b6496a74eb4441430a5b3abd8e969683fb05114b8c",
+ "pip_freeze_equals_f046": true,
+ "task": "PickPlaceDrawerToCounter, layout 1 / style 1, PandaOmron, native base placement, measuring_cup; control 20 Hz, 25 physics substeps of 2 ms",
+ "base_model": {
+  "file": "robosuite/models/assets/bases/omron_mobile_base.xml",
+  "sha256": "703d342e1959e20da635a0983055fe876f1b47951923b279d40a86943a386288",
+  "joint_frictionloss": 250.0,
+  "velocity_actuator_kv": [
+   1000,
+   1000,
+   1500
+  ],
+  "friction_solref": [
+   0.02,
+   1.0
+  ],
+  "friction_solimp": [
+   0.9,
+   0.95,
+   0.001,
+   0.5,
+   2.0
+  ],
+  "measured_velocity_per_unit_command_below_saturation_mps": {
+   "forward": 0.0204,
+   "side": 0.0375
+  }
+ },
+ "controller_config": {
+  "file": "robosuite/controllers/config/robots/default_pandaomron.json",
+  "sha256": "4f91b12b904e8907005393e45dbb5576af470f7f3d16da017de3826fa22e8dcb"
+ }
+}

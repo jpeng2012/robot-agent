@@ -1,0 +1,602 @@
+{
+ "115": {
+  "f046": {
+   "outcome": "blocked_at_reset",
+   "reset_arm_clear_m": [
+    0.028742908239773206,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "retreat": {
+   "outcome": "recovered",
+   "stop_reason": null,
+   "steps": 93,
+   "dir_deg": 225,
+   "commanded_m": 0.011,
+   "observed_m": 0.01054214263031712,
+   "final_arm_clear_m": 0.0361974903108853,
+   "reset_clear_m": {
+    "link1": 0.028742908239773206,
+    "arm_other": 0.06,
+    "link0": 0.012178963484540284,
+    "mobile_base": 0.013745958478067834,
+    "floor": 0.0019999999999999983,
+    "cup": 0.06
+   },
+   "min_clear_m": {
+    "link1": 0.028742908239773206,
+    "arm_other": 0.06,
+    "link0": 0.012178963484540284,
+    "mobile_base": 0.013745958478067834,
+    "floor": 0.0019999999999999974,
+    "cup": 0.06
+   },
+   "peak": {
+    "lateral_m": 1.0511653204950302e-05,
+    "yaw_rad": 8.52871439827041e-06,
+    "arm_joint_dev_rad": 0.0008304787609469955,
+    "speed_mps": 0.004024289299705343,
+    "accel_step_mps2": 0.007239342286644002,
+    "accel_substep_mps2": 0.03717516828958092,
+    "decel_stop_step_mps2": 0.000514650013366746,
+    "vel_error_mps": 0.00025145785414003156,
+    "overshoot_m": 0.0,
+    "backward_step_m": 1.5184707946740035e-06,
+    "cmd": 0.14033360754236499
+   },
+   "contacts": 0,
+   "travel_after_stop_m": -1.695783604909601e-07
+  },
+  "grasps": {
+   "n_plausible": 25,
+   "funnel": {
+    "frames": 3658,
+    "float_grasp": 169,
+    "float_retreat": 142,
+    "arm_ik": 122,
+    "arm_clear": 121,
+    "pre_grasp": 54,
+    "route": 25,
+    "closure": 25,
+    "retention_plausible": 25
+   },
+   "reset_arm_clear_m": [
+    0.0361974903108853,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "extraction": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true
+   },
+   "steps": 520,
+   "total_steps_with_retreat": 613,
+   "stop": null,
+   "min_arm_clear_m": 0.02743,
+   "min_carried_cup_clear_m": 0.02271,
+   "min_joint_margin_rad": 0.15733,
+   "max_grasp_drift_rad": 0.00893,
+   "max_grasp_drift_m": 0.00123,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "max_base_drift_from_settled_reference_m": 0.0,
+   "rollouts": 1
+  },
+  "raw": {
+   "traces/f047_eval_v1/seed_115.json": "629583b4fcb9dd0946fc759882b2e028781c3a16702df3a48d9a6413fc1abf1d",
+   "traces/f047_eval_v1/trace_115.json": "77bf8962ed16895b1c671a2cc5b0d12d6fa4f10d1c92a72e047622016f5c574f"
+  }
+ },
+ "117": {
+  "f046": {
+   "outcome": "blocked_at_reset",
+   "reset_arm_clear_m": [
+    0.025887758540589126,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "retreat": {
+   "outcome": "recovered",
+   "stop_reason": null,
+   "steps": 93,
+   "dir_deg": 255,
+   "commanded_m": 0.011,
+   "observed_m": 0.010541428167749273,
+   "final_arm_clear_m": 0.03606913183774053,
+   "reset_clear_m": {
+    "link1": 0.025887758540589126,
+    "arm_other": 0.043110020386880506,
+    "link0": 0.009328032088969263,
+    "mobile_base": 0.010895027096587741,
+    "floor": 0.0019999999999999983,
+    "cup": 0.06
+   },
+   "min_clear_m": {
+    "link1": 0.025887758540589126,
+    "arm_other": 0.043108742007029195,
+    "link0": 0.009328032088969263,
+    "mobile_base": 0.010895027096587741,
+    "floor": 0.001999999999999998,
+    "cup": 0.06
+   },
+   "peak": {
+    "lateral_m": 5.732764439122048e-06,
+    "yaw_rad": 3.3193453063962153e-06,
+    "arm_joint_dev_rad": 0.0012413943046241105,
+    "speed_mps": 0.004023121463718392,
+    "accel_step_mps2": 0.00726980214217327,
+    "accel_substep_mps2": 0.03735733374952499,
+    "decel_stop_step_mps2": 0.00045661291201676106,
+    "vel_error_mps": 0.0002871046678601669,
+    "overshoot_m": 0.0,
+    "backward_step_m": 1.3478477402255634e-06,
+    "cmd": 0.19096620274178006
+   },
+   "contacts": 0,
+   "travel_after_stop_m": -1.5903069006291404e-07
+  },
+  "grasps": {
+   "n_plausible": 42,
+   "funnel": {
+    "frames": 4012,
+    "float_grasp": 230,
+    "float_retreat": 178,
+    "arm_ik": 131,
+    "arm_clear": 130,
+    "pre_grasp": 68,
+    "route": 44,
+    "closure": 44,
+    "retention_plausible": 42
+   },
+   "reset_arm_clear_m": [
+    0.03606913183774053,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "extraction": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true
+   },
+   "steps": 512,
+   "total_steps_with_retreat": 605,
+   "stop": null,
+   "min_arm_clear_m": 0.02623,
+   "min_carried_cup_clear_m": 0.03399,
+   "min_joint_margin_rad": 0.29617,
+   "max_grasp_drift_rad": 0.01231,
+   "max_grasp_drift_m": 0.00091,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "max_base_drift_from_settled_reference_m": 0.0,
+   "rollouts": 1
+  },
+  "raw": {
+   "traces/f047_eval_v1/seed_117.json": "c3f0cfa7cac338c98454874f1a5b00ef6787904182b5b67418b7c31e7d8ed933",
+   "traces/f047_eval_v1/trace_117.json": "40e5d86f6a4192715b4931e846283ee3eb72ac921d752daf9c822955653cd99e"
+  }
+ },
+ "122": {
+  "f046": {
+   "outcome": "blocked_at_reset",
+   "reset_arm_clear_m": [
+    0.025930731340880413,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "retreat": {
+   "outcome": "recovered",
+   "stop_reason": null,
+   "steps": 93,
+   "dir_deg": 255,
+   "commanded_m": 0.011,
+   "observed_m": 0.010541411892634222,
+   "final_arm_clear_m": 0.03611333384025142,
+   "reset_clear_m": {
+    "link1": 0.025930731340880413,
+    "arm_other": 0.06,
+    "link0": 0.009392619466426333,
+    "mobile_base": 0.010959614430555027,
+    "floor": 0.001999999999999998,
+    "cup": 0.06
+   },
+   "min_clear_m": {
+    "link1": 0.025930731340880413,
+    "arm_other": 0.06,
+    "link0": 0.009392619466426333,
+    "mobile_base": 0.010959614430555027,
+    "floor": 0.001999999999999998,
+    "cup": 0.06
+   },
+   "peak": {
+    "lateral_m": 5.671047192863638e-06,
+    "yaw_rad": 3.1698059173024262e-06,
+    "arm_joint_dev_rad": 0.0012108268847275117,
+    "speed_mps": 0.004023127831325529,
+    "accel_step_mps2": 0.007269467293132288,
+    "accel_substep_mps2": 0.03733369304074037,
+    "decel_stop_step_mps2": 0.000456562636113314,
+    "vel_error_mps": 0.0002870194892518877,
+    "overshoot_m": 0.0,
+    "backward_step_m": 1.3482551263907976e-06,
+    "cmd": 0.19096485726152704
+   },
+   "contacts": 0,
+   "travel_after_stop_m": -1.61577185872272e-07
+  },
+  "grasps": {
+   "n_plausible": 104,
+   "funnel": {
+    "frames": 3304,
+    "float_grasp": 260,
+    "float_retreat": 253,
+    "arm_ik": 245,
+    "arm_clear": 245,
+    "pre_grasp": 214,
+    "route": 112,
+    "closure": 112,
+    "retention_plausible": 104
+   },
+   "reset_arm_clear_m": [
+    0.03611333384025142,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "extraction": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true
+   },
+   "steps": 734,
+   "total_steps_with_retreat": 827,
+   "stop": null,
+   "min_arm_clear_m": 0.02612,
+   "min_carried_cup_clear_m": 0.02219,
+   "min_joint_margin_rad": 0.13658,
+   "max_grasp_drift_rad": 0.00662,
+   "max_grasp_drift_m": 0.00188,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "max_base_drift_from_settled_reference_m": 0.0,
+   "rollouts": 1
+  },
+  "raw": {
+   "traces/f047_eval_v1/seed_122.json": "c439307b96ad75cac0c459a13aa49554a241c21fda35411e8b2cffe495ae69f4",
+   "traces/f047_eval_v1/trace_122.json": "c57d208bbca292d8ce4c99dd48a9d4c11e458eed8fa91b10e5e0d9248bf50087"
+  }
+ },
+ "167": {
+  "f046": {
+   "outcome": "blocked_at_reset",
+   "reset_arm_clear_m": [
+    0.01971804865978273,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "retreat": {
+   "outcome": "recovered",
+   "stop_reason": null,
+   "steps": 143,
+   "dir_deg": 210,
+   "commanded_m": 0.021,
+   "observed_m": 0.020544444596099776,
+   "final_arm_clear_m": 0.03636463946503449,
+   "reset_clear_m": {
+    "link1": 0.01971804865978273,
+    "arm_other": 0.06,
+    "link0": 0.012911362218412678,
+    "mobile_base": 0.007984179922642196,
+    "floor": 0.0019999999999999983,
+    "cup": 0.06
+   },
+   "min_clear_m": {
+    "link1": 0.01971804865978273,
+    "arm_other": 0.06,
+    "link0": 0.012911362218412678,
+    "mobile_base": 0.007984179922642196,
+    "floor": 0.0019999999999999974,
+    "cup": 0.06
+   },
+   "peak": {
+    "lateral_m": 8.88991147386e-06,
+    "yaw_rad": 1.0333740960710713e-05,
+    "arm_joint_dev_rad": 0.0008268783859355991,
+    "speed_mps": 0.004025147348658762,
+    "accel_step_mps2": 0.007352548846991305,
+    "accel_substep_mps2": 0.03697964644266281,
+    "decel_stop_step_mps2": 0.0005448951175879217,
+    "vel_error_mps": 0.00023045103894278463,
+    "overshoot_m": 0.0,
+    "backward_step_m": 1.6135774019449611e-06,
+    "cmd": 0.09943600894622767
+   },
+   "contacts": 0,
+   "travel_after_stop_m": -1.7490200946920775e-07
+  },
+  "grasps": {
+   "n_plausible": 135,
+   "funnel": {
+    "frames": 4956,
+    "float_grasp": 260,
+    "float_retreat": 247,
+    "arm_ik": 232,
+    "arm_clear": 232,
+    "pre_grasp": 214,
+    "route": 154,
+    "closure": 154,
+    "retention_plausible": 135
+   },
+   "reset_arm_clear_m": [
+    0.03636463946503449,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "extraction": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true
+   },
+   "steps": 670,
+   "total_steps_with_retreat": 813,
+   "stop": null,
+   "min_arm_clear_m": 0.0268,
+   "min_carried_cup_clear_m": 0.02602,
+   "min_joint_margin_rad": 0.32801,
+   "max_grasp_drift_rad": 0.00136,
+   "max_grasp_drift_m": 0.00012,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "max_base_drift_from_settled_reference_m": 0.0,
+   "rollouts": 1
+  },
+  "raw": {
+   "traces/f047_eval_v1/seed_167.json": "4b4649481100ad25b4037bfb62b6636e5365d15e90fcf05fb05be197b2374241",
+   "traces/f047_eval_v1/trace_167.json": "71d7e6b740eebe11b71ca67fc8f60df6a59495dd5039e793652bb09848a449fc"
+  }
+ },
+ "171": {
+  "f046": {
+   "outcome": "blocked_at_reset",
+   "reset_arm_clear_m": [
+    0.026737871580550923,
+    [
+     "robot0_link1_collision",
+     "stack_1_main_group_4_door_g1"
+    ]
+   ]
+  },
+  "retreat": {
+   "outcome": "recovered",
+   "stop_reason": null,
+   "steps": 93,
+   "dir_deg": 240,
+   "commanded_m": 0.011,
+   "observed_m": 0.010543003953091195,
+   "final_arm_clear_m": 0.03586858526435596,
+   "reset_clear_m": {
+    "link1": 0.026737871580550923,
+    "arm_other": 0.06,
+    "link0": 0.010179727465447487,
+    "mobile_base": 0.011746722416350549,
+    "floor": 0.0019999999999999983,
+    "cup": 0.06
+   },
+   "min_clear_m": {
+    "link1": 0.026737871580550923,
+    "arm_other": 0.06,
+    "link0": 0.010179727465447487,
+    "mobile_base": 0.011746722416350549,
+    "floor": 0.001999999999999998,
+    "cup": 0.06
+   },
+   "peak": {
+    "lateral_m": 9.305981821840958e-06,
+    "yaw_rad": 5.999367243214593e-06,
+    "arm_joint_dev_rad": 0.0010493722650550819,
+    "speed_mps": 0.004023570706932626,
+    "accel_step_mps2": 0.007240241364393867,
+    "accel_substep_mps2": 0.03726467950585048,
+    "decel_stop_step_mps2": 0.0004822473796537303,
+    "vel_error_mps": 0.00027203877445014827,
+    "overshoot_m": 0.0,
+    "backward_step_m": 1.4221297165580826e-06,
+    "cmd": 0.1714984877489846
+   },
+   "contacts": 0,
+   "travel_after_stop_m": -1.7145294811671263e-07
+  },
+  "grasps": {
+   "n_plausible": 43,
+   "funnel": {
+    "frames": 3304,
+    "float_grasp": 253,
+    "float_retreat": 225,
+    "arm_ik": 196,
+    "arm_clear": 196,
+    "pre_grasp": 109,
+    "route": 43,
+    "closure": 43,
+    "retention_plausible": 43
+   },
+   "reset_arm_clear_m": [
+    0.03586858526435596,
+    [
+     "robot0_link1_collision",
+     "stack_1_main_group_4_door_g1"
+    ]
+   ]
+  },
+  "extraction": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true
+   },
+   "steps": 662,
+   "total_steps_with_retreat": 755,
+   "stop": null,
+   "min_arm_clear_m": 0.02127,
+   "min_carried_cup_clear_m": 0.02209,
+   "min_joint_margin_rad": 0.12057,
+   "max_grasp_drift_rad": 0.00757,
+   "max_grasp_drift_m": 0.00129,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "max_base_drift_from_settled_reference_m": 0.0,
+   "rollouts": 1
+  },
+  "raw": {
+   "traces/f047_eval_v1/seed_171.json": "377872238ff1ce9741de64823643eba16c49e30990022d5b9da34d5cd50e011c",
+   "traces/f047_eval_v1/trace_171.json": "3a7e5ae0df8fc8a41c8f09fb6c4b88fb492b6cbc5ea4f952ddf4ad0417d50408"
+  }
+ },
+ "178": {
+  "f046": {
+   "outcome": "blocked_at_reset",
+   "reset_arm_clear_m": [
+    0.023176667633414406,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "retreat": {
+   "outcome": "recovered",
+   "stop_reason": null,
+   "steps": 113,
+   "dir_deg": 240,
+   "commanded_m": 0.015,
+   "observed_m": 0.014542999019146638,
+   "final_arm_clear_m": 0.03577078646166197,
+   "reset_clear_m": {
+    "link1": 0.023176667633414406,
+    "arm_other": 0.06,
+    "link0": 0.00661965776755824,
+    "mobile_base": 0.008186652722256623,
+    "floor": 0.0019999999999999983,
+    "cup": 0.06
+   },
+   "min_clear_m": {
+    "link1": 0.023176667633414406,
+    "arm_other": 0.06,
+    "link0": 0.00661965776755824,
+    "mobile_base": 0.008186652722256623,
+    "floor": 0.001999999999999998,
+    "cup": 0.06
+   },
+   "peak": {
+    "lateral_m": 9.3127200309707e-06,
+    "yaw_rad": 6.008251540956522e-06,
+    "arm_joint_dev_rad": 0.0011281644684630887,
+    "speed_mps": 0.004023572404761971,
+    "accel_step_mps2": 0.007240449963334341,
+    "accel_substep_mps2": 0.03725339517781041,
+    "decel_stop_step_mps2": 0.00048214148784404007,
+    "vel_error_mps": 0.0002720074097193408,
+    "overshoot_m": 0.0,
+    "backward_step_m": 1.4212500386456603e-06,
+    "cmd": 0.17149942943199795
+   },
+   "contacts": 0,
+   "travel_after_stop_m": -1.6969094961127862e-07
+  },
+  "grasps": {
+   "n_plausible": 49,
+   "funnel": {
+    "frames": 4130,
+    "float_grasp": 169,
+    "float_retreat": 85,
+    "arm_ik": 78,
+    "arm_clear": 78,
+    "pre_grasp": 74,
+    "route": 49,
+    "closure": 49,
+    "retention_plausible": 49
+   },
+   "reset_arm_clear_m": [
+    0.03577078646166197,
+    [
+     "robot0_link1_collision",
+     "stack_4_main_group_2_door_g1"
+    ]
+   ]
+  },
+  "extraction": {
+   "outcome": "dynamic_extraction_complete",
+   "stages": {
+    "accessible": true,
+    "grasp": true,
+    "approach": true,
+    "extraction_plan": true,
+    "dynamic_grasp": true,
+    "dynamic_extraction": true
+   },
+   "steps": 625,
+   "total_steps_with_retreat": 738,
+   "stop": null,
+   "min_arm_clear_m": 0.02584,
+   "min_carried_cup_clear_m": 0.03012,
+   "min_joint_margin_rad": 0.34385,
+   "max_grasp_drift_rad": 0.00817,
+   "max_grasp_drift_m": 0.00118,
+   "robot_fixture_contact_steps": 0,
+   "cup_fixture_contact_steps_after_lift_off": 0,
+   "max_base_drift_from_settled_reference_m": 0.0,
+   "rollouts": 1
+  },
+  "raw": {
+   "traces/f047_eval_v1/seed_178.json": "39e2415457d886cbb89bf85021abe25f5323088c4a65fd6cc174f19ad5664b2d",
+   "traces/f047_eval_v1/trace_178.json": "cb2556be528e0348b2251d24c0047a69d4ae99f098f56757b8b85c9a86e2cc6f"
+  }
+ }
+}

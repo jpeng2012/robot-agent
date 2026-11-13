@@ -1,5 +1,42 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-12: F047 — base-retreat recovery for reset-blocked scenes (complete; accepted: demonstrated held-out scratch extraction improvement)
+
+- **Scope:** a bounded pre-manipulation base retreat for scenes blocked at reset by the 3 cm free-space arm rule (link 1
+  deficit only), followed by unchanged F046. Extraction only; all success counts are scratch simulation. No existing
+  threshold or monitor changed; frozen F042–F046 files untouched.
+- **Diagnosis:** 20/80 development scenes blocked with link 1 at 1.75–2.99 cm from the open drawer front, none in contact;
+  each has a straight base shift of at most 2.7 cm along which no robot part approaches a fixture.
+- **Implementation — complete:** `f047_worker.py`. Kinematic preflight (0.5 mm fixed-part floor, planned travel at most
+  2.8 cm, monitor stop at 3 cm), bounded velocity-feedback base motion at 4 mm/s, monitors with contact checks at every
+  physics substep, stop-and-hold with no retry, completion at measured arm clearance of at least 3.5 cm.
+  - The simulated base has 250 N dry friction that the solver regularises; the retreat moves inside that regime.
+  - A first controller with a sign-based friction offset was superseded (acceleration violation, dither, friction-sensitive).
+- **Development (seeds 0–79, scratch):** 19/20 recovered, seed 51 declined by the floor, no contact; substep acceleration
+  0.037 m/s² against the 0.04 limit; robust to ±10° direction, ±10% friction and gain. F047 33/80 against F046 26/80
+  within 1,050 total steps (29/80 against 26/80 within 750).
+- **Registered retreat bring-up — complete (retreat only, seeds 36, 54, 22, 51):** interface verified without motion; three
+  recoveries with no contact, seed 51 declined with zero steps; within 0.012 mm of scratch at every step; the unchanged
+  frozen monitored step ran from the settled pose with 0.000 mm base drift.
+- **Protective-stop verification — complete (registered, seed 54):** 0.376 m/s² peak deceleration, 0.045 mm residual travel,
+  no contact, at rest within two steps.
+- **Frozen paired evaluation — complete (seeds 100–179, one attempt per algorithm per scene):**
+  - F047 **22/80** against F046 **16/80** within 1,050 total steps; **19/80** against **16/80** within 750.
+  - Six paired gains at 1,050 (115, 117, 122, 167, 171, 178), three at 750; zero regressions.
+  - 22 blocked scenes: 19 recovered, 3 declined at preflight (148: beyond the 2.8 cm cap; 153, 164: deficit on another
+    arm part). No robot–fixture contact, no monitor stop.
+- **Reading the result:**
+  - Admission is not task success: 13 of the 19 admitted held-out scenes went no further.
+  - Retreat, planning and execution share one simulator; this is simulator consistency, not physical validation. The
+    recovery clause is simulator-specific and provisional. No physical safety validation and no native task completion.
+- **Future verification item:** registered retreat-to-extraction handover (a registered extraction after a registered
+  retreat, through the frozen `begin`) is untested.
+- **Verification:** freeze verified before and after the evaluation; `docs/f047/trace_manifest.json` pins 1,902 raw files,
+  all matching, with the F042–F046 manifests and freeze verifiers; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set:
+  625 passed, 3 skipped.
+- **Files:** `f047_worker.py`, `f047.py`, `f047_reg_worker.py`, `f047_bringup.py`, `f047_eval_worker.py`, `f047_eval.py`,
+  `docs/robot_agent_f047_findings.md`, `docs/f047/`.
+
 ## Session 2026-11-12: F046 — contact-aware manipulation, frozen paired evaluation (complete; no demonstrated held-out improvement)
 
 - **Scope:** extraction only, scratch simulation only (no registered episode, no placement, no native task success). All
