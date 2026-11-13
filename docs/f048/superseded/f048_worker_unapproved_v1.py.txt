@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""F048: registered retreat-to-extraction integration check (evaluation-only, uncommitted). NO placement, one attempt, no retry.
+
+  python f048_worker.py        JSON-lines protocol: init {seed}, <op> {config}, close      (robocasa env, Python 3.11)
+
+Imports the UNCHANGED F047 bring-up worker (and through it the unchanged F047 retreat, F046, F045, ...). Nothing is copied:
+  retreat      f047_worker.Retreat.retreat through f047_reg_worker.RegDyn (env.step, base mode)             - as in the F047 bring-up
+  planning     F045 grasp generation and F046 auto46 from the OBSERVED post-retreat state (kinematics and scratch rollouts)
+  extraction   the frozen pipeline that auto46 already runs (trial6 -> trial -> begin -> extraction_new -> finish), with the
+               backend switched to the registered environment by overriding begin(), exactly as f043_transfer_worker.py does.
+               The frozen monitored step, checks, checkpoints, stop and hold logic all run unchanged.
+
+Adapter (the only thing this file adds to the frozen execution path)
+  The frozen trial() refuses to run unless `int(env.timestep) == 0` ("reset_state_untouched"). After a registered retreat the
+  counter is not zero. With clock="relative" the frozen code sees the environment through SinceHandover, whose step counter
+  counts from the handover; the wrapper separately checks that the state is untouched between handover and the first extraction
+  step, and SinceHandover.step stops the run (frozen Stop -> frozen hold) when the TRUE counter reaches the frozen horizon, so
+  the total step limit, retreat included, is not loosened. With clock="absolute" the frozen check is left to fail as written.
+
+Ops
+  scratch_check   no environment step. Scratch retreat, settled state, then the frozen pipeline in scratch while the environment
+                  reports `fake_retreat_steps` elapsed steps, under clock "absolute" or "relative". Shows what the frozen check does.
+  integrate       ONE registered retreat, then planning from the observed state, then ONE registered extraction attempt.
+"""
+import hashlib
+import importlib.util
+import json
+import os
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+_spec = importlib.util.spec_from_file_location("f047_reg_worker", ROOT / "f047_reg_worker.py")
+R = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(R)
+W = R.W
+
+
+class SinceHandover:
+    """The environment as the frozen extraction code sees it: identical, except that `timestep` counts from the handover."""
+
+    def __init__(self, env, t0, stop_cls, horizon, fake_now=None):
+        object.__setattr__(self, "_e", env)
+        object.__setattr__(self, "_t0", int(t0))
+        object.__setattr__(self, "_stop", stop_cls)
+        object.__setattr__(self, "_horizon", horizon)
+        object.__setattr__(self, "_fake", fake_now)
+        object.__setattr__(self, "actions", [])
+
+    def _now(self):
+        return int(self._e.timestep) if self._fake is None else int(self._fake)
+
+    @property
+    def timestep(self):
+        return self._now() - self._t0
+
+    def step(self, a):
+        if self._horizon is not None and self._now() >= self._horizon:   # total steps (retreat included) against the frozen horizon
+            raise self._stop(f"horizon ({self._horizon} total steps including the retreat) reached")
+        if len(self.actions) < 5:
+            self.actions.append(np.asarray(a, float).tolist())
+        return self._e.step(a)
+
+    def __getattr__(self, k):
+        return getattr(self._e, k)
+
+    def __setattr__(self, k, v):
+        setattr(self._e, k, v)
+
+
+class Integ(R.Reg):
+    _registered = False
+    _proxy = None
+
+    def begin(self, dry):
+        return super().begin(False if self._registered else dry)
+
+    def trial6(self, c, stage, faults):
+        if self._proxy is None:
+            return super().trial6(c, stage, faults)
+        real, self.env = self.env, self._proxy                         # frozen code below sees the adapter (or, for clock="absolute", the true counter)
+        self._registered = bool(self._go_registered)
+        self._sha_at_trial = hashlib.sha256(self.d.qpos.tobytes()).hexdigest()
+        try:
+            return super().trial6(c, stage, faults)
+        finally:
+            self._registered, self.env = False, real
+
+    def _stop_and_horizon(self):
+        G_ = type(self).step.__globals__
+        return G_["Stop"], W.J6.P5["horizon_steps"]
+
+    def _plan_summary(self, a):
+        d = ((a.get("trial") or {}).get("dynamic")) or {}
+        ch = a.get("chosen") or {}
+        return {"outcome": a.get("outcome"), "stages": a.get("stages"), "n_grasps": a.get("n_grasps"), "plans": a.get("plans"), "rollouts": len(a.get("rollouts") or []),
+                "chosen_grasp": ch.get("grasp"), "chosen_plan": ch.get("plan"), "algorithm_preflight": ((a.get("trial") or {}).get("preflight") or {}).get("checks"),
+                "dynamic": {k: v for k, v in d.items() if k not in ("checkpoints",)}, "checkpoints": d.get("checkpoints"), "planning_s": a.get("planning_s"), "wall_s": a.get("wall_s")}
+
+    # ------------------------------------------------------------ pre-motion: what the frozen reset check does after a retreat (scratch only)
+    def scratch_check(self, cfg):
+        import mujoco
+        t_env0 = int(self.env.timestep)
+        res, _ = self.retreat({})                                      # scratch retreat (f047_worker, DynB); the environment is not stepped
+        out = {"seed": self.seed, "clock": cfg["clock"], "fake_retreat_steps": cfg["fake_retreat_steps"], "retreat": {k: res.get(k) for k in ("outcome", "steps", "observed_m", "final_arm_clear_m")}}
+        if res["outcome"] != "recovered":
+            return out, None
+        self.d.qpos[:], self.d.qvel[:] = self._settled[0], 0.0           # settled state in this scratch process only, as f047_worker.downstream does
+        mujoco.mj_forward(self.m, self.d)
+        gr = self.grasps(dict(W.J5.J["grasp_cfg"]))
+        gdir = Path(cfg["grasp_dir"])
+        (ROOT / gdir).mkdir(parents=True, exist_ok=True)
+        (ROOT / gdir / f"seed_{self.seed}.json").write_text(json.dumps(gr, default=float))
+        stop_cls, hz = self._stop_and_horizon()
+        fake = int(cfg["fake_retreat_steps"])                          # what env.timestep will read after a registered retreat
+        self._proxy = SinceHandover(self.env, fake if cfg["clock"] == "relative" else 0, stop_cls, None, fake_now=fake)
+        self._go_registered = False                                    # scratch execution
+        try:
+            a, tr = self.auto46({"grasp_dir": str(gdir)})
+        finally:
+            self._proxy = None
+        out.update({"extraction": self._plan_summary(a), "environment_stepped": int(self.env.timestep) != t_env0})
+        return out, tr
+
+    # ------------------------------------------------------------ the registered integration attempt
+    def integrate(self, cfg):
+        t0 = time.time()
+        env, d, m = self.env, self.d, self.m
+        out = {"seed": self.seed, "clock": cfg["clock"], "phases": {"retreat": None, "handover": None, "planning": None, "extraction": None}, "env_timestep": {"start": int(env.timestep)}}
+        if int(env.timestep) != 0:
+            out["outcome"] = "not_at_reset_nothing_run"
+            return out, None
+        p_reset = d.xpos[self.base_bid].copy()
+        # 1. registered retreat (frozen F047 through the F047 bring-up backend)
+        rt, tr_r = self._retreat_reg({})
+        out["phases"]["retreat"] = {k: rt.get(k) for k in ("outcome", "stop_reason", "steps", "move_steps", "commanded_m", "observed_m", "final_arm_clear_m", "final_clear_m", "min_clear_m", "peak", "contacts",
+                                                           "hold_drift_m", "final_lateral_m", "final_yaw_rad", "substep")}
+        out["phases"]["retreat"]["preflight"] = {k: rt["preflight"].get(k) for k in ("status", "reason", "dir_deg", "target_m", "reset_clear_m")}
+        out["env_timestep"]["after_retreat"] = int(env.timestep)
+        if rt["outcome"] != "recovered":
+            out["outcome"] = "retreat_not_recovered_no_extraction"
+            return out, {"retreat_trace": tr_r}
+        # 2. handover state (observed, nothing commanded)
+        cc = env.robots[0].composite_controller
+        ac, bc = cc.part_controllers["right"], cc.part_controllers["base"]
+        ids = [m.joint(n).id for n in W.BASE_JOINTS]
+        bq, bv = [int(m.jnt_qposadr[j]) for j in ids], [int(m.jnt_dofadr[j]) for j in ids]
+        tq = int(m.jnt_qposadr[m.joint("mobilebase0_joint_torso_height").id])
+        sha_h = hashlib.sha256(d.qpos.tobytes()).hexdigest()
+        q_arm_h, base_q_h, p_settled = d.qpos[self.qadr].copy(), d.qpos[bq].copy(), d.xpos[self.base_bid].copy()
+        Rb = d.xmat[self.base_bid].reshape(3, 3)
+        hv = {"settled_base_xy": p_settled[:2].tolist(), "base_displacement_from_reset_m": float(np.linalg.norm(p_settled[:2] - p_reset[:2])), "base_yaw_rad": float(np.arctan2(Rb[1, 0], Rb[0, 0])),
+              "base_qvel_abs_max": float(np.max(np.abs(d.qvel[bv]))), "arm_qvel_abs_max": float(np.max(np.abs(d.qvel[self.vadr]))), "arm_clear_m": self.arm_clear(d)[0],
+              "robot_contacts": self.contacts47(d), "finger_q": d.qpos[self.fq].tolist(), "torso_q": float(d.qpos[tq]),
+              "arm_goal_mode_before": ac._goal_update_mode, "arm_goal_pos_base_frame": np.array(ac.goal_pos).tolist(), "base_goal_qvel": np.array(bc.goal_qvel).tolist()}
+        # 3. plan from the observed state (kinematics and scratch rollouts only; the environment is not stepped)
+        gr = self.grasps(dict(W.J5.J["grasp_cfg"]))
+        gdir = Path(cfg["grasp_dir"])
+        (ROOT / gdir).mkdir(parents=True, exist_ok=True)
+        (ROOT / gdir / f"seed_{self.seed}.json").write_text(json.dumps(gr, default=float))
+        hv["grasps"] = {"blocked_at_reset": gr["blocked_at_reset"], "reset_arm_clear_m": gr["reset_arm_clear_m"], "funnel": gr["funnel"], "n_plausible": sum(g["retention_plausible"] for g in gr["grasps"])}
+        stop_cls, hz = self._stop_and_horizon()
+        t_h = int(env.timestep)
+        self._proxy = SinceHandover(env, t_h if cfg["clock"] == "relative" else 0, stop_cls, hz)
+        self._go_registered = True
+        # read-only substep sampler for the extraction (the frozen monitors themselves are per control step and unchanged)
+        samp = {"n": 0, "robot_fixture_substeps": 0, "pairs": {}, "base_dev_max_m": 0.0, "torso": [9.0, -9.0], "yaw_dev_max": 0.0}
+        tgt = set(self.obj_g["obj"])
+        orig = env._update_observables
+
+        def hook(*a_, **k_):
+            o = orig(*a_, **k_)
+            samp["n"] += 1
+            hit = False
+            for ct in d.contact[: d.ncon]:
+                g1, g2 = int(ct.geom1), int(ct.geom2)
+                if (g1 in self.robot) != (g2 in self.robot) and not (g1 in tgt or g2 in tgt):
+                    r_, o_ = (g1, g2) if g1 in self.robot else (g2, g1)
+                    key = f"{self.gname(r_)}~{self.gname(o_)}"
+                    samp["pairs"][key] = samp["pairs"].get(key, 0) + 1
+                    hit = True
+            samp["robot_fixture_substeps"] += int(hit)
+            samp["base_dev_max_m"] = max(samp["base_dev_max_m"], float(np.linalg.norm(d.qpos[bq[:2]] - base_q_h[:2])))
+            samp["yaw_dev_max"] = max(samp["yaw_dev_max"], float(abs(d.qpos[bq[2]] - base_q_h[2])))
+            samp["torso"] = [min(samp["torso"][0], float(d.qpos[tq])), max(samp["torso"][1], float(d.qpos[tq]))]
+            return o
+        env._update_observables = hook
+        try:
+            a, tr_x = self.auto46({"grasp_dir": str(gdir)})
+        finally:
+            env._update_observables = orig
+            proxy, self._proxy = self._proxy, None
+        ps = self._plan_summary(a)
+        hv.update({"state_unchanged_from_handover_to_first_extraction_step": getattr(self, "_sha_at_trial", None) == sha_h, "env_steps_during_planning": 0 if getattr(self, "_sha_at_trial", None) == sha_h else None,
+                   "base_drift_reference_xy": None if not hasattr(self, "base0") else np.asarray(self.base0)[:2].tolist(),
+                   "base_drift_reference_equals_settled_pose": bool(hasattr(self, "base0") and np.allclose(np.asarray(self.base0)[:2], p_settled[:2], atol=1e-9)),
+                   "first_extraction_actions": proxy.actions, "arm_goal_mode_after": ac._goal_update_mode})
+        if tr_x:
+            f = tr_x[0]
+            hv["first_extraction_step"] = {"phase": f["phase"], "t_env": f["t_env"], "arm_joint_change_rad": float(np.max(np.abs(np.array(f["q"]) - q_arm_h))), "base_drift_m": f["base_drift_m"],
+                                           "arm_clear_m": f["arm_clear_m"], "pos_err_m": f["pos_err_m"], "action_dpos": f["action_dpos"], "action_drot": f["action_drot"], "grip": f["grip"]}
+        out["phases"]["handover"] = hv
+        out["phases"]["planning"] = {k: ps[k] for k in ("outcome", "stages", "n_grasps", "plans", "rollouts", "chosen_grasp", "chosen_plan", "algorithm_preflight", "planning_s")}
+        dy = ps["dynamic"]
+        ext = {"executed_registered": bool(tr_x) and int(env.timestep) > t_h, "outcome": ps["outcome"], "dynamic": dy, "checkpoints": ps["checkpoints"], "substep": samp,
+               "extraction_steps": dy.get("steps"), "total_steps_with_retreat": None if dy.get("steps") is None else dy["steps"] + rt["steps"], "env_timestep_end": int(env.timestep)}
+        if tr_x:
+            ext["trace_summary"] = {"max_base_drift_m": max(t["base_drift_m"] for t in tr_x), "min_arm_clear_m": min(t["arm_clear_m"] for t in tr_x), "max_te_m": max(t["te_m"] for t in tr_x),
+                                    "max_pos_err_m": max(t["pos_err_m"] for t in tr_x), "max_rot_err_rad": max(t["rot_err_rad"] for t in tr_x), "robot_fixture_contact_steps": sum(bool(t["robot_fixture_contacts"]) for t in tr_x),
+                                    "min_joint_margin_rad": min(min(t["joint_margins"]) for t in tr_x), "phases": sorted({t["phase"] for t in tr_x}, key=[t["phase"] for t in tr_x].index)}
+        out["phases"]["extraction"] = ext
+        out["env_timestep"]["end"] = int(env.timestep)
+        out["outcome"] = ps["outcome"]
+        out["placement_attempted"], out["retry"], out["wall_s"] = False, False, round(time.time() - t0, 1)
+        return out, {"retreat_trace": tr_r, "extraction_trace": tr_x}
+
+
+def main():
+    proto = os.fdopen(os.dup(1), "w", buffering=1)
+    os.dup2(2, 1)
+    sys.stdout = sys.stderr
+    g = None
+    for line in sys.stdin:
+        req = json.loads(line)
+        try:
+            res = None
+            if req["op"] == "init":
+                g = Integ(req["seed"], "measuring_cup")
+            elif req["op"] == "close":
+                proto.write(json.dumps({"ok": True, "result": None}) + "\n")
+                break
+            elif req["op"] in ("scratch_check", "integrate"):
+                res, tr = getattr(g, req["op"])(req.get("config", {}))
+                if tr is not None and req.get("trace_path"):
+                    Path(req["trace_path"]).write_text(json.dumps(tr, default=float))
+            else:
+                raise ValueError(req["op"])
+            proto.write(json.dumps({"ok": True, "result": res}, default=float) + "\n")
+        except Exception:
+            proto.write(json.dumps({"ok": False, "error": traceback.format_exc()}) + "\n")
+    if g is not None:
+        g.env.close()
+
+
+if __name__ == "__main__":
+    main()

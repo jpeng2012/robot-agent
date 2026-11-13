@@ -1,5 +1,28 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-12: F048 — registered retreat-to-extraction integration (complete; accepted: registered simulator retreat-to-extraction integration verified)
+
+- **Scope:** verify that the frozen F047 retreat hands over to the frozen F046 extraction in the registered environment.
+  Development seed 36 only; extraction only; frozen F042–F047 files untouched; no threshold or monitor changed.
+- **Finding before motion:** the frozen extraction preflight requires the environment step counter to be zero, so it
+  refuses to run after a registered retreat. Scratch never showed this because it moves the base without stepping.
+- **Adapter (`f048_worker.py`):** the frozen code sees a step counter that counts from the handover; the frozen horizon
+  setter gets the remaining budget so the 1,050-step total includes the retreat; a gate before the first extraction action
+  requires the physical state to equal the planning snapshot and the base-drift reference to be the settled pose.
+- **Registered integration (one attempt):** retreat 93 steps, extraction 542, **635 total**; nine preflight checks and three
+  checkpoints passed; no contact (0 of 13,550 substeps), no monitor stop; base drift 0.05 mm; within one step and 0.1 mm of
+  the F047 scratch evidence.
+- **Post-retreat monitor stop (registered):** an injected tracking fault was caught by the unchanged frozen monitor; the
+  latched hold settled in 20 steps; no contact, retry, replanning or return to extraction.
+- **Total horizon during a latched hold (registered, total lowered to 121 for the test):** the frozen hold ended with its
+  own horizon exit; true counter exactly 121; reported separately from the monitor stop.
+- **Reading the result:** simulator-internal integration on one scene. Not physical safety validation, not native task
+  success, no placement. Hard stops and carried-phase stops after a retreat, and other scenes, are not exercised.
+- **Verification:** all runs registered before execution; frozen hashes checked before and after each;
+  `docs/f048/trace_manifest.json` pins 32 raw files, all matching, with the F047 manifest and the F044–F047 freeze
+  verifiers; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `f048_worker.py`, `f048.py`, `docs/robot_agent_f048_findings.md`, `docs/f048/`.
+
 ## Session 2026-11-12: F047 — base-retreat recovery for reset-blocked scenes (complete; accepted: demonstrated held-out scratch extraction improvement)
 
 - **Scope:** a bounded pre-manipulation base retreat for scenes blocked at reset by the 3 cm free-space arm rule (link 1

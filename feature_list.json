@@ -801,6 +801,26 @@
         "docs/robot_agent_f047_findings.md",
         "docs/f047/"
       ]
+    },
+    {
+      "id": "F048",
+      "title": "Registered retreat-to-extraction integration: frozen F047 retreat handed over to frozen F046 extraction in the registered environment through a relative-clock adapter with a state-integrity gate — accepted: registered simulator retreat-to-extraction integration verified",
+      "status": "complete",
+      "acceptance": [
+        "Lifecycle incompatibility found before motion: the frozen extraction preflight requires the environment step counter to be zero, which fails after a registered retreat; shown in scratch on development seed 36 (true counter: check fails, no extraction; counter from the handover: all nine checks pass, 543 steps as in the F047 evidence)",
+        "Adapter (f048_worker.py, frozen code neither edited nor copied): backend switch by overriding begin as in the frozen F043 transfer worker; step counter seen by the frozen code counts from the handover; the frozen horizon setter is given the remaining step budget so the 1,050-step total includes retreat and settle; a gate before the first extraction action requires the physical state to equal the planning snapshot and the base-drift reference to equal the observed settled pose",
+        "Registered integration (development seed 36, one attempt, approved registration): retreat 93 steps, extraction 542 steps, 635 total against the 1,050 horizon; all nine frozen preflight checks and all three extraction checkpoints passed; no robot-fixture contact per step or in 13,550 physics substeps; no monitor stop; base drift 0.05 mm against the 2 mm limit; within one step and 0.1 mm of the F047 scratch evidence",
+        "Post-retreat monitor stop (registered, seed 36, injected tracking fault at the monitor input): the unchanged frozen monitor stopped at transit step 20 and entered its latched hold, which settled in 20 monitored steps with 3.2 mm peak hand displacement; no contact, retry, replanning or return to extraction",
+        "Total horizon during a latched hold (registered, seed 36, total lowered to 121 as a test parameter): the frozen hold ended with its own horizon exit after 8 steps; true counter exactly 121; the monitor stop and the horizon termination are reported separately; the adapter's backstop guard did not fire"
+      ],
+      "verification": "Every run registered before execution with code hashes (docs/f048/registrations); frozen F042-F047 hashes checked against docs/f047/freeze_v1.json before and after each run; docs/f048/trace_manifest.json pins the 32 raw files, all matching at closeout together with the F047 manifest (1,902 files) and the F044-F047 freeze verifiers. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: accepted, registered simulator retreat-to-extraction integration verified. Not physical safety validation and not native RoboCasa task success: extraction only, no placement, one development scene, no held-out scene. Registered and scratch runs share one simulator model. Not exercised after a retreat: hard stops, stops while the cup is carried, any other scene. A horizon termination during a hold ends commands without bringing the arm to rest (frozen behaviour). The frozen planning preflight still compares predicted steps with the full 1,050 horizon, not the remaining budget.",
+      "artifacts": [
+        "f048_worker.py",
+        "f048.py",
+        "docs/robot_agent_f048_findings.md",
+        "docs/f048/"
+      ]
     }
   ],
   "backlog": [
@@ -888,7 +908,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F047 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F048 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -912,8 +932,9 @@
       "docs/robot_agent_f044_findings.md",
       "docs/robot_agent_f045_findings.md",
       "docs/robot_agent_f046_findings.md",
-      "docs/robot_agent_f047_findings.md"
+      "docs/robot_agent_f047_findings.md",
+      "docs/robot_agent_f048_findings.md"
     ],
-    "next_research_direction": "Nothing started. Open verification item from F047: registered retreat-to-extraction handover (a registered extraction following a registered base retreat, through the frozen begin) is untested. Remaining upstream feasibility on the F047 held-out block (80 scenes, F047 arm): 29 scenes with a grasp and approach but no extraction plan, 17 with no grasp or approach, 9 declined as predicted unstable, 3 retreat declines (one beyond the 2.8 cm planning cap, two with a clearance deficit on an arm part other than link 1). Also not started: out-of-sample validation of the F046 late pitched-carry slip mitigation; registered transfer and a native task attempt. No physical validation exists for any of F042-F047."
+    "next_research_direction": "Nothing started. The registered retreat-to-extraction handover is verified on one development scene (F048). Open after F048: a broader registered evaluation of retreat plus extraction has not been run; hard stops and carried-phase stops after a retreat are unverified in the registered environment. Remaining upstream feasibility on the F047 held-out block (80 scenes, F047 arm): 29 scenes with a grasp and approach but no extraction plan, 17 with no grasp or approach, 9 declined as predicted unstable, 3 retreat declines (one beyond the 2.8 cm planning cap, two with a clearance deficit on an arm part other than link 1). Also not started: out-of-sample validation of the F046 late pitched-carry slip mitigation; placement and a native task attempt after a retreat. No physical validation exists for any of F042-F048."
   }
 }

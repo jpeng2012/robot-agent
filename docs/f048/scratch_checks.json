@@ -1,0 +1,206 @@
+{
+ "note": "pre-motion scratch checks on development seed 36; the environment is never stepped",
+ "checks": {
+  "absolute_clock": {
+   "clock": "absolute",
+   "fake_retreat_steps": 93,
+   "fault": null,
+   "retreat": {
+    "outcome": "recovered",
+    "steps": 93,
+    "observed_m": 0.010541402943759161,
+    "final_arm_clear_m": 0.0359941834014551
+   },
+   "outcome": "preflight_failed_no_dynamics",
+   "algorithm_preflight": {
+    "reset_state_untouched": false,
+    "grasp_rebuilt_from_phase1_record": true,
+    "grasp_L1_L3_and_retention_plausible": true,
+    "swept_path_passes_checker": true,
+    "swept_path_matches_recorded_margins": true,
+    "carried_cup_clearance_at_least_monitor": true,
+    "ik_path_continuous": true,
+    "predicted_per_step_joint_motion_within_limit": true,
+    "predicted_steps_within_horizon": true
+   },
+   "steps": null,
+   "stop": null,
+   "hold": null,
+   "live_state_across_planning": null,
+   "environment_stepped": false,
+   "raw": {
+    "traces/f048/scratch_check/out_absolute.jsonl": "ead66327fe885437e231e7731481fbff5a4e6235489c000e598747cc9cd9dfa6"
+   }
+  },
+  "relative_clock": {
+   "clock": "relative",
+   "fake_retreat_steps": 93,
+   "fault": null,
+   "retreat": {
+    "outcome": "recovered",
+    "steps": 93,
+    "observed_m": 0.010541402943759161,
+    "final_arm_clear_m": 0.0359941834014551
+   },
+   "outcome": "dynamic_extraction_complete",
+   "algorithm_preflight": {
+    "reset_state_untouched": true,
+    "grasp_rebuilt_from_phase1_record": true,
+    "grasp_L1_L3_and_retention_plausible": true,
+    "swept_path_passes_checker": true,
+    "swept_path_matches_recorded_margins": true,
+    "carried_cup_clearance_at_least_monitor": true,
+    "ik_path_continuous": true,
+    "predicted_per_step_joint_motion_within_limit": true,
+    "predicted_steps_within_horizon": true
+   },
+   "steps": 543,
+   "stop": null,
+   "hold": null,
+   "live_state_across_planning": null,
+   "environment_stepped": false,
+   "raw": {
+    "traces/f048/scratch_check/out_relative.jsonl": "2a8ef5c96198c99bd19c6bf2c10405eea81d3bec9b2cf21d541216f2d5d2f599"
+   }
+  },
+  "relative_clock_with_gate": {
+   "clock": "relative",
+   "fake_retreat_steps": 93,
+   "fault": null,
+   "retreat": {
+    "outcome": "recovered",
+    "steps": 93,
+    "observed_m": 0.010541402943759161,
+    "final_arm_clear_m": 0.0359941834014551
+   },
+   "outcome": "dynamic_extraction_complete",
+   "algorithm_preflight": {
+    "reset_state_untouched": true,
+    "grasp_rebuilt_from_phase1_record": true,
+    "grasp_L1_L3_and_retention_plausible": true,
+    "swept_path_passes_checker": true,
+    "swept_path_matches_recorded_margins": true,
+    "carried_cup_clearance_at_least_monitor": true,
+    "ik_path_continuous": true,
+    "predicted_per_step_joint_motion_within_limit": true,
+    "predicted_steps_within_horizon": true
+   },
+   "steps": 543,
+   "stop": null,
+   "hold": null,
+   "live_state_across_planning": {
+    "true_env_timestep": 0,
+    "relative_env_timestep": 0,
+    "extraction_local_t": 0,
+    "physical_state_equal": {
+     "qpos": true,
+     "qvel": true,
+     "act": true,
+     "ctrl": true,
+     "time": true,
+     "mocap_pos": true,
+     "mocap_quat": true
+    },
+    "bookkeeping_equal": {
+     "qacc_warmstart": true
+    },
+    "base_drift_reference_xy": [
+     3.6125101062628833,
+     -0.9910004075611545
+    ],
+    "expected_settled_xy": [
+     3.6125101062628833,
+     -0.9910004075611545
+    ],
+    "base_drift_reference_equals_settled_pose": true,
+    "monitors_read_live_state": null,
+    "dry": true,
+    "true_counter_unchanged_since_handover": null
+   },
+   "environment_stepped": false,
+   "raw": {
+    "traces/f048/scratch_check_v2/out_relative.jsonl": "727e6e552a798b980697a0074545a26d8bd9104cc464ef53b2d63a31ef174c13"
+   }
+  },
+  "relative_clock_with_fault": {
+   "clock": "relative",
+   "fake_retreat_steps": 93,
+   "fault": [
+    "transit",
+    10,
+    "te_m",
+    0.05
+   ],
+   "retreat": {
+    "outcome": "recovered",
+    "steps": 93,
+    "observed_m": 0.010541402943759161,
+    "final_arm_clear_m": 0.0359941834014551
+   },
+   "outcome": "dynamic_stopped",
+   "algorithm_preflight": {
+    "reset_state_untouched": true,
+    "grasp_rebuilt_from_phase1_record": true,
+    "grasp_L1_L3_and_retention_plausible": true,
+    "swept_path_passes_checker": true,
+    "swept_path_matches_recorded_margins": true,
+    "carried_cup_clearance_at_least_monitor": true,
+    "ik_path_continuous": true,
+    "predicted_per_step_joint_motion_within_limit": true,
+    "predicted_steps_within_horizon": true
+   },
+   "steps": 40,
+   "stop": {
+    "reason": "tracking error > 0.03 m for 10 steps",
+    "phase": "transit",
+    "k": 19,
+    "t_env": 20
+   },
+   "hold": {
+    "class": "soft",
+    "invoked": true,
+    "steps": 20,
+    "stabilised": true,
+    "terminated": null,
+    "end": "hand and joints settled at the latched pose with no hard violation",
+    "max_disp_m": 0.002869304973298997,
+    "final_disp_m": 0.00025008395159877467,
+    "min_arm_clear_m": 0.036
+   },
+   "live_state_across_planning": {
+    "true_env_timestep": 0,
+    "relative_env_timestep": 0,
+    "extraction_local_t": 0,
+    "physical_state_equal": {
+     "qpos": true,
+     "qvel": true,
+     "act": true,
+     "ctrl": true,
+     "time": true,
+     "mocap_pos": true,
+     "mocap_quat": true
+    },
+    "bookkeeping_equal": {
+     "qacc_warmstart": true
+    },
+    "base_drift_reference_xy": [
+     3.6125101062628833,
+     -0.9910004075611545
+    ],
+    "expected_settled_xy": [
+     3.6125101062628833,
+     -0.9910004075611545
+    ],
+    "base_drift_reference_minus_settled_m": 0.0,
+    "base_drift_reference_equals_settled_pose": true,
+    "monitors_read_live_state": null,
+    "dry": true,
+    "true_counter_unchanged_since_handover": null
+   },
+   "environment_stepped": false,
+   "raw": {
+    "traces/f048/scratch_check_fault/out.jsonl": "9755c30abe7c82e61c8c589259eec78c631a6d82eea2b88472a6108b9aea065b"
+   }
+  }
+ }
+}
