@@ -1,0 +1,1837 @@
+{
+ "note": "F050 diagnosis, development seeds 0-79 only. Scene records are computed from the committed-manifest-pinned results in traces/f049/dev and the recorded development grasp files. The expanded-limit results were produced by expanded_limits_diagnostic.py.txt (frozen pipeline, config overrides only: use_search, max_grasps 60, max_rollouts 30, time_budget_s 2400, max_preflight 80) in the session scratchpad; only this compact copy is kept.",
+ "baseline": {
+  "f049_completed_within_1050": 38,
+  "unfinished": 42
+ },
+ "classification_counts": {
+  "no_valid_grasp_pose": 9,
+  "gripper_pose_exists_no_approach_route": 3,
+  "carried_object_clearance_infeasible": 10,
+  "skew_only_grasps": 10,
+  "aligned_grasp_no_extraction_path": 3,
+  "aligned_grasps_only_with_discontinuous_approach": 2,
+  "aligned_grasp_and_path_dynamically_rejected": 3,
+  "execution_monitor_stop": 1,
+  "retreat_declined": 1
+ },
+ "classification": {
+  "no_valid_grasp_pose": [
+   1,
+   3,
+   14,
+   19,
+   25,
+   26,
+   47,
+   67,
+   73
+  ],
+  "gripper_pose_exists_no_approach_route": [
+   28,
+   39,
+   77
+  ],
+  "carried_object_clearance_infeasible": [
+   6,
+   12,
+   23,
+   43,
+   44,
+   45,
+   49,
+   56,
+   66,
+   69
+  ],
+  "skew_only_grasps": [
+   2,
+   8,
+   13,
+   17,
+   30,
+   41,
+   42,
+   57,
+   63,
+   79
+  ],
+  "aligned_grasp_no_extraction_path": [
+   10,
+   11,
+   38
+  ],
+  "aligned_grasps_only_with_discontinuous_approach": [
+   34,
+   50
+  ],
+  "aligned_grasp_and_path_dynamically_rejected": [
+   33,
+   71,
+   78
+  ],
+  "execution_monitor_stop": [
+   40
+  ],
+  "retreat_declined": [
+   51
+  ]
+ },
+ "rollout_acceptance_by_skew_f049_dev_run": {
+  "<=1.5": {
+   "rollouts": 51,
+   "accepted": 36
+  },
+  "1.5-20": {
+   "rollouts": 22,
+   "accepted": 2
+  },
+  ">20": {
+   "rollouts": 31,
+   "accepted": 1
+  }
+ },
+ "expanded_limit_diagnostic": {
+  "scenes": {
+   "10": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 30,
+    "plans_template": 12,
+    "plans_searched": 3,
+    "rollouts": 14,
+    "accepted": 0,
+    "rollout_rejections": {
+     "skewed: grasp slip: cup moved 0.0052 m / 0.177 r": 1,
+     "skewed: grasp slip: cup moved 0.0090 m / 0.154 r": 2,
+     "skewed: grasp slip: cup moved 0.0049 m / 0.155 r": 1,
+     "skewed: grasp slip: cup moved 0.0102 m / 0.289 r": 1,
+     "skewed: grasp slip: cup moved 0.0049 m / 0.167 r": 1,
+     "skewed: grasp slip: cup moved 0.0056 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0056 m / 0.150 r": 1,
+     "skewed: grasp slip: cup moved 0.0076 m / 0.201 r": 1,
+     "skewed: grasp slip: cup moved 0.0105 m / 0.217 r": 1,
+     "skewed: grasp slip: cup moved 0.0052 m / 0.175 r": 1,
+     "skewed: grasp slip: cup moved 0.0097 m / 0.262 r": 1,
+     "skewed: grasp slip: cup moved 0.0040 m / 0.155 r": 1,
+     "skewed: grasp slip: cup moved 0.0099 m / 0.241 r": 1
+    },
+    "planning_s": 574.6
+   },
+   "13": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 11,
+    "plans_template": 4,
+    "plans_searched": 2,
+    "rollouts": 4,
+    "accepted": 0,
+    "rollout_rejections": {
+     "skewed: checkpoint grasp failed: ['cup_shift_dur": 2,
+     "skewed: grasp slip: cup moved 0.0047 m / 0.253 r": 1,
+     "skewed: clearance 0.0179 m < 0.018 (['robot0_lin": 1
+    },
+    "planning_s": 289.9
+   },
+   "33": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 13,
+    "plans_template": 3,
+    "plans_searched": 9,
+    "rollouts": 7,
+    "accepted": 0,
+    "rollout_rejections": {
+     "aligned: grasp slip: cup moved 0.0036 m / 0.151 r": 1,
+     "aligned: grasp slip: cup moved 0.0035 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0147 m / 0.394 r": 1,
+     "skewed: checkpoint grasp failed: ['cup_shift_dur": 1,
+     "skewed: grasp slip: cup moved 0.0029 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0038 m / 0.181 r": 1,
+     "skewed: clearance 0.0178 m < 0.018 (['gripper0_r": 1
+    },
+    "planning_s": 236.4
+   },
+   "38": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 35,
+    "plans_template": 27,
+    "plans_searched": 2,
+    "rollouts": 28,
+    "accepted": 0,
+    "rollout_rejections": {
+     "skewed: grasp slip: cup moved 0.0040 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0067 m / 0.156 r": 1,
+     "skewed: grasp slip: cup moved 0.0058 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0037 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0060 m / 0.181 r": 1,
+     "skewed: grasp slip: cup moved 0.0041 m / 0.154 r": 1,
+     "skewed: grasp slip: cup moved 0.0033 m / 0.150 r": 1,
+     "skewed: grasp slip: cup moved 0.0034 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0068 m / 0.230 r": 1,
+     "skewed: grasp slip: cup moved 0.0044 m / 0.166 r": 1,
+     "skewed: grasp slip: cup moved 0.0044 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0033 m / 0.155 r": 1,
+     "skewed: grasp slip: cup moved 0.0037 m / 0.163 r": 1,
+     "skewed: grasp slip: cup moved 0.0090 m / 0.155 r": 1,
+     "skewed: grasp slip: cup moved 0.0040 m / 0.153 r": 1,
+     "skewed: grasp slip: cup moved 0.0051 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0050 m / 0.153 r": 1,
+     "skewed: grasp slip: cup moved 0.0039 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0042 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0039 m / 0.151 r": 2,
+     "skewed: grasp slip: cup moved 0.0048 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0029 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0037 m / 0.153 r": 1,
+     "skewed: grasp slip: cup moved 0.0035 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0045 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0036 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0045 m / 0.150 r": 1
+    },
+    "planning_s": 833.8
+   },
+   "50": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 3,
+    "plans_template": 2,
+    "plans_searched": 1,
+    "rollouts": 2,
+    "accepted": 0,
+    "rollout_rejections": {
+     "skewed: grasp slip: cup moved 0.0050 m / 0.277 r": 1,
+     "skewed: checkpoint grasp failed: ['cup_shift_dur": 1
+    },
+    "planning_s": 74.3
+   },
+   "57": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 7,
+    "plans_template": 1,
+    "plans_searched": 5,
+    "rollouts": 6,
+    "accepted": 0,
+    "rollout_rejections": {
+     "skewed: grasp slip: cup moved 0.0027 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0026 m / 0.153 r": 1,
+     "skewed: pad contact lost for 3 steps (pads touch": 1,
+     "skewed: grasp slip: cup moved 0.0101 m / 0.088 r": 1,
+     "skewed: grasp slip: cup moved 0.0100 m / 0.105 r": 1,
+     "skewed: joint margin 0.0488 rad < 0.05 (robot0_j": 1
+    },
+    "planning_s": 155.3
+   },
+   "71": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 47,
+    "plans_template": 41,
+    "plans_searched": 4,
+    "rollouts": 30,
+    "accepted": 0,
+    "rollout_rejections": {
+     "aligned: grasp slip: cup moved 0.0034 m / 0.152 r": 2,
+     "aligned: grasp slip: cup moved 0.0032 m / 0.150 r": 1,
+     "aligned: grasp slip: cup moved 0.0034 m / 0.151 r": 1,
+     "aligned: grasp slip: cup moved 0.0034 m / 0.150 r": 1,
+     "skewed: grasp slip: cup moved 0.0029 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0034 m / 0.159 r": 1,
+     "skewed: grasp slip: cup moved 0.0034 m / 0.157 r": 2,
+     "skewed: orientation error > 0.1 rad for 5 steps": 1,
+     "skewed: grasp slip: cup moved 0.0100 m / 0.147 r": 1,
+     "skewed: checkpoint grasp failed: ['cup_shift_dur": 6,
+     "skewed: grasp slip: cup moved 0.0032 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0034 m / 0.160 r": 2,
+     "skewed: grasp slip: cup moved 0.0033 m / 0.156 r": 1,
+     "skewed: grasp slip: cup moved 0.0033 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0035 m / 0.160 r": 1,
+     "skewed: grasp slip: cup moved 0.0148 m / 0.475 r": 1,
+     "skewed: grasp slip: cup moved 0.0042 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0028 m / 0.155 r": 1,
+     "skewed: grasp slip: cup moved 0.0040 m / 0.177 r": 1,
+     "skewed: grasp slip: cup moved 0.0036 m / 0.163 r": 1,
+     "skewed: grasp slip: cup moved 0.0030 m / 0.158 r": 1,
+     "skewed: grasp slip: cup moved 0.0035 m / 0.161 r": 1
+    },
+    "planning_s": 1285.6
+   },
+   "78": {
+    "outcome": "predicted_unstable_not_attempted",
+    "grasps_planned": 36,
+    "plans_template": 10,
+    "plans_searched": 22,
+    "rollouts": 24,
+    "accepted": 0,
+    "rollout_rejections": {
+     "aligned: orientation error > 0.1 rad for 5 steps": 1,
+     "skewed: grasp slip: cup moved 0.0058 m / 0.151 r": 1,
+     "skewed: cup contact ['stack_4_main_group_2_top']": 8,
+     "skewed: grasp slip: cup moved 0.0030 m / 0.150 r": 1,
+     "skewed: grasp slip: cup moved 0.0063 m / 0.165 r": 2,
+     "skewed: grasp slip: cup moved 0.0037 m / 0.150 r": 1,
+     "skewed: grasp slip: cup moved 0.0032 m / 0.158 r": 1,
+     "skewed: grasp slip: cup moved 0.0028 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0020 m / 0.151 r": 1,
+     "skewed: grasp slip: cup moved 0.0054 m / 0.309 r": 1,
+     "skewed: grasp slip: cup moved 0.0029 m / 0.153 r": 1,
+     "skewed: grasp slip: cup moved 0.0033 m / 0.154 r": 1,
+     "skewed: grasp slip: cup moved 0.0030 m / 0.154 r": 1,
+     "skewed: grasp slip: cup moved 0.0030 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0034 m / 0.152 r": 1,
+     "skewed: grasp slip: cup moved 0.0052 m / 0.361 r": 1
+    },
+    "planning_s": 715.2
+   }
+  },
+  "total_rollouts": 115,
+  "total_accepted": 0,
+  "total_planning_s": 4165
+ },
+ "scenes": {
+  "1": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup012",
+   "cup_height_m": 0.0645,
+   "cup_under_counter_m": 0.1019,
+   "generation_funnel": {
+    "frames": 5428,
+    "float_grasp": 28,
+    "float_retreat": 0,
+    "arm_ik": 0,
+    "arm_clear": 0,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 5344,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/g2/seed_1.json",
+   "grasp_file_sha256": "0429fa79d19f914d9abfd83ef089a520c92862f484b70ffe656062e94623b386",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "2": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.124,
+   "generation_funnel": {
+    "frames": 7552,
+    "float_grasp": 46,
+    "float_retreat": 34,
+    "arm_ik": 32,
+    "arm_clear": 31,
+    "pre_grasp": 26,
+    "route": 1,
+    "closure": 1,
+    "retention_plausible": 1
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 7396,
+   "pool": 1,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 22.5,
+   "grasp_file": "traces/f045/g2/seed_2.json",
+   "grasp_file_sha256": "eccf6f752381e0d939fdd76ca6208948e1c28fba180b0f017533283668cf14cb",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 1,
+    "searched_plans": 1,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "3": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1003,
+   "cup_under_counter_m": 0.0726,
+   "generation_funnel": {
+    "frames": 7670,
+    "float_grasp": 35,
+    "float_retreat": 4,
+    "arm_ik": 0,
+    "arm_clear": 0,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 7196,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_3.json",
+   "grasp_file_sha256": "5789841bd8299407ec50fb591c5f7692a7ac2438de1dfd0103e31bdf3d7dfc5b",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "6": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1002,
+   "cup_under_counter_m": 0.0815,
+   "generation_funnel": {
+    "frames": 7552,
+    "float_grasp": 48,
+    "float_retreat": 30,
+    "arm_ik": 17,
+    "arm_clear": 17,
+    "pre_grasp": 15,
+    "route": 5,
+    "closure": 5,
+    "retention_plausible": 4
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6829,
+   "pool": 4,
+   "pool_aligned": 2,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 1,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/g2/seed_6.json",
+   "grasp_file_sha256": "4cc34a717880d571d68211ca226860604539e974c819b781986130201632a860",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "8": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup008",
+   "cup_height_m": 0.0576,
+   "cup_under_counter_m": 0.0744,
+   "generation_funnel": {
+    "frames": 4248,
+    "float_grasp": 122,
+    "float_retreat": 79,
+    "arm_ik": 63,
+    "arm_clear": 63,
+    "pre_grasp": 26,
+    "route": 6,
+    "closure": 6,
+    "retention_plausible": 6
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3899,
+   "pool": 6,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 12.7,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_8.json",
+   "grasp_file_sha256": "865f3028e8966339c51f3c71e450b4f653aebf8b4a0509e32f756a9910cfb2ea",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 1,
+    "searched_plans": 1,
+    "rollouts": 1
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "10": {
+   "class": "aligned_grasp_no_extraction_path",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup002",
+   "cup_height_m": 0.0726,
+   "cup_under_counter_m": 0.0995,
+   "generation_funnel": {
+    "frames": 3658,
+    "float_grasp": 220,
+    "float_retreat": 214,
+    "arm_ik": 180,
+    "arm_clear": 179,
+    "pre_grasp": 100,
+    "route": 33,
+    "closure": 33,
+    "retention_plausible": 33
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3196,
+   "pool": 33,
+   "pool_aligned": 3,
+   "pool_continuous_approach": 30,
+   "pool_aligned_continuous_approach": 3,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_10.json",
+   "grasp_file_sha256": "42a0aba7bb48afb7ae2381217a53d250db428e6f8d2c78608802463fb344610d",
+   "primary": {
+    "plans": 1,
+    "rollouts": 1
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 1,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "11": {
+   "class": "aligned_grasp_no_extraction_path",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup010",
+   "cup_height_m": 0.0621,
+   "cup_under_counter_m": 0.1138,
+   "generation_funnel": {
+    "frames": 6726,
+    "float_grasp": 61,
+    "float_retreat": 13,
+    "arm_ik": 13,
+    "arm_clear": 13,
+    "pre_grasp": 8,
+    "route": 2,
+    "closure": 2,
+    "retention_plausible": 2
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6569,
+   "pool": 2,
+   "pool_aligned": 2,
+   "pool_continuous_approach": 2,
+   "pool_aligned_continuous_approach": 2,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_11.json",
+   "grasp_file_sha256": "b80c105b4e250e10a4026a421a9111ba3101a5463baa51609ceddd05f8c3f675",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "12": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1003,
+   "cup_under_counter_m": 0.0966,
+   "generation_funnel": {
+    "frames": 7316,
+    "float_grasp": 14,
+    "float_retreat": 8,
+    "arm_ik": 5,
+    "arm_clear": 5,
+    "pre_grasp": 5,
+    "route": 4,
+    "closure": 4,
+    "retention_plausible": 4
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6685,
+   "pool": 4,
+   "pool_aligned": 3,
+   "pool_continuous_approach": 2,
+   "pool_aligned_continuous_approach": 2,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/g2/seed_12.json",
+   "grasp_file_sha256": "0ead75a8cbf2855af79b19f9e9572e546762dca07d7fa79a4445d20702210734",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "13": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.0681,
+   "generation_funnel": {
+    "frames": 7670,
+    "float_grasp": 74,
+    "float_retreat": 64,
+    "arm_ik": 52,
+    "arm_clear": 52,
+    "pre_grasp": 32,
+    "route": 15,
+    "closure": 15,
+    "retention_plausible": 15
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6573,
+   "pool": 15,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 11,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 12.2,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_13.json",
+   "grasp_file_sha256": "f27e114a5153316aaf32cad8b3fbb452272ad96fddc17117c80bf3ca8b5136a6",
+   "primary": {
+    "plans": 4,
+    "rollouts": 2
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 6,
+    "searched_plans": 2,
+    "rollouts": 2
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "14": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup007",
+   "cup_height_m": 0.0746,
+   "cup_under_counter_m": 0.0877,
+   "generation_funnel": {
+    "frames": 3304,
+    "float_grasp": 36,
+    "float_retreat": 6,
+    "arm_ik": 2,
+    "arm_clear": 2,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3200,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/g2/seed_14.json",
+   "grasp_file_sha256": "f2432f6cfe4d50d3c9bf8d9a92e798800ead2ee0a18719b81df0f612436742a4",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "17": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup012",
+   "cup_height_m": 0.0645,
+   "cup_under_counter_m": 0.1065,
+   "generation_funnel": {
+    "frames": 4838,
+    "float_grasp": 43,
+    "float_retreat": 21,
+    "arm_ik": 17,
+    "arm_clear": 17,
+    "pre_grasp": 11,
+    "route": 3,
+    "closure": 3,
+    "retention_plausible": 3
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 4681,
+   "pool": 3,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 24.4,
+   "grasp_file": "traces/f045/g2/seed_17.json",
+   "grasp_file_sha256": "63c71374fe5316f2f4f7d7a311c8c557c012208c6409ca9121336749fce167ae",
+   "primary": {
+    "plans": 1,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 1,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "19": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1002,
+   "cup_under_counter_m": 0.0789,
+   "generation_funnel": {
+    "frames": 7552,
+    "float_grasp": 2,
+    "float_retreat": 0,
+    "arm_ik": 0,
+    "arm_clear": 0,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6942,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/g2/seed_19.json",
+   "grasp_file_sha256": "01884d808186b8db6885c4d09deef5e72e8feaeb4cb1d5cd0547247047a9bd90",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "23": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup009",
+   "cup_height_m": 0.0953,
+   "cup_under_counter_m": 0.1162,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 30,
+    "float_retreat": 24,
+    "arm_ik": 20,
+    "arm_clear": 19,
+    "pre_grasp": 19,
+    "route": 13,
+    "closure": 13,
+    "retention_plausible": 12
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 2969,
+   "pool": 12,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 6,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 7.2,
+   "grasp_file": "traces/f045/g2/seed_23.json",
+   "grasp_file_sha256": "a4ed6ea73aa03bd12c0b0ed2cb58817dc26bec9d2885dd22b4d0f5ac2a4b9fc0",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "25": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup010",
+   "cup_height_m": 0.0622,
+   "cup_under_counter_m": 0.0927,
+   "generation_funnel": {
+    "frames": 6726,
+    "float_grasp": 84,
+    "float_retreat": 6,
+    "arm_ik": 1,
+    "arm_clear": 1,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6412,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/g2/seed_25.json",
+   "grasp_file_sha256": "38a129ef7b072e8a71ede9a1724ba34999d025e2c1df06350b84ad293ff05263",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "26": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup005",
+   "cup_height_m": 0.0519,
+   "cup_under_counter_m": 0.1134,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 0,
+    "float_retreat": 0,
+    "arm_ik": 0,
+    "arm_clear": 0,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 4006,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/g2/seed_26.json",
+   "grasp_file_sha256": "772c2fbdc22c34ebb8f242aaeef63ec41bffd6fff8a7dbd3abd3a57d82bf6ac9",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "28": {
+   "class": "gripper_pose_exists_no_approach_route",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup012",
+   "cup_height_m": 0.0645,
+   "cup_under_counter_m": 0.1139,
+   "generation_funnel": {
+    "frames": 4838,
+    "float_grasp": 14,
+    "float_retreat": 3,
+    "arm_ik": 3,
+    "arm_clear": 3,
+    "pre_grasp": 1,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 4759,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/g2/seed_28.json",
+   "grasp_file_sha256": "3b37188f1fc4c0e11d37368e68a489d0f58534259f08eb3835572a059d218e40",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "30": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup002",
+   "cup_height_m": 0.0725,
+   "cup_under_counter_m": 0.1126,
+   "generation_funnel": {
+    "frames": 3658,
+    "float_grasp": 61,
+    "float_retreat": 22,
+    "arm_ik": 18,
+    "arm_clear": 18,
+    "pre_grasp": 14,
+    "route": 1,
+    "closure": 1,
+    "retention_plausible": 1
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3532,
+   "pool": 1,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 39.1,
+   "grasp_file": "traces/f045/g2/seed_30.json",
+   "grasp_file_sha256": "6b8d7f5f783d8cad96f6a77653001837dd8528efeb7631d143052459a0ce0022",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "33": {
+   "class": "aligned_grasp_and_path_dynamically_rejected",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.0867,
+   "generation_funnel": {
+    "frames": 7670,
+    "float_grasp": 128,
+    "float_retreat": 99,
+    "arm_ik": 84,
+    "arm_clear": 83,
+    "pre_grasp": 65,
+    "route": 22,
+    "closure": 22,
+    "retention_plausible": 22
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 7343,
+   "pool": 22,
+   "pool_aligned": 4,
+   "pool_continuous_approach": 13,
+   "pool_aligned_continuous_approach": 3,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_33.json",
+   "grasp_file_sha256": "656a0d62a372e63377d9309f9fe266fa9bbc963ec305f718e572f1562ac77cb5",
+   "primary": {
+    "plans": 3,
+    "rollouts": 2
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 11,
+    "searched_plans": 8,
+    "rollouts": 4
+   },
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "34": {
+   "class": "aligned_grasps_only_with_discontinuous_approach",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup012",
+   "cup_height_m": 0.0645,
+   "cup_under_counter_m": 0.1098,
+   "generation_funnel": {
+    "frames": 5428,
+    "float_grasp": 69,
+    "float_retreat": 30,
+    "arm_ik": 24,
+    "arm_clear": 24,
+    "pre_grasp": 13,
+    "route": 5,
+    "closure": 5,
+    "retention_plausible": 5
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 5293,
+   "pool": 5,
+   "pool_aligned": 2,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/g2/seed_34.json",
+   "grasp_file_sha256": "2a3f15e78888e009e28eab0ff3488043bcdf57da47291b01952f1233c3239760",
+   "primary": {
+    "plans": 1,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 5,
+    "searched_plans": 4,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "38": {
+   "class": "aligned_grasp_no_extraction_path",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup007",
+   "cup_height_m": 0.0746,
+   "cup_under_counter_m": 0.1153,
+   "generation_funnel": {
+    "frames": 3658,
+    "float_grasp": 86,
+    "float_retreat": 81,
+    "arm_ik": 66,
+    "arm_clear": 66,
+    "pre_grasp": 65,
+    "route": 42,
+    "closure": 42,
+    "retention_plausible": 40
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3244,
+   "pool": 40,
+   "pool_aligned": 3,
+   "pool_continuous_approach": 35,
+   "pool_aligned_continuous_approach": 2,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/g2/seed_38.json",
+   "grasp_file_sha256": "a6e81d1fb53bf28a10bb1011865cea135cf5a3f7582168ce9acdc208a06569b8",
+   "primary": {
+    "plans": 8,
+    "rollouts": 8
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": true,
+   "stop": null
+  },
+  "39": {
+   "class": "gripper_pose_exists_no_approach_route",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.0424,
+   "generation_funnel": {
+    "frames": 7670,
+    "float_grasp": 75,
+    "float_retreat": 15,
+    "arm_ik": 10,
+    "arm_clear": 10,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6970,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_39.json",
+   "grasp_file_sha256": "ddb35f7b2d9adb5dcb6cd5d1796109ea97d8e401b397bdca5e3be34a827b1486",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "40": {
+   "class": "execution_monitor_stop",
+   "f049_outcome": "dynamic_stopped",
+   "cup_model": "MeasuringCup002",
+   "cup_height_m": 0.0726,
+   "cup_under_counter_m": 0.1199,
+   "generation_funnel": {
+    "frames": 3304,
+    "float_grasp": 118,
+    "float_retreat": 109,
+    "arm_ik": 81,
+    "arm_clear": 81,
+    "pre_grasp": 73,
+    "route": 58,
+    "closure": 58,
+    "retention_plausible": 58
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 2999,
+   "pool": 58,
+   "pool_aligned": 20,
+   "pool_continuous_approach": 25,
+   "pool_aligned_continuous_approach": 6,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f046/b45_grasps/seed_40.json",
+   "grasp_file_sha256": "a1f758ee8f9210cf3e222c185ef90a246112dba1925ff90d9c5dfb5a6e283ba4",
+   "primary": {
+    "plans": 9,
+    "rollouts": 1
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": {
+    "reason": "tracking error > 0.01 m for 5 steps",
+    "phase": "descend",
+    "k": 127
+   }
+  },
+  "41": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup008",
+   "cup_height_m": 0.0577,
+   "cup_under_counter_m": 0.0793,
+   "generation_funnel": {
+    "frames": 4248,
+    "float_grasp": 10,
+    "float_retreat": 6,
+    "arm_ik": 6,
+    "arm_clear": 6,
+    "pre_grasp": 3,
+    "route": 2,
+    "closure": 2,
+    "retention_plausible": 2
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3842,
+   "pool": 2,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 26.1,
+   "grasp_file": "traces/f046/b45_grasps/seed_41.json",
+   "grasp_file_sha256": "bd35b449d17aff48958f6f5b7fb88b0c66f6ad26ba3ba59973a72a4c643021d4",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 2,
+    "searched_plans": 2,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "42": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup005",
+   "cup_height_m": 0.0519,
+   "cup_under_counter_m": 0.1011,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 59,
+    "float_retreat": 34,
+    "arm_ik": 19,
+    "arm_clear": 17,
+    "pre_grasp": 11,
+    "route": 1,
+    "closure": 1,
+    "retention_plausible": 1
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 4184,
+   "pool": 1,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 17.8,
+   "grasp_file": "traces/f046/b45_grasps/seed_42.json",
+   "grasp_file_sha256": "af275e0a218d1154e288b4e7e892ca003f0a3079f7707c8ec2fb80c6d55f0991",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "43": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1002,
+   "cup_under_counter_m": 0.0791,
+   "generation_funnel": {
+    "frames": 7434,
+    "float_grasp": 25,
+    "float_retreat": 17,
+    "arm_ik": 10,
+    "arm_clear": 10,
+    "pre_grasp": 10,
+    "route": 3,
+    "closure": 3,
+    "retention_plausible": 2
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6343,
+   "pool": 2,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 2,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 7.9,
+   "grasp_file": "traces/f046/b45_grasps/seed_43.json",
+   "grasp_file_sha256": "0ef1b2ee3df8a8b714f45e8e99c7b2d848470ced0929c952f5c2419566f1e2ed",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "44": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup009",
+   "cup_height_m": 0.0943,
+   "cup_under_counter_m": 0.1154,
+   "generation_funnel": {
+    "frames": 4720,
+    "float_grasp": 136,
+    "float_retreat": 115,
+    "arm_ik": 115,
+    "arm_clear": 115,
+    "pre_grasp": 96,
+    "route": 53,
+    "closure": 53,
+    "retention_plausible": 37
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3495,
+   "pool": 37,
+   "pool_aligned": 21,
+   "pool_continuous_approach": 15,
+   "pool_aligned_continuous_approach": 6,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_44.json",
+   "grasp_file_sha256": "94afc49c56b36b4df0d16289786b06445f73a6efe5b55397a4e4c180f9fc15fa",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "45": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1002,
+   "cup_under_counter_m": 0.0747,
+   "generation_funnel": {
+    "frames": 7434,
+    "float_grasp": 44,
+    "float_retreat": 32,
+    "arm_ik": 25,
+    "arm_clear": 25,
+    "pre_grasp": 15,
+    "route": 8,
+    "closure": 8,
+    "retention_plausible": 4
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6361,
+   "pool": 4,
+   "pool_aligned": 1,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f046/b45_grasps/seed_45.json",
+   "grasp_file_sha256": "1926bb9a7c57d2864ae86166290bc22ae2f09a25beec7b170e9ad5789b88598f",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "47": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup005",
+   "cup_height_m": 0.0519,
+   "cup_under_counter_m": 0.1067,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 0,
+    "float_retreat": 0,
+    "arm_ik": 0,
+    "arm_clear": 0,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3988,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f046/b45_grasps/seed_47.json",
+   "grasp_file_sha256": "cae6a1817c037067a317315f2b5e6eb60c52ef6c5efd476ea2cebdcd87118325",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "49": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup009",
+   "cup_height_m": 0.0953,
+   "cup_under_counter_m": 0.113,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 119,
+    "float_retreat": 96,
+    "arm_ik": 81,
+    "arm_clear": 79,
+    "pre_grasp": 75,
+    "route": 59,
+    "closure": 59,
+    "retention_plausible": 50
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3031,
+   "pool": 50,
+   "pool_aligned": 26,
+   "pool_continuous_approach": 17,
+   "pool_aligned_continuous_approach": 3,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f046/b45_grasps/seed_49.json",
+   "grasp_file_sha256": "1852ae072d159922dc82a3103fe35be6208534764b031bd57bae1f6d9f36f340",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "50": {
+   "class": "aligned_grasps_only_with_discontinuous_approach",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.0527,
+   "generation_funnel": {
+    "frames": 7552,
+    "float_grasp": 106,
+    "float_retreat": 62,
+    "arm_ik": 50,
+    "arm_clear": 49,
+    "pre_grasp": 26,
+    "route": 14,
+    "closure": 14,
+    "retention_plausible": 14
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6921,
+   "pool": 14,
+   "pool_aligned": 3,
+   "pool_continuous_approach": 3,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f046/b45_grasps/seed_50.json",
+   "grasp_file_sha256": "135d8ae46dba2c75dd80e9368e469ba91b47adc08b473be06b06eedf7a2813a2",
+   "primary": {
+    "plans": 2,
+    "rollouts": 2
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 3,
+    "searched_plans": 1,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "51": {
+   "class": "retreat_declined",
+   "f049_outcome": "retreat_declined:fixed_part_gap_below_floor"
+  },
+  "56": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup009",
+   "cup_height_m": 0.0953,
+   "cup_under_counter_m": 0.1131,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 129,
+    "float_retreat": 107,
+    "arm_ik": 79,
+    "arm_clear": 79,
+    "pre_grasp": 39,
+    "route": 1,
+    "closure": 1,
+    "retention_plausible": 1
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3121,
+   "pool": 1,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 13.2,
+   "grasp_file": "traces/f046/b45_grasps/seed_56.json",
+   "grasp_file_sha256": "694a7c564f672e4327d7c55c0b4e7d381a52b4e1cb94b2a2c23605861fb26f74",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "57": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup010",
+   "cup_height_m": 0.0622,
+   "cup_under_counter_m": 0.0954,
+   "generation_funnel": {
+    "frames": 6726,
+    "float_grasp": 378,
+    "float_retreat": 306,
+    "arm_ik": 255,
+    "arm_clear": 255,
+    "pre_grasp": 146,
+    "route": 11,
+    "closure": 11,
+    "retention_plausible": 10
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6018,
+   "pool": 10,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 7,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 22.0,
+   "grasp_file": "traces/f046/b45_grasps/seed_57.json",
+   "grasp_file_sha256": "47e1564c80438a797b6364d035cc427fe3e491f2aca3464e2456dbd932938cd9",
+   "primary": {
+    "plans": 3,
+    "rollouts": 3
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 6,
+    "searched_plans": 5,
+    "rollouts": 5
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": true,
+   "stop": null
+  },
+  "63": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup010",
+   "cup_height_m": 0.0621,
+   "cup_under_counter_m": 0.0988,
+   "generation_funnel": {
+    "frames": 6726,
+    "float_grasp": 35,
+    "float_retreat": 21,
+    "arm_ik": 17,
+    "arm_clear": 15,
+    "pre_grasp": 12,
+    "route": 5,
+    "closure": 5,
+    "retention_plausible": 5
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 5868,
+   "pool": 5,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 1,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 14.8,
+   "grasp_file": "traces/f045/eval_v1_f045_grasps/seed_63.json",
+   "grasp_file_sha256": "4a4adcbfbc6c57c0609f5f488e31afe46e03e3b684f8844ec79b4906f418c873",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 1,
+    "searched_plans": 1,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "66": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup004",
+   "cup_height_m": 0.1002,
+   "cup_under_counter_m": 0.081,
+   "generation_funnel": {
+    "frames": 7552,
+    "float_grasp": 19,
+    "float_retreat": 9,
+    "arm_ik": 5,
+    "arm_clear": 5,
+    "pre_grasp": 4,
+    "route": 2,
+    "closure": 2,
+    "retention_plausible": 2
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 7095,
+   "pool": 2,
+   "pool_aligned": 2,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/eval_v1_f045_grasps/seed_66.json",
+   "grasp_file_sha256": "43b0f5f00a049770e94409dc1e9892ee46acb6c60fe33e32c35a952679ecd304",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "67": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.1152,
+   "generation_funnel": {
+    "frames": 7552,
+    "float_grasp": 0,
+    "float_retreat": 0,
+    "arm_ik": 0,
+    "arm_clear": 0,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 7373,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/eval_v1_f045_grasps/seed_67.json",
+   "grasp_file_sha256": "7cc6e606be0b1011a8195be3ccc6508600e2bae5279d4d049e9d21ceeae774f4",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "69": {
+   "class": "carried_object_clearance_infeasible",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup009",
+   "cup_height_m": 0.0953,
+   "cup_under_counter_m": 0.1126,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 92,
+    "float_retreat": 72,
+    "arm_ik": 50,
+    "arm_clear": 50,
+    "pre_grasp": 48,
+    "route": 30,
+    "closure": 30,
+    "retention_plausible": 30
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 2930,
+   "pool": 30,
+   "pool_aligned": 16,
+   "pool_continuous_approach": 15,
+   "pool_aligned_continuous_approach": 5,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/eval_v1_f045_grasps/seed_69.json",
+   "grasp_file_sha256": "55d37b5f3a8f6a4b913a6996767f426aafb0dbffd1e207905a1c96d95eea8135",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 0,
+    "searched_plans": 0,
+    "rollouts": 0
+   },
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "71": {
+   "class": "aligned_grasp_and_path_dynamically_rejected",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup003",
+   "cup_height_m": 0.0593,
+   "cup_under_counter_m": 0.0517,
+   "generation_funnel": {
+    "frames": 7670,
+    "float_grasp": 235,
+    "float_retreat": 210,
+    "arm_ik": 169,
+    "arm_clear": 166,
+    "pre_grasp": 153,
+    "route": 114,
+    "closure": 114,
+    "retention_plausible": 112
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 6747,
+   "pool": 112,
+   "pool_aligned": 28,
+   "pool_continuous_approach": 47,
+   "pool_aligned_continuous_approach": 5,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f045/eval_v1_f045_grasps/seed_71.json",
+   "grasp_file_sha256": "149cc1bdf17d63b83255210c22b97daedfba606fb3ed94aeff6fdbcddc43e4ab",
+   "primary": {
+    "plans": 12,
+    "rollouts": 8
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": true,
+   "stop": null
+  },
+  "73": {
+   "class": "no_valid_grasp_pose",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup005",
+   "cup_height_m": 0.0519,
+   "cup_under_counter_m": 0.0924,
+   "generation_funnel": {
+    "frames": 4366,
+    "float_grasp": 6,
+    "float_retreat": 6,
+    "arm_ik": 2,
+    "arm_clear": 2,
+    "pre_grasp": 0,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3966,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f045/eval_v1_f045_grasps/seed_73.json",
+   "grasp_file_sha256": "1d4150f11fbcd20a937e90b335b0cdd8ae00598e63898669c59fa7f38c21f51e",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "77": {
+   "class": "gripper_pose_exists_no_approach_route",
+   "f049_outcome": "no_grasp_or_approach",
+   "cup_model": "MeasuringCup008",
+   "cup_height_m": 0.0576,
+   "cup_under_counter_m": 0.0738,
+   "generation_funnel": {
+    "frames": 3658,
+    "float_grasp": 101,
+    "float_retreat": 73,
+    "arm_ik": 55,
+    "arm_clear": 55,
+    "pre_grasp": 18,
+    "route": 0,
+    "closure": 0,
+    "retention_plausible": 0
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3350,
+   "pool": 0,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 0,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": null,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_77.json",
+   "grasp_file_sha256": "2a632d11a7310a0329d26a4d9ac8b229de011cf69db452b60f2841a1a083709d",
+   "primary": {
+    "plans": null,
+    "rollouts": 0
+   },
+   "fallback_invoked": false,
+   "fallback": null,
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "78": {
+   "class": "aligned_grasp_and_path_dynamically_rejected",
+   "f049_outcome": "predicted_unstable_not_attempted",
+   "cup_model": "MeasuringCup012",
+   "cup_height_m": 0.0645,
+   "cup_under_counter_m": 0.117,
+   "generation_funnel": {
+    "frames": 5428,
+    "float_grasp": 158,
+    "float_retreat": 130,
+    "arm_ik": 125,
+    "arm_clear": 125,
+    "pre_grasp": 121,
+    "route": 72,
+    "closure": 72,
+    "retention_plausible": 72
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 5206,
+   "pool": 72,
+   "pool_aligned": 22,
+   "pool_continuous_approach": 36,
+   "pool_aligned_continuous_approach": 4,
+   "min_skew_deg": 0.0,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_78.json",
+   "grasp_file_sha256": "dec569825bae5954afa039161d5240a372cdefe24c602adfaf353fbc95a2200f",
+   "primary": {
+    "plans": 4,
+    "rollouts": 2
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 10,
+    "searched_plans": 7,
+    "rollouts": 5
+   },
+   "grasp_cap_binding": true,
+   "rollout_budget_reached": false,
+   "stop": null
+  },
+  "79": {
+   "class": "skew_only_grasps",
+   "f049_outcome": "no_extraction_plan",
+   "cup_model": "MeasuringCup007",
+   "cup_height_m": 0.0746,
+   "cup_under_counter_m": 0.1019,
+   "generation_funnel": {
+    "frames": 3658,
+    "float_grasp": 265,
+    "float_retreat": 255,
+    "arm_ik": 177,
+    "arm_clear": 177,
+    "pre_grasp": 47,
+    "route": 13,
+    "closure": 13,
+    "retention_plausible": 7
+   },
+   "poses_rejected_by_gripper_clearance_to_counter_or_cabinet_top": 3169,
+   "pool": 7,
+   "pool_aligned": 0,
+   "pool_continuous_approach": 6,
+   "pool_aligned_continuous_approach": 0,
+   "min_skew_deg": 12.4,
+   "grasp_file": "traces/f047/r3_downstream_grasps/seed_79.json",
+   "grasp_file_sha256": "92bffbe809ed8327b9d0c1f0e40aa8a608ae2d2a38887511aa89325201227b3d",
+   "primary": {
+    "plans": 0,
+    "rollouts": 0
+   },
+   "fallback_invoked": true,
+   "fallback": {
+    "plans": 4,
+    "searched_plans": 4,
+    "rollouts": 4
+   },
+   "grasp_cap_binding": false,
+   "rollout_budget_reached": false,
+   "stop": null
+  }
+ },
+ "frozen_reference": "docs/f049/freeze_v1.json",
+ "held_out_seeds_used": false,
+ "safety_contract_changes": "none; relaxing the 1.8 cm clearance rule was not approved"
+}

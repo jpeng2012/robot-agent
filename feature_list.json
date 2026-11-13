@@ -842,6 +842,24 @@
         "docs/robot_agent_f049_findings.md",
         "docs/f049/"
       ]
+    },
+    {
+      "id": "F050",
+      "title": "Grasp generation and extraction-aware grasp selection: diagnosis only — closed, no justified grasp-generation or ranking implementation under current constraints",
+      "status": "complete",
+      "acceptance": [
+        "Baseline (development seeds 0-79, frozen F049): 38/80 completed scratch extractions; 42/80 unfinished",
+        "Failure classification of the 42: 9 no valid grasp pose (counter overhang or unreachable), 3 gripper poses but no continuous approach route, 10 carried-object clearance infeasibility (tall cups under the 1.8 cm rule), 10 skew-only grasp pools (aligned poses blocked by the counter), 3 aligned grasp but no extraction path even with search, 2 aligned grasps only with a discontinuous approach, 3 aligned grasp and path rejected dynamically, 1 execution monitor stop, 1 retreat decline",
+        "Skew as a ranking signal: over the 104 rollouts of the F049 development run, grasps with skew <= 1.5 deg were accepted 36/51, 1.5-20 deg 2/22, above 20 deg 1/31; 35 of 38 completed extractions used an aligned grasp; skew stays a ranking signal, not a hard rejection, with the rollout filter deciding",
+        "Expanded-limit diagnostic (scratch, frozen pipeline, configuration overrides only: 60 grasps, 30 rollouts, path search for every grasp) on eight difficult development scenes (10, 13, 33, 38, 50, 57, 71, 78): 115 additional rollouts, 0 accepted, no scene recovered, about 69 minutes of planning compute",
+        "Estimates: candidate reranking or budget reallocation 0 (at most 1) scenes; expanded search of existing candidates 0 beyond F049; new approach generation 0-3 and denser grasp sampling 0-2, both untested and low confidence"
+      ],
+      "verification": "Diagnosis only: no implementation, no registered episode, no held-out seed (80-259) inspected or used. Scene records in docs/f050/diagnosis.json are computed from results pinned by docs/f049/trace_manifest.json and from the recorded development grasp files (hashes recorded per scene); the expanded-limit script is kept as docs/f050/expanded_limits_diagnostic.py.txt and its compact results in diagnosis.json. Frozen F042-F049 files verified unchanged against docs/f049/freeze_v1.json. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: closed, no justified grasp-generation or ranking implementation under current constraints. The 1.8 cm clearance rule and all other safety thresholds are unchanged; relaxing the clearance contract was not approved. Limits: development scenes only; the expanded-limit diagnostic is a single pass, not the F049 two-pass fallback; shared scratch simulator; no proof of universal geometric infeasibility (discrete pose sampling); no physical safety or native task-success validation. Unresolved opportunities, recorded separately and not started: approach generation; clearance-contract analysis; alternative manipulation strategies. Next engineering priority: integrated registered verification of hard stops and carried-phase stops after a retreat (open from F048).",
+      "artifacts": [
+        "docs/robot_agent_f050_findings.md",
+        "docs/f050/"
+      ]
     }
   ],
   "backlog": [
@@ -929,7 +947,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F049 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F050 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -955,8 +973,9 @@
       "docs/robot_agent_f046_findings.md",
       "docs/robot_agent_f047_findings.md",
       "docs/robot_agent_f048_findings.md",
-      "docs/robot_agent_f049_findings.md"
+      "docs/robot_agent_f049_findings.md",
+      "docs/robot_agent_f050_findings.md"
     ],
-    "next_research_direction": "Nothing started. Next investigation priority after F049: grasp generation and extraction-aware grasp selection. On the F049 held-out block (80 scenes, F049 arm) 15 scenes are still declined as predicted unstable, 13 have no extraction plan and 16 have no grasp or approach; on development 11 planning failures have no stable grasp at all and 10 are infeasible under the 1.8 cm carried-cup rule. Remaining optimisation opportunity: fallback planning latency (median 82 s, maximum 642 s per invocation, mostly spent on searches that yield no accepted plan). Still open from F048: a broader registered evaluation of retreat plus extraction, hard stops and carried-phase stops after a retreat. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F049."
+    "next_research_direction": "Nothing started. Next engineering priority: integrated registered verification of hard stops and carried-phase stops after an F047 retreat (open from F048), then a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F050."
   }
 }

@@ -1,5 +1,30 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-13: F050 — grasp generation and extraction-aware grasp selection (diagnosis complete; closed — no justified implementation under current constraints)
+
+- **Scope:** diagnosis only, development seeds 0–79, scratch only. Nothing implemented; frozen F042–F049 untouched; no
+  held-out seed inspected; no safety threshold changed.
+- **Baseline:** frozen F049 completes 38/80 on development; 42 remain.
+- **Classification of the 42:** 9 no valid grasp pose; 3 gripper poses but no continuous approach; 10 tall cups infeasible
+  under the 1.8 cm carried-cup rule; 10 skew-only pools; 3 aligned grasp but no path; 2 aligned grasps only with a
+  discontinuous approach; 3 dynamically rejected; 1 execution monitor stop; 1 retreat decline.
+- **Skew:** aligned grasps were accepted by the rollout filter 36/51; skewed ones 3/53. A useful ranking signal, not a hard
+  rejection; the rollout filter already decides.
+- **Expanded-limit diagnostic:** eight difficult scenes with 60 grasps, 30 rollouts and search for every grasp: 115
+  rollouts, 0 accepted, no scene recovered, about 69 minutes of planning compute.
+- **Conclusion:** no demonstrated gain from reranking, larger budgets or wider search of existing grasps; new approach or
+  grasp generation has an uncertain, likely small benefit (0–3 and 0–2 scenes, untested).
+- **Safety contract:** the 1.8 cm clearance rule is unchanged; relaxing it was not approved.
+- **Limits:** development only; single-pass diagnostic; shared scratch simulator; no proof of universal geometric
+  infeasibility; no physical or native task-success validation.
+- **Unresolved opportunities (not started):** approach generation; clearance-contract analysis; alternative manipulation
+  strategies.
+- **Next engineering priority:** integrated registered verification of hard stops and carried-phase stops after a retreat
+  (open from F048).
+- **Verification:** frozen F042–F049 unchanged against `docs/f049/freeze_v1.json`; F049 manifest intact; `pytest -q` with
+  `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `docs/robot_agent_f050_findings.md`, `docs/f050/`.
+
 ## Session 2026-11-13: F049 — conditional lattice-search fallback (complete; accepted: demonstrated held-out scratch extraction improvement)
 
 - **Scope:** a second extraction-planning pass using the existing, default-off lattice search, only when the frozen primary

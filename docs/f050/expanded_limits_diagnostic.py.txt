@@ -1,0 +1,19 @@
+# F050 diagnosis (expanded candidate and rollout limits by config only) (scratch only, development seeds, nothing registered, nothing written to the repo):
+# the UNCHANGED frozen F046 pipeline with its existing, default-off lattice path search enabled (config flag only).
+import importlib.util, sys, json, time, numpy as np, mujoco
+ROOT='/home/jonathan/workspace/robot_policy/robot-agent'
+sp=importlib.util.spec_from_file_location('w',ROOT+'/f047_worker.py'); W=importlib.util.module_from_spec(sp); sp.loader.exec_module(W)
+seed=int(sys.argv[1]); out=sys.argv[2]; B=[3,4,5,8,10,11,13,22,27,33,36,39,44,51,54,58,65,77,78,79]
+g=W.Retreat(seed,'measuring_cup'); res={'seed':seed}
+if seed in B:
+    r,_=g.retreat({}); res['retreat']=r['outcome']
+    g.d.qpos[:],g.d.qvel[:]=g._settled[0],0.0; mujoco.mj_forward(g.m,g.d)      # settled state in this scratch process only
+    gd='traces/f047/r3_downstream_grasps'
+else:
+    gd='traces/f045/g2' if seed<40 else 'traces/f046/b45_grasps' if seed<60 else 'traces/f045/eval_v1_f045_grasps'
+t0=time.time(); a,tr=g.auto46({'grasp_dir':gd,'use_search':True,'max_grasps':60,'max_rollouts':30,'time_budget_s':2400,'max_preflight':80})
+d=((a.get('trial') or {}).get('dynamic')) or {}
+res.update({'outcome':a.get('outcome'),'stages':a.get('stages'),'plans':a.get('plans'),'preflight_tried':a.get('preflight_tried'),'rollouts':a.get('rollouts'),'chosen':None if not a.get('chosen') else {'grasp':{k:a['chosen']['grasp'][k] for k in ('tilt_deg','azimuth_deg','depth_m','kind')},'plan':{k:a['chosen']['plan'].get(k) for k in ('kind','margin_m','path_m','segments','peak_pitch_deg','joint_margin_level_rad')}},
+ 'search':[[e[0],e[1],e[2],e[3],None if e[5] is None else e[5].get('kind'),{k:{kk:vv for kk,vv in v.items() if kk in ('family_accepted','search','why','nodes','found')} for k,v in e[6].items()} if len(e)>6 and isinstance(e[6],dict) else None] for e in a.get('search',[]) if len(e)>5],
+ 'dynamic':{k:d.get(k) for k in ('steps','stop','grasp_established','extraction_complete','max_grasp_drift_rad','max_grasp_drift_m','min_arm_clear_m','min_carried_cup_clear_m','max_te_mm','min_joint_margin_rad','robot_fixture_contact_steps','pads_lost_steps_while_carried')},'planning_s':a.get('planning_s'),'wall_s':round(time.time()-t0,1)})
+json.dump(res,open(out,'w'),indent=1,default=float)
