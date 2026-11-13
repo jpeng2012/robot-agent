@@ -881,6 +881,29 @@
         "f051_worker.py",
         "f051.py"
       ]
+    },
+    {
+      "id": "F052",
+      "title": "Experimental achieved-pose protective hold after a hard stop: accepted — simulator-verified protective-hold improvement for the tested transit and carried hard-stop conditions",
+      "status": "complete",
+      "acceptance": [
+        "Scratch (development seed 36, one run per case): from the bit-identical hard-stop boundary, maximum hazard-directed hand travel 16.65 mm passive against 2.96 mm with the hold (T1 transit) and 2.92 mm against 0.54 mm (T3 carried); no contact, cup loss, torque saturation or monitor violation",
+        "Registered (development seed 36, after the F047 retreat and F048 handover, one attempt per case, registered before execution): maximum hazard-directed hand travel 3.23 mm (T1) and 0.58 mm (T3) against the F051 registered passive reference of 16.9 mm and 3.0 mm; about 81% less in both cases",
+        "Zero observed robot-fixture contacts, clearance violations, cup losses or actuator saturation; cup retained in T3 with both pads on for all 1,500 substeps",
+        "Registered T1 and T3 reached stopped_and_settled: frozen hold-settle criteria at hold step 20 in both; strict diagnostic criterion (all arm joint speeds below 0.001 rad/s for five consecutive control steps) at hold step 20 (T1) and 30 (T3)",
+        "Original hard-stop reason and class preserved in the frozen summary; hold commands recorded separately and flagged experimental; hold actions had zero base and torso elements, arm mode and unchanged gripper command (20 of 20, 30 of 30); true total horizon of 1,050 steps respected; no retry, replanning, resumption or placement",
+        "Scratch and registered hold agree: peak deceleration, joint acceleration and torque within about 3% (peak torque 40% and 52% of limit; hold-onset torque step 13.7 Nm and 5.4 Nm in one 2 ms substep)"
+      ],
+      "verification": "Frozen F042-F051 files (40) verified against docs/f049/freeze_v1.json and the F051 manifest before each registration, after each set of runs and at closeout; F048, F049 and F051 trace manifests intact; workers and clients equal their registration hashes. docs/f052/trace_manifest.json pins all 26 raw files under traces/f052. No held-out seed used. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: accepted within the tested simulator scope. Not a general physical safety certification and not an authorization for hardware deployment. The protective hold is experimental (wrappers f052_worker.py and f052_reg_worker.py only) and is not a general replacement for the frozen hard-stop behaviour; the frozen safety contract, monitors and thresholds are unchanged. Terminal semantics: the frozen summary's 'no further command issued' describes the frozen code only, not the wrapper's hold actions; hold_settle_check_passed (frozen criteria), stopped_and_settled (frozen and strict criteria both met) and stopped_unsettled are distinct. A provisional simulator-only protective-stop contract is documented in the findings. Unresolved safety work: (1) a policy for secondary safety violations during a protective hold (they are recorded, the hold continues; path untested); (2) stop verification against a real obstacle (only injected monitor values were tested). Further limits: sharp hold-onset torque step (up to 13.7 Nm in one 2 ms substep); faster motion and heavier payloads untested; seed 36 and two hard-stop phases only; scratch and registered execution share the simulator model; no physical safety validation, placement or native task success. Disclosed: scratch harness check at reset; non-moving registered preflight (first call failed on a missing binding before anything ran); the registered hold ran until the strict criterion was met whereas the scratch hold ended at the frozen settle point.",
+      "artifacts": [
+        "docs/robot_agent_f052_findings.md",
+        "docs/f052/",
+        "f052_worker.py",
+        "f052.py",
+        "f052_reg_worker.py",
+        "f052_reg.py"
+      ]
     }
   ],
   "backlog": [
@@ -968,7 +991,7 @@
   "meta": {
     "last_updated": "2026-11-13",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F051 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F052 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -996,8 +1019,9 @@
       "docs/robot_agent_f048_findings.md",
       "docs/robot_agent_f049_findings.md",
       "docs/robot_agent_f050_findings.md",
-      "docs/robot_agent_f051_findings.md"
+      "docs/robot_agent_f051_findings.md",
+      "docs/robot_agent_f052_findings.md"
     ],
-    "next_research_direction": "Nothing started. Next engineering priority: protective-stop controller verification. F051 confirmed a simulator safety limitation: frozen hard stops terminate commands with the arm still moving (16.9 mm residual hand travel in transit, 3.0 mm carrying the cup on seed 36) and do not verify a settled terminal state. A protective stop changes the safety contract and needs approval. After that: a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F051."
+    "next_research_direction": "Nothing started. F051 confirmed that frozen hard stops terminate commands with the arm still moving; F052 verified in the simulator (seed 36, transit and carried clearance stops) that an experimental achieved-pose protective hold cuts hazard-directed hand travel by about 81% and reaches a verified settled state. The hold is experimental, not a general replacement for the frozen hard-stop behaviour, and the frozen safety contract is unchanged. Unresolved safety work, not approved: (a) a policy for secondary safety violations during a protective hold; (b) stop verification against a real obstacle (a physical clearance or contact violation, not an injected monitor value); also untested: other hard-stop types and phases, faster motion, heavier payloads, more scenes. After that: a broader registered evaluation of retreat plus extraction. Grasp-related development is stopped after F050 (no gain measured from reranking, larger budgets or wider search of existing grasps). Unresolved opportunities, not approved: (1) approach generation for aligned grasps removed by the approach-continuity filter and for scenes with gripper poses but no route (estimated 0-3 development scenes, untested); (2) clearance-contract analysis of the 1.8 cm rule against the counter, on which 29 of the 42 unfinished development scenes hinge — a safety decision; (3) alternative manipulation strategies for cups under the overhang and tall cups. Remaining optimisation opportunity: F049 fallback planning latency. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F052."
   }
 }

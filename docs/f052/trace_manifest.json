@@ -1,0 +1,132 @@
+{
+ "note": "F052 trace manifest. Raw traces are gitignored; every raw file under traces/f052 is pinned here.",
+ "scripts_sha256": {
+  "f052_worker.py": "b0f3e53444f8b07f3facecb8523f3c3bf79344cebc6f12aae0027b1f53fb3ae7",
+  "f052.py": "a5dc7fbbf57a7a803ab7653a0679ba533f86c78378a19acf1bec2c92e26e5f76",
+  "f052_reg_worker.py": "8f3fe6343a8256fe5440b421dad576e97a4a4d5f2f43a2c19d74f646a6b66fdf",
+  "f052_reg.py": "7df5ade585aa7a49eeae9fa8430ebe521ca848abb00e160b43e3f3cbcbe04857"
+ },
+ "registration_checks": {
+  "scratch_worker_equals_scratch_registration": true,
+  "scratch_client_equals_scratch_registration": true,
+  "registered_worker_equals_registered_registration": true,
+  "registered_client_equals_registered_registration": true,
+  "scratch_files_and_results_equal_registered_registration": true
+ },
+ "registrations": {
+  "scratch": {
+   "file": "traces/f052/registration.json",
+   "sha256": "2f4d5b111afd210a44e796ad8a72dce3b6a716953c73184cc1db95283619fad6",
+   "registered_at": "2026-11-13T07:24:57-08:00",
+   "git_head": "fa34bc5c7912851c1b336488e7fcea2dbe782808"
+  },
+  "registered": {
+   "file": "traces/f052/reg_registration.json",
+   "sha256": "2cfe68b840745619b453fd1ac7acd6ff1c4d50312cf231c3b10375489fec65b3",
+   "registered_at": "2026-11-13T07:47:38-08:00",
+   "git_head": "fa34bc5c7912851c1b336488e7fcea2dbe782808"
+  }
+ },
+ "frozen_f042_f051_sha256": {
+  "f043_auto_worker.py": "c9e5ea2a9e02e530e0f705d6179aacac914e7b3be0f232bd5f319a7df6a25e79",
+  "f043_frozen.py": "5580a5ae3ef8b29de96e224127649ca0510f4b85205f6c6d6c9d34a2ef5d7f51",
+  "f043_p6_worker.py": "e7d04636ef2c1205add8727100c11e64922be42b5e2f3bba581af775b54478ed",
+  "f043_p5_worker.py": "6195540559390e048174f935c9422541afe2eb5c0a4438a19cb2b40c69a53104",
+  "f043_p4_worker.py": "cc89c2ea78c17d0af39f545f6523b3d93567e1a69e24844c13b3fdab7060686a",
+  "f043_p3_worker.py": "d6e16d0e9e88175812ca5036f8aba657f75b622ec42f12a6fea62dc03f6f0c3b",
+  "f043_p2_worker.py": "be41b6ac79ea2275c98c2440982ed1f596e41a282928d336c3408a5347164495",
+  "f043_p1_worker.py": "f960698877ce23f6e274b8028ea1c463e70ac8b09cc52c98e097e2962fa09bcf",
+  "f042_e2_worker.py": "338e6847107f212bb844cd9949548e5c845a02fe8905fd5ba284a6005fd80d24",
+  "f042_e2p0_worker.py": "7889b0749e9075a4c29136c19b56601bf9b656ba2a995728bc53bfaba920b2cc",
+  "f042_e1e_worker.py": "f01ea51e2db8a67a0e52c286320e45663350f809e4bc96cfc8c98bd7e89c98c9",
+  "f042_e1d_worker.py": "334eb3055b739a86da894d8237e22b7bc92c454f4a548ebbab8957f57ce842d3",
+  "f042_e1c_worker.py": "91477cb85133e438206a4b826053678eb136c1253c0b003c7fa4e338ae3a60ff",
+  "f042_e1b_worker.py": "045b940ffdde52f241c30aff9a5baa1c724dfa953f565d8b2ad1725bb29a0b8c",
+  "f042_e1a_worker.py": "6040311b993942591736532aa145fe073bcb325b18a7c8089828f269f0b9e165",
+  "f042_e0d_worker.py": "d02cdd72bdb71dffaabd574eb2d32235905e7b01cb157302625b58d91ea02969",
+  "f042_gate_worker.py": "f91dfffda87e77b01a93deeb7f1725b4a2284dac4ad6b69941fae3a6c37a1295",
+  "f041_drawer_worker_v2.py": "0b6fb0799e2e63c79b9d298ab199d0258f7c0b2f3102ea995c2fa5f6a68e4bd6",
+  "f044_worker.py": "cd7764f5e023d61a258ed2a41173ccf92b522cade3bd6c0d80381acc4e250c6e",
+  "f044.py": "bd07e3e9718dd08ba8e1e3bf5fbaf720aaafac1b04b9e89d67f071b5ddb92003",
+  "f044_eval.py": "0b6ef6e06e88654836c2ca4770ef830fba21b152026949ab72e86cdc3d65dcd2",
+  "f045_worker.py": "2d8085d51776befc4d605fe435434312355750c7889970b5a2775369e2aa7638",
+  "f045.py": "b53d509517a526cf908495e9beabdf1c0bb5e57dcf8ce9c09d1bf404f8db006f",
+  "f045_eval.py": "7c5258d152e8e2b2003cd05f7c6b11beafb1ff02c1e82b25e6cc4676796be6b5",
+  "f046_worker.py": "6562f4a72cee6b11ec65b83927311ff853a50e6e21b07bd7a0a8f3bc3f431657",
+  "f046.py": "82ae7d007606c850cebe66e00d487d1d6386ca756b6938043de4800c9c486787",
+  "f046_eval.py": "89ec434f0e8563a0d7cae48c1976d9e0ec3739f2433b6df4a421b262a02efcb3",
+  "f047_worker.py": "efd01cfc01964600c15feacc66b1cefe09bd693d59a80218b59f80023de16faf",
+  "f047.py": "236aababb385950d72521eeee4a5007d251b8d77c70c4051e19867171adacf94",
+  "f047_reg_worker.py": "c6aa021f92b3f77f2727420c1f8e3acd613eaa829d9afd852ea81aab24ebe4d8",
+  "f047_bringup.py": "131394d61ff0fa9a4eaebf81dbdbcd7372b93514ea2a74bb4e201e8a1f2d71de",
+  "f047_eval_worker.py": "fa735e3545e7d9f061353701db1e6e216b86fd7665483fd7429830b089161a10",
+  "f047_eval.py": "6c50b5939a7072d8ff6135be16a19b587fa557cefd227a28e1e51fd690bb3360",
+  "f048_worker.py": "749c42893004fdcc0873c22d39c171160907b2a31e6c31dbf875829a4bd53a6d",
+  "f048.py": "43e54eecb55bdae22cb64d104165a98cec85dd201b3c86df3efe0650ad5aa569",
+  "f049_worker.py": "918996603145ed51af4a09c5d52f5ea8fbcbd70aca0238a577dadc6e249e707a",
+  "f049.py": "10dffbf60ff1396fcfd9334bad271594b86b989ff55d43da371a35f0a5a58e2d",
+  "f049_eval.py": "bf4d7557d00ea369a219b098547dc79f026a9b2b00414b5d94a076ae4cee12d3",
+  "f051_worker.py": "6a21b118d054c042cedf0fa6d3dd76da6e4955d170289aeeb36f3916199de63a",
+  "f051.py": "bdd5483e3b18da3adc71a6770da0ec8b6064b5d82d483db14588afa109369eb6"
+ },
+ "frozen_reference": "docs/f049/freeze_v1.json (38 files) and docs/f051/trace_manifest.json scripts (2 files); verified before each registration, after each set of runs and at closeout",
+ "simulator_sources": {
+  "robocasa": "3443cdf3dd20f9ae8ed41adba442059b506891d0",
+  "robosuite": "5ce6643f3092639d08f7b0f90ed1c6a84f50552c"
+ },
+ "packages": "docs/f047/pip_freeze.txt (unchanged environment)",
+ "provenance": {
+  "scratch_harness_check": "traces/f052/harness_check.jsonl: both branches exercised for 25 periods at the reset state in scratch, with no stop case, before the scratch registration; not one of the runs",
+  "scratch_runs": "traces/f052/tests: two scratch runs (T1, T3), one each; both strategies (A passive, B hold) from the same stop boundary; per-substep series in the trace files",
+  "registered_preflight": "traces/f052/reg_preflight.jsonl: non-moving; the substep sampler called once at the reset state, live state bit-identical before and after. A first call failed on a missing binding (mj_copyData) before anything ran and its output was overwritten by the rerun",
+  "registered_runs": "traces/f052/reg_tests: two registered tests (T1, T3), one attempt each, after the registered registration; per-substep series in the trace files",
+  "f051_passive_reference": "docs/f051/results/T1_hard_stop_transit.json and T3_hard_stop_carried.json (pinned by docs/f051/trace_manifest.json)"
+ },
+ "docs_sha256": {
+  "docs/f052/checks/registered_preflight.jsonl": "8c2a871a17c6c62e61742f7a10a6e1fb5bc88c5f862677b4d6e62797a5fcac61",
+  "docs/f052/checks/scratch_harness_check.jsonl": "429e9fd5760e9685b85a47c29e69133be5b45892cee5dc255de227cd67ac68a7",
+  "docs/f052/registrations/registered_registration.json": "2cfe68b840745619b453fd1ac7acd6ff1c4d50312cf231c3b10375489fec65b3",
+  "docs/f052/registrations/scratch_registration.json": "2f4d5b111afd210a44e796ad8a72dce3b6a716953c73184cc1db95283619fad6",
+  "docs/f052/results_registered/T1_hard_stop_transit.json": "32dd4bfd7b57132b79c81a0025c4b1629c3a41835d3204683a7502137ec71539",
+  "docs/f052/results_registered/T3_hard_stop_carried.json": "35a05a53a6a7847eadf4827aa4bbe19f0ee6c95a295a62540374436e5bdc16fd",
+  "docs/f052/results_scratch/T1_hard_stop_transit.json": "512b4fe81d5ceefe8554c1954cbb74c1c5068660bbac5d6f5359a030735db57b",
+  "docs/f052/results_scratch/T3_hard_stop_carried.json": "33ab79f24146355b75ebf82e461043a500bf5f6fda31b876791826957c499976"
+ },
+ "raw_files": 26,
+ "raw_sha256": {
+  "traces/f052/harness_check.jsonl": "429e9fd5760e9685b85a47c29e69133be5b45892cee5dc255de227cd67ac68a7",
+  "traces/f052/harness_check.log": "b3f22ffd2eb18b13e190bc5653a5cc63da5d9b99d1943856c13082383cc1cb4d",
+  "traces/f052/reg_preflight.jsonl": "8c2a871a17c6c62e61742f7a10a6e1fb5bc88c5f862677b4d6e62797a5fcac61",
+  "traces/f052/reg_preflight.log": "b3f22ffd2eb18b13e190bc5653a5cc63da5d9b99d1943856c13082383cc1cb4d",
+  "traces/f052/reg_registration.json": "2cfe68b840745619b453fd1ac7acd6ff1c4d50312cf231c3b10375489fec65b3",
+  "traces/f052/reg_run_T1_hard_stop_transit.log": "6fba056a95500c5d9e4bc9d300a41ebeaea4b621d54fdc86596a5c2833fdb480",
+  "traces/f052/reg_run_T3_hard_stop_carried.log": "710902966c4a00ae2a3b95baac1340040bc48d8bb896e7849a72227189c93077",
+  "traces/f052/reg_tests/T1_hard_stop_transit.json": "32dd4bfd7b57132b79c81a0025c4b1629c3a41835d3204683a7502137ec71539",
+  "traces/f052/reg_tests/T3_hard_stop_carried.json": "35a05a53a6a7847eadf4827aa4bbe19f0ee6c95a295a62540374436e5bdc16fd",
+  "traces/f052/reg_tests/grasps_T1_hard_stop_transit/seed_36.json": "2bee7e2c987964be95a57fc0b62f3e8b61e4a7f5194caaeb91bbcf636416c34c",
+  "traces/f052/reg_tests/grasps_T3_hard_stop_carried/seed_36.json": "81486860b0671906912657d17b184cad16f86f2720dec8709e9a95c1c8b2d121",
+  "traces/f052/reg_tests/trace_T1_hard_stop_transit.json": "3e6fc73c9a8cfda12679f9b8ff4d3c73efe6ef4712154d7046d97f2638f3df88",
+  "traces/f052/reg_tests/trace_T3_hard_stop_carried.json": "3d1e38d30e680d9551f942caeca32ff255519bd3970a8010198a2f0a1d8c0cf2",
+  "traces/f052/reg_tests/worker_T1_hard_stop_transit.log": "b3f22ffd2eb18b13e190bc5653a5cc63da5d9b99d1943856c13082383cc1cb4d",
+  "traces/f052/reg_tests/worker_T3_hard_stop_carried.log": "b3f22ffd2eb18b13e190bc5653a5cc63da5d9b99d1943856c13082383cc1cb4d",
+  "traces/f052/registration.json": "2f4d5b111afd210a44e796ad8a72dce3b6a716953c73184cc1db95283619fad6",
+  "traces/f052/run_T1_hard_stop_transit.log": "b4257c62091ec67503216b9400210cc51e2b624c5bef3d4716078d5b2c961916",
+  "traces/f052/run_T3_hard_stop_carried.log": "4ca4cdaac4fd3344acd95d25099a1bed4c280b795905c3a090e4e0c8bd0e159d",
+  "traces/f052/tests/T1_hard_stop_transit.json": "512b4fe81d5ceefe8554c1954cbb74c1c5068660bbac5d6f5359a030735db57b",
+  "traces/f052/tests/T3_hard_stop_carried.json": "33ab79f24146355b75ebf82e461043a500bf5f6fda31b876791826957c499976",
+  "traces/f052/tests/grasps_T1_hard_stop_transit/seed_36.json": "d93d6ecc4e8ff6f435c12969c0c126580f7acbe4e4cf8f962a84cdebb6a112df",
+  "traces/f052/tests/grasps_T3_hard_stop_carried/seed_36.json": "e71f194c322d9b6b6ad890a14f4a170e3bc50b0080edcfce5f1e5006a4c9123c",
+  "traces/f052/tests/trace_T1_hard_stop_transit.json": "907795200d0fc70c3e5f3a8b488f814a69fae9314ba33884ab8761739d649d50",
+  "traces/f052/tests/trace_T3_hard_stop_carried.json": "2014f0b5f4998d696e4b874ff66cd0b260ec6affc20df1ad4d9d0d92b4a0d36b",
+  "traces/f052/tests/worker_T1_hard_stop_transit.log": "b3f22ffd2eb18b13e190bc5653a5cc63da5d9b99d1943856c13082383cc1cb4d",
+  "traces/f052/tests/worker_T3_hard_stop_carried.log": "b3f22ffd2eb18b13e190bc5653a5cc63da5d9b99d1943856c13082383cc1cb4d"
+ },
+ "classification": "accepted: simulator-verified protective-hold improvement for the tested transit and carried hard-stop conditions",
+ "evidence_kinds": {
+  "registered environment (env.step)": "two fault-injection runs with the experimental protective hold on development seed 36, one attempt each; passive observation (no command) after each hold; one non-moving preflight",
+  "scratch": "two runs on development seed 36 (passive and hold branches from the same stop boundary); one harness check at reset",
+  "placement / native task success": "none",
+  "held-out scenes": "none",
+  "physical validation": "none"
+ }
+}

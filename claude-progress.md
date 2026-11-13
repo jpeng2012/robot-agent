@@ -1,5 +1,36 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-13: F052 — experimental achieved-pose protective hold after a hard stop (complete; accepted: simulator-verified protective-hold improvement for the tested transit and carried hard-stop conditions)
+
+- **Scope:** development seed 36 only. Two scratch runs (passive and hold branches from the same stop boundary), then two
+  registered tests after the F047 retreat and F048 handover, one attempt each, registered before execution. Frozen
+  F042–F051 untouched; no monitor, threshold, controller or safety-contract change; no held-out seed, placement or native
+  task evaluation.
+- **Mechanism (wrappers only):** after the frozen hard-stop classification, latch the achieved hand pose and command a
+  hold at it through the frozen executor step; gripper command unchanged; base and torso stationary; monitors evaluated
+  and recorded every hold step.
+- **Result, registered:** maximum hazard-directed hand travel 16.9 mm passive (F051) against 3.23 mm with the hold in
+  transit; 3.0 mm against 0.58 mm carrying the cup; about 81% less in both. Zero contacts, clearance violations, cup
+  losses or actuator saturation. Both runs `stopped_and_settled`.
+- **Scratch agrees:** 2.96 mm and 0.54 mm; deceleration, joint acceleration and torque within about 3% of registered.
+- **Terminal semantics:** original hard-stop reason and class preserved; hold commands recorded separately; the frozen
+  summary's "no further command issued" does not describe the wrapper's hold. `hold_settle_check_passed` (frozen
+  criteria), `stopped_and_settled` (frozen and strict criteria: all arm joint speeds below 0.001 rad/s for five
+  consecutive control steps) and `stopped_unsettled` are distinct. In T3 the frozen criteria passed ten steps before
+  the strict one.
+- **Status of the hold:** accepted within the tested simulator scope; experimental, not a general replacement for the
+  frozen hard-stop behaviour; not a physical safety certification or hardware authorization. A provisional
+  simulator-only protective-stop contract is documented in the findings.
+- **Unresolved safety work (not started):** a policy for secondary safety violations during a protective hold; stop
+  verification against a real obstacle (only injected monitor values were tested).
+- **Other limits:** hold-onset torque step up to 13.7 Nm in one 2 ms substep; faster motion and heavier payloads untested;
+  one scene, two hard-stop phases, clearance faults only; scratch and registered share the simulator model.
+- **Verification:** frozen F042–F051 unchanged before each registration, after each set of runs and at closeout; F048,
+  F049 and F051 manifests intact; F052 manifest pins 26 raw files; `pytest -q` with `ROBOT_AGENT_ROBOSUITE_PYTHON` set:
+  625 passed, 3 skipped.
+- **Files:** `f052_worker.py`, `f052.py`, `f052_reg_worker.py`, `f052_reg.py`, `docs/robot_agent_f052_findings.md`,
+  `docs/f052/`.
+
 ## Session 2026-11-13: F051 — registered stop-behaviour verification after a retreat (complete; accepted: registered simulator stop semantics verified; hard-stop physical-stabilization limitation identified)
 
 - **Scope:** three registered fault-injection tests on development seed 36, one attempt each, registered before execution,
