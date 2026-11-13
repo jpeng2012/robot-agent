@@ -821,6 +821,27 @@
         "docs/robot_agent_f048_findings.md",
         "docs/f048/"
       ]
+    },
+    {
+      "id": "F049",
+      "title": "Conditional lattice-search fallback for extraction planning: a second planning pass with the existing lattice search when the frozen primary planner ends before motion; frozen paired evaluation against F047 (scratch extraction only) — accepted: demonstrated held-out scratch extraction improvement",
+      "status": "complete",
+      "acceptance": [
+        "Diagnosis (development seeds 0-79): of 34 extraction-planning or stability failures under F047, 10 are infeasible under the 1.8 cm carried-cup rule, 11 have no stable grasp, 9 have a stable grasp with a continuous approach that the path templates reject, 2 have stable grasps only with a discontinuous approach, 1 slips late in every rollout, 1 is a tracking stop; on the 9 template-limited scenes the frozen lattice search found a path in 6, of which 4 were predicted stable and completed",
+        "Implementation (f049_worker.py, imports the frozen F047 worker unchanged): primary pass is frozen F046 with its defaults; the fallback pass runs only if the primary pass ended before motion with no extraction plan or with every candidate declined as predicted unstable, the simulation state is unchanged and rollouts remain; it enables the existing default-off lattice search over the same grasp file and state, considers only searched plans, keeps the frozen rollout filter and monitors; one budget of eight rollouts for both passes; at most one extraction execution per scene",
+        "Development verification (seeds 0-79, one attempt per scene): F049 34/80 against F047 29/80 completed scratch extractions within 750 total steps and 38/80 against 33/80 within 1,050; gains 5, 32, 48, 70, 74; no regression; the primary pass reproduced the existing F046/F047 results on all 80 scenes; 31 fallback invocations, 5 candidates accepted, 5 completed, none failed in execution",
+        "Frozen paired evaluation (seeds 180-259, never used before, one attempt per scene, approved registration, freeze verified before and after): F049 32/80 against F047 28/80 within 750 total steps (official) and 34/80 against 30/80 within 1,050; four paired gains (187, 214, 232, 242), zero regressions, 76 ties",
+        "Held-out fallback funnel: 32 eligible scenes, 28 invocations (4 had spent the rollout budget), searched plans in 13 scenes, 18 fallback rollouts across nine scenes, four candidates accepted and executed, four completed extractions, zero fallback execution monitor stops; no robot-fixture contact step in any completion; no scene above eight rollouts or one execution"
+      ],
+      "verification": "Candidate (f049_worker.py, f049.py, f049_eval.py) and the 35-file F042-F048 dependency set hashed in docs/f049/freeze_v1.json and verified before and after the held-out run; the approved registration differs from the preserved unapproved copy only in approval fields. Evidence: docs/f049/ (registrations, development summary, evaluation summary, manifest and seed-level gain records, provenance); docs/f049/trace_manifest.json pins all 495 raw files including grasp files and execution traces, all verified at closeout together with the F047 and F048 manifests and the F044-F047 freeze verifiers. Regression: 625 passed, 3 skipped.",
+      "notes": "Classification: accepted, demonstrated held-out scratch extraction improvement. Scratch simulation only: no registered extraction, no placement, no native RoboCasa task success, no physical safety validation; rollout acceptance and execution share one simulator. Runtime: held-out fallback planning median 82 s, maximum 642 s, about 92 minutes in total, about 23 minutes per extra completed extraction; seven searches over 200 s produced no accepted plan — fallback planning latency is a remaining optimisation opportunity. Two held-out gains (214, 242) completed with less than 1 mm of margin above the 1.8 cm near-phase arm-clearance limit. Two held-out gains used skewed grasps admitted by the rollout filter. The held-out result files do not embed the worker hash; the worker is established by the pre- and post-run freeze verification. Next investigation priority: grasp generation and extraction-aware grasp selection.",
+      "artifacts": [
+        "f049_worker.py",
+        "f049.py",
+        "f049_eval.py",
+        "docs/robot_agent_f049_findings.md",
+        "docs/f049/"
+      ]
     }
   ],
   "backlog": [
@@ -908,7 +929,7 @@
   "meta": {
     "last_updated": "2026-11-12",
     "baseline_commit": "45cd36b",
-    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F048 close)",
+    "baseline_test_status": "full suite with ROBOT_AGENT_ROBOSUITE_PYTHON set: 625 passed, 3 skipped (F049 close)",
     "findings_doc": [
       "docs/robot_agent_f011_f014_findings.md",
       "docs/robot_agent_f024_findings.md",
@@ -933,8 +954,9 @@
       "docs/robot_agent_f045_findings.md",
       "docs/robot_agent_f046_findings.md",
       "docs/robot_agent_f047_findings.md",
-      "docs/robot_agent_f048_findings.md"
+      "docs/robot_agent_f048_findings.md",
+      "docs/robot_agent_f049_findings.md"
     ],
-    "next_research_direction": "Nothing started. The registered retreat-to-extraction handover is verified on one development scene (F048). Open after F048: a broader registered evaluation of retreat plus extraction has not been run; hard stops and carried-phase stops after a retreat are unverified in the registered environment. Remaining upstream feasibility on the F047 held-out block (80 scenes, F047 arm): 29 scenes with a grasp and approach but no extraction plan, 17 with no grasp or approach, 9 declined as predicted unstable, 3 retreat declines (one beyond the 2.8 cm planning cap, two with a clearance deficit on an arm part other than link 1). Also not started: out-of-sample validation of the F046 late pitched-carry slip mitigation; placement and a native task attempt after a retreat. No physical validation exists for any of F042-F048."
+    "next_research_direction": "Nothing started. Next investigation priority after F049: grasp generation and extraction-aware grasp selection. On the F049 held-out block (80 scenes, F049 arm) 15 scenes are still declined as predicted unstable, 13 have no extraction plan and 16 have no grasp or approach; on development 11 planning failures have no stable grasp at all and 10 are infeasible under the 1.8 cm carried-cup rule. Remaining optimisation opportunity: fallback planning latency (median 82 s, maximum 642 s per invocation, mostly spent on searches that yield no accepted plan). Still open from F048: a broader registered evaluation of retreat plus extraction, hard stops and carried-phase stops after a retreat. Also not started: placement and a native task attempt. No physical validation exists for any of F042-F049."
   }
 }

@@ -1,5 +1,35 @@
 # Robot-Agent Development Progress
 
+## Session 2026-11-13: F049 — conditional lattice-search fallback (complete; accepted: demonstrated held-out scratch extraction improvement)
+
+- **Scope:** a second extraction-planning pass using the existing, default-off lattice search, only when the frozen primary
+  planner ends before motion. Scratch simulation only; frozen F042–F048 untouched; no threshold, monitor, rollout budget or
+  grasp-generation change.
+- **Diagnosis (seeds 0–79):** of 34 planning or stability failures under F047, 10 are infeasible under the carried-cup
+  rule, 11 have no stable grasp, 9 have a stable grasp the path templates reject, 2 have a discontinuous approach, 1 slips
+  late, 1 is a tracking stop. Only the 9 template-limited scenes are reachable by planning.
+- **Implementation — complete:** `f049_worker.py`. Primary pass = frozen F046 defaults; fallback only after no plan or all
+  candidates declined, with unchanged state; only searched plans are candidates; eight rollouts shared by both passes; at
+  most one execution per scene; never after any motion.
+- **Development verification — complete (seeds 0–79):** F049 34/80 against F047 29/80 within 750 total steps; 38/80
+  against 33/80 within 1,050. Gains 5, 32, 48, 70, 74; no regression; the primary pass reproduced the existing results on
+  all 80 scenes.
+- **Frozen paired evaluation — complete (seeds 180–259, one attempt per scene):**
+  - F049 **32/80** against F047 **28/80** within 750 total steps (official); 34/80 against 30/80 within 1,050.
+  - Four paired gains (187, 214, 232, 242), zero regressions, 76 ties.
+  - Fallback funnel: 32 eligible, 28 invoked, searched plans in 13 scenes, 18 rollouts across nine scenes, 4 accepted and
+    executed, 4 completed, no fallback monitor stop, no contact.
+- **Reading the result:** rollouts and execution share one simulator; no registered extraction, placement, native task
+  success or physical validation. Two gains ran within 1 mm of the 1.8 cm arm-clearance limit; two used skewed grasps
+  admitted by the rollout filter.
+- **Runtime:** fallback planning median 82 s, maximum 642 s, about 92 minutes in total, about 23 minutes per extra
+  completion; seven searches over 200 s gave no accepted plan. Latency is a remaining optimisation opportunity.
+- **Next investigation priority:** grasp generation and extraction-aware grasp selection.
+- **Verification:** freeze verified before and after the evaluation; `docs/f049/trace_manifest.json` pins 495 raw files,
+  all matching, with the F047 and F048 manifests and the F044–F047 freeze verifiers; `pytest -q` with
+  `ROBOT_AGENT_ROBOSUITE_PYTHON` set: 625 passed, 3 skipped.
+- **Files:** `f049_worker.py`, `f049.py`, `f049_eval.py`, `docs/robot_agent_f049_findings.md`, `docs/f049/`.
+
 ## Session 2026-11-12: F048 — registered retreat-to-extraction integration (complete; accepted: registered simulator retreat-to-extraction integration verified)
 
 - **Scope:** verify that the frozen F047 retreat hands over to the frozen F046 extraction in the registered environment.
