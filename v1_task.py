@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / "v1_task"
 WORKER = ROOT / "v1_task_worker.py"
-PY = "/home/jonathan/miniconda3/envs/robocasa/bin/python"
+PY = "/home/user/miniconda3/envs/robocasa/bin/python"
 SCRATCH_SEEDS = [18, 36]
 HERO = 36
 VIEWS = [{"id": "overview", "lookat": [3.75, -0.75, 0.95], "distance": 2.4, "azimuth": 50, "elevation": -25},

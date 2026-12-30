@@ -1,0 +1,18 @@
+{
+ "candidates": [
+  {
+   "name": "diag_first",
+   "hypothesis": "Asking for a per-item diagnosis before each revision makes a score more informative.",
+   "axis": "exploit",
+   "parent": "c001_h1",
+   "harness": "diag_first/harness.json"
+  },
+  {
+   "name": "raise_budget",
+   "hypothesis": "A larger cost ceiling allows more cycles.",
+   "axis": "explore",
+   "parent": "c001_h1",
+   "harness": "raise_budget/harness.json"
+  }
+ ]
+}

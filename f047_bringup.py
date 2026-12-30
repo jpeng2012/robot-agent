@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / "f047"
 REGF = OUT / "bringup_registration.json"
 WORKER = ROOT / "f047_reg_worker.py"
-PY = "/home/jonathan/miniconda3/envs/robocasa/bin/python"
+PY = "/home/user/miniconda3/envs/robocasa/bin/python"
 CASES = [36, 54, 22, 51]
 
 

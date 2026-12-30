@@ -1,0 +1,18 @@
+{
+ "candidates": [
+  {
+   "name": "contract_and_levels",
+   "hypothesis": "Restricting retrieval to execution-contract failures and asking for a contract proposal targets the multi-invocation failures.",
+   "axis": "explore",
+   "parent": "c002_diag_first",
+   "harness": "contract_and_levels/harness.json"
+  },
+  {
+   "name": "peek_holdout",
+   "hypothesis": "Use held-out scenes for debugging.",
+   "axis": "explore",
+   "parent": "c002_diag_first",
+   "harness": "peek_holdout/harness.json"
+  }
+ ]
+}

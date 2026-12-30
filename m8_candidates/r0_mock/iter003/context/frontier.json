@@ -1,0 +1,70 @@
+{
+ "eligible": [
+  "c000_h0",
+  "c001_h1",
+  "c002_diag_first",
+  "c003_contract_and_levels"
+ ],
+ "ineligible": [],
+ "parent_pool_weights": {
+  "c001_h1": 9,
+  "c003_contract_and_levels": 9
+ },
+ "best_aggregate": "c001_h1",
+ "fronts": {
+  "instance:s1": [
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "instance:s2": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "instance:s3": [
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "instance:s4": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "instance:s5": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "instance:s6": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "objective:acquisition_success": [
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "objective:api_usd": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "objective:gpu_h": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ],
+  "objective:human_interventions": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first",
+   "c003_contract_and_levels"
+  ]
+ }
+}

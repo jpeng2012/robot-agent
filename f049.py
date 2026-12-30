@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / "f049"
 WORKER = ROOT / "f049_worker.py"
-PY = "/home/jonathan/miniconda3/envs/robocasa/bin/python"
+PY = "/home/user/miniconda3/envs/robocasa/bin/python"
 BLOCKED = [3, 4, 5, 8, 10, 11, 13, 22, 27, 33, 36, 39, 44, 51, 54, 58, 65, 77, 78, 79]
 F047_48 = ["f047_worker.py", "f047.py", "f047_reg_worker.py", "f047_bringup.py", "f047_eval_worker.py", "f047_eval.py", "f048_worker.py", "f048.py"]
 

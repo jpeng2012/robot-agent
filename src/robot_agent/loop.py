@@ -7,6 +7,7 @@ from pathlib import Path
 from pydantic import BaseModel, ValidationError
 
 from robot_agent import feasibility
+from robot_agent.agent_tools import AgentTool, ToolContext
 from robot_agent.env import RobotEnv
 from robot_agent.goals import TaskSpec, check_goal
 from robot_agent.llm import AssistantTurn, LLMClient, ToolCall
@@ -60,8 +61,10 @@ class AgentLoop:
                  max_turns: int = 20, max_retries: int = 2, max_failures: int = 8,
                  enable_memory: bool = False, feasibility_tool: bool = False,
                  memory_trace_dirs: list[Path | str] | None = None,
-                 memory_index_path: str = ".memory_index.json"):
+                 memory_index_path: str = ".memory_index.json",
+                 extra_tools: list[AgentTool] | None = None):
         self.env, self.llm = env, llm
+        self.extra_tools = {t.name: t for t in (extra_tools or [])}  # AG001 opt-in read-only tools (agent_tools)
         self.trace_dir = Path(trace_dir)
         self.max_turns, self.max_retries, self.max_failures = max_turns, max_retries, max_failures
         self.enable_memory = enable_memory
@@ -87,12 +90,15 @@ class AgentLoop:
         self.tracer = Tracer(self.trace_dir, task.name)
         self.retries = self.failures = self.n_tool_calls = 0
         self._delivered: Grounding | None = None  # per episode; never carried across runs
+        self._episode: dict = {}  # AG001: scratch record shared by the extra tools of this episode
         self.llm_latency = 0.0
         self.t0 = time.perf_counter()
         state = self.env.reset(task, seed)
         self.tracer.log("episode_start", task=task, seed=seed, state=state, llm=type(self.llm).__name__,
                         model=getattr(self.llm, "model", None), max_turns=self.max_turns,
-                        max_retries=self.max_retries, max_failures=self.max_failures)
+                        max_retries=self.max_retries, max_failures=self.max_failures,
+                        **({"available_tools": [t["name"] for t in tool_schemas(task)] + list(self.extra_tools)}
+                           if self.extra_tools else {}))
         messages: list[dict] = [{"role": "user", "content": f"Task: {task.instruction}"}]
 
         # Memory injection (F009b Stage 1)
@@ -100,6 +106,7 @@ class AgentLoop:
             self._inject_memory(task.name, messages)
 
         tools = tool_schemas(task) + ([feasibility.TOOL_SCHEMA] if self.feasibility_tool else [])
+        tools += [t.schema for t in self.extra_tools.values()]
         idle = False
         try:
             for turn_idx in range(self.max_turns):
@@ -174,6 +181,10 @@ class AgentLoop:
             result = feasibility.check(before, q)
             self.tracer.log("feasibility_query", call_id=tc.id, query=q.model_dump(), result=result)
             return {"ok": True, "feasibility": result, "world_state": before.model_dump(mode="json")}, False
+        if tc.name in self.extra_tools:  # AG001: read-only, never reaches the env; a plan it returns is a proposal
+            result = self.extra_tools[tc.name].run(tc.args, ToolContext(task=task, state=before, episode=self._episode))
+            self.tracer.log("agent_tool", call_id=tc.id, name=tc.name, result=result)
+            return {"ok": True, "tool": result, "world_state": before.model_dump(mode="json")}, False
         args = validate_call(tc.name, tc.args, before)
         if isinstance(args, Failure):
             self.tracer.log("validation_error", call_id=tc.id, failure=args)

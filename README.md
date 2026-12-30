@@ -1,323 +1,64 @@
 # robot-agent
 
-LLM-driven robot agent using typed skills and a backend-independent robot execution interface.
+Research code for LLM-driven robot manipulation: planning with typed skills, learned manipulation policies, and coding agents that write, test and repair robot programs.
 
-## Overview
+**Simulation only.** No physical robot was used, and nothing here is safety validation. Most experiments are small, and negative results are reported alongside positive ones.
 
-A minimal closed-loop robotics system with tool calling via LLM and deterministic kinematic mock for tabletop manipulation. The agent observes the world, plans actions using an LLM, executes skills, and verifies goal achievement.
+## What we found
 
-**Key Features:**
-- Protocol-based backend abstraction (mock, simulator, real robot)
-- Bounded retry logic for transient failures
-- Independent goal verification (controller success ≠ task success)
-- Full JSONL trace logging for analysis
-- Multiple LLM backends (Ollama, rule-based policy, scripted)
+> A coding agent can write a useful robot program when the task is observable, success can be scored and it can try repeatedly. A system that improves itself was not shown.
 
-## Quick Start
+| Work | Result | Read more |
+|---|---|---|
+| **Planning with a local LLM** | Checking each plan before acting solved 6 of 6 scenarios with 16 model calls; acting step by step solved 5 of 6 with 66. On a larger held-out benchmark, 71 of 96 episodes succeeded | [F036](docs/robot_agent_f036_findings.md), [F040](docs/robot_agent_f040_findings.md) |
+| **V1: cup from a drawer** | One complete task on a development scene, over the official step limit. No success rate is claimed | [V1](docs/robot_agent_v1_complete_task_findings.md) |
+| **V2: learned skills** | Held-out single-object grasp and place rose from 73.1% to 94.4%. Wrong or missing state information caused most remaining failures | [baseline](docs/robot_agent_v2_baseline.md), [failure analysis](docs/robot_agent_v2_f068_findings.md) |
+| **Agent-written skills** | Agents wrote reusable programs in a 2D domain and for 3D wrench hanging. Changing the acquisition procedure did not help | [November summary](docs/agent_november_research_summary.md) |
+| **DDCE: is a skill really missing?** | Testing remedies from the exact moment a robot got stuck showed that four apparent gaps were not missing skills. The full acquire, keep and reuse cycle never ran | [final report](docs/scale001/m10/ddce/DDCE_FINAL_REPORT.md) |
 
-### Installation
+## Quick start
+
+Needs Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The basic agent runs on a small built-in tabletop simulation, with no GPU, simulator or API key.
 
 ```bash
-# Install dependencies using uv
 uv sync
-
-# Or manually create venv
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -e .
+uv run robot-agent --backend policy --scenario happy   # rule-based agent
+uv run robot-agent --backend scripted --scenario slip  # a grasp fails once and is retried
+uv run pytest
 ```
 
-### Verification
+With a local model through [Ollama](https://ollama.com):
 
 ```bash
-# Run initialization script (checks environment + runs tests)
-./init.sh
-
-# Or run tests directly
-.venv/bin/python -m pytest tests/ -v
-# Expected: 39 passed, 5 skipped in ~0.2s
-```
-
-### Basic Usage
-
-```bash
-# Run with deterministic mock backend and rule-based policy
-robot-agent --backend policy --scenario happy
-
-# Run with fault injection
-robot-agent --backend scripted --scenario slip
-
-# Run with LLM (requires Ollama server)
-robot-agent --backend ollama --model qwen3:8b --repeat 3
-
-# Run with robosuite physics simulator (requires robosuite)
-robot-agent --backend policy --env robosuite --render
-```
-
-## Architecture
-
-### Core Components
-
-**RobotEnv Protocol** ([env.py](src/robot_agent/env.py))
-- `reset(task, seed)` - Initialize environment
-- `observe()` - Get current world state
-- `execute(name, args)` - Execute a skill
-
-**Skills** ([skills.py](src/robot_agent/skills.py))
-- `observe` - Get world state
-- `pick(x, y)` - Grasp object at location
-- `place(x, y)` - Release held object
-- `finish()` - Declare task complete
-
-**Agent Loop** ([loop.py](src/robot_agent/loop.py))
-- Observe → Plan (LLM) → Act → Verify cycle
-- Retry budget for transient failures (GRASP_SLIP)
-- Goal checking after finish skill
-- Full trace logging to JSONL
-
-### World State
-
-Typed state representation using Pydantic ([world.py](src/robot_agent/world.py)):
-
-```python
-@dataclass
-class WorldState:
-    t: float              # Timestamp
-    step: int             # Step counter
-    objects: dict[str, ObjectObs]  # Visible objects
-    gripper: GripperObs   # Gripper state
-
-@dataclass
-class ObjectObs:
-    pose: Pose            # 3D position
-    visible: bool
-    confidence: float
-
-@dataclass
-class GripperObs:
-    pose: Pose
-    holding: str | None   # Object ID or None
-```
-
-## Backends
-
-### 1. Mock Tabletop Environment
-
-**Implementation:** `MockTabletopEnv` in [env.py](src/robot_agent/env.py)
-
-- Deterministic 2D kinematics
-- Perfect perception (no noise)
-- Workspace: x ∈ [-0.5, 0.5], y ∈ [-0.5, 0.5]
-- Fault injection support:
-  - `fail_once`: Single-use failure injection
-  - `perturb_at`: Move objects before execution
-  - `silent_drop_on_place`: Object lands elsewhere
-
-**Testing:**
-```bash
-pytest tests/test_env.py -v
-# 3/3 tests: observation, pick/place, perturbation
-```
-
-### 2. Robosuite Physics Simulator
-
-**Implementation:** `RobosuiteEnv` in [robosuite_env.py](src/robot_agent/robosuite_env.py)
-
-- Subprocess bridge to Python 3.10 worker
-- Panda arm with OSC controller (10 Hz)
-- ConstrainedPickPlace scene from robot-policy-learning
-- Region-based goal checking
-- Coordinate alignment: z=0 at resting height
-
-**Setup:**
-```bash
-# Requires Python 3.10 and MuJoCo
-conda create -n robosuite python=3.10
-conda activate robosuite
-pip install robosuite
-```
-
-**Testing:**
-```bash
-pytest tests/test_robosuite_env.py -v
-# 7/11 pass, 4 skip (require robosuite installation)
-```
-
-### 3. LLM Backends
-
-**OllamaLLMClient** ([llm.py](src/robot_agent/llm.py))
-- OpenAI-compatible HTTP interface
-- Qwen3 thinking mode (optional, disabled by default)
-- Temperature control (default: 0.0)
-- Timeout handling
-
-**Setup:**
-```bash
-# Install and start Ollama server
-ollama serve &
 ollama pull qwen3:8b
-
-# Run agent with LLM
-robot-agent --backend ollama --model qwen3:8b
+uv run robot-agent --backend ollama --model qwen3:8b
 ```
 
-**PickPlacePolicyLLM** ([llm.py](src/robot_agent/llm.py))
-- Rule-based deterministic policy
-- Always observes first
-- Grounds pick on latest pose
+### Tests
 
-**ScriptedLLM** ([llm.py](src/robot_agent/llm.py))
-- Fixed tool-call sequences
-- Used for testing specific scenarios
+Tests that need unpublished records, simulators, a model server or extra packages are skipped, and so is one with a timing race. They are listed in [tests/not_runnable_here.txt](tests/not_runnable_here.txt). `RUN_ALL_TESTS=1 uv run pytest` tries them anyway.
 
-## Testing
+## What is here
 
-### Test Suite Overview
+| Path | Content |
+|---|---|
+| [src/robot_agent/](src/robot_agent) | The core: skills, agent loop, plan checker, executor, memory, code sandbox |
+| [tests/](tests) | Tests for the core and the experiments |
+| `f0*.py`, `v1_*.py` | Planning benchmarks and the V1 drawer task |
+| `v2_*.py` | V2 learned manipulation |
+| `ag0*.py`, `vabar*.py`, `per0*.py` | Agent-written skills, and perception for wrench hanging |
+| `scale001_*.py`, `m6_*.py` to `m10_*.py`, `m8_candidates/` | Experiments on RoboTwin tasks |
+| [docs/scale001/m10/ddce/](docs/scale001/m10/ddce) | DDCE code and reports; start with the [component list](docs/scale001/m10/ddce/DDCE_COMPONENTS.md) |
+| `docs/` | Findings, and result files for the early stages |
 
-| Test File | Tests | Coverage |
-|-----------|-------|----------|
-| `test_env.py` | 3/3 | Mock environment behavior |
-| `test_loop.py` | 20/20 | Agent control loop, retry logic, validation |
-| `test_skills.py` | 3/3 | Schema generation, validation, verification |
-| `test_ollama_client.py` | 6/7 (1 skip) | LLM integration |
-| `test_robosuite_env.py` | 7/11 (4 skip) | Physics simulator |
+Only `src/robot_agent/` is meant as a library. The other scripts are the experiments as they were run. Many need a simulator, model weights, a GPU or a paid API, and expect the original machine's folder layout.
 
-**Total:** 39 passed, 5 skipped
+## Limits of this copy
 
-### Running Tests
-
-```bash
-# All tests
-.venv/bin/python -m pytest tests/ -v
-
-# Specific test file
-pytest tests/test_loop.py -v
-
-# Exclude skipped tests
-pytest tests/ -v -k 'not requires_server and not requires_robosuite'
-
-# Single test
-pytest tests/test_loop.py::test_failed_pick_recovers_by_bounded_retry -v
-```
-
-### Test Scenarios
-
-**Fault Injection Scenarios:**
-- `happy` - Nominal execution
-- `slip` - Grasp failure with bounded retry
-- `perturb` - Object moved after planning
-- `silent_drop` - Object lands elsewhere than commanded
-- `premature_finish` - Agent declares success without achieving goal
-
-## Trace Data
-
-Episodes are logged as JSONL to `traces/` (excluded from git):
-
-```json
-{
-  "task": {"goal": [{"On": {"object": "cube_red", "support": "plate"}}]},
-  "seed": 42,
-  "step": 0,
-  "state": {"t": 0.0, "step": 0, "objects": {...}, "gripper": {...}},
-  "tool_call": {"name": "observe", "args": {}},
-  "result": {"code": "OK", "message": ""},
-  "goal_met": false
-}
-```
-
-**Trace Collections:**
-- `traces/baseline/` - 8 baseline episodes
-- `traces/qwen/` - 44 Qwen3 LLM episodes
-- `traces/qwen2/` - 31 Qwen2 LLM episodes
-
-## CLI Options
-
-```bash
-robot-agent [OPTIONS]
-
-Options:
-  --backend [scripted|policy|ollama]  # Agent backend (default: scripted)
-  --scenario [happy|slip|perturb|silent_drop|premature_finish]  # Fault injection
-  --env [mock|robosuite]              # Environment backend (default: mock)
-  --repeat N                          # Run N episodes with seed offset
-  --model MODEL                       # Ollama model name (default: qwen3:8b)
-  --base-url URL                      # Ollama base URL (default: http://localhost:11434/v1)
-  --think                             # Enable Qwen3 thinking mode
-  --render                            # Render robosuite GUI
-  --trace-dir DIR                     # Trace output directory (default: traces)
-```
-
-## Development Workflow
-
-See [CLAUDE.md](CLAUDE.md) for AI-assisted development instructions.
-
-### Session Startup
-
-1. Review [CLAUDE.md](CLAUDE.md) and [claude-progress.md](claude-progress.md)
-2. Check [feature_list.json](feature_list.json) for task scope
-3. Run `./init.sh` for baseline verification
-4. Work on one feature at a time
-
-### Verification Requirements
-
-- Run relevant unit tests
-- Run mock-backend integration tests
-- Run simulator tests when available
-- Report actual results, skipped tests, and limitations
-- Only mark features complete with recorded evidence
-
-## Project Structure
-
-```
-robot-agent/
-├── src/robot_agent/          # Source code (1,269 lines)
-│   ├── cli.py               # CLI and episode runner
-│   ├── env.py               # RobotEnv protocol, MockTabletopEnv
-│   ├── goals.py             # Task specs and goal checking
-│   ├── llm.py               # LLM providers
-│   ├── loop.py              # Agent control loop
-│   ├── robosuite_env.py     # Robosuite backend
-│   ├── robosuite_worker.py  # Robosuite worker process
-│   ├── skills.py            # Skill definitions
-│   ├── trace.py             # JSONL logging
-│   └── world.py             # World state types
-├── tests/                   # Test suite (44 tests)
-├── traces/                  # Episode logs (excluded from git)
-├── CLAUDE.md                # Development instructions
-├── claude-progress.md       # Session history
-├── feature_list.json        # Task scope tracking
-├── init.sh                  # Baseline verification script
-├── pyproject.toml           # Project configuration
-└── README.md                # This file
-```
-
-## Design Principles
-
-1. **Protocol-based backends** - Swap mock/simulator/real robot via RobotEnv
-2. **Provider-neutral LLM** - Works with Ollama, policies, or scripted agents
-3. **Bounded failure recovery** - Retry only transient failures (GRASP_SLIP)
-4. **Independent goal verification** - Separate from skill postconditions
-5. **Full trace logging** - Every decision, failure, outcome recorded
-6. **State validation** - Pre-conditions check freshness, post-conditions verify outcomes
-7. **Deterministic testing** - Mock environment enables reproducible scenarios
-
-## Robotics Invariants
-
-From [CLAUDE.md](CLAUDE.md):
-
-- Controller completion is not proof of task success
-- Report failure and uncertain outcomes explicitly
-- Never bypass safety or execution limits
-- Validate state freshness before physical actions
-- Maintain compatibility with existing backends
+- **Later raw evidence is not included.** Reports may link to records that are not here, so not every number can be checked from this repository alone.
+- **Paths were changed.** Personal home folders in the newly added files read `/home/user`. Those files no longer match hashes recorded in the reports.
+- **Model weights and simulator assets** are not included.
 
 ## License
 
-See project repository for license information.
-
-## Contributing
-
-Follow the development workflow in [CLAUDE.md](CLAUDE.md). All features require:
-- Acceptance criteria in [feature_list.json](feature_list.json)
-- Passing tests with recorded evidence
-- Updated session history in [claude-progress.md](claude-progress.md)
+[MIT](LICENSE). See [THIRD_PARTY.md](THIRD_PARTY.md) for borrowed code.

@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / os.environ.get("F044_EVAL_DIR", "f044_eval_v1")      # the env overrides exist only for the dry run on a development scene
 TAG = os.environ.get("F044_EVAL_TAG", "eval_v1")
 P1DIR = f"traces/{OUT.name}/f043/phase1"
-PY = os.environ.get("F038_ROBOCASA_PYTHON", "/home/jonathan/miniconda3/envs/robocasa/bin/python")
+PY = os.environ.get("F038_ROBOCASA_PYTHON", "/home/user/miniconda3/envs/robocasa/bin/python")
 PAR = int(os.environ.get("F044_PAR", "10"))
 F044_CFG = {"grasp_tag": f"{TAG}_grasps"}
 

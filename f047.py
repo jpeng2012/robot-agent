@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / "f047"
 WORKER = ROOT / "f047_worker.py"
-PY = os.environ.get("F038_ROBOCASA_PYTHON", "/home/jonathan/miniconda3/envs/robocasa/bin/python")
+PY = os.environ.get("F038_ROBOCASA_PYTHON", "/home/user/miniconda3/envs/robocasa/bin/python")
 DEV = list(range(80))
 BLOCKED = [3, 4, 5, 8, 10, 11, 13, 22, 27, 33, 36, 39, 44, 51, 54, 58, 65, 77, 78, 79]
 FROZEN46 = ["f046_worker.py", "f046.py", "f046_eval.py"]

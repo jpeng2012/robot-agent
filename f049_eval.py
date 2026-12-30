@@ -27,11 +27,11 @@ NAME = os.environ.get("F049_EVAL_DIR", "f049_eval_v1")
 OUT = ROOT / "traces" / NAME
 PAR = int(os.environ.get("F049_PAR", "20"))
 WORKER = ROOT / "f049_worker.py"
-PY = "/home/jonathan/miniconda3/envs/robocasa/bin/python"
+PY = "/home/user/miniconda3/envs/robocasa/bin/python"
 SCENES = [int(x) for x in os.environ["F049_EVAL_SCENES"].split(",")] if os.environ.get("F049_EVAL_SCENES") else list(range(180, 260))
 SOURCES = ["f049_worker.py", "f049_eval.py", "f049.py"]
 FROZEN_47_48 = ["f047_worker.py", "f047.py", "f047_reg_worker.py", "f047_bringup.py", "f047_eval_worker.py", "f047_eval.py", "f048_worker.py", "f048.py"]
-SIMS = {"robocasa": "/home/jonathan/workspace/robot_policy/robocasa_src/robocasa", "robosuite": "/home/jonathan/workspace/robot_policy/robocasa_src/robosuite"}
+SIMS = {"robocasa": "/home/user/workspace/robot_policy/robocasa_src/robocasa", "robosuite": "/home/user/workspace/robot_policy/robocasa_src/robosuite"}
 PROTOCOL = [
     "Scenes: native PickPlaceDrawerToCounter, layout 1 / style 1, PandaOmron, native base placement, measuring_cup; the listed seeds, never used before this registration.",
     "One worker process per scene; one execution attempt at most per scene; no retry; no parameter may change after registration.",

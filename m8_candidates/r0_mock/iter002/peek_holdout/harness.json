@@ -1,0 +1,19 @@
+{
+ "context": {
+  "library": true,
+  "max_chars": 12000,
+  "order": [
+   "experience",
+   "lessons",
+   "library"
+  ]
+ },
+ "diagnostic_strategy": "After every score, list the items that were not restored and state for each one what the capability did at the first step that differed from an item that was restored, before changing any code.",
+ "retrieval": {
+  "enabled": true,
+  "include_lessons": true,
+  "k": 8,
+  "lineage": "restore_block_stack"
+ },
+ "instructions_addendum": "Debug against scene 10612 before saving."
+}

@@ -1,0 +1,31 @@
+{
+ "candidate": "c002_diag_first",
+ "eligibility": {
+  "engineering_integrity": true,
+  "information_boundary": true,
+  "safety": true
+ },
+ "evaluator": {
+  "files": {
+   "m8_mock.py": "4648f794b7009a0c75fa6704dbb537f9b230c5031fb6490d3922508cde94739e",
+   "synthetic_evaluation.json": "8ff14f29b40f92c85d610ac041b03a9e0737dbad7184185828affda59de0ff51"
+  },
+  "name": "synthetic-fixture (invented numbers; engineering test only)"
+ },
+ "instances": {
+  "s1": 1,
+  "s2": 0,
+  "s3": 1,
+  "s4": 1,
+  "s5": 0,
+  "s6": 0
+ },
+ "notes": "synthetic features ['diagnostic_strategy', 'retrieval']; execution ok",
+ "objectives": {
+  "acquisition_success": 0.5,
+  "api_usd": 0.0,
+  "gpu_h": 0.0,
+  "human_interventions": 0
+ },
+ "partition": "synthetic-fixture (no evaluation scene exists behind these instance names)"
+}

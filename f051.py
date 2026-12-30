@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / "f051"
 WORKER = ROOT / "f051_worker.py"
-PY = "/home/jonathan/miniconda3/envs/robocasa/bin/python"
+PY = "/home/user/miniconda3/envs/robocasa/bin/python"
 SEED = 36
 CASES = {
     "T1_hard_stop_transit": {"fault": ["transit", 10, "arm_clear_m", 0.017],

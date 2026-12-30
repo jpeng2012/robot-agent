@@ -1,0 +1,21 @@
+
+
+REFERENCE MATERIAL (prior acquisition experience; closed, consumed development experiments). It reports outcomes of earlier experiments and is not part of your evaluation. Entries marked REJECTED HYPOTHESIS are recorded so they are not proposed again. Library entries are references only: none is executable or validated for you.
+[fail_own_release_retrigger] lineage restore_block_stack; level execution_contract; stage SCALE001-M4-V1
+  Signature: capability's own gripper release creates the next runtime trigger and unlocks an undeclared branch
+  Observed (measured): {"P6": {"C_vs_A_net": 10, "acted_at_intact": 9, "intact_trigger_invocations": 55, "oracle_satisfied_triggers_given_to_C": 55, "pass": false, "rate": 0.1636}, "behaviour": "task completion: after restoring green on red, v3's own gripper release produced a second runtime trigger and v3's block3 branch
+  Diagnosis (established): the frozen recorder counted every commanded opening and the provider counts every high release in a history whose events carry no source (established by code reading; the provenance audit adds an association over the 9 events)
+  Cause: integration: trigger provenance (harness) together with the provider's internal progress estimate; neither a direct provider-action safety failure nor a validator failure (P3 passed)
+  Repair: execution-ownership integration (VLA-only external initiation): no capability opening initiated an invocation in the RC-V1 development evaluation (G4); not confirmed (RC-C1 not eligible), and top-block placement at intact external triggers still occurred (G5) -> partially
+[fail_restore_only_completes_by_reacquisition] lineage restore_block_stack; level execution_contract; stage SCALE001-M4-RC-R0
+  Signature: restore-only ownership with an unmodified provider still completes the task at a later legitimate reinvocation
+  Observed (measured): "after a restoration the provider's release count reaches 2 and a later invocation at an intact middle-on-bottom stack takes the top-block branch"
+  Diagnosis (established): internal progress estimation differs from external initiation provenance; not a self-trigger violation
+  Cause: provider control logic under a contract it was not acquired for
+  Repair: human-authored ablation v3s (top-block branch replaced by abstention): it enforced strict restoration (C validity held), and the arm that used it later failed the system-level gate G3 -> partially
+
+Lesson (recommendation; supported by fail_own_release_retrigger, fail_restore_only_completes_by_reacquisition): Exercise re-invocation, own events in the history and intact-state controls offline before a downstream evaluation.
+Lesson (recommendation; supported by fail_own_release_retrigger): State ownership (who may initiate, what a provider's own events mean, when control returns) in the capability record, not only in recorder configuration.
+
+Library reference cap_1efe54cf8c5d (negative or unconfirmed reference: not validated, not executable)
+Library reference cap_58481ab9a5f1 (negative or unconfirmed reference: not validated, not executable)

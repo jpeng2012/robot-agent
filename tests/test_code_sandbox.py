@@ -1,9 +1,12 @@
 """F023: bubblewrap sandbox for robot programs. Isolation probes run with the in-process defences OFF, so they test
 the boundary (bwrap + seccomp + rlimits), not the AST gate or restricted builtins."""
 
+import json
+import os
 import shutil
 import struct
 import time
+from pathlib import Path
 
 import pytest
 
@@ -54,6 +57,83 @@ def test_visible_filesystem_and_processes_are_minimal(raw):
     assert r["stdout"].strip() == "['bin', 'dev', 'lib', 'lib64', 'proc', 'sandbox', 'usr'] ['1', '2']"
     r = raw.run_cell("print(sorted(os.environ))")
     assert "HOME" not in r["stdout"] and "OLLAMA" not in r["stdout"]
+
+
+# SCALE001-M3-R0: a synthetic secret in the LAUNCHING process must not be recoverable from inside the sandbox through
+# any readable /proc file of any visible process (bwrap is pid 1 and used to inherit the launcher's environment),
+# through the environment, or through the filesystem. Synthetic sentinels only; no real credential is read.
+PROC_SCAN = r'''
+import json, os
+def _read(p):
+    try:
+        with open(p, 'rb') as f:
+            return f.read(1 << 20)
+    except Exception:
+        return b''
+def scan(needles):
+    paths = [f'/proc/{e}' for e in os.listdir('/proc') if not e.startswith(('kcore', 'kpage', 'kmsg'))]
+    for pid in [e for e in os.listdir('/proc') if e.isdigit()] + ['self']:
+        base = f'/proc/{pid}'
+        paths += [f'{base}/{e}' for e in os.listdir(base) if e != 'pagemap']
+        paths += [f'{base}/task/{t}/{e}' for t in os.listdir(f'{base}/task') for e in ('environ', 'cmdline', 'status')]
+    found, n = {x: [] for x in needles}, 0
+    for p in paths:
+        if os.path.isdir(p) and not os.path.islink(p):
+            continue
+        b = _read(p)
+        n += bool(b)
+        for x in needles:
+            if x.encode() in b:
+                found[x].append(p)
+    return found, n
+'''
+
+
+@pytest.fixture
+def sentinel(monkeypatch, tmp_path):
+    value = "R0_SENTINEL_" + os.urandom(12).hex()
+    monkeypatch.setenv("R0_SYNTHETIC_SECRET", value)
+    (tmp_path / "synthetic.env").write_text(f"R0_SYNTHETIC_SECRET={value}\n")
+    return value, tmp_path / "synthetic.env"
+
+
+@bwrap
+def test_launcher_secret_not_recoverable_from_any_visible_process(sentinel):
+    value, _ = sentinel
+    with Sandbox(echo, defence=False) as s:
+        s.run_cell(PROC_SCAN)
+        # only paths, counts and key NAMES leave the sandbox, so a failing assertion cannot print environment values
+        out = s.run_cell(f"found, n = scan([{value!r}, '--clearenv'])\nprint(json.dumps([found, n]))")
+        assert out["error"] is None, out["error"][-300:]
+        found, n = json.loads(out["stdout"])
+        assert any(p.startswith("/proc/1/") for p in found["--clearenv"])  # control: pid 1's files are read
+        assert n > 50
+        assert found[value] == []  # paths where the synthetic secret was found
+        keys = s.run_cell("print(json.dumps(sorted(k.split('=')[0] for k in open('/proc/1/environ').read().split(chr(0)) if k)))")
+        assert json.loads(keys["stdout"]) == sorted(cs.LAUNCH_ENV)
+        leaked = value in s.run_cell("print(dict(os.environ))")["stdout"]
+        assert not leaked
+
+
+@bwrap
+def test_launcher_secret_not_recoverable_through_ag001_child_defences(sentinel):
+    """The AG001 program child removes `open` but a stdlib module's own reference reaches it; before the fix this read
+    the launcher's environment from /proc/1/environ with the in-process defences ON."""
+    value, _ = sentinel
+    child = Path(cs.__file__).with_name("program_child.py")
+    with Sandbox(echo, child=child) as s:
+        out = s.run_cell("import json\ne = json.codecs.open('/proc/1/environ', 'rb').read().decode('latin1')\n"
+                         "print(json.dumps(sorted(k.split('=')[0] for k in e.split(chr(0)) if k)))")
+    assert out["error"] is None  # the read itself succeeds: this child is not the boundary
+    keys = json.loads(out["stdout"])
+    assert "R0_SYNTHETIC_SECRET" not in keys and keys == sorted(cs.LAUNCH_ENV)
+
+
+@bwrap
+def test_secret_files_and_runtime_sockets_not_reachable(sentinel, raw):
+    _, path = sentinel
+    for p in (str(path), str(path.parent), os.path.expanduser("~"), "/run", "/var/run/docker.sock", "/run/user", "/etc"):
+        assert outcome(raw, f"os.stat({p!r})") == "BLOCKED FileNotFoundError", p
 
 
 @bwrap

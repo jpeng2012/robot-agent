@@ -1,0 +1,74 @@
+{
+ "version": "m8-loop/1",
+ "suggested_parent": "c001_h1",
+ "candidates": [
+  "c000_h0",
+  "c001_h1"
+ ],
+ "editable_surface": {
+  "schema": "m8-harness/1",
+  "text_keys": {
+   "instructions_addendum": 4000,
+   "diagnostic_strategy": 2000,
+   "repair_strategy": 2000
+  },
+  "limit_keys_max": {
+   "max_analysis_per_cycle": 10,
+   "max_saves": 16,
+   "max_score_calls": 12,
+   "max_turns": 60
+  },
+  "retrieval_levels": [
+   "provider_action",
+   "execution_contract",
+   "system_level",
+   "perception",
+   "acquisition_process",
+   "infrastructure",
+   "orchestrator_diagnosis"
+  ],
+  "context_sections": [
+   "experience",
+   "lessons",
+   "library"
+  ]
+ },
+ "m7_retrieval": {
+  "memory_sha256": {
+   "index.json": "17e237fc4a1f4390804cf9c478e6945d8b50638e1cb71f18916d77215fd72539",
+   "library.json": "ca2433f4174521c7cdbaf056090f81fd52bd76012b3cba6de0e7d82c27808572",
+   "metadata_gaps.json": "b541f0ca3735f404cdd71e015643cf16166c1d578cda051146a0df10d7b3c360",
+   "experience.json": "6900c3116ef90f999aadb9cdd6389152b6987eee8ae77321939f2c58a849376a"
+  },
+  "failures": [
+   "fail_autoscore_compaction_permission",
+   "fail_own_release_retrigger",
+   "fail_post_handoff_knock_off",
+   "fail_provider_compute_overrun",
+   "fail_restore_only_completes_by_reacquisition",
+   "fail_single_invocation_acquisition_coverage"
+  ],
+  "lessons": [
+   "lesson_contract_fixtures_before_downstream",
+   "lesson_handoff_is_a_risk_hypothesis",
+   "lesson_ownership_as_contract_field",
+   "lesson_separate_action_and_system_evidence"
+  ],
+  "library": [
+   "cap_1efe54cf8c5d",
+   "cap_58481ab9a5f1"
+  ],
+  "chars": 7172,
+  "text_sha256": "c6d4db5ed5dade5f743721c388e766c79b13e536977e7db747e07755dd3d3826",
+  "text_scan": [
+   "privileged:privileged_word"
+  ]
+ },
+ "withheld": [],
+ "not_included": "protected partitions, confirmatory results, restricted records, the archive itself, evaluator and scorer source",
+ "write": {
+  "pending_eval.json": "{candidates: [{name, hypothesis, axis, parent, harness}]}",
+  "max_candidates": 3,
+  "harness_file": "<name>/harness.json"
+ }
+}

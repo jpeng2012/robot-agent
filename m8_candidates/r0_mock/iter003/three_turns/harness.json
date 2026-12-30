@@ -1,0 +1,25 @@
+{
+ "context": {
+  "library": true,
+  "max_chars": 12000,
+  "order": [
+   "experience",
+   "lessons",
+   "library"
+  ]
+ },
+ "contract_proposal": true,
+ "diagnostic_strategy": "After every score, list the items that were not restored and state for each one what the capability did at the first step that differed from an item that was restored, before changing any code.",
+ "retrieval": {
+  "enabled": true,
+  "include_lessons": true,
+  "k": 3,
+  "levels": [
+   "execution_contract"
+  ],
+  "lineage": "restore_block_stack"
+ },
+ "search_policy": {
+  "max_turns": 3
+ }
+}

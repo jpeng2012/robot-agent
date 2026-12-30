@@ -1,0 +1,19 @@
+--- c002_diag_first/harness.json
++++ c003_contract_and_levels/harness.json
+@@ -8,11 +8,15 @@
+    "library"
+   ]
+  },
++ "contract_proposal": true,
+  "diagnostic_strategy": "After every score, list the items that were not restored and state for each one what the capability did at the first step that differed from an item that was restored, before changing any code.",
+  "retrieval": {
+   "enabled": true,
+   "include_lessons": true,
+-  "k": 8,
++  "k": 3,
++  "levels": [
++   "execution_contract"
++  ],
+   "lineage": "restore_block_stack"
+  }
+ }

@@ -1,0 +1,60 @@
+{
+ "eligible": [
+  "c000_h0",
+  "c001_h1",
+  "c002_diag_first"
+ ],
+ "ineligible": [],
+ "parent_pool_weights": {
+  "c001_h1": 9,
+  "c002_diag_first": 9
+ },
+ "best_aggregate": "c001_h1",
+ "fronts": {
+  "instance:s1": [
+   "c002_diag_first"
+  ],
+  "instance:s2": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "instance:s3": [
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "instance:s4": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "instance:s5": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "instance:s6": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "objective:acquisition_success": [
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "objective:api_usd": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "objective:gpu_h": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first"
+  ],
+  "objective:human_interventions": [
+   "c000_h0",
+   "c001_h1",
+   "c002_diag_first"
+  ]
+ }
+}

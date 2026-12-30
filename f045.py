@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "traces" / "f045"
 WORKER = ROOT / "f045_worker.py"
-PY = os.environ.get("F038_ROBOCASA_PYTHON", "/home/jonathan/miniconda3/envs/robocasa/bin/python")
+PY = os.environ.get("F038_ROBOCASA_PYTHON", "/home/user/miniconda3/envs/robocasa/bin/python")
 
 
 def sha(p):

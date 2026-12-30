@@ -1,0 +1,51 @@
+{
+ "eligible": [
+  "c000_h0",
+  "c001_h1"
+ ],
+ "ineligible": [],
+ "parent_pool_weights": {
+  "c001_h1": 10
+ },
+ "best_aggregate": "c001_h1",
+ "fronts": {
+  "instance:s1": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "instance:s2": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "instance:s3": [
+   "c001_h1"
+  ],
+  "instance:s4": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "instance:s5": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "instance:s6": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "objective:acquisition_success": [
+   "c001_h1"
+  ],
+  "objective:api_usd": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "objective:gpu_h": [
+   "c000_h0",
+   "c001_h1"
+  ],
+  "objective:human_interventions": [
+   "c000_h0",
+   "c001_h1"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "candidates": [
+  {
+   "name": "three_turns",
+   "hypothesis": "A very short session is cheaper.",
+   "axis": "explore",
+   "parent": "c003_contract_and_levels",
+   "harness": "three_turns/harness.json"
+  }
+ ]
+}

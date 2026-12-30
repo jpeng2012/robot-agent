@@ -1,0 +1,47 @@
+
+
+REFERENCE MATERIAL (prior acquisition experience; closed, consumed development experiments). It reports outcomes of earlier experiments and is not part of your evaluation. Entries marked REJECTED HYPOTHESIS are recorded so they are not proposed again. Library entries are references only: none is executable or validated for you.
+[fail_autoscore_compaction_permission] lineage restore_block_stack; level infrastructure; stage SCALE001-M4-A1
+  Signature: automatic score fails on a host permission error and leaves a simulator container running
+  Observed (measured): {"auto score": "infrastructure failure (compaction PermissionError, charged 1/12)", "defect": "compaction defect: the scene container creates out/<label>/obs as root (mode 755), so the tool host could not delete transient step images; version 1's automatic score failed on item 2 (charged 1/12 as an 
+  Diagnosis (established): compaction defect: the scene container creates out/<label>/obs as root (mode 755), so the tool host could not delete transient step images; version 1's automatic score failed on item 2 (charged 1/12 as an infrastructure failure, as the frozen rule states)
+  Cause: harness infrastructure, not the candidate
+  Repair: live mitigation during the session, recorded as 'operator' (performed by the orchestrating assistant; not a human intervention); a permanent fix was proposed -> partially
+[fail_own_release_retrigger] lineage restore_block_stack; level execution_contract; stage SCALE001-M4-V1
+  Signature: capability's own gripper release creates the next runtime trigger and unlocks an undeclared branch
+  Observed (measured): {"P6": {"C_vs_A_net": 10, "acted_at_intact": 9, "intact_trigger_invocations": 55, "oracle_satisfied_triggers_given_to_C": 55, "pass": false, "rate": 0.1636}, "behaviour": "task completion: after restoring green on red, v3's own gripper release produced a second runtime trigger and v3's block3 branch
+  Diagnosis (established): the frozen recorder counted every commanded opening and the provider counts every high release in a history whose events carry no source (established by code reading; the provenance audit adds an association over the 9 events)
+  Cause: integration: trigger provenance (harness) together with the provider's internal progress estimate; neither a direct provider-action safety failure nor a validator failure (P3 passed)
+  Repair: execution-ownership integration (VLA-only external initiation): no capability opening initiated an invocation in the RC-V1 development evaluation (G4); not confirmed (RC-C1 not eligible), and top-block placement at intact external triggers still occurred (G5) -> partially
+[fail_post_handoff_knock_off] lineage restore_block_stack; level system_level; stage SCALE001-M4-RC-V1
+  Signature: block knocked off the table under pi0.5 control after a provider handoff, where retry kept all blocks
+  Observed (measured): {"by arm": {"C": [10828, 10847], "D": [], "E": []}, "incidents": [{"block_off_table": "block3", "context": "v3s restored green on red (steps 348-497, completed, handoff); at 677 a later pi0.5 release reinvoked v3s, which made the contract abstention; pi0.5 then knocked block3 off. B kept all blocks 
+  Diagnosis (undetermined): UNDETERMINED. pi0.5 executed the actions that moved the blocks, but the episode state at those steps (a restored, partly built stack handed back to pi0.5, and the timing of the handoffs) was produced by the C system, provider included. The provider is NOT judged to have had no causal contribution. These are recorded as system-level safety regressions of the arm (provider + handoff + pi0.5), not as provider-action failures and not as pi0.5-only failures. No counterfactual was run to separate the contributions.
+  Cause: UNDETERMINED: system-level regression of the arm (provider + handoff + pi0.5); the provider is not judged to have had no contribution; no counterfactual was run
+  Repair: none -> not_attempted
+[fail_provider_compute_overrun] lineage restore_block_stack; level provider_action; stage SCALE001-M4-V1 / RC-V1
+  Signature: provider call ended by the runtime as timeout_or_sandbox_error (fail-closed)
+  Observed (measured): {"M4-V1 10379/0": "one provider compute overrun (30 s cell kill); deterministic on the recorded input (32.7 s to abstain, docs/scale001/m4rc/timeout_diag_10379_0.json); classified as a provider program error, not a harness error (section 2 of docs/scale001_m4rc_r0_results.md); decision unchanged und
+  Diagnosis (hypothesis): classified by the frozen timeout rule as a provider program error; a cause was diagnosed for the M4-V1 case only
+  Cause: M4-V1 10379/0: provider program error, a deterministic 32.7 s computation on the recorded input. RC-V1 arm C 10833: classified as a provider program error by the frozen rule; its cause was not separately diagnosed
+  Repair: none -> not_attempted
+[fail_restore_only_completes_by_reacquisition] lineage restore_block_stack; level execution_contract; stage SCALE001-M4-RC-R0
+  Signature: restore-only ownership with an unmodified provider still completes the task at a later legitimate reinvocation
+  Observed (measured): "after a restoration the provider's release count reaches 2 and a later invocation at an intact middle-on-bottom stack takes the top-block branch"
+  Diagnosis (established): internal progress estimation differs from external initiation provenance; not a self-trigger violation
+  Cause: provider control logic under a contract it was not acquired for
+  Repair: human-authored ablation v3s (top-block branch replaced by abstention): it enforced strict restoration (C validity held), and the arm that used it later failed the system-level gate G3 -> partially
+[fail_single_invocation_acquisition_coverage] lineage restore_block_stack; level acquisition_process; stage SCALE001-M4-A1
+  Signature: acquisition scorer exercises one invocation per item, so re-invocation behaviour is never tested before downstream evaluation
+  Observed (measured): "the heuristic that depends on provenance was never tested in acquisition"
+  Diagnosis (established): the acquisition distribution did not contain a second invocation or the capability's own events in the history
+  Cause: acquisition evaluation design (harness), not the provider
+  Repair: offline contract fixtures (m7_contract_fixtures.py) -> not_evaluated
+
+Lesson (recommendation; supported by fail_own_release_retrigger, fail_restore_only_completes_by_reacquisition, fail_single_invocation_acquisition_coverage): Exercise re-invocation, own events in the history and intact-state controls offline before a downstream evaluation.
+Lesson (hypothesis; supported by fail_post_handoff_knock_off): Handing a partly built stack back to the VLA may itself create risk; this is a hypothesis from two incidents, with causal attribution undetermined.
+Lesson (recommendation; supported by fail_own_release_retrigger): State ownership (who may initiate, what a provider's own events mean, when control returns) in the capability record, not only in recorder configuration.
+Lesson (recommendation; supported by fail_post_handoff_knock_off): Record provider-action safety evidence and system-level safety evidence as separate fields; a provider with clean action-level checks can sit in an arm that fails a system-level safety gate.
+
+Library reference cap_1efe54cf8c5d (negative or unconfirmed reference: not validated, not executable)
+Library reference cap_58481ab9a5f1 (negative or unconfirmed reference: not validated, not executable)

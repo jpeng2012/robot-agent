@@ -10,6 +10,10 @@ dependencies = [
     "pydantic>=2.14.0",
 ]
 
+[project.optional-dependencies]
+# AG001 coding_agent tool only (robot_agent.coding_agent imports it lazily and reports "unavailable" without it).
+claude = ["anthropic"]
+
 [project.scripts]
 robot-agent = "robot_agent.cli:main"
 

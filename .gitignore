@@ -9,3 +9,4 @@ uv.lock
 .scan_*.json
 scan_traces.py
 .claude/
+.venv-p1b-schema/

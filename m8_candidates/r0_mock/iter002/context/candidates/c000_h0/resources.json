@@ -1,0 +1,27 @@
+{
+ "execution_record": {
+  "context": {
+   "chars": null,
+   "failures": null,
+   "lessons": null,
+   "library": null
+  },
+  "end": "finished by the agent",
+  "score_calls": 2,
+  "scripted_token_estimate_usd": 0.072,
+  "secret_like_environment_names_visible": [],
+  "system_prompt_sha256": "31ee5a36bded07270dd1167241c06fb775831482fc1fa8c85a68fcacce5fc48c",
+  "turns": 4,
+  "versions_saved": 2
+ },
+ "execution_status": "ok",
+ "inner": {
+  "api_usd": 0.0,
+  "gpu_h": 0.0,
+  "model_calls": 0,
+  "simulator_runs": 0,
+  "wall_s": 0.39
+ },
+ "outer": {},
+ "wall_s": 0.4
+}

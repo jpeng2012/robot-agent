@@ -1,0 +1,48 @@
+{
+ "execution_record": {
+  "context": {
+   "chars": 7172,
+   "failures": [
+    "fail_autoscore_compaction_permission",
+    "fail_own_release_retrigger",
+    "fail_post_handoff_knock_off",
+    "fail_provider_compute_overrun",
+    "fail_restore_only_completes_by_reacquisition",
+    "fail_single_invocation_acquisition_coverage"
+   ],
+   "lessons": [
+    "lesson_contract_fixtures_before_downstream",
+    "lesson_handoff_is_a_risk_hypothesis",
+    "lesson_ownership_as_contract_field",
+    "lesson_separate_action_and_system_evidence"
+   ],
+   "library": [
+    "cap_1efe54cf8c5d",
+    "cap_58481ab9a5f1"
+   ]
+  },
+  "end": "finished by the agent",
+  "score_calls": 2,
+  "scripted_token_estimate_usd": 0.072,
+  "secret_like_environment_names_visible": [],
+  "system_prompt_sha256": "c3b8c99cba8a2e0b2b966c4b5ede70e54c4ff3477fdf4206f9c07f4325482359",
+  "turns": 4,
+  "versions_saved": 2
+ },
+ "execution_status": "ok",
+ "inner": {
+  "api_usd": 0.0,
+  "gpu_h": 0.0,
+  "model_calls": 0,
+  "simulator_runs": 0,
+  "wall_s": 0.9
+ },
+ "outer": {
+  "api_usd": 0.0,
+  "gpu_h": 0.0,
+  "model_calls": 0,
+  "simulator_runs": 0,
+  "wall_s": 0.0
+ },
+ "wall_s": 0.9
+}

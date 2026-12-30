@@ -55,4 +55,4 @@ echo ""
 $PYTEST_CMD tests/ -v
 
 echo ""
-echo "✅ Initialization complete. Review CLAUDE.md and claude-progress.md before starting work."
+echo "✅ Initialization complete. See README.md."

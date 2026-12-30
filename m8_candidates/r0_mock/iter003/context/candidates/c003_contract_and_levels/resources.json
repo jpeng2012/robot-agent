@@ -1,0 +1,42 @@
+{
+ "execution_record": {
+  "context": {
+   "chars": 2753,
+   "failures": [
+    "fail_own_release_retrigger",
+    "fail_restore_only_completes_by_reacquisition"
+   ],
+   "lessons": [
+    "lesson_contract_fixtures_before_downstream",
+    "lesson_ownership_as_contract_field"
+   ],
+   "library": [
+    "cap_1efe54cf8c5d",
+    "cap_58481ab9a5f1"
+   ]
+  },
+  "end": "finished by the agent",
+  "score_calls": 2,
+  "scripted_token_estimate_usd": 0.072,
+  "secret_like_environment_names_visible": [],
+  "system_prompt_sha256": "9e876f3dab7de5b0a36be1473ef95a16ae3d79e4b8d2fb24873f80166307b4ad",
+  "turns": 4,
+  "versions_saved": 2
+ },
+ "execution_status": "ok",
+ "inner": {
+  "api_usd": 0.0,
+  "gpu_h": 0.0,
+  "model_calls": 0,
+  "simulator_runs": 0,
+  "wall_s": 0.89
+ },
+ "outer": {
+  "api_usd": 0.0,
+  "gpu_h": 0.0,
+  "model_calls": 0,
+  "simulator_runs": 0,
+  "wall_s": 0.0
+ },
+ "wall_s": 0.9
+}

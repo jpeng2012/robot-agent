@@ -1,0 +1,18 @@
+{
+ "context": {
+  "library": true,
+  "max_chars": 12000,
+  "order": [
+   "experience",
+   "lessons",
+   "library"
+  ]
+ },
+ "retrieval": {
+  "enabled": true,
+  "include_lessons": true,
+  "k": 8,
+  "lineage": "restore_block_stack"
+ },
+ "max_cost_usd": 10.0
+}

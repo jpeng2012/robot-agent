@@ -10,6 +10,10 @@ Security boundary, in order of strength:
    whole sandbox (state is lost; the episode fails closed);
 4. the host treats the child as untrusted: every RPC is validated here and again in the robosuite worker.
 The AST gate (`check_program`) and the child's restricted builtins are defence in depth, not the boundary.
+Environment: bwrap's `--clearenv` clears only the child's environment, while bwrap's own process is pid 1 of the
+sandbox's pid namespace and its /proc/1/environ is readable from inside. bwrap is therefore exec'd with the
+allowlisted LAUNCH_ENV, so no variable of the launching process (API keys, tokens) is present in any process visible
+to the sandbox (SCALE001-M3-R0).
 If bubblewrap or seccomp cannot be set up, `SandboxUnavailable` is raised; there is no unsandboxed fallback.
 """
 
@@ -31,6 +35,7 @@ from pathlib import Path
 CHILD = Path(__file__).with_name("sandbox_child.py")
 PYTHON = "/usr/bin/python3"
 MAX_LINE = 64 << 10  # a legitimate RPC is a few hundred bytes
+LAUNCH_ENV = {"PATH": "/usr/bin"}  # the complete environment of the bwrap process (allowlist, nothing inherited)
 
 # x86_64 syscall numbers denied with EPERM (execve stays allowed: bwrap needs it to start the child, and without
 # fork/clone an exec can only replace the sandboxed process itself).
@@ -125,7 +130,7 @@ def seccomp_program() -> bytes:
 
 # ------------------------------------------------------------------ process
 
-def _bwrap_argv(seccomp_fd: int, defence: bool) -> list[str]:
+def _bwrap_argv(seccomp_fd: int, defence: bool, child: Path = CHILD) -> list[str]:
     bw = shutil.which("bwrap")
     if not bw:
         raise SandboxUnavailable("bubblewrap (bwrap) is not installed")
@@ -134,7 +139,7 @@ def _bwrap_argv(seccomp_fd: int, defence: bool) -> list[str]:
             "--setenv", "SANDBOX_DEFENCE", "1" if defence else "0", "--hostname", "sandbox",
             "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
             "--symlink", "usr/bin", "/bin", "--proc", "/proc", "--dev", "/dev",
-            "--ro-bind", str(CHILD), "/sandbox/child.py", "--chdir", "/sandbox", "--remount-ro", "/", "--remount-ro", "/dev", "--seccomp", str(seccomp_fd),
+            "--ro-bind", str(child), "/sandbox/child.py", "--chdir", "/sandbox", "--remount-ro", "/", "--remount-ro", "/dev", "--seccomp", str(seccomp_fd),
             PYTHON, "-I", "-S", "-B", "/sandbox/child.py"]
     return argv
 
@@ -152,7 +157,7 @@ def _limits(lim):
 class Sandbox:
     """One persistent interpreter for one episode. `handler(op, args) -> result` serves the child's RPCs."""
 
-    def __init__(self, handler, limits: dict | None = None, defence: bool = True):
+    def __init__(self, handler, limits: dict | None = None, defence: bool = True, child: Path = CHILD):  # child: AG001
         if platform.system() != "Linux" or platform.machine() != "x86_64":
             raise SandboxUnavailable(f"seccomp filter is x86_64 Linux only, not {platform.system()}/{platform.machine()}")
         self.handler, self.lim = handler, {**DEFAULT_LIMITS, **(limits or {})}
@@ -163,9 +168,9 @@ class Sandbox:
         os.write(w, prog)  # < pipe buffer; bwrap reads it at start
         os.close(w)
         try:
-            self.proc = subprocess.Popen(_bwrap_argv(r, defence), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            self.proc = subprocess.Popen(_bwrap_argv(r, defence, child), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                          stderr=subprocess.PIPE, pass_fds=(r,), preexec_fn=_limits(self.lim),
-                                         start_new_session=True)
+                                         start_new_session=True, env=dict(LAUNCH_ENV))
         except OSError as e:
             raise SandboxUnavailable(f"could not start bubblewrap: {e}") from e
         finally:

@@ -1,0 +1,10 @@
+--- c001_h1/harness.json
++++ c002_diag_first/harness.json
+@@ -8,6 +8,7 @@
+    "library"
+   ]
+  },
++ "diagnostic_strategy": "After every score, list the items that were not restored and state for each one what the capability did at the first step that differed from an item that was restored, before changing any code.",
+  "retrieval": {
+   "enabled": true,
+   "include_lessons": true,
